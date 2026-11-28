@@ -204,8 +204,12 @@
     "filename": "16_What_If_You_Could_Never_Feel_Fear_Again.mp4",
     "publish_at": "2026-12-14T11:30:00Z",
     "uploaded": false,
-    "size_mb": 5.49,
-    "duration_sec": 30.66
+    "size_mb": 5.23,
+    "duration_sec": 30.66,
+    "environment": "halftone_editorial",
+    "palette": "crimson_coral",
+    "hud_style": "split_badge",
+    "visual_signature": "halftone_editorial + crimson_coral + split_badge"
   },
   {
     "index": 17,
@@ -214,8 +218,12 @@
     "filename": "17_What_If_You_Had_Unlimited_Money_But_Could_Never_Spend_It_On_Your.mp4",
     "publish_at": "2026-12-15T11:30:00Z",
     "uploaded": false,
-    "size_mb": 5.38,
-    "duration_sec": 29.1
+    "size_mb": 5.12,
+    "duration_sec": 29.1,
+    "environment": "noir_spotlight",
+    "palette": "monochrome",
+    "hud_style": "kinetic_callout",
+    "visual_signature": "noir_spotlight + monochrome + kinetic_callout"
   },
   {
     "index": 18,
@@ -224,8 +232,12 @@
     "filename": "18_What_If_Everyone_On_Earth_Suddenly_Told_Only_The_Truth.mp4",
     "publish_at": "2026-12-16T11:30:00Z",
     "uploaded": false,
-    "size_mb": 5.68,
-    "duration_sec": 29.87
+    "size_mb": 5.38,
+    "duration_sec": 29.88,
+    "environment": "blueprint_lab",
+    "palette": "violet_magenta",
+    "hud_style": "stat_counter",
+    "visual_signature": "blueprint_lab + violet_magenta + stat_counter"
   },
   {
     "index": 19,
