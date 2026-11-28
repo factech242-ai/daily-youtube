@@ -372,8 +372,12 @@
     "filename": "28_What_If_You_Woke_Up_With_One_Million_Dollars_Every_Morning.mp4",
     "publish_at": "2026-12-26T11:30:00Z",
     "uploaded": false,
-    "size_mb": 5.13,
-    "duration_sec": 27.5
+    "size_mb": 4.67,
+    "duration_sec": 27.5,
+    "environment": "isometric_room",
+    "palette": "cyan_blue",
+    "hud_style": "progress_gauge",
+    "visual_signature": "isometric_room + cyan_blue + progress_gauge"
   },
   {
     "index": 29,
@@ -382,8 +386,12 @@
     "filename": "29_What_If_Gravity_Stopped_For_Five_Seconds.mp4",
     "publish_at": "2026-12-27T11:30:00Z",
     "uploaded": false,
-    "size_mb": 6.2,
-    "duration_sec": 34.97
+    "size_mb": 5.38,
+    "duration_sec": 34.97,
+    "environment": "split_vs_arena",
+    "palette": "monochrome",
+    "hud_style": "stat_counter",
+    "visual_signature": "split_vs_arena + monochrome + stat_counter"
   },
   {
     "index": 30,
