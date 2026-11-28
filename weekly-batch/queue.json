@@ -120,8 +120,12 @@
     "filename": "10_What_If_You_Never_Aged_Past_Twenty_Five.mp4",
     "publish_at": "2026-12-08T11:30:00Z",
     "uploaded": false,
-    "size_mb": 5.58,
-    "duration_sec": 30.91
+    "size_mb": 4.48,
+    "duration_sec": 30.91,
+    "environment": "offwhite_studio",
+    "palette": "crimson_coral",
+    "hud_style": "kinetic_callout",
+    "visual_signature": "offwhite_studio + crimson_coral + kinetic_callout"
   },
   {
     "index": 11,
@@ -130,8 +134,12 @@
     "filename": "11_What_If_You_Were_The_Last_Human_On_Earth.mp4",
     "publish_at": "2026-12-09T11:30:00Z",
     "uploaded": false,
-    "size_mb": 4.96,
-    "duration_sec": 26.86
+    "size_mb": 4.9,
+    "duration_sec": 26.87,
+    "environment": "blueprint_lab",
+    "palette": "violet_magenta",
+    "hud_style": "progress_gauge",
+    "visual_signature": "blueprint_lab + violet_magenta + progress_gauge"
   },
   {
     "index": 12,
@@ -140,8 +148,12 @@
     "filename": "12_What_If_You_Could_See_Ten_Seconds_Into_The_Future.mp4",
     "publish_at": "2026-12-10T11:30:00Z",
     "uploaded": false,
-    "size_mb": 5.11,
-    "duration_sec": 28.33
+    "size_mb": 4.66,
+    "duration_sec": 28.33,
+    "environment": "noir_spotlight",
+    "palette": "amber_gold",
+    "hud_style": "stat_counter",
+    "visual_signature": "noir_spotlight + amber_gold + stat_counter"
   },
   {
     "index": 13,
