@@ -111,7 +111,7 @@ def main():
     uploaded_titles = []
     files_to_delete = []
 
-    for item in batch:
+    for idx, item in enumerate(batch):
         filename = item["filename"]
         video_path = VIDEOS_DIR / filename
         if not video_path.exists():
@@ -126,7 +126,7 @@ def main():
             "publish_at": item["publish_at"],
         }
 
-        print(f"[drip] Sending: {item['title']} | publish_at={item['publish_at']} | url={video_url}")
+        print(f"[drip] Sending ({idx + 1}/{len(batch)}): {item['title']} | publish_at={item['publish_at']} | url={video_url}")
         post_to_zapier(webhook_url, payload)
 
         item["uploaded"] = True
@@ -134,7 +134,10 @@ def main():
         item["sent_video_url"] = video_url
         uploaded_titles.append(item["title"])
         files_to_delete.append(video_path)
-        time.sleep(2)
+
+        if idx < len(batch) - 1:
+            print("[drip] Waiting 240s (4 minutes) before next upload to avoid YouTube throttling...", flush=True)
+            time.sleep(240)
 
     if not uploaded_titles:
         print("[drip] No videos were uploaded.")
