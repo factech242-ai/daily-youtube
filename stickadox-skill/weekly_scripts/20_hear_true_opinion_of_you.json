@@ -1,0 +1,417 @@
+{
+  "slug": "hear_true_opinion_of_you",
+  "title": "What If You Could Hear Everyones True Opinion Of You #shorts",
+  "description": "Seeing what people truly think when you leave the room sounds brutal \u2014 until the real psychology surprises you. #shorts #psychology #whatif",
+  "tags": [
+    "shorts",
+    "psychology",
+    "whatif",
+    "spotlighteffect",
+    "thoughtexperiment"
+  ],
+  "category_id": "27",
+  "handle": "",
+  "scenes": [
+    {
+      "stage": "PROLOGUE // HONEST SCORE",
+      "accent": "cyan",
+      "narration": "What if every time you walked past someone...",
+      "pose": "closeup_dramatic",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "eye_allseeing",
+      "crowd": true,
+      "sfx": "bass_drop",
+      "counter": {
+        "label": "OPINIONS HEARD",
+        "from": 0,
+        "to": 100,
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "SOCIAL SCANNER",
+        "badge": "ONLINE",
+        "progress": 0.09,
+        "metrics": [
+          {
+            "label": "FILTER",
+            "value": "OFF"
+          },
+          {
+            "label": "RANGE",
+            "value": "20 FT"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "PROLOGUE // HONEST SCORE",
+      "accent": "cyan",
+      "narration": "you heard their exact, unfiltered opinion of you?",
+      "pose": "explain",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "galaxy_orb",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "SOCIAL SCANNER",
+        "badge": "ONLINE",
+        "progress": 0.18,
+        "metrics": [
+          {
+            "label": "FILTER",
+            "value": "OFF"
+          },
+          {
+            "label": "RANGE",
+            "value": "20 FT"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "STAGE 01 // MINUTE ONE",
+      "accent": "cyan",
+      "narration": "You assume everyone is judging your hair, your voice, your awkward laugh.",
+      "pose": "overwhelmed",
+      "emotion": "overwhelmed",
+      "lookAt": "prop",
+      "prop": "mirror_split",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "SPOTLIGHT FEAR",
+        "badge": "STAGE 01",
+        "progress": 0.27,
+        "metrics": [
+          {
+            "label": "ANXIETY",
+            "value": "PEAK"
+          },
+          {
+            "label": "ASSUMPTION",
+            "value": "JUDGED"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "STAGE 03 // DAY THREE",
+      "accent": "teal",
+      "narration": "By day three, you discover the Spotlight Effect is real.",
+      "pose": "point_up",
+      "emotion": "confident",
+      "lookAt": "prop",
+      "prop": "bar_chart",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": {
+        "label": "SELF-FOCUSED MINDS",
+        "from": 50,
+        "to": 97,
+        "suffix": "%",
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "PSYCHOLOGY FACT",
+        "badge": "STAGE 03",
+        "progress": 0.36,
+        "metrics": [
+          {
+            "label": "SPOTLIGHT",
+            "value": "ILLUSION"
+          },
+          {
+            "label": "FREEDOM",
+            "value": "RISING"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "STAGE 03 // DAY THREE",
+      "accent": "teal",
+      "narration": "People spend ninety-seven percent of their mental energy worrying about themselves.",
+      "pose": "explain",
+      "emotion": "confident",
+      "lookAt": "prop",
+      "prop": "equations",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "PSYCHOLOGY FACT",
+        "badge": "STAGE 03",
+        "progress": 0.45,
+        "metrics": [
+          {
+            "label": "SPOTLIGHT",
+            "value": "ILLUSION"
+          },
+          {
+            "label": "FREEDOM",
+            "value": "RISING"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    },
+    {
+      "stage": "STAGE 04 // WEEK TWO",
+      "accent": "gold",
+      "narration": "And the few people who do think about you?",
+      "pose": "levitate",
+      "emotion": "awe",
+      "lookAt": "center",
+      "prop": "neural_web",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": {
+        "label": "HIDDEN ADMIRERS",
+        "from": 0,
+        "to": 14,
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "QUIET IMPACT",
+        "badge": "STAGE 04",
+        "progress": 0.55,
+        "metrics": [
+          {
+            "label": "CRITICS",
+            "value": "FEW"
+          },
+          {
+            "label": "SUPPORTERS",
+            "value": "SILENT"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "STAGE 04 // WEEK TWO",
+      "accent": "gold",
+      "narration": "Most remember a small kindness you already forgot you did.",
+      "pose": "point_up",
+      "emotion": "awe",
+      "lookAt": "center",
+      "prop": "brain",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "QUIET IMPACT",
+        "badge": "STAGE 04",
+        "progress": 0.64,
+        "metrics": [
+          {
+            "label": "CRITICS",
+            "value": "FEW"
+          },
+          {
+            "label": "SUPPORTERS",
+            "value": "SILENT"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "THE TWIST // THE EMPTY STAGE",
+      "accent": "coral",
+      "narration": "the harsh audience you spent years performing for never existed.",
+      "pose": "point_up",
+      "emotion": "transcend",
+      "lookAt": "center",
+      "prop": "warning",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "STAGE CLEARED",
+        "badge": "FREED",
+        "progress": 0.73,
+        "metrics": [
+          {
+            "label": "PRESSURE",
+            "value": "SELF-MADE"
+          },
+          {
+            "label": "RELIEF",
+            "value": "100%"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "THE TWIST // THE EMPTY STAGE",
+      "accent": "coral",
+      "narration": "The only person staring at every flaw \u2014 was you.",
+      "pose": "point_up",
+      "emotion": "transcend",
+      "lookAt": "center",
+      "prop": "warning",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "STAGE CLEARED",
+        "badge": "FREED",
+        "progress": 0.82,
+        "metrics": [
+          {
+            "label": "PRESSURE",
+            "value": "SELF-MADE"
+          },
+          {
+            "label": "RELIEF",
+            "value": "100%"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "Once you realize nobody is keeping score...",
+      "pose": "closeup_dramatic",
+      "emotion": "smirk",
+      "lookAt": "center",
+      "prop": "crown",
+      "crowd": false,
+      "sfx": "riser",
+      "counter": null,
+      "hud": {
+        "title": "FINAL INSIGHT",
+        "badge": "LIVE FREE",
+        "progress": 0.91,
+        "metrics": [
+          {
+            "label": "OPINIONS",
+            "value": "FLEETING"
+          },
+          {
+            "label": "YOUR PATH",
+            "value": "YOURS"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "you finally become free to build your real life.",
+      "pose": "explain",
+      "emotion": "smirk",
+      "lookAt": "center",
+      "prop": "chess_king",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": null,
+      "hud": {
+        "title": "FINAL INSIGHT",
+        "badge": "LIVE FREE",
+        "progress": 0.08,
+        "metrics": [
+          {
+            "label": "OPINIONS",
+            "value": "FLEETING"
+          },
+          {
+            "label": "YOUR PATH",
+            "value": "YOURS"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    }
+  ]
+}

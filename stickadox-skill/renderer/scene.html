@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+<title>Stickadox Motion Graphics Renderer</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  :root {
+    --bg-deep: #0A0E1A;
+    --bg-mid: #141C33;
+    --cyan: #38BDF8;
+    --cyan-bright: #7DD3FC;
+    --teal: #14F1D9;
+    --coral: #FF5A5F;
+    --gold: #FBBF24;
+    --white-rim: #F0F8FF;
+  }
+
+  html, body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #0A0E1A;
+    font-family: 'Inter', 'DejaVu Sans', system-ui, -apple-system, sans-serif;
+    color: #F8FAFC;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #stage {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: radial-gradient(ellipse 85% 65% at 50% 40%, #141C33 0%, #0D1426 52%, #0A0E1A 100%);
+  }
+
+  canvas#bg-canvas {
+    position: absolute;
+    inset: 0;
+    width: 1080px;
+    height: 1920px;
+    z-index: 1;
+  }
+
+  /* Camera rig wrapping world + character + props */
+  #camera-rig {
+    position: absolute;
+    inset: 0;
+    width: 1080px;
+    height: 1920px;
+    z-index: 2;
+    transform-origin: 540px 920px;
+    will-change: transform, opacity;
+  }
+
+  #world-svg {
+    position: absolute;
+    inset: 0;
+    width: 1080px;
+    height: 1920px;
+    overflow: visible;
+  }
+
+  /* Top progress bar */
+  #progress-track {
+    position: absolute;
+    top: 44px;
+    left: 72px;
+    right: 72px;
+    height: 5px;
+    background: rgba(148, 163, 184, 0.16);
+    border-radius: 999px;
+    z-index: 10;
+    overflow: hidden;
+  }
+
+  #progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #38BDF8, #14F1D9);
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.85);
+  }
+
+  /* Top Stage Pill */
+  #stage-pill-wrap {
+    position: absolute;
+    top: 84px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    z-index: 10;
+  }
+
+  #stage-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 28px;
+    border-radius: 999px;
+    background: rgba(10, 16, 34, 0.82);
+    border: 1.5px solid rgba(56, 189, 248, 0.55);
+    box-shadow:
+      0 0 24px rgba(56, 189, 248, 0.25),
+      inset 0 0 14px rgba(56, 189, 248, 0.12);
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #E2F1FF;
+  }
+
+  #stage-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #38BDF8;
+    box-shadow: 0 0 14px #38BDF8, 0 0 26px #38BDF8;
+  }
+
+  /* Rolling Number Counter */
+  #counter-wrap {
+    position: absolute;
+    top: 175px;
+    left: 60px;
+    right: 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 10;
+    opacity: 0;
+    transform: translateY(18px) scale(0.95);
+  }
+
+  #counter-label {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #94A3B8;
+    margin-bottom: 6px;
+  }
+
+  #counter-value {
+    font-size: 112px;
+    font-weight: 900;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    color: #F8FAFC;
+    text-shadow:
+      0 0 22px rgba(56, 189, 248, 0.78),
+      0 0 54px rgba(56, 189, 248, 0.38),
+      0 8px 24px rgba(0, 0, 0, 0.65);
+  }
+
+  /* Glowing HUD / Data Card */
+  #hud-card {
+    position: absolute;
+    top: 382px;
+    left: 84px;
+    width: 912px;
+    padding: 24px 30px;
+    border-radius: 22px;
+    background: linear-gradient(145deg, rgba(16, 25, 48, 0.84), rgba(9, 14, 28, 0.90));
+    border: 1.5px solid rgba(56, 189, 248, 0.45);
+    box-shadow:
+      0 18px 48px rgba(0, 0, 0, 0.55),
+      0 0 32px rgba(56, 189, 248, 0.16),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    z-index: 9;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .hud-corner {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border-color: #38BDF8;
+    border-style: solid;
+    opacity: 0.9;
+  }
+  .hud-corner.tl { top: -2px; left: -2px; border-width: 3px 0 0 3px; border-top-left-radius: 10px; }
+  .hud-corner.tr { top: -2px; right: -2px; border-width: 3px 3px 0 0; border-top-right-radius: 10px; }
+  .hud-corner.bl { bottom: -2px; left: -2px; border-width: 0 0 3px 3px; border-bottom-left-radius: 10px; }
+  .hud-corner.br { bottom: -2px; right: -2px; border-width: 0 3px 3px 0; border-bottom-right-radius: 10px; }
+
+  #hud-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+
+  #hud-title {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #E2E8F0;
+  }
+
+  #hud-badge {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    padding: 5px 14px;
+    border-radius: 8px;
+    background: rgba(56, 189, 248, 0.18);
+    border: 1px solid rgba(56, 189, 248, 0.5);
+    color: #7DD3FC;
+    text-transform: uppercase;
+  }
+
+  #hud-metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 14px;
+  }
+
+  .hud-metric-box {
+    background: rgba(8, 12, 24, 0.55);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 12px;
+    padding: 12px 16px;
+  }
+
+  .hud-metric-label {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: #94A3B8;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .hud-metric-val {
+    font-size: 30px;
+    font-weight: 900;
+    color: #F8FAFC;
+    font-variant-numeric: tabular-nums;
+  }
+
+  #hud-bar-wrap {
+    height: 10px;
+    width: 100%;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.14);
+    overflow: hidden;
+  }
+
+  #hud-bar-fill {
+    height: 100%;
+    width: 50%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #38BDF8, #14F1D9);
+    box-shadow: 0 0 18px rgba(20, 241, 217, 0.75);
+  }
+
+  /* Word-highlighted Captions (mobile safe zone y: 1480 - 1660, cleanly below stickman feet) */
+  #caption-zone {
+    position: absolute;
+    top: 1480px;
+    left: 72px;
+    right: 72px;
+    min-height: 175px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: center;
+    gap: 14px 28px;
+    z-index: 15;
+    text-align: center;
+  }
+
+  .cap-word {
+    display: inline-block;
+    font-size: 76px;
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    text-transform: uppercase;
+    color: #F8FAFC;
+    -webkit-text-stroke: 3px rgba(6, 10, 22, 0.92);
+    paint-order: stroke fill;
+    text-shadow:
+      0 6px 24px rgba(0, 0, 0, 0.92),
+      0 0 16px rgba(10, 14, 26, 0.85);
+    transform-origin: center bottom;
+  }
+
+  .cap-word.active {
+    color: #FBBF24;
+    transform: scale(1.11) translateY(-4px);
+    text-shadow:
+      0 0 26px rgba(251, 191, 36, 0.88),
+      0 0 54px rgba(251, 191, 36, 0.42),
+      0 8px 24px rgba(0, 0, 0, 0.92);
+  }
+
+  .cap-word.active.accent-cyan {
+    color: #38BDF8;
+    text-shadow:
+      0 0 26px rgba(56, 189, 248, 0.9),
+      0 0 56px rgba(56, 189, 248, 0.45),
+      0 8px 24px rgba(0, 0, 0, 0.92);
+  }
+
+  .cap-word.active.accent-teal {
+    color: #14F1D9;
+    text-shadow:
+      0 0 26px rgba(20, 241, 217, 0.9),
+      0 0 56px rgba(20, 241, 217, 0.45),
+      0 8px 24px rgba(0, 0, 0, 0.92);
+  }
+
+  .cap-word.active.accent-coral {
+    color: #FF5A5F;
+    text-shadow:
+      0 0 28px rgba(255, 90, 95, 0.95),
+      0 0 60px rgba(255, 90, 95, 0.48),
+      0 8px 24px rgba(0, 0, 0, 0.92);
+  }
+
+  .cap-word.spoken {
+    color: #CBD5E1;
+  }
+
+  /* Subtle transition flash overlay */
+  #flash-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+    background: radial-gradient(circle at 50% 50%, rgba(125, 211, 252, 0.32), rgba(10, 14, 26, 0));
+    opacity: 0;
+  }
+
+  /* Bottom subtle channel watermark */
+  #footer-tag {
+    position: absolute;
+    bottom: 112px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: rgba(148, 163, 184, 0.42);
+    z-index: 10;
+  }
+</style>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="bg-canvas" width="1080" height="1920"></canvas>
+
+    <div id="camera-rig">
+      <svg id="world-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- Neon Rim Glow Filters -->
+          <filter id="rim-glow-cyan" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur1" />
+            <feGaussianBlur in="SourceGraphic" stdDeviation="16" result="blur2" />
+            <feMerge>
+              <feMergeNode in="blur2" />
+              <feMergeNode in="blur1" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+
+          <filter id="soft-glow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+
+          <filter id="eye-glow" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="b" />
+            <feMerge>
+              <feMergeNode in="b" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+
+          <radialGradient id="head-fill" cx="40%" cy="32%" r="68%">
+            <stop offset="0%" stop-color="#1A2647" />
+            <stop offset="58%" stop-color="#0D152B" />
+            <stop offset="100%" stop-color="#070B16" />
+          </radialGradient>
+
+          <radialGradient id="floor-glow-cyan" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.34" />
+            <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.10" />
+            <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+
+        <g id="svg-backdrop-layer"></g>
+        <g id="svg-crowd-layer"></g>
+        <g id="svg-prop-layer"></g>
+        <g id="svg-character-layer"></g>
+      </svg>
+    </div>
+
+    <div id="progress-track"><div id="progress-fill"></div></div>
+
+    <div id="stage-pill-wrap">
+      <div id="stage-pill">
+        <span id="stage-dot"></span>
+        <span id="stage-pill-text">STAGE 01</span>
+      </div>
+    </div>
+
+    <div id="counter-wrap">
+      <div id="counter-label">METRIC</div>
+      <div id="counter-value">0</div>
+    </div>
+
+    <div id="hud-card">
+      <div class="hud-corner tl"></div>
+      <div class="hud-corner tr"></div>
+      <div class="hud-corner bl"></div>
+      <div class="hud-corner br"></div>
+      <div id="hud-header">
+        <div id="hud-title">NEURAL TELEMETRY</div>
+        <div id="hud-badge">ACTIVE</div>
+      </div>
+      <div id="hud-metrics">
+        <div class="hud-metric-box">
+          <div class="hud-metric-label" id="hud-m1-label">SPEED</div>
+          <div class="hud-metric-val" id="hud-m1-val">10×</div>
+        </div>
+        <div class="hud-metric-box">
+          <div class="hud-metric-label" id="hud-m2-label">STATUS</div>
+          <div class="hud-metric-val" id="hud-m2-val">NOMINAL</div>
+        </div>
+      </div>
+      <div id="hud-bar-wrap"><div id="hud-bar-fill"></div></div>
+    </div>
+
+    <div id="caption-zone"></div>
+    <div id="footer-tag"></div>
+    <div id="flash-overlay"></div>
+  </div>
+
+<script>
+(function () {
+  const W = 1080;
+  const H = 1920;
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+
+  const ACCENTS = {
+    cyan:  { hex: '#38BDF8', bright: '#7DD3FC', rgb: '56, 189, 248',  grad: ['#38BDF8', '#14F1D9'] },
+    teal:  { hex: '#14F1D9', bright: '#5EEAD4', rgb: '20, 241, 217',  grad: ['#14F1D9', '#38BDF8'] },
+    gold:  { hex: '#FBBF24', bright: '#FDE68A', rgb: '251, 191, 36',  grad: ['#FBBF24', '#F59E0B'] },
+    coral: { hex: '#FF5A5F', bright: '#FDA4AF', rgb: '255, 90, 95',   grad: ['#FF5A5F', '#FB7185'] }
+  };
+
+  // Smooth cubic-bezier easing helpers
+  function clamp01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function easeOutCubic(t) { t = clamp01(t); return 1 - Math.pow(1 - t, 3); }
+  function easeInOutCubic(t) {
+    t = clamp01(t);
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+  function easeOutExpo(t) { t = clamp01(t); return t === 1 ? 1 : 1 - Math.pow(2, -10 * t); }
+  function easeOutBack(t) {
+    t = clamp01(t);
+    const c1 = 1.70158, c3 = c1 + 1;
+    return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+  }
+
+  // Deterministic PRNG for dust particles
+  function mulberry32(seed) {
+    return function () {
+      let t = (seed += 0x6D2B79F5);
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  const rand = mulberry32(10000000);
+  const particles = Array.from({ length: 72 }, () => ({
+    x: rand() * W,
+    y: rand() * H,
+    r: 1.5 + rand() * 5.2,
+    depth: 0.3 + rand() * 1.1,
+    vx: (rand() - 0.5) * 14,
+    vy: -(12 + rand() * 28),
+    phase: rand() * Math.PI * 2,
+    alpha: 0.14 + rand() * 0.45,
+    tint: rand() > 0.72 ? 'gold' : 'cyan'
+  }));
+
+  const canvas = document.getElementById('bg-canvas');
+  const ctx = canvas.getContext('2d');
+
+  const elCamera = document.getElementById('camera-rig');
+  const elBackdrop = document.getElementById('svg-backdrop-layer');
+  const elCrowd = document.getElementById('svg-crowd-layer');
+  const elProp = document.getElementById('svg-prop-layer');
+  const elChar = document.getElementById('svg-character-layer');
+
+  const elProgress = document.getElementById('progress-fill');
+  const elStagePill = document.getElementById('stage-pill');
+  const elStageDot = document.getElementById('stage-dot');
+  const elStageText = document.getElementById('stage-pill-text');
+  const elCounterWrap = document.getElementById('counter-wrap');
+  const elCounterLabel = document.getElementById('counter-label');
+  const elCounterVal = document.getElementById('counter-value');
+  const elHud = document.getElementById('hud-card');
+  const elHudTitle = document.getElementById('hud-title');
+  const elHudBadge = document.getElementById('hud-badge');
+  const elHudM1L = document.getElementById('hud-m1-label');
+  const elHudM1V = document.getElementById('hud-m1-val');
+  const elHudM2L = document.getElementById('hud-m2-label');
+  const elHudM2V = document.getElementById('hud-m2-val');
+  const elHudBar = document.getElementById('hud-bar-fill');
+  const elCaption = document.getElementById('caption-zone');
+  const elFooter = document.getElementById('footer-tag');
+  const elFlash = document.getElementById('flash-overlay');
+
+  let MANIFEST = null;
+
+  window.loadManifest = function (manifest) {
+    MANIFEST = manifest;
+    elFooter.textContent = manifest.handle || '';
+    // Pre-chunk words per scene for clean 2-4 word caption pages
+    for (const sc of MANIFEST.scenes) {
+      sc._chunks = buildCaptionChunks(sc.words || [], sc.start, sc.end, sc.narration || '');
+    }
+    return true;
+  };
+
+  function buildCaptionChunks(words, start, end, fallbackText) {
+    let wlist = words;
+    if (!wlist || !wlist.length) {
+      const tokens = fallbackText.trim().split(/\s+/).filter(Boolean);
+      const dur = Math.max(0.5, end - start);
+      const step = dur / Math.max(1, tokens.length);
+      wlist = tokens.map((w, i) => ({
+        word: w,
+        start: start + i * step,
+        end: start + (i + 1) * step
+      }));
+    }
+    const chunks = [];
+    let cur = [];
+    let charLen = 0;
+    for (let i = 0; i < wlist.length; i++) {
+      const item = wlist[i];
+      const clean = item.word.replace(/[^\w'-]/g, '');
+      const nextLen = charLen + clean.length + 1;
+      if (cur.length >= 3 || (cur.length >= 2 && nextLen > 16)) {
+        chunks.push({
+          words: cur,
+          start: cur[0].start,
+          end: cur[cur.length - 1].end
+        });
+        cur = [];
+        charLen = 0;
+      }
+      cur.push(item);
+      charLen += clean.length + 1;
+      if (/[.!?]$/.test(item.word) && cur.length >= 2) {
+        chunks.push({
+          words: cur,
+          start: cur[0].start,
+          end: cur[cur.length - 1].end
+        });
+        cur = [];
+        charLen = 0;
+      }
+    }
+    if (cur.length) {
+      chunks.push({
+        words: cur,
+        start: cur[0].start,
+        end: cur[cur.length - 1].end
+      });
+    }
+    // Extend each chunk end smoothly to next chunk start so captions never flicker off
+    for (let i = 0; i < chunks.length - 1; i++) {
+      chunks[i].displayEnd = chunks[i + 1].start;
+    }
+    if (chunks.length) {
+      chunks[0].displayStart = Math.min(chunks[0].start, start);
+      chunks[chunks.length - 1].displayEnd = Math.max(chunks[chunks.length - 1].end, end);
+    }
+    return chunks;
+  }
+
+  function svgEl(tag, attrs = {}, parent = null) {
+    const el = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      el.setAttribute(k, String(v));
+    }
+    if (parent) parent.appendChild(el);
+    return el;
+  }
+
+  const bgCache = new Map();
+  function getStaticBackdrop(accentKey, acc) {
+    if (bgCache.has(accentKey)) return bgCache.get(accentKey);
+    const off = document.createElement('canvas');
+    off.width = W;
+    off.height = H;
+    const octx = off.getContext('2d');
+
+    // 1. Deep midnight-blue radial gradient (#141C33 -> #0A0E1A)
+    const bgGrad = octx.createRadialGradient(540, 740, 60, 540, 960, 1180);
+    bgGrad.addColorStop(0, '#16213E');
+    bgGrad.addColorStop(0.45, '#10182E');
+    bgGrad.addColorStop(0.82, '#0B1020');
+    bgGrad.addColorStop(1, '#070A14');
+    octx.fillStyle = bgGrad;
+    octx.fillRect(0, 0, W, H);
+
+    // 2. Subtle atmospheric glow behind character
+    const aura = octx.createRadialGradient(540, 920, 30, 540, 920, 540);
+    aura.addColorStop(0, `rgba(${acc.rgb}, 0.22)`);
+    aura.addColorStop(0.45, `rgba(${acc.rgb}, 0.08)`);
+    aura.addColorStop(1, 'rgba(10, 14, 26, 0)');
+    octx.fillStyle = aura;
+    octx.fillRect(0, 0, W, H);
+
+    // 3. Perspective floor grid & subtle vertical telemetry lines
+    octx.strokeStyle = `rgba(${acc.rgb}, 0.065)`;
+    octx.lineWidth = 1.2;
+    const horizonY = 1200;
+    for (let i = -8; i <= 8; i++) {
+      octx.beginPath();
+      octx.moveTo(540 + i * 38, horizonY);
+      octx.lineTo(540 + i * 255, H + 40);
+      octx.stroke();
+    }
+    for (let r = 0; r < 9; r++) {
+      const p = r / 8;
+      const y = horizonY + Math.pow(p, 1.85) * (H - horizonY + 30);
+      octx.beginPath();
+      octx.moveTo(0, y);
+      octx.lineTo(W, y);
+      octx.stroke();
+    }
+    octx.strokeStyle = 'rgba(148, 163, 184, 0.035)';
+    for (let x = 135; x < W; x += 135) {
+      octx.beginPath();
+      octx.moveTo(x, 0);
+      octx.lineTo(x, horizonY);
+      octx.stroke();
+    }
+
+    // 4. Cinema vignette baked cleanly into static layer
+    const vig = octx.createRadialGradient(540, 960, 440, 540, 960, 1260);
+    vig.addColorStop(0, 'rgba(6, 9, 18, 0)');
+    vig.addColorStop(1, 'rgba(4, 7, 15, 0.68)');
+    octx.fillStyle = vig;
+    octx.fillRect(0, 0, W, H);
+
+    bgCache.set(accentKey, off);
+    return off;
+  }
+
+  function drawBackground(t, scene, localT, acc, camPanX, camPanY) {
+    const accentKey = scene.accent || 'cyan';
+    ctx.drawImage(getStaticBackdrop(accentKey, acc), 0, 0);
+
+    // Volumetric Spotlight Cones (dynamic sweep)
+    const beams = [
+      { ox: 260, oy: -120, angle: 0.26 + Math.sin(t * 0.55) * 0.045, spread: 0.24, len: 1650, alpha: 0.14 },
+      { ox: 820, oy: -120, angle: -0.24 + Math.cos(t * 0.48) * 0.04, spread: 0.22, len: 1600, alpha: 0.11 },
+      { ox: 540, oy: -140, angle: Math.sin(t * 0.35) * 0.03, spread: 0.30, len: 1480, alpha: 0.13 }
+    ];
+
+    ctx.save();
+    ctx.globalCompositeOperation = 'screen';
+    for (const b of beams) {
+      ctx.save();
+      ctx.translate(b.ox, b.oy);
+      ctx.rotate(b.angle);
+      const grad = ctx.createLinearGradient(0, 0, 0, b.len);
+      grad.addColorStop(0, `rgba(${acc.rgb}, ${b.alpha * 1.45})`);
+      grad.addColorStop(0.5, `rgba(${acc.rgb}, ${b.alpha * 0.55})`);
+      grad.addColorStop(1, `rgba(${acc.rgb}, 0)`);
+      ctx.fillStyle = grad;
+      const halfW = Math.tan(b.spread) * b.len;
+      ctx.beginPath();
+      ctx.moveTo(-42, 0);
+      ctx.lineTo(42, 0);
+      ctx.lineTo(halfW, b.len);
+      ctx.lineTo(-halfW, b.len);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+    ctx.restore();
+
+    // Drifting Ambient Dust Particles
+    ctx.save();
+    for (const p of particles) {
+      const px = ((p.x + t * p.vx - camPanX * p.depth * 0.45 + Math.sin(t * 0.9 + p.phase) * 18) % W + W) % W;
+      const py = ((p.y + t * p.vy - camPanY * p.depth * 0.35) % H + H) % H;
+      const twinkle = 0.65 + 0.35 * Math.sin(t * 2.2 + p.phase);
+      const a = p.alpha * twinkle;
+      const col = p.tint === 'gold' ? '251, 191, 36' : acc.rgb;
+      const rad = p.r * (0.85 + p.depth * 0.35);
+
+      ctx.fillStyle = `rgba(${col}, ${(a * 0.25).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(px, py, rad * 2.4, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = `rgba(240, 248, 255, ${(a * 0.85).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(px, py, rad * 0.72, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function renderStickman(parent, opts) {
+    const {
+      x = 540,
+      y = 920,
+      scale = 1.0,
+      pose = 'idle_think',
+      emotion = 'curious',
+      lookAt = 'center',
+      accent = ACCENTS.cyan,
+      t = 0,
+      localT = 0,
+      muted = false
+    } = opts;
+
+    const g = svgEl('g', {
+      transform: `translate(${x.toFixed(1)}, ${y.toFixed(1)}) scale(${scale.toFixed(3)})`,
+      opacity: muted ? '0.32' : '1'
+    }, parent);
+
+    const breathe = Math.sin(t * 2.6) * 4.5;
+    const hover = pose === 'levitate' ? Math.sin(t * 2.8) * 18 - 44 : 0;
+    const tremorX = pose === 'overwhelmed' ? Math.sin(t * 34) * 3.2 : 0;
+    const rimColor = muted ? '#64748B' : '#F0F8FF';
+    const glowColor = muted ? 'rgba(100,116,139,0.25)' : accent.hex;
+
+    // Floor spotlight halo (layered crisp radial ellipses, fast & lush)
+    if (!muted) {
+      const rxBase = pose === 'levitate' ? 145 + Math.sin(t * 3) * 14 : 158;
+      svgEl('ellipse', {
+        cx: 0, cy: 266, rx: rxBase * 1.35, ry: 34,
+        fill: `rgba(${accent.rgb}, 0.09)`
+      }, g);
+      svgEl('ellipse', {
+        cx: 0, cy: 266, rx: rxBase, ry: 22,
+        fill: `rgba(${accent.rgb}, ${pose === 'levitate' ? 0.28 : 0.22})`
+      }, g);
+
+      // Levitation concentric energy rings
+      if (pose === 'levitate') {
+        for (let i = 0; i < 3; i++) {
+          const phase = (t * 0.9 + i * 0.33) % 1;
+          svgEl('ellipse', {
+            cx: 0,
+            cy: 250 - phase * 70,
+            rx: 95 + phase * 110,
+            ry: 16 + phase * 16,
+            fill: 'none',
+            stroke: accent.hex,
+            'stroke-width': 2.5,
+            opacity: ((1 - phase) * 0.7).toFixed(2)
+          }, g);
+        }
+      }
+    }
+
+    const bodyGroup = svgEl('g', {
+      transform: `translate(${tremorX.toFixed(1)}, ${hover.toFixed(1)})`,
+      style: muted ? '' : `filter: drop-shadow(0 0 9px rgba(${accent.rgb}, 0.72));`
+    }, g);
+
+    // Key anatomical anchors (relative to character origin)
+    const neckY = -48 + breathe * 0.6;
+    const hipY = 108 + breathe * 0.2;
+    const headY = -126 + breathe;
+    const headR = 78;
+
+    let lElbow = [-66, 22], lHand = [-82, 92];
+    let rElbow = [66, 22],  rHand = [82, 92];
+    let lKnee = [-38, 188], lFoot = [-52, 260];
+    let rKnee = [38, 188],  rFoot = [52, 260];
+    let headTilt = Math.sin(t * 1.4) * 2.5;
+    const sway = Math.sin(t * 2.1) * 7;
+
+    switch (pose) {
+      case 'idle_think':
+        lElbow = [-64, 24]; lHand = [-52, 98];
+        rElbow = [74, 8];   rHand = [24, -44 + breathe];
+        headTilt = -6 + Math.sin(t * 1.5) * 2;
+        break;
+      case 'explain':
+        lElbow = [-88, 10]; lHand = [-142, -32 + sway];
+        rElbow = [92, 6];   rHand = [156, -46 - sway];
+        headTilt = 3;
+        break;
+      case 'point_up':
+        lElbow = [-64, 26]; lHand = [-54, 102];
+        rElbow = [78, -28]; rHand = [112, -148 + Math.sin(t * 3.5) * 6];
+        headTilt = -4;
+        break;
+      case 'shock':
+        lElbow = [-108, -16]; lHand = [-92, -104 + Math.sin(t * 8) * 3];
+        rElbow = [108, -16];  rHand = [92, -104 - Math.sin(t * 8) * 3];
+        lFoot = [-66, 260]; rFoot = [66, 260];
+        headTilt = Math.sin(t * 10) * 2;
+        break;
+      case 'levitate':
+        lElbow = [-98, -6]; lHand = [-156, -42 + Math.sin(t * 3) * 8];
+        rElbow = [98, -6];  rHand = [156, -42 + Math.sin(t * 3) * 8];
+        lKnee = [-30, 178]; lFoot = [-16, 246];
+        rKnee = [30, 178];  rFoot = [16, 246];
+        headTilt = 0;
+        break;
+      case 'overwhelmed':
+        lElbow = [-94, -36]; lHand = [-68, -124 + breathe];
+        rElbow = [94, -36];  rHand = [68, -124 + breathe];
+        lKnee = [-44, 186]; lFoot = [-56, 260];
+        rKnee = [44, 186];  rFoot = [56, 260];
+        headTilt = Math.sin(t * 16) * 3.5;
+        break;
+      case 'confident':
+        lElbow = [-84, 24]; lHand = [-12, 34];
+        rElbow = [84, 24];  rHand = [12, 34];
+        lFoot = [-58, 260]; rFoot = [58, 260];
+        headTilt = 4;
+        break;
+      case 'hold_prop':
+        lElbow = [-74, 28]; lHand = [-34, 14 + sway * 0.4];
+        rElbow = [74, 28];  rHand = [34, 14 + sway * 0.4];
+        break;
+      case 'walk_forward': {
+        const stride = Math.sin(t * 5.2);
+        lElbow = [-56 + stride * 24, 26]; lHand = [-74 + stride * 42, 86];
+        rElbow = [56 - stride * 24, 26];  rHand = [74 - stride * 42, 86];
+        lKnee = [-22 - stride * 28, 184]; lFoot = [-36 - stride * 52, 260];
+        rKnee = [22 + stride * 28, 184];  rFoot = [36 + stride * 52, 260];
+        break;
+      }
+      case 'closeup_dramatic':
+        lElbow = [-88, 38]; lHand = [-110, 118];
+        rElbow = [88, 38];  rHand = [110, 118];
+        break;
+    }
+
+    function drawLimb(p0, p1, p2, width = 18) {
+      const d = `M ${p0[0]} ${p0[1]} Q ${p1[0]} ${p1[1]} ${p2[0]} ${p2[1]}`;
+      if (!muted) {
+        svgEl('path', {
+          d, fill: 'none', stroke: glowColor,
+          'stroke-width': width + 13, 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
+          opacity: '0.22'
+        }, bodyGroup);
+      }
+      svgEl('path', {
+        d, fill: 'none', stroke: rimColor,
+        'stroke-width': width + 5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'
+      }, bodyGroup);
+      svgEl('path', {
+        d, fill: 'none', stroke: '#0B1224',
+        'stroke-width': Math.max(4, width - 4), 'stroke-linecap': 'round', 'stroke-linejoin': 'round'
+      }, bodyGroup);
+    }
+
+    drawLimb([-14, hipY], lKnee, lFoot, 18);
+    drawLimb([14, hipY], rKnee, rFoot, 18);
+
+    const torsoPath = `M -24 ${neckY + 12} C -28 24, -22 ${hipY - 8}, -14 ${hipY + 6} L 14 ${hipY + 6} C 22 ${hipY - 8}, 28 24, 24 ${neckY + 12} Q 0 ${neckY - 4}, -24 ${neckY + 12} Z`;
+    if (!muted) {
+      svgEl('path', {
+        d: torsoPath, fill: 'none', stroke: glowColor, 'stroke-width': 15, 'stroke-linejoin': 'round', opacity: '0.22'
+      }, bodyGroup);
+    }
+    svgEl('path', {
+      d: torsoPath, fill: 'url(#head-fill)', stroke: rimColor, 'stroke-width': 5, 'stroke-linejoin': 'round'
+    }, bodyGroup);
+
+    drawLimb([-20, neckY + 16], lElbow, lHand, 16);
+    drawLimb([20, neckY + 16], rElbow, rHand, 16);
+
+    for (const [hx, hy] of [lHand, rHand]) {
+      svgEl('circle', { cx: hx, cy: hy, r: 9.5, fill: '#0B1224', stroke: rimColor, 'stroke-width': 3.5 }, bodyGroup);
+    }
+
+    const headG = svgEl('g', {
+      transform: `translate(0, ${headY.toFixed(1)}) rotate(${headTilt.toFixed(2)})`
+    }, bodyGroup);
+
+    if (!muted) {
+      svgEl('circle', {
+        cx: 0, cy: 0, r: headR + 11,
+        fill: 'none', stroke: glowColor, 'stroke-width': 12, opacity: '0.18'
+      }, headG);
+      svgEl('circle', {
+        cx: 0, cy: 0, r: headR + 4,
+        fill: 'none', stroke: glowColor, 'stroke-width': 4, opacity: '0.72'
+      }, headG);
+    }
+
+    svgEl('circle', {
+      cx: 0, cy: 0, r: headR,
+      fill: 'url(#head-fill)', stroke: rimColor, 'stroke-width': 5.5
+    }, headG);
+
+    svgEl('path', {
+      d: `M -54 -40 A 66 66 0 0 1 34 -56`,
+      fill: 'none', stroke: 'rgba(255,255,255,0.28)', 'stroke-width': 3, 'stroke-linecap': 'round'
+    }, headG);
+
+    if (!muted) {
+      let gazeX = 0, gazeY = 0;
+      if (lookAt === 'left') gazeX = -10;
+      else if (lookAt === 'right') gazeX = 10;
+      else if (lookAt === 'up') gazeY = -9;
+      else if (lookAt === 'down') gazeY = 8;
+      else if (lookAt === 'prop') { gazeX = 8; gazeY = -5; }
+
+      const blinkCycle = (t + 0.7) % 3.4;
+      const isBlinking = blinkCycle > 3.24 && emotion !== 'shocked' && emotion !== 'awe';
+      const blinkScaleY = isBlinking ? 0.12 : 1.0;
+
+      let eyeRx = 11.5, eyeRy = 16.5;
+      let eyeColor = '#FFFFFF';
+      let lBrow = [-36, -24, -10, -24];
+      let rBrow = [10, -24, 36, -24];
+
+      if (emotion === 'shocked' || emotion === 'awe') {
+        eyeRx = 14.5; eyeRy = 20.5;
+        lBrow = [-38, -32, -10, -38];
+        rBrow = [10, -38, 38, -32];
+      } else if (emotion === 'intense' || emotion === 'focused') {
+        eyeRx = 12; eyeRy = 11.5;
+        lBrow = [-38, -28, -8, -17];
+        rBrow = [8, -17, 38, -28];
+      } else if (emotion === 'curious' || emotion === 'thinking') {
+        eyeRx = 11.5; eyeRy = 15.5;
+        lBrow = [-38, -24, -10, -24];
+        rBrow = [10, -30, 38, -35];
+      } else if (emotion === 'overwhelmed') {
+        eyeRx = 13.5; eyeRy = 18;
+        lBrow = [-38, -18, -10, -32];
+        rBrow = [10, -32, 38, -18];
+      } else if (emotion === 'transcend') {
+        eyeRx = 14; eyeRy = 14;
+        eyeColor = accent.bright;
+        lBrow = [-36, -30, -10, -34];
+        rBrow = [10, -34, 36, -30];
+      } else if (emotion === 'smirk' || emotion === 'confident') {
+        eyeRx = 12; eyeRy = 12.5;
+        lBrow = [-36, -22, -10, -19];
+        rBrow = [10, -25, 38, -29];
+      } else if (emotion === 'twist') {
+        eyeRx = 15; eyeRy = 21;
+        eyeColor = '#FF5A5F';
+        lBrow = [-38, -34, -10, -24];
+        rBrow = [10, -24, 38, -34];
+      }
+
+      const faceG = svgEl('g', {
+        transform: `translate(${gazeX.toFixed(1)}, ${gazeY.toFixed(1)})`
+      }, headG);
+
+      for (const ex of [-23, 23]) {
+        svgEl('ellipse', {
+          cx: ex, cy: 2, rx: eyeRx + 4, ry: ((eyeRy + 4) * blinkScaleY).toFixed(2),
+          fill: `rgba(${accent.rgb}, 0.28)`
+        }, faceG);
+        svgEl('ellipse', {
+          cx: ex, cy: 2, rx: eyeRx, ry: (eyeRy * blinkScaleY).toFixed(2),
+          fill: eyeColor
+        }, faceG);
+      }
+
+      svgEl('path', {
+        d: `M ${lBrow[0]} ${lBrow[1]} Q ${(lBrow[0] + lBrow[2]) / 2} ${Math.min(lBrow[1], lBrow[3]) - 5} ${lBrow[2]} ${lBrow[3]}`,
+        fill: 'none', stroke: '#F0F8FF', 'stroke-width': 5, 'stroke-linecap': 'round'
+      }, faceG);
+
+      svgEl('path', {
+        d: `M ${rBrow[0]} ${rBrow[1]} Q ${(rBrow[0] + rBrow[2]) / 2} ${Math.min(rBrow[1], rBrow[3]) - 5} ${rBrow[2]} ${rBrow[3]}`,
+        fill: 'none', stroke: '#F0F8FF', 'stroke-width': 5, 'stroke-linecap': 'round'
+      }, faceG);
+    }
+  }
+
+  function renderProp(parent, propType, opts) {
+    if (!propType || propType === 'none') return;
+    const { x = 790, y = 760, scale = 1.0, accent = ACCENTS.cyan, t = 0, localT = 0 } = opts;
+    const enter = easeOutBack(Math.min(1, localT / 0.55));
+    const floatY = Math.sin(t * 2.2) * 12;
+
+    const g = svgEl('g', {
+      transform: `translate(${x.toFixed(1)}, ${(y + floatY).toFixed(1)}) scale(${(scale * enter).toFixed(3)})`,
+      style: `filter: drop-shadow(0 0 11px rgba(${accent.rgb}, 0.72));`
+    }, parent);
+
+    const stroke = accent.hex;
+    const bright = accent.bright;
+
+    switch (propType) {
+      case 'brain': {
+        svgEl('circle', { cx: 0, cy: 0, r: 92, fill: `rgba(${accent.rgb}, 0.10)`, stroke, 'stroke-width': 2, 'stroke-dasharray': '8 8', transform: `rotate(${(t * 22) % 360})` }, g);
+        const pathL = 'M -6 -52 C -46 -56, -70 -26, -60 8 C -72 34, -46 62, -10 56 C -4 56, -4 26, -6 -52 Z';
+        const pathR = 'M 6 -52 C 46 -56, 70 -26, 60 8 C 72 34, 46 62, 10 56 C 4 56, 4 26, 6 -52 Z';
+        svgEl('path', { d: pathL, fill: 'rgba(12, 20, 42, 0.85)', stroke: bright, 'stroke-width': 4.5 }, g);
+        svgEl('path', { d: pathR, fill: 'rgba(12, 20, 42, 0.85)', stroke: bright, 'stroke-width': 4.5 }, g);
+        const nodes = [[-32, -22], [-40, 12], [-22, 34], [32, -22], [40, 12], [22, 34], [0, -10], [0, 22]];
+        const links = [[0,1],[1,2],[3,4],[4,5],[0,6],[3,6],[1,7],[4,7],[2,7],[5,7]];
+        for (const [a, b] of links) {
+          svgEl('line', { x1: nodes[a][0], y1: nodes[a][1], x2: nodes[b][0], y2: nodes[b][1], stroke, 'stroke-width': 2.2, opacity: '0.75' }, g);
+        }
+        nodes.forEach(([nx, ny], i) => {
+          const pulse = 4.5 + Math.sin(t * 5 + i) * 2.2;
+          svgEl('circle', { cx: nx, cy: ny, r: pulse.toFixed(1), fill: i % 2 ? '#FBBF24' : '#F0F8FF' }, g);
+        });
+        break;
+      }
+      case 'neural_web': {
+        const pts = [];
+        for (let i = 0; i < 8; i++) {
+          const a = (i / 8) * Math.PI * 2 + t * 0.35;
+          const r = i % 2 === 0 ? 86 : 52;
+          pts.push([Math.cos(a) * r, Math.sin(a) * r]);
+        }
+        for (let i = 0; i < pts.length; i++) {
+          for (let j = i + 1; j < pts.length; j++) {
+            if ((i + j) % 2 === 0) {
+              svgEl('line', { x1: pts[i][0], y1: pts[i][1], x2: pts[j][0], y2: pts[j][1], stroke, 'stroke-width': 2, opacity: '0.55' }, g);
+            }
+          }
+        }
+        svgEl('circle', { cx: 0, cy: 0, r: 16 + Math.sin(t * 4) * 3, fill: '#F0F8FF' }, g);
+        pts.forEach(([px, py], i) => {
+          svgEl('circle', { cx: px, cy: py, r: 7, fill: i % 3 === 0 ? '#FBBF24' : bright }, g);
+        });
+        break;
+      }
+      case 'equations': {
+        const glyphs = ['∑', '∞', 'Δt', 'π', '∫', 'E=mc²'];
+        glyphs.forEach((txt, i) => {
+          const a = (i / glyphs.length) * Math.PI * 2 + t * 0.55;
+          const rx = 86, ry = 64;
+          const gx = Math.cos(a) * rx;
+          const gy = Math.sin(a) * ry;
+          const el = svgEl('text', {
+            x: gx.toFixed(1), y: gy.toFixed(1),
+            'text-anchor': 'middle', 'dominant-baseline': 'middle',
+            fill: i % 2 === 0 ? bright : '#FBBF24',
+            'font-size': i === 5 ? 24 : 38, 'font-weight': 900,
+            opacity: (0.65 + 0.35 * Math.sin(t * 3 + i)).toFixed(2)
+          }, g);
+          el.textContent = txt;
+        });
+        svgEl('circle', { cx: 0, cy: 0, r: 34, fill: 'none', stroke, 'stroke-width': 3, 'stroke-dasharray': '6 6', transform: `rotate(${(-t * 45) % 360})` }, g);
+        break;
+      }
+      case 'hourglass': {
+        svgEl('line', { x1: -56, y1: -76, x2: 56, y2: -76, stroke: bright, 'stroke-width': 7, 'stroke-linecap': 'round' }, g);
+        svgEl('line', { x1: -56, y1: 76, x2: 56, y2: 76, stroke: bright, 'stroke-width': 7, 'stroke-linecap': 'round' }, g);
+        svgEl('path', { d: 'M -46 -72 L 46 -72 L 8 0 L 46 72 L -46 72 L -8 0 Z', fill: 'rgba(11, 18, 36, 0.85)', stroke, 'stroke-width': 4.5, 'stroke-linejoin': 'round' }, g);
+        const sand = (t * 0.25) % 1;
+        svgEl('polygon', { points: `${-32 * (1 - sand * 0.6)},${-58 + sand * 26} ${32 * (1 - sand * 0.6)},${-58 + sand * 26} 0,-8`, fill: '#FBBF24' }, g);
+        svgEl('polygon', { points: `-36,68 36,68 0,${64 - sand * 44}`, fill: '#FBBF24' }, g);
+        svgEl('line', { x1: 0, y1: -4, x2: 0, y2: 56, stroke: '#FDE68A', 'stroke-width': 3, 'stroke-dasharray': '5 5', 'stroke-dashoffset': (-t * 60).toFixed(1) }, g);
+        break;
+      }
+      case 'eye_allseeing': {
+        svgEl('circle', { cx: 0, cy: 0, r: 96, fill: 'none', stroke, 'stroke-width': 2, opacity: '0.45', 'stroke-dasharray': '10 8', transform: `rotate(${(t * 25) % 360})` }, g);
+        svgEl('path', { d: 'M -86 0 Q 0 -68 86 0 Q 0 68 -86 0 Z', fill: 'rgba(10, 16, 34, 0.9)', stroke: bright, 'stroke-width': 5 }, g);
+        svgEl('circle', { cx: 0, cy: 0, r: 28, fill: `rgba(${accent.rgb}, 0.28)`, stroke, 'stroke-width': 4 }, g);
+        svgEl('circle', { cx: Math.sin(t * 1.8) * 6, cy: 0, r: 12, fill: '#F0F8FF' }, g);
+        break;
+      }
+      case 'warning': {
+        const pulse = 1 + Math.sin(t * 7) * 0.06;
+        const wg = svgEl('g', { transform: `scale(${pulse.toFixed(3)})` }, g);
+        svgEl('polygon', { points: '0,-82 82,66 -82,66', fill: 'rgba(255, 90, 95, 0.16)', stroke: '#FF5A5F', 'stroke-width': 6, 'stroke-linejoin': 'round' }, wg);
+        svgEl('line', { x1: 0, y1: -32, x2: 0, y2: 20, stroke: '#F0F8FF', 'stroke-width': 9, 'stroke-linecap': 'round' }, wg);
+        svgEl('circle', { cx: 0, cy: 42, r: 6.5, fill: '#F0F8FF' }, wg);
+        break;
+      }
+      case 'bar_chart': {
+        const vals = [0.22, 0.36, 0.56, 0.82, 1.0];
+        const grow = easeOutExpo(Math.min(1, localT / 1.1));
+        svgEl('line', { x1: -84, y1: 68, x2: 88, y2: 68, stroke: '#94A3B8', 'stroke-width': 3 }, g);
+        vals.forEach((v, i) => {
+          const bh = v * 136 * grow;
+          const bx = -72 + i * 36;
+          svgEl('rect', {
+            x: bx, y: 68 - bh, width: 24, height: Math.max(2, bh), rx: 6,
+            fill: i === 4 ? '#FBBF24' : stroke, opacity: i === 4 ? '1' : '0.82'
+          }, g);
+        });
+        break;
+      }
+      case 'galaxy_orb': {
+        for (let i = 0; i < 3; i++) {
+          svgEl('ellipse', {
+            cx: 0, cy: 0, rx: 92, ry: 32,
+            fill: 'none', stroke: i === 0 ? '#FBBF24' : bright, 'stroke-width': 3,
+            transform: `rotate(${(i * 60 + t * (28 + i * 10)) % 360})`
+          }, g);
+        }
+        svgEl('circle', { cx: 0, cy: 0, r: 22 + Math.sin(t * 4) * 3, fill: '#F0F8FF' }, g);
+        break;
+      }
+      case 'clock': {
+        svgEl('circle', { cx: 0, cy: 0, r: 76, fill: 'rgba(11, 18, 36, 0.88)', stroke: bright, 'stroke-width': 5 }, g);
+        for (let i = 0; i < 12; i++) {
+          const a = (i / 12) * Math.PI * 2;
+          svgEl('line', { x1: Math.cos(a) * 58, y1: Math.sin(a) * 58, x2: Math.cos(a) * 66, y2: Math.sin(a) * 66, stroke, 'stroke-width': 3 }, g);
+        }
+        const mAng = t * 5.5;
+        const hAng = t * 0.9;
+        svgEl('line', { x1: 0, y1: 0, x2: Math.cos(mAng) * 52, y2: Math.sin(mAng) * 52, stroke: '#FBBF24', 'stroke-width': 5, 'stroke-linecap': 'round' }, g);
+        svgEl('line', { x1: 0, y1: 0, x2: Math.cos(hAng) * 34, y2: Math.sin(hAng) * 34, stroke: '#F0F8FF', 'stroke-width': 6, 'stroke-linecap': 'round' }, g);
+        svgEl('circle', { cx: 0, cy: 0, r: 6, fill: '#F0F8FF' }, g);
+        break;
+      }
+      case 'chess_king': {
+        svgEl('path', { d: 'M -42 68 L 42 68 L 32 42 L 22 -8 L 34 -26 L -34 -26 L -22 -8 L -32 42 Z', fill: 'rgba(12, 20, 42, 0.9)', stroke: '#FBBF24', 'stroke-width': 5, 'stroke-linejoin': 'round' }, g);
+        svgEl('line', { x1: 0, y1: -76, x2: 0, y2: -26, stroke: '#FBBF24', 'stroke-width': 6, 'stroke-linecap': 'round' }, g);
+        svgEl('line', { x1: -20, y1: -56, x2: 20, y2: -56, stroke: '#FBBF24', 'stroke-width': 6, 'stroke-linecap': 'round' }, g);
+        break;
+      }
+      case 'crown': {
+        svgEl('polygon', { points: '-66,42 -76,-34 -28,6 0,-56 28,6 76,-34 66,42', fill: 'rgba(251, 191, 36, 0.18)', stroke: '#FBBF24', 'stroke-width': 5.5, 'stroke-linejoin': 'round' }, g);
+        svgEl('circle', { cx: 0, cy: -58, r: 7, fill: '#FDE68A' }, g);
+        svgEl('circle', { cx: -76, cy: -36, r: 6, fill: '#FDE68A' }, g);
+        svgEl('circle', { cx: 76, cy: -36, r: 6, fill: '#FDE68A' }, g);
+        break;
+      }
+      case 'lock_unlock': {
+        const openLift = easeOutBack(Math.min(1, localT / 0.8)) * 18;
+        svgEl('path', { d: `M -30 ${-16 - openLift} L -30 ${-44 - openLift} A 30 30 0 0 1 30 ${-44 - openLift} L 30 ${-26 - openLift}`, fill: 'none', stroke: bright, 'stroke-width': 8, 'stroke-linecap': 'round' }, g);
+        svgEl('rect', { x: -52, y: -16, width: 104, height: 82, rx: 16, fill: 'rgba(11, 18, 36, 0.9)', stroke, 'stroke-width': 5 }, g);
+        svgEl('circle', { cx: 0, cy: 18, r: 10, fill: '#FBBF24' }, g);
+        svgEl('rect', { x: -4, y: 24, width: 8, height: 22, rx: 4, fill: '#FBBF24' }, g);
+        break;
+      }
+      case 'maze': {
+        svgEl('rect', { x: -72, y: -72, width: 144, height: 144, rx: 14, fill: 'rgba(11, 18, 36, 0.85)', stroke: '#64748B', 'stroke-width': 3.5 }, g);
+        svgEl('path', { d: 'M -72 -24 H 24 V -72 M -24 72 V 16 H 72 M -24 -24 V 24 H -48', fill: 'none', stroke: '#475569', 'stroke-width': 4 }, g);
+        const prog = easeInOutCubic(Math.min(1, localT / 1.4));
+        svgEl('path', {
+          d: 'M -72 -48 H -48 V 48 H 0 V -48 H 48 V 48 H 72',
+          fill: 'none', stroke: '#14F1D9', 'stroke-width': 6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
+          'stroke-dasharray': '520', 'stroke-dashoffset': (520 * (1 - prog)).toFixed(1)
+        }, g);
+        break;
+      }
+      case 'mirror_split': {
+        svgEl('line', { x1: 0, y1: -92, x2: 0, y2: 92, stroke: '#FF5A5F', 'stroke-width': 4, 'stroke-dasharray': '8 6' }, g);
+        svgEl('path', { d: 'M -12 -64 A 64 64 0 0 0 -12 64 Z', fill: 'rgba(56, 189, 248, 0.22)', stroke: '#38BDF8', 'stroke-width': 4.5 }, g);
+        svgEl('path', { d: 'M 12 -64 A 64 64 0 0 1 12 64 Z', fill: 'rgba(255, 90, 95, 0.22)', stroke: '#FF5A5F', 'stroke-width': 4.5 }, g);
+        break;
+      }
+    }
+  }
+
+  function formatNumber(val, counter) {
+    const decimals = counter.decimals || 0;
+    const rounded = decimals > 0 ? Number(val.toFixed(decimals)) : Math.round(val);
+    const formatted = rounded.toLocaleString('en-US', {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals
+    });
+    return `${counter.prefix || ''}${formatted}${counter.suffix || ''}`;
+  }
+
+  window.renderFrame = function (frameIdx, totalFrames, fps) {
+    if (!MANIFEST) return;
+    const t = frameIdx / fps;
+    const totalDur = MANIFEST.duration || (totalFrames / fps);
+    const overallProgress = clamp01(t / Math.max(0.001, totalDur));
+
+    let scIdx = 0;
+    for (let i = 0; i < MANIFEST.scenes.length; i++) {
+      const s = MANIFEST.scenes[i];
+      if (t >= s.start && (t < s.end || i === MANIFEST.scenes.length - 1)) {
+        scIdx = i;
+        break;
+      }
+    }
+    const scene = MANIFEST.scenes[scIdx];
+    const sceneDur = Math.max(0.2, scene.end - scene.start);
+    const localT = Math.max(0, t - scene.start);
+    const sceneP = clamp01(localT / sceneDur);
+    const acc = ACCENTS[scene.accent || 'cyan'] || ACCENTS.cyan;
+
+    const cam = scene.camera || {};
+    const camEase = easeInOutCubic(sceneP);
+    const entryPunch = 1 - easeOutExpo(Math.min(1, localT / 0.18));
+    const zoom = lerp(cam.zoomFrom ?? 0.96, cam.zoomTo ?? 1.07, camEase) + entryPunch * 0.06;
+    const panX = lerp(cam.panXFrom ?? 0, cam.panXTo ?? 0, camEase) + Math.sin(t * 1.35) * 6;
+    const panY = lerp(cam.panYFrom ?? 0, cam.panYTo ?? 0, camEase) + Math.cos(t * 1.15) * 5;
+
+    elCamera.style.transform = `translate3d(${panX.toFixed(2)}px, ${panY.toFixed(2)}px, 0) scale(${zoom.toFixed(4)})`;
+
+    const cutFlash = scIdx > 0 && localT < 0.16 ? (1 - localT / 0.16) * 0.52 : 0;
+    elFlash.style.opacity = cutFlash.toFixed(3);
+    elFlash.style.background = `radial-gradient(circle at 50% 48%, rgba(${acc.rgb}, 0.34), rgba(10, 14, 26, 0))`;
+
+    drawBackground(t, scene, localT, acc, panX, panY);
+
+    elProgress.style.width = `${(overallProgress * 100).toFixed(2)}%`;
+    elProgress.style.background = `linear-gradient(90deg, ${acc.grad[0]}, ${acc.grad[1]})`;
+    elProgress.style.boxShadow = `0 0 16px rgba(${acc.rgb}, 0.85)`;
+
+    elStageText.textContent = scene.stage || `STAGE 0${scIdx + 1}`;
+    elStagePill.style.borderColor = `rgba(${acc.rgb}, 0.58)`;
+    elStagePill.style.boxShadow = `0 0 24px rgba(${acc.rgb}, 0.25), inset 0 0 14px rgba(${acc.rgb}, 0.12)`;
+    elStageDot.style.background = acc.hex;
+    elStageDot.style.boxShadow = `0 0 14px ${acc.hex}, 0 0 26px ${acc.hex}`;
+
+    if (scene.counter) {
+      const c = scene.counter;
+      const enterT = easeOutCubic(Math.min(1, localT / 0.22));
+      const rollDur = Math.min(sceneDur * 0.72, c.duration || 1.35);
+      const rollP = easeOutExpo(Math.min(1, Math.max(0, (localT - 0.04) / Math.max(0.20, rollDur))));
+      let val;
+      if (c.scale === 'log' && c.from > 0 && c.to > 0) {
+        val = Math.exp(lerp(Math.log(c.from), Math.log(c.to), rollP));
+      } else {
+        val = lerp(c.from ?? 0, c.to ?? 100, rollP);
+      }
+      const peakPulse = rollP > 0.92 ? 1 + Math.sin(((rollP - 0.92) / 0.08) * Math.PI) * 0.06 : 1;
+      elCounterWrap.style.opacity = enterT.toFixed(3);
+      elCounterWrap.style.transform = `translateY(${((1 - enterT) * 16).toFixed(1)}px) scale(${(0.94 + enterT * 0.06) * peakPulse})`;
+      elCounterLabel.textContent = c.label || 'VALUE';
+      elCounterVal.textContent = formatNumber(val, c);
+      elCounterVal.style.textShadow = `0 0 24px rgba(${acc.rgb}, 0.82), 0 0 56px rgba(${acc.rgb}, 0.38), 0 8px 24px rgba(0, 0, 0, 0.7)`;
+    } else {
+      elCounterWrap.style.opacity = '0';
+    }
+
+    if (scene.hud) {
+      const h = scene.hud;
+      const hudEnter = easeOutCubic(Math.min(1, Math.max(0, (localT - 0.05) / 0.24)));
+      elHud.style.opacity = hudEnter.toFixed(3);
+      elHud.style.transform = `translateY(${((1 - hudEnter) * 16).toFixed(1)}px)`;
+      elHud.style.top = scene.counter ? '386px' : '212px';
+      elHud.style.borderColor = `rgba(${acc.rgb}, 0.5)`;
+      elHud.style.boxShadow = `0 18px 48px rgba(0,0,0,0.55), 0 0 32px rgba(${acc.rgb}, 0.18), inset 0 1px 0 rgba(255,255,255,0.08)`;
+      for (const corner of elHud.querySelectorAll('.hud-corner')) {
+        corner.style.borderColor = acc.hex;
+      }
+      elHudTitle.textContent = h.title || 'TELEMETRY';
+      elHudBadge.textContent = h.badge || 'LIVE';
+      elHudBadge.style.background = `rgba(${acc.rgb}, 0.18)`;
+      elHudBadge.style.borderColor = `rgba(${acc.rgb}, 0.55)`;
+      elHudBadge.style.color = acc.bright;
+
+      const m1 = (h.metrics && h.metrics[0]) || { label: 'LEVEL', value: 'HIGH' };
+      const m2 = (h.metrics && h.metrics[1]) || { label: 'RISK', value: 'CRITICAL' };
+      elHudM1L.textContent = m1.label;
+      elHudM1V.textContent = m1.value;
+      elHudM2L.textContent = m2.label;
+      elHudM2V.textContent = m2.value;
+
+      const barTarget = clamp01(h.progress ?? (0.25 + scIdx * 0.08));
+      const barVal = lerp(0.08, barTarget, easeOutCubic(Math.min(1, localT / 0.65)));
+      elHudBar.style.width = `${(barVal * 100).toFixed(1)}%`;
+      elHudBar.style.background = `linear-gradient(90deg, ${acc.grad[0]}, ${acc.grad[1]})`;
+      elHudBar.style.boxShadow = `0 0 18px rgba(${acc.rgb}, 0.75)`;
+    } else {
+      elHud.style.opacity = '0';
+    }
+
+    elBackdrop.innerHTML = '';
+    elCrowd.innerHTML = '';
+    elProp.innerHTML = '';
+    elChar.innerHTML = '';
+
+    svgEl('circle', {
+      cx: 540, cy: 920, r: 280,
+      fill: 'none', stroke: `rgba(${acc.rgb}, 0.11)`, 'stroke-width': 2,
+      'stroke-dasharray': '14 14',
+      transform: `rotate(${(t * 7) % 360} 540 920)`
+    }, elBackdrop);
+    svgEl('circle', {
+      cx: 540, cy: 920, r: 360,
+      fill: 'none', stroke: `rgba(${acc.rgb}, 0.06)`, 'stroke-width': 1.5
+    }, elBackdrop);
+
+    if (scene.crowd) {
+      const positions = [
+        { x: 195, y: 985, s: 0.60 },
+        { x: 310, y: 1010, s: 0.66 },
+        { x: 770, y: 1010, s: 0.66 },
+        { x: 885, y: 985, s: 0.60 }
+      ];
+      for (const p of positions) {
+        renderStickman(elCrowd, {
+          x: p.x, y: p.y, scale: p.s,
+          pose: 'idle_think', emotion: 'curious',
+          accent: acc, t: t + p.x * 0.01, localT, muted: true
+        });
+      }
+    }
+
+    const hasProp = scene.prop && scene.prop !== 'none';
+    const isCloseup = scene.pose === 'closeup_dramatic';
+    const charX = isCloseup ? 480 : (hasProp ? 395 : 540);
+    const charY = isCloseup ? 945 : 915;
+    const charScale = isCloseup ? 1.28 : 1.04;
+
+    if (hasProp) {
+      renderProp(elProp, scene.prop, {
+        x: isCloseup ? 785 : 755,
+        y: isCloseup ? 770 : 815,
+        scale: isCloseup ? 1.02 : 1.15,
+        accent: acc,
+        t,
+        localT
+      });
+    }
+
+    renderStickman(elChar, {
+      x: charX,
+      y: charY,
+      scale: charScale,
+      pose: scene.pose || 'idle_think',
+      emotion: scene.emotion || 'curious',
+      lookAt: scene.lookAt || (hasProp ? 'prop' : 'center'),
+      accent: acc,
+      t,
+      localT,
+      muted: false
+    });
+
+    // Bold Word-Highlighted Captions (keep active word illuminated cleanly through its beat)
+    const chunks = scene._chunks || [];
+    let activeChunk = chunks[0];
+    for (const ch of chunks) {
+      const ds = ch.displayStart ?? ch.start;
+      const de = ch.displayEnd ?? ch.end;
+      if (t >= ds && t <= de) {
+        activeChunk = ch;
+        break;
+      }
+      if (t > de) activeChunk = ch;
+    }
+
+    elCaption.innerHTML = '';
+    if (activeChunk) {
+      const accentClass = scene.accent === 'coral' ? 'accent-coral' : (scene.accent === 'teal' ? 'accent-teal' : 'accent-gold');
+      const words = activeChunk.words;
+      let activeIdx = 0;
+      for (let i = 0; i < words.length; i++) {
+        if (t >= words[i].start - 0.03) activeIdx = i;
+      }
+      for (let i = 0; i < words.length; i++) {
+        const span = document.createElement('span');
+        const cls = i === activeIdx ? ` active ${accentClass}` : (i < activeIdx ? ' spoken' : '');
+        span.className = 'cap-word' + cls;
+        span.textContent = words[i].word;
+        elCaption.appendChild(span);
+      }
+    }
+  };
+})();
+</script>
+</body>
+</html>

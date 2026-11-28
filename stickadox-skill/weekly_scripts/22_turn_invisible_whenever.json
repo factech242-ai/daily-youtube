@@ -1,0 +1,372 @@
+{
+  "slug": "turn_invisible_whenever",
+  "title": "What If You Could Turn Invisible Whenever You Wanted #shorts",
+  "description": "The classic Ring of Gyges psychology experiment: what really happens to human morality when nobody can ever see you? #shorts #psychology #whatif",
+  "tags": [
+    "shorts",
+    "psychology",
+    "whatif",
+    "ethics",
+    "thoughtexperiment"
+  ],
+  "category_id": "27",
+  "handle": "",
+  "scenes": [
+    {
+      "stage": "PROLOGUE // RING OF GYGES",
+      "accent": "cyan",
+      "narration": "What if you could turn invisible...",
+      "pose": "closeup_dramatic",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "eye_allseeing",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": {
+        "label": "VISIBILITY",
+        "from": 100,
+        "to": 0,
+        "suffix": "%",
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "OPTICAL CLOAK",
+        "badge": "INVISIBLE",
+        "progress": 0.1,
+        "metrics": [
+          {
+            "label": "WITNESSES",
+            "value": "ZERO"
+          },
+          {
+            "label": "CAMERAS",
+            "value": "BLIND"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "PROLOGUE // RING OF GYGES",
+      "accent": "cyan",
+      "narration": "whenever you wanted?",
+      "pose": "explain",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "galaxy_orb",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "OPTICAL CLOAK",
+        "badge": "INVISIBLE",
+        "progress": 0.2,
+        "metrics": [
+          {
+            "label": "WITNESSES",
+            "value": "ZERO"
+          },
+          {
+            "label": "CAMERAS",
+            "value": "BLIND"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "PROLOGUE // RING OF GYGES",
+      "accent": "cyan",
+      "narration": "Plato asked this exact question two thousand years ago.",
+      "pose": "explain",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "galaxy_orb",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "OPTICAL CLOAK",
+        "badge": "INVISIBLE",
+        "progress": 0.3,
+        "metrics": [
+          {
+            "label": "WITNESSES",
+            "value": "ZERO"
+          },
+          {
+            "label": "CAMERAS",
+            "value": "BLIND"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "STAGE 01 // DAY ONE",
+      "accent": "cyan",
+      "narration": "You just sneak into a sold-out concert \u2014 and slip past airport lines.",
+      "pose": "confident",
+      "emotion": "smirk",
+      "lookAt": "prop",
+      "prop": "maze",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "HARMLESS TEST",
+        "badge": "STAGE 01",
+        "progress": 0.4,
+        "metrics": [
+          {
+            "label": "CONSCIENCE",
+            "value": "INTACT"
+          },
+          {
+            "label": "THRILL",
+            "value": "HIGH"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "STAGE 02 // WEEK TWO",
+      "accent": "teal",
+      "narration": "You listen inside closed boardrooms \u2014 and hear what people say when you leave.",
+      "pose": "walk_forward",
+      "emotion": "focused",
+      "lookAt": "prop",
+      "prop": "crown",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "HIDDEN OBSERVER",
+        "badge": "STAGE 02",
+        "progress": 0.5,
+        "metrics": [
+          {
+            "label": "BOUNDARIES",
+            "value": "BLURRING"
+          },
+          {
+            "label": "POWER",
+            "value": "GROWING"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    },
+    {
+      "stage": "STAGE 03 // MONTH TWO",
+      "accent": "teal",
+      "narration": "With zero chance of getting caught, small shortcuts start feeling normal.",
+      "pose": "confident",
+      "emotion": "intense",
+      "lookAt": "prop",
+      "prop": "equations",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "ACCOUNTABILITY GAP",
+        "badge": "STAGE 03",
+        "progress": 0.6,
+        "metrics": [
+          {
+            "label": "RATIONALIZING",
+            "value": "EASY"
+          },
+          {
+            "label": "RISK",
+            "value": "ZERO"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "STAGE 04 // YEAR ONE",
+      "accent": "gold",
+      "narration": "you stay invisible even when you don't need to.",
+      "pose": "point_up",
+      "emotion": "overwhelmed",
+      "lookAt": "center",
+      "prop": "warning",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "GHOST SYNDROME",
+        "badge": "STAGE 04",
+        "progress": 0.7,
+        "metrics": [
+          {
+            "label": "SOCIAL MASK",
+            "value": "GONE"
+          },
+          {
+            "label": "LONELINESS",
+            "value": "DEEP"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "THE TWIST // WHO YOU REALLY ARE",
+      "accent": "coral",
+      "narration": "It exposes whether you were good \u2014 or only afraid of being watched.",
+      "pose": "closeup_dramatic",
+      "emotion": "twist",
+      "lookAt": "center",
+      "prop": "mirror_split",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "TRUE CHARACTER",
+        "badge": "EXPOSED",
+        "progress": 0.8,
+        "metrics": [
+          {
+            "label": "AUDIENCE",
+            "value": "NONE"
+          },
+          {
+            "label": "INTEGRITY",
+            "value": "TESTED"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "Real character is never what you do in the spotlight...",
+      "pose": "closeup_dramatic",
+      "emotion": "focused",
+      "lookAt": "center",
+      "prop": "crown",
+      "crowd": false,
+      "sfx": "riser",
+      "counter": null,
+      "hud": {
+        "title": "FINAL INSIGHT",
+        "badge": "INTEGRITY",
+        "progress": 0.9,
+        "metrics": [
+          {
+            "label": "WATCHED",
+            "value": "EASY"
+          },
+          {
+            "label": "UNSEEN",
+            "value": "REAL YOU"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "It is who you become when no one can see.",
+      "pose": "explain",
+      "emotion": "focused",
+      "lookAt": "center",
+      "prop": "chess_king",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": null,
+      "hud": {
+        "title": "FINAL INSIGHT",
+        "badge": "INTEGRITY",
+        "progress": 0.08,
+        "metrics": [
+          {
+            "label": "WATCHED",
+            "value": "EASY"
+          },
+          {
+            "label": "UNSEEN",
+            "value": "REAL YOU"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    }
+  ]
+}

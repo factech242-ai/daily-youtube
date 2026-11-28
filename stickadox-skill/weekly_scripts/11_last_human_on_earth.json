@@ -1,0 +1,411 @@
+{
+  "slug": "last_human_on_earth",
+  "title": "What If You Were The Last Human On Earth #shorts",
+  "description": "Eight billion people vanish overnight \u2014 here is what happens to Earth and your mind from day one to year ten. #shorts #psychology #whatif",
+  "tags": [
+    "shorts",
+    "psychology",
+    "whatif",
+    "survival",
+    "thoughtexperiment"
+  ],
+  "category_id": "27",
+  "handle": "",
+  "scenes": [
+    {
+      "stage": "PROLOGUE // POPULATION ONE",
+      "accent": "cyan",
+      "narration": "What if you woke up tomorrow...",
+      "pose": "closeup_dramatic",
+      "emotion": "shocked",
+      "lookAt": "center",
+      "prop": "galaxy_orb",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": {
+        "label": "HUMANS LEFT",
+        "from": 8100000000,
+        "to": 1,
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "GLOBAL VANISHING",
+        "badge": "SOLE SURVIVOR",
+        "progress": 0.09,
+        "metrics": [
+          {
+            "label": "POPULATION",
+            "value": "1"
+          },
+          {
+            "label": "NOISE",
+            "value": "0 DB"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "PROLOGUE // POPULATION ONE",
+      "accent": "cyan",
+      "narration": "and eight billion people were gone?",
+      "pose": "explain",
+      "emotion": "shocked",
+      "lookAt": "center",
+      "prop": "eye_allseeing",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "GLOBAL VANISHING",
+        "badge": "SOLE SURVIVOR",
+        "progress": 0.18,
+        "metrics": [
+          {
+            "label": "POPULATION",
+            "value": "1"
+          },
+          {
+            "label": "NOISE",
+            "value": "0 DB"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "STAGE 01 // DAY ONE",
+      "accent": "cyan",
+      "narration": "You drive a supercar down an empty highway \u2014 and sleep in a penthouse.",
+      "pose": "confident",
+      "emotion": "curious",
+      "lookAt": "prop",
+      "prop": "chess_king",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "OPEN WORLD",
+        "badge": "STAGE 01",
+        "progress": 0.27,
+        "metrics": [
+          {
+            "label": "RULES",
+            "value": "NONE"
+          },
+          {
+            "label": "POWER GRID",
+            "value": "STABLE"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "STAGE 02 // WEEK ONE",
+      "accent": "teal",
+      "narration": "Cities plunge into pitch black \u2014 and the night sky explodes with stars.",
+      "pose": "explain",
+      "emotion": "awe",
+      "lookAt": "prop",
+      "prop": "hourglass",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "GLOBAL BLACKOUT",
+        "badge": "STAGE 02",
+        "progress": 0.36,
+        "metrics": [
+          {
+            "label": "INTERNET",
+            "value": "DEAD"
+          },
+          {
+            "label": "STARS",
+            "value": "VISIBLE"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "STAGE 03 // MONTH THREE",
+      "accent": "teal",
+      "narration": "and you start talking out loud just to hear a voice.",
+      "pose": "confident",
+      "emotion": "thinking",
+      "lookAt": "prop",
+      "prop": "lock_unlock",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "SOLITUDE SHIFT",
+        "badge": "STAGE 03",
+        "progress": 0.45,
+        "metrics": [
+          {
+            "label": "WILDLIFE",
+            "value": "SURGING"
+          },
+          {
+            "label": "SPEECH",
+            "value": "FADING"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    },
+    {
+      "stage": "STAGE 04 // YEAR TWO",
+      "accent": "gold",
+      "narration": "After two years, you leave radios broadcasting on every frequency...",
+      "pose": "idle_think",
+      "emotion": "overwhelmed",
+      "lookAt": "center",
+      "prop": "neural_web",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": {
+        "label": "REPLIES RECEIVED",
+        "from": 0,
+        "to": 0,
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "SIGNAL SEARCH",
+        "badge": "STAGE 04",
+        "progress": 0.55,
+        "metrics": [
+          {
+            "label": "BROADCAST",
+            "value": "ACTIVE"
+          },
+          {
+            "label": "STATIC",
+            "value": "ENDLESS"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "STAGE 04 // YEAR TWO",
+      "accent": "gold",
+      "narration": "just in case one person is still listening.",
+      "pose": "walk_forward",
+      "emotion": "overwhelmed",
+      "lookAt": "center",
+      "prop": "brain",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "SIGNAL SEARCH",
+        "badge": "STAGE 04",
+        "progress": 0.64,
+        "metrics": [
+          {
+            "label": "BROADCAST",
+            "value": "ACTIVE"
+          },
+          {
+            "label": "STATIC",
+            "value": "ENDLESS"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "THE TWIST // THE KNOCK",
+      "accent": "coral",
+      "narration": "you finally hear a knock at your door.",
+      "pose": "overwhelmed",
+      "emotion": "twist",
+      "lookAt": "center",
+      "prop": "mirror_split",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "ANOMALY DETECTED",
+        "badge": "CRITICAL",
+        "progress": 0.73,
+        "metrics": [
+          {
+            "label": "HUMANS",
+            "value": "1?"
+          },
+          {
+            "label": "DOOR",
+            "value": "KNOCKING"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "THE TWIST // THE KNOCK",
+      "accent": "coral",
+      "narration": "And you realize \u2014 the scariest thing wasn't being alone.",
+      "pose": "overwhelmed",
+      "emotion": "twist",
+      "lookAt": "center",
+      "prop": "mirror_split",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "ANOMALY DETECTED",
+        "badge": "CRITICAL",
+        "progress": 0.82,
+        "metrics": [
+          {
+            "label": "HUMANS",
+            "value": "1?"
+          },
+          {
+            "label": "DOOR",
+            "value": "KNOCKING"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "We complain about crowded rooms...",
+      "pose": "closeup_dramatic",
+      "emotion": "overwhelmed",
+      "lookAt": "center",
+      "prop": "mirror_split",
+      "crowd": false,
+      "sfx": "riser",
+      "counter": null,
+      "hud": {
+        "title": "FINAL THOUGHT",
+        "badge": "CONNECTION",
+        "progress": 0.91,
+        "metrics": [
+          {
+            "label": "LUXURY",
+            "value": "WORTHLESS"
+          },
+          {
+            "label": "NEED",
+            "value": "PEOPLE"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "until the day the room goes silent forever.",
+      "pose": "explain",
+      "emotion": "overwhelmed",
+      "lookAt": "center",
+      "prop": "warning",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": null,
+      "hud": {
+        "title": "FINAL THOUGHT",
+        "badge": "CONNECTION",
+        "progress": 0.08,
+        "metrics": [
+          {
+            "label": "LUXURY",
+            "value": "WORTHLESS"
+          },
+          {
+            "label": "NEED",
+            "value": "PEOPLE"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    }
+  ]
+}

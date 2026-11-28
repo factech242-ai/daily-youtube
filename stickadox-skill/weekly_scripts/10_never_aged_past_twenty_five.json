@@ -1,0 +1,418 @@
+{
+  "slug": "never_aged_past_twenty_five",
+  "title": "What If You Never Aged Past Twenty Five #shorts",
+  "description": "Biological immortality at 25 looks like a dream \u2014 until century three reveals what time actually does to the human mind. #shorts #psychology #whatif",
+  "tags": [
+    "shorts",
+    "psychology",
+    "whatif",
+    "immortality",
+    "thoughtexperiment"
+  ],
+  "category_id": "27",
+  "handle": "",
+  "scenes": [
+    {
+      "stage": "PROLOGUE // AGE LOCKED",
+      "accent": "cyan",
+      "narration": "What if your body froze at twenty-five...",
+      "pose": "closeup_dramatic",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "hourglass",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": {
+        "label": "BIOLOGICAL AGE",
+        "from": 25,
+        "to": 25,
+        "suffix": " YRS",
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "TELOMERE LOCK",
+        "badge": "IMMORTAL",
+        "progress": 0.09,
+        "metrics": [
+          {
+            "label": "CELL DECAY",
+            "value": "0.00%"
+          },
+          {
+            "label": "LIFESPAN",
+            "value": "INFINITE"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "PROLOGUE // AGE LOCKED",
+      "accent": "cyan",
+      "narration": "forever? In your first fifty years, compound interest makes you wealthy.",
+      "pose": "explain",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "clock",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "TELOMERE LOCK",
+        "badge": "IMMORTAL",
+        "progress": 0.18,
+        "metrics": [
+          {
+            "label": "CELL DECAY",
+            "value": "0.00%"
+          },
+          {
+            "label": "LIFESPAN",
+            "value": "INFINITE"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "STAGE 01 // YEAR 50",
+      "accent": "cyan",
+      "narration": "You travel every continent \u2014 without ever rushing.",
+      "pose": "point_up",
+      "emotion": "smirk",
+      "lookAt": "prop",
+      "prop": "equations",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "GOLDEN ERA",
+        "badge": "STAGE 01",
+        "progress": 0.27,
+        "metrics": [
+          {
+            "label": "ENERGY",
+            "value": "100%"
+          },
+          {
+            "label": "WEALTH",
+            "value": "COMPOUNDING"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "STAGE 02 // YEAR 120",
+      "accent": "teal",
+      "narration": "By year one hundred twenty, you start changing identities every decade",
+      "pose": "walk_forward",
+      "emotion": "focused",
+      "lookAt": "prop",
+      "prop": "lock_unlock",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": {
+        "label": "IDENTITIES USED",
+        "from": 1,
+        "to": 9,
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "SHADOW LIFE",
+        "badge": "STAGE 02",
+        "progress": 0.36,
+        "metrics": [
+          {
+            "label": "SECRECY",
+            "value": "MANDATORY"
+          },
+          {
+            "label": "ROOTS",
+            "value": "TEMPORARY"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "STAGE 02 // YEAR 120",
+      "accent": "teal",
+      "narration": "because people notice you never get a wrinkle.",
+      "pose": "confident",
+      "emotion": "focused",
+      "lookAt": "prop",
+      "prop": "maze",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "SHADOW LIFE",
+        "badge": "STAGE 02",
+        "progress": 0.45,
+        "metrics": [
+          {
+            "label": "SECRECY",
+            "value": "MANDATORY"
+          },
+          {
+            "label": "ROOTS",
+            "value": "TEMPORARY"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    },
+    {
+      "stage": "STAGE 03 // YEAR 300",
+      "accent": "teal",
+      "narration": "At year three hundred, decades start feeling like weekends.",
+      "pose": "point_up",
+      "emotion": "awe",
+      "lookAt": "prop",
+      "prop": "clock",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": {
+        "label": "YEARS LIVED",
+        "from": 75,
+        "to": 300,
+        "suffix": " YRS",
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "TIME COMPRESSION",
+        "badge": "STAGE 03",
+        "progress": 0.55,
+        "metrics": [
+          {
+            "label": "1 DECADE",
+            "value": "FEELS LIKE 1 YR"
+          },
+          {
+            "label": "NOVELTY",
+            "value": "FADING"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "STAGE 03 // YEAR 300",
+      "accent": "teal",
+      "narration": "You watch cities rise and crumble \u2014 like sandcastles.",
+      "pose": "explain",
+      "emotion": "awe",
+      "lookAt": "prop",
+      "prop": "hourglass",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "TIME COMPRESSION",
+        "badge": "STAGE 03",
+        "progress": 0.64,
+        "metrics": [
+          {
+            "label": "1 DECADE",
+            "value": "FEELS LIKE 1 YR"
+          },
+          {
+            "label": "NOVELTY",
+            "value": "FADING"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "STAGE 04 // YEAR 1,000",
+      "accent": "gold",
+      "narration": "To remember today, you forget your mother's face. without an ending, nothing feels urgent.",
+      "pose": "point_up",
+      "emotion": "overwhelmed",
+      "lookAt": "center",
+      "prop": "neural_web",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "NEURAL OVERFLOW",
+        "badge": "STAGE 04",
+        "progress": 0.73,
+        "metrics": [
+          {
+            "label": "OLD MEMORIES",
+            "value": "OVERWRITTEN"
+          },
+          {
+            "label": "ATTACHMENT",
+            "value": "PAINFUL"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "THE TWIST // THE URGENCY",
+      "accent": "coral",
+      "narration": "You put off love, art, and joy until 'next century'",
+      "pose": "closeup_dramatic",
+      "emotion": "twist",
+      "lookAt": "center",
+      "prop": "mirror_split",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "PARALYSIS OF FOREVER",
+        "badge": "CRITICAL",
+        "progress": 0.82,
+        "metrics": [
+          {
+            "label": "TOMORROWS",
+            "value": "INFINITE"
+          },
+          {
+            "label": "MEANING",
+            "value": "DILUTED"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "Life isn't precious despite being short...",
+      "pose": "closeup_dramatic",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "hourglass",
+      "crowd": false,
+      "sfx": "riser",
+      "counter": null,
+      "hud": {
+        "title": "FINAL INSIGHT",
+        "badge": "MORTALITY",
+        "progress": 0.91,
+        "metrics": [
+          {
+            "label": "SCARCITY",
+            "value": "VALUE"
+          },
+          {
+            "label": "TODAY",
+            "value": "MATTERS"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "It is precious because it ends.",
+      "pose": "explain",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "clock",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": null,
+      "hud": {
+        "title": "FINAL INSIGHT",
+        "badge": "MORTALITY",
+        "progress": 0.08,
+        "metrics": [
+          {
+            "label": "SCARCITY",
+            "value": "VALUE"
+          },
+          {
+            "label": "TODAY",
+            "value": "MATTERS"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    }
+  ]
+}

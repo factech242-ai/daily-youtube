@@ -1,0 +1,418 @@
+{
+  "slug": "pause_time_for_everyone",
+  "title": "What If You Could Pause Time For Everyone Except Yourself #shorts",
+  "description": "Freezing the entire world sounds like ultimate freedom \u2014 until physics and human psychology reveal the hidden price. #shorts #psychology #whatif",
+  "tags": [
+    "shorts",
+    "psychology",
+    "whatif",
+    "time",
+    "thoughtexperiment"
+  ],
+  "category_id": "27",
+  "handle": "",
+  "scenes": [
+    {
+      "stage": "PROLOGUE // TIME FREEZE",
+      "accent": "cyan",
+      "narration": "What if you snapped your fingers...",
+      "pose": "closeup_dramatic",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "clock",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": {
+        "label": "WORLD SPEED",
+        "from": 100,
+        "to": 0,
+        "suffix": "%",
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "TEMPORAL LOCK",
+        "badge": "FROZEN",
+        "progress": 0.09,
+        "metrics": [
+          {
+            "label": "EARTH",
+            "value": "PAUSED"
+          },
+          {
+            "label": "YOU",
+            "value": "FREE"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "PROLOGUE // TIME FREEZE",
+      "accent": "cyan",
+      "narration": "and the entire universe froze \u2014 except for you?",
+      "pose": "explain",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "hourglass",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "TEMPORAL LOCK",
+        "badge": "FROZEN",
+        "progress": 0.18,
+        "metrics": [
+          {
+            "label": "EARTH",
+            "value": "PAUSED"
+          },
+          {
+            "label": "YOU",
+            "value": "FREE"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "STAGE 01 // HOUR ONE",
+      "accent": "cyan",
+      "narration": "You walk straight through rush hour like a ghost.",
+      "pose": "confident",
+      "emotion": "confident",
+      "lookAt": "prop",
+      "prop": "eye_allseeing",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "ABSOLUTE FREEDOM",
+        "badge": "STAGE 01",
+        "progress": 0.27,
+        "metrics": [
+          {
+            "label": "TRAFFIC",
+            "value": "ZERO"
+          },
+          {
+            "label": "DEADLINES",
+            "value": "NONE"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "STAGE 02 // MONTH ONE",
+      "accent": "teal",
+      "narration": "By month one, you read entire libraries and master every skill",
+      "pose": "point_up",
+      "emotion": "smirk",
+      "lookAt": "prop",
+      "prop": "brain",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": {
+        "label": "SKILLS LEARNED",
+        "from": 1,
+        "to": 28,
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "SILENT MASTERY",
+        "badge": "STAGE 02",
+        "progress": 0.36,
+        "metrics": [
+          {
+            "label": "REAL TIME",
+            "value": "0.00 S"
+          },
+          {
+            "label": "GROWTH",
+            "value": "EXPONENTIAL"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "STAGE 03 // YEAR ONE",
+      "accent": "teal",
+      "narration": "After a paused year, you notice a subtle shift.",
+      "pose": "idle_think",
+      "emotion": "thinking",
+      "lookAt": "prop",
+      "prop": "hourglass",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": {
+        "label": "EXTRA AGING",
+        "from": 0,
+        "to": 365,
+        "suffix": " DAYS",
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "BIOLOGICAL COST",
+        "badge": "STAGE 03",
+        "progress": 0.45,
+        "metrics": [
+          {
+            "label": "YOUR CLOCK",
+            "value": "RUNNING"
+          },
+          {
+            "label": "FRIENDS",
+            "value": "UNCHANGED"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    },
+    {
+      "stage": "STAGE 03 // YEAR ONE",
+      "accent": "teal",
+      "narration": "Every time you freeze the world to avoid stress \u2014 your body keeps aging.",
+      "pose": "walk_forward",
+      "emotion": "thinking",
+      "lookAt": "prop",
+      "prop": "clock",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "BIOLOGICAL COST",
+        "badge": "STAGE 03",
+        "progress": 0.55,
+        "metrics": [
+          {
+            "label": "YOUR CLOCK",
+            "value": "RUNNING"
+          },
+          {
+            "label": "FRIENDS",
+            "value": "UNCHANGED"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "STAGE 04 // YEAR FIVE",
+      "accent": "gold",
+      "narration": "Your friends look at your gray hair in shock",
+      "pose": "overwhelmed",
+      "emotion": "shocked",
+      "lookAt": "center",
+      "prop": "warning",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "DESYNC ERROR",
+        "badge": "STAGE 04",
+        "progress": 0.64,
+        "metrics": [
+          {
+            "label": "ELAPSED",
+            "value": "1 SEC"
+          },
+          {
+            "label": "YOU AGED",
+            "value": "+14 YRS"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "THE TWIST // ADDICTED TO SILENCE",
+      "accent": "coral",
+      "narration": "Real life starts feeling too loud and messy",
+      "pose": "closeup_dramatic",
+      "emotion": "twist",
+      "lookAt": "center",
+      "prop": "mirror_split",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "ISOLATION LOOP",
+        "badge": "CRITICAL",
+        "progress": 0.73,
+        "metrics": [
+          {
+            "label": "ESCAPE",
+            "value": "ADDICTIVE"
+          },
+          {
+            "label": "LIFE LIVED",
+            "value": "ALONE"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "THE TWIST // ADDICTED TO SILENCE",
+      "accent": "coral",
+      "narration": "so you keep pausing it, trading your entire youth for an empty statue garden.",
+      "pose": "closeup_dramatic",
+      "emotion": "twist",
+      "lookAt": "center",
+      "prop": "mirror_split",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "ISOLATION LOOP",
+        "badge": "CRITICAL",
+        "progress": 0.82,
+        "metrics": [
+          {
+            "label": "ESCAPE",
+            "value": "ADDICTIVE"
+          },
+          {
+            "label": "LIFE LIVED",
+            "value": "ALONE"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "Time only means something...",
+      "pose": "closeup_dramatic",
+      "emotion": "overwhelmed",
+      "lookAt": "center",
+      "prop": "clock",
+      "crowd": false,
+      "sfx": "riser",
+      "counter": null,
+      "hud": {
+        "title": "FINAL TRUTH",
+        "badge": "UNPAUSE",
+        "progress": 0.91,
+        "metrics": [
+          {
+            "label": "CONTROL",
+            "value": "LONELY"
+          },
+          {
+            "label": "LIFE",
+            "value": "IN MOTION"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "when you share it with people who can move beside you.",
+      "pose": "explain",
+      "emotion": "overwhelmed",
+      "lookAt": "center",
+      "prop": "hourglass",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": null,
+      "hud": {
+        "title": "FINAL TRUTH",
+        "badge": "UNPAUSE",
+        "progress": 0.08,
+        "metrics": [
+          {
+            "label": "CONTROL",
+            "value": "LONELY"
+          },
+          {
+            "label": "LIFE",
+            "value": "IN MOTION"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    }
+  ]
+}

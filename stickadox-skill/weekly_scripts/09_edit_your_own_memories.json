@@ -1,0 +1,381 @@
+{
+  "slug": "edit_your_own_memories",
+  "title": "What If You Could Edit Your Own Memories #shorts",
+  "description": "Deleting cringe moments and heartbreak feels liberating \u2014 until you check how much of your real self is left. #shorts #psychology #whatif #memory",
+  "tags": [
+    "shorts",
+    "psychology",
+    "whatif",
+    "memory",
+    "thoughtexperiment"
+  ],
+  "category_id": "27",
+  "handle": "",
+  "scenes": [
+    {
+      "stage": "PROLOGUE // MEMORY EDITOR",
+      "accent": "cyan",
+      "narration": "What if your brain had a delete button...",
+      "pose": "closeup_dramatic",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "brain",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": {
+        "label": "PAINFUL MEMORIES",
+        "from": 4200,
+        "to": 0,
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "NEURAL EDITOR",
+        "badge": "READY",
+        "progress": 0.1,
+        "metrics": [
+          {
+            "label": "ERASE",
+            "value": "INSTANT"
+          },
+          {
+            "label": "REGRET",
+            "value": "OPTIONAL"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "PROLOGUE // MEMORY EDITOR",
+      "accent": "cyan",
+      "narration": "for any memory you hated?",
+      "pose": "explain",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "neural_web",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "NEURAL EDITOR",
+        "badge": "READY",
+        "progress": 0.2,
+        "metrics": [
+          {
+            "label": "ERASE",
+            "value": "INSTANT"
+          },
+          {
+            "label": "REGRET",
+            "value": "OPTIONAL"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "STAGE 01 // WEEK ONE",
+      "accent": "cyan",
+      "narration": "In week one, you wipe every awkward conversation from middle school.",
+      "pose": "confident",
+      "emotion": "smirk",
+      "lookAt": "prop",
+      "prop": "lock_unlock",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": {
+        "label": "FILES DELETED",
+        "from": 0,
+        "to": 85,
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "CRINGE PURGE",
+        "badge": "STAGE 01",
+        "progress": 0.3,
+        "metrics": [
+          {
+            "label": "SHAME",
+            "value": "GONE"
+          },
+          {
+            "label": "SLEEP",
+            "value": "PEACEFUL"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "STAGE 01 // WEEK ONE",
+      "accent": "cyan",
+      "narration": "For the first time \u2014 your mind goes quiet at night.",
+      "pose": "point_up",
+      "emotion": "smirk",
+      "lookAt": "prop",
+      "prop": "maze",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "CRINGE PURGE",
+        "badge": "STAGE 01",
+        "progress": 0.4,
+        "metrics": [
+          {
+            "label": "SHAME",
+            "value": "GONE"
+          },
+          {
+            "label": "SLEEP",
+            "value": "PEACEFUL"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "STAGE 02 // MONTH ONE",
+      "accent": "teal",
+      "narration": "You wake up smiling \u2014 forgetting why you ever cried.",
+      "pose": "confident",
+      "emotion": "confident",
+      "lookAt": "prop",
+      "prop": "brain",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "EMOTIONAL CLEANSE",
+        "badge": "STAGE 02",
+        "progress": 0.5,
+        "metrics": [
+          {
+            "label": "PAIN",
+            "value": "REMOVED"
+          },
+          {
+            "label": "MOOD",
+            "value": "EUPHORIC"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    },
+    {
+      "stage": "STAGE 03 // MONTH SIX",
+      "accent": "teal",
+      "narration": "Six months later, you walk straight back into the exact same toxic trap",
+      "pose": "shock",
+      "emotion": "shocked",
+      "lookAt": "prop",
+      "prop": "maze",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": {
+        "label": "REPEATED MISTAKES",
+        "from": 0,
+        "to": 19,
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "WISDOM LOSS",
+        "badge": "STAGE 03",
+        "progress": 0.6,
+        "metrics": [
+          {
+            "label": "RED FLAGS",
+            "value": "MISSED"
+          },
+          {
+            "label": "CYCLE",
+            "value": "REPEATING"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "STAGE 04 // YEAR TWO",
+      "accent": "gold",
+      "narration": "Your past looks like a highlight reel \u2014 fake.",
+      "pose": "point_up",
+      "emotion": "awe",
+      "lookAt": "center",
+      "prop": "chess_king",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "SYNTHETIC PAST",
+        "badge": "STAGE 04",
+        "progress": 0.7,
+        "metrics": [
+          {
+            "label": "HAPPINESS",
+            "value": "CURATED"
+          },
+          {
+            "label": "IDENTITY",
+            "value": "HOLLOW"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "THE TWIST // THE STRANGER",
+      "accent": "coral",
+      "narration": "you open your edit log and see you already deleted your own name from this machine \u2014 three times before.",
+      "pose": "closeup_dramatic",
+      "emotion": "twist",
+      "lookAt": "center",
+      "prop": "mirror_split",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "LOG CORRUPTION",
+        "badge": "CRITICAL",
+        "progress": 0.8,
+        "metrics": [
+          {
+            "label": "HISTORY",
+            "value": "ALTERED"
+          },
+          {
+            "label": "WHO ARE YOU",
+            "value": "UNKNOWN"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "Your scars aren't glitches in your story...",
+      "pose": "closeup_dramatic",
+      "emotion": "overwhelmed",
+      "lookAt": "center",
+      "prop": "mirror_split",
+      "crowd": false,
+      "sfx": "riser",
+      "counter": null,
+      "hud": {
+        "title": "FINAL TRUTH",
+        "badge": "KEEP SCARS",
+        "progress": 0.9,
+        "metrics": [
+          {
+            "label": "PERFECTION",
+            "value": "EMPTY"
+          },
+          {
+            "label": "GROWTH",
+            "value": "EARNED"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "They are the chapters that made you wise.",
+      "pose": "explain",
+      "emotion": "overwhelmed",
+      "lookAt": "center",
+      "prop": "warning",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": null,
+      "hud": {
+        "title": "FINAL TRUTH",
+        "badge": "KEEP SCARS",
+        "progress": 0.08,
+        "metrics": [
+          {
+            "label": "PERFECTION",
+            "value": "EMPTY"
+          },
+          {
+            "label": "GROWTH",
+            "value": "EARNED"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    }
+  ]
+}

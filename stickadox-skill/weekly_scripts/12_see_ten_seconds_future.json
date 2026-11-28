@@ -1,0 +1,372 @@
+{
+  "slug": "see_ten_seconds_future",
+  "title": "What If You Could See Ten Seconds Into The Future #shorts",
+  "description": "Ten seconds of foresight makes you untouchable in combat, trading, and life \u2014 until one ten-second vision changes everything. #shorts #psychology #whatif",
+  "tags": [
+    "shorts",
+    "psychology",
+    "whatif",
+    "future",
+    "thoughtexperiment"
+  ],
+  "category_id": "27",
+  "handle": "",
+  "scenes": [
+    {
+      "stage": "PROLOGUE // +10 SECONDS",
+      "accent": "cyan",
+      "narration": "What if your eyes...",
+      "pose": "closeup_dramatic",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "eye_allseeing",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": {
+        "label": "FORESIGHT WINDOW",
+        "from": 0,
+        "to": 10,
+        "suffix": " SEC",
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "PRECOGNITION",
+        "badge": "ONLINE",
+        "progress": 0.1,
+        "metrics": [
+          {
+            "label": "OFFSET",
+            "value": "+10.0 S"
+          },
+          {
+            "label": "CLARITY",
+            "value": "100%"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "PROLOGUE // +10 SECONDS",
+      "accent": "cyan",
+      "narration": "always saw ten seconds ahead of reality?",
+      "pose": "explain",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "galaxy_orb",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "PRECOGNITION",
+        "badge": "ONLINE",
+        "progress": 0.2,
+        "metrics": [
+          {
+            "label": "OFFSET",
+            "value": "+10.0 S"
+          },
+          {
+            "label": "CLARITY",
+            "value": "100%"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "STAGE 01 // DAY ONE",
+      "accent": "cyan",
+      "narration": "You dodge spilled coffee, catch falling glass, and ace every awkward greeting.",
+      "pose": "point_up",
+      "emotion": "smirk",
+      "lookAt": "prop",
+      "prop": "hourglass",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "ZERO ACCIDENTS",
+        "badge": "STAGE 01",
+        "progress": 0.3,
+        "metrics": [
+          {
+            "label": "MISTAKES",
+            "value": "ZERO"
+          },
+          {
+            "label": "CHARISMA",
+            "value": "EFFORTLESS"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "STAGE 02 // WEEK TWO",
+      "accent": "teal",
+      "narration": "Ten seconds is an eternity when millions move in milliseconds.",
+      "pose": "explain",
+      "emotion": "focused",
+      "lookAt": "prop",
+      "prop": "equations",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "MARKET ORACLE",
+        "badge": "STAGE 02",
+        "progress": 0.4,
+        "metrics": [
+          {
+            "label": "LOSSES",
+            "value": "NONE"
+          },
+          {
+            "label": "WEALTH",
+            "value": "EXPLODING"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "STAGE 03 // MONTH TWO",
+      "accent": "teal",
+      "narration": "You hear every punchline ten seconds early \u2014 so you never genuinely laugh again.",
+      "pose": "walk_forward",
+      "emotion": "thinking",
+      "lookAt": "prop",
+      "prop": "warning",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "SPOILER EFFECT",
+        "badge": "STAGE 03",
+        "progress": 0.5,
+        "metrics": [
+          {
+            "label": "HUMOR",
+            "value": "DEAD"
+          },
+          {
+            "label": "PRESENCE",
+            "value": "SPLIT"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    },
+    {
+      "stage": "STAGE 04 // YEAR ONE",
+      "accent": "gold",
+      "narration": "half living right now, half reacting to a future that constantly rewrites itself.",
+      "pose": "point_up",
+      "emotion": "overwhelmed",
+      "lookAt": "center",
+      "prop": "brain",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "FEEDBACK LOOP",
+        "badge": "STAGE 04",
+        "progress": 0.6,
+        "metrics": [
+          {
+            "label": "VERTIGO",
+            "value": "SEVERE"
+          },
+          {
+            "label": "NOW",
+            "value": "BLURRED"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "THE TWIST // THE TEN-SECOND WALL",
+      "accent": "coral",
+      "narration": "you look ten seconds ahead \u2014 and see pure black.",
+      "pose": "closeup_dramatic",
+      "emotion": "twist",
+      "lookAt": "center",
+      "prop": "mirror_split",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "FIXED POINT",
+        "badge": "CRITICAL",
+        "progress": 0.7,
+        "metrics": [
+          {
+            "label": "ALT PATHS",
+            "value": "0"
+          },
+          {
+            "label": "VISION",
+            "value": "BLANK"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "THE TWIST // THE TEN-SECOND WALL",
+      "accent": "coral",
+      "narration": "No matter which door you take, ten seconds from now never changes.",
+      "pose": "closeup_dramatic",
+      "emotion": "twist",
+      "lookAt": "center",
+      "prop": "mirror_split",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "FIXED POINT",
+        "badge": "CRITICAL",
+        "progress": 0.8,
+        "metrics": [
+          {
+            "label": "ALT PATHS",
+            "value": "0"
+          },
+          {
+            "label": "VISION",
+            "value": "BLANK"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "Knowing what comes next...",
+      "pose": "closeup_dramatic",
+      "emotion": "overwhelmed",
+      "lookAt": "center",
+      "prop": "hourglass",
+      "crowd": false,
+      "sfx": "riser",
+      "counter": null,
+      "hud": {
+        "title": "FINAL LESSON",
+        "badge": "STAY PRESENT",
+        "progress": 0.9,
+        "metrics": [
+          {
+            "label": "FUTURE",
+            "value": "ANXIETY"
+          },
+          {
+            "label": "NOW",
+            "value": "REAL"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "only robs you of living in the second you already have.",
+      "pose": "explain",
+      "emotion": "overwhelmed",
+      "lookAt": "center",
+      "prop": "clock",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": null,
+      "hud": {
+        "title": "FINAL LESSON",
+        "badge": "STAY PRESENT",
+        "progress": 0.08,
+        "metrics": [
+          {
+            "label": "FUTURE",
+            "value": "ANXIETY"
+          },
+          {
+            "label": "NOW",
+            "value": "REAL"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    }
+  ]
+}

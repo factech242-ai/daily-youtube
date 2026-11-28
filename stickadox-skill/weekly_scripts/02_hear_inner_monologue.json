@@ -1,0 +1,372 @@
+{
+  "slug": "hear_inner_monologue",
+  "title": "What If Everyone Could Hear Your Inner Monologue #shorts",
+  "description": "Every unfiltered thought broadcasts out loud within thirty feet \u2014 and the twist changes how you see everyone around you. #shorts #psychology #whatif #mind",
+  "tags": [
+    "shorts",
+    "psychology",
+    "whatif",
+    "mind",
+    "thoughtexperiment"
+  ],
+  "category_id": "27",
+  "handle": "",
+  "scenes": [
+    {
+      "stage": "PROLOGUE // ZERO FILTER",
+      "accent": "cyan",
+      "narration": "What if every thought in your head...",
+      "pose": "closeup_dramatic",
+      "emotion": "shocked",
+      "lookAt": "center",
+      "prop": "brain",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": {
+        "label": "BROADCAST RADIUS",
+        "from": 0,
+        "to": 30,
+        "suffix": " FT",
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "THOUGHT LEAK",
+        "badge": "LIVE AUDIO",
+        "progress": 0.1,
+        "metrics": [
+          {
+            "label": "PRIVACY",
+            "value": "0.0%"
+          },
+          {
+            "label": "VOLUME",
+            "value": "PUBLIC"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "PROLOGUE // ZERO FILTER",
+      "accent": "cyan",
+      "narration": "played out loud like a speaker?",
+      "pose": "explain",
+      "emotion": "shocked",
+      "lookAt": "center",
+      "prop": "neural_web",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "THOUGHT LEAK",
+        "badge": "LIVE AUDIO",
+        "progress": 0.2,
+        "metrics": [
+          {
+            "label": "PRIVACY",
+            "value": "0.0%"
+          },
+          {
+            "label": "VOLUME",
+            "value": "PUBLIC"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "STAGE 01 // MINUTE ONE",
+      "accent": "cyan",
+      "narration": "Try not to think something awkward \u2014 and your brain screams it fast.",
+      "pose": "overwhelmed",
+      "emotion": "shocked",
+      "lookAt": "prop",
+      "prop": "mirror_split",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "IRONIC REBOUND",
+        "badge": "STAGE 01",
+        "progress": 0.3,
+        "metrics": [
+          {
+            "label": "HEART RATE",
+            "value": "142 BPM"
+          },
+          {
+            "label": "CONTROL",
+            "value": "LOST"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "STAGE 02 // DAY ONE",
+      "accent": "teal",
+      "narration": "Friends hear every tiny doubt \u2014 and strangers back away in elevators.",
+      "pose": "confident",
+      "emotion": "overwhelmed",
+      "lookAt": "prop",
+      "prop": "warning",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "SOCIAL FRACTURE",
+        "badge": "STAGE 02",
+        "progress": 0.4,
+        "metrics": [
+          {
+            "label": "TRUST",
+            "value": "DROPPING"
+          },
+          {
+            "label": "SMALL TALK",
+            "value": "DEAD"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "STAGE 03 // WEEK ONE",
+      "accent": "teal",
+      "narration": "You strip away petty judgments \u2014 just to survive in public.",
+      "pose": "point_up",
+      "emotion": "focused",
+      "lookAt": "prop",
+      "prop": "maze",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "COGNITIVE GUARD",
+        "badge": "STAGE 03",
+        "progress": 0.5,
+        "metrics": [
+          {
+            "label": "NOISE",
+            "value": "REDUCED"
+          },
+          {
+            "label": "CLARITY",
+            "value": "RISING"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    },
+    {
+      "stage": "STAGE 04 // MONTH ONE",
+      "accent": "gold",
+      "narration": "People start gravitating toward you \u2014 because you are the only honest person alive.",
+      "pose": "point_up",
+      "emotion": "confident",
+      "lookAt": "center",
+      "prop": "chess_king",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "RADICAL HONESTY",
+        "badge": "STAGE 04",
+        "progress": 0.6,
+        "metrics": [
+          {
+            "label": "DECEPTION",
+            "value": "IMPOSSIBLE"
+          },
+          {
+            "label": "RESPECT",
+            "value": "EXTREME"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "THE TWIST // THE MIRROR",
+      "accent": "coral",
+      "narration": "you realize how harsh your inner voice was toward yourself.",
+      "pose": "closeup_dramatic",
+      "emotion": "awe",
+      "lookAt": "center",
+      "prop": "brain",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "HIDDEN TRUTH",
+        "badge": "TWIST",
+        "progress": 0.7,
+        "metrics": [
+          {
+            "label": "WORST CRITIC",
+            "value": "YOU"
+          },
+          {
+            "label": "REALITY",
+            "value": "REVEALED"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "THE TWIST // THE MIRROR",
+      "accent": "coral",
+      "narration": "Everyone hears it \u2014 and finally tells you it was lying.",
+      "pose": "closeup_dramatic",
+      "emotion": "awe",
+      "lookAt": "center",
+      "prop": "brain",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "HIDDEN TRUTH",
+        "badge": "TWIST",
+        "progress": 0.8,
+        "metrics": [
+          {
+            "label": "WORST CRITIC",
+            "value": "YOU"
+          },
+          {
+            "label": "REALITY",
+            "value": "REVEALED"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "The thoughts you feared most...",
+      "pose": "closeup_dramatic",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "eye_allseeing",
+      "crowd": false,
+      "sfx": "riser",
+      "counter": null,
+      "hud": {
+        "title": "FINAL INSIGHT",
+        "badge": "TRUTH",
+        "progress": 0.9,
+        "metrics": [
+          {
+            "label": "ENEMY",
+            "value": "INNER VOICE"
+          },
+          {
+            "label": "LESSON",
+            "value": "KINDNESS"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "were never about other people \u2014 they were how you spoke to yourself.",
+      "pose": "explain",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "galaxy_orb",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": null,
+      "hud": {
+        "title": "FINAL INSIGHT",
+        "badge": "TRUTH",
+        "progress": 0.08,
+        "metrics": [
+          {
+            "label": "ENEMY",
+            "value": "INNER VOICE"
+          },
+          {
+            "label": "LESSON",
+            "value": "KINDNESS"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    }
+  ]
+}

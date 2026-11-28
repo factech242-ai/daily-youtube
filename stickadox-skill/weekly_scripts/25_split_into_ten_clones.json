@@ -1,0 +1,377 @@
+{
+  "slug": "split_into_ten_clones",
+  "title": "What If You Could Split Yourself Into Ten Clones #shorts",
+  "description": "Running ten copies of yourself to work, train, and study simultaneously sounds unbeatable \u2014 until clone number seven refuses to merge back. #shorts #psychology #whatif",
+  "tags": [
+    "shorts",
+    "psychology",
+    "whatif",
+    "clones",
+    "thoughtexperiment"
+  ],
+  "category_id": "27",
+  "handle": "",
+  "scenes": [
+    {
+      "stage": "PROLOGUE // 10\u00d7 YOU",
+      "accent": "cyan",
+      "narration": "What if you could split into ten copies of yourself...",
+      "pose": "closeup_dramatic",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "neural_web",
+      "crowd": true,
+      "sfx": "bass_drop",
+      "counter": {
+        "label": "ACTIVE CLONES",
+        "from": 1,
+        "to": 10,
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "PARALLEL SELF",
+        "badge": "SPLIT",
+        "progress": 0.1,
+        "metrics": [
+          {
+            "label": "HOURS/DAY",
+            "value": "240 HR"
+          },
+          {
+            "label": "SYNC",
+            "value": "MIDNIGHT"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "PROLOGUE // 10\u00d7 YOU",
+      "accent": "cyan",
+      "narration": "every morning \u2014 and merge all their memories back at midnight?",
+      "pose": "explain",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "brain",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "PARALLEL SELF",
+        "badge": "SPLIT",
+        "progress": 0.2,
+        "metrics": [
+          {
+            "label": "HOURS/DAY",
+            "value": "240 HR"
+          },
+          {
+            "label": "SYNC",
+            "value": "MIDNIGHT"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "STAGE 01 // WEEK ONE",
+      "accent": "cyan",
+      "narration": "Two clones work, two study, one cooks, one hits the gym \u2014 and you relax.",
+      "pose": "point_up",
+      "emotion": "smirk",
+      "lookAt": "prop",
+      "prop": "equations",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "10\u00d7 EFFICIENCY",
+        "badge": "STAGE 01",
+        "progress": 0.3,
+        "metrics": [
+          {
+            "label": "INCOME",
+            "value": "5\u00d7"
+          },
+          {
+            "label": "FREE TIME",
+            "value": "MAX"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "STAGE 03 // MONTH THREE",
+      "accent": "teal",
+      "narration": "In month three, merging at midnight floods your brain with ten different moods at once",
+      "pose": "overwhelmed",
+      "emotion": "overwhelmed",
+      "lookAt": "prop",
+      "prop": "brain",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": {
+        "label": "MEMORY STREAMS",
+        "from": 1,
+        "to": 10,
+        "suffix": "\u00d7",
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "SENSORY FLOOD",
+        "badge": "STAGE 03",
+        "progress": 0.4,
+        "metrics": [
+          {
+            "label": "COGNITIVE LOAD",
+            "value": "98%"
+          },
+          {
+            "label": "IDENTITY",
+            "value": "BLURRING"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "STAGE 04 // DAY 100",
+      "accent": "gold",
+      "narration": "clone number seven meets someone, falls in love",
+      "pose": "overwhelmed",
+      "emotion": "shocked",
+      "lookAt": "center",
+      "prop": "warning",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "ROGUE INSTANCE",
+        "badge": "MISSING",
+        "progress": 0.5,
+        "metrics": [
+          {
+            "label": "CLONE #07",
+            "value": "OFFLINE"
+          },
+          {
+            "label": "WILL",
+            "value": "INDEPENDENT"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    },
+    {
+      "stage": "STAGE 04 // DAY 100",
+      "accent": "gold",
+      "narration": "and refuses to show up at midnight to be erased.",
+      "pose": "overwhelmed",
+      "emotion": "shocked",
+      "lookAt": "center",
+      "prop": "warning",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "ROGUE INSTANCE",
+        "badge": "MISSING",
+        "progress": 0.6,
+        "metrics": [
+          {
+            "label": "CLONE #07",
+            "value": "OFFLINE"
+          },
+          {
+            "label": "WILL",
+            "value": "INDEPENDENT"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "THE TWIST // WHO IS THE ORIGINAL",
+      "accent": "coral",
+      "narration": "all ten of you have the exact same memories",
+      "pose": "closeup_dramatic",
+      "emotion": "twist",
+      "lookAt": "center",
+      "prop": "mirror_split",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "IDENTITY PARADOX",
+        "badge": "CRITICAL",
+        "progress": 0.7,
+        "metrics": [
+          {
+            "label": "ODDS YOU'RE REAL",
+            "value": "1 IN 10"
+          },
+          {
+            "label": "PROOF",
+            "value": "NONE"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "THE TWIST // WHO IS THE ORIGINAL",
+      "accent": "coral",
+      "narration": "so you can't prove you aren't the clone yourself.",
+      "pose": "closeup_dramatic",
+      "emotion": "twist",
+      "lookAt": "center",
+      "prop": "mirror_split",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "IDENTITY PARADOX",
+        "badge": "CRITICAL",
+        "progress": 0.8,
+        "metrics": [
+          {
+            "label": "ODDS YOU'RE REAL",
+            "value": "1 IN 10"
+          },
+          {
+            "label": "PROOF",
+            "value": "NONE"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "You don't need ten versions of yourself...",
+      "pose": "closeup_dramatic",
+      "emotion": "focused",
+      "lookAt": "center",
+      "prop": "mirror_split",
+      "crowd": false,
+      "sfx": "riser",
+      "counter": null,
+      "hud": {
+        "title": "FINAL TRUTH",
+        "badge": "UNITY",
+        "progress": 0.9,
+        "metrics": [
+          {
+            "label": "DIVIDED",
+            "value": "CHAOS"
+          },
+          {
+            "label": "FOCUSED",
+            "value": "POWER"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "You just need one version that stops fighting itself.",
+      "pose": "explain",
+      "emotion": "focused",
+      "lookAt": "center",
+      "prop": "warning",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": null,
+      "hud": {
+        "title": "FINAL TRUTH",
+        "badge": "UNITY",
+        "progress": 0.08,
+        "metrics": [
+          {
+            "label": "DIVIDED",
+            "value": "CHAOS"
+          },
+          {
+            "label": "FOCUSED",
+            "value": "POWER"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    }
+  ]
+}

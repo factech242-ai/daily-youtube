@@ -1,0 +1,419 @@
+{
+  "slug": "everyone_told_only_truth",
+  "title": "What If Everyone On Earth Suddenly Told Only The Truth #shorts",
+  "description": "For 24 hours nobody on Earth can lie \u2014 here is what collapses in hour one and what survives by sunrise. #shorts #psychology #whatif",
+  "tags": [
+    "shorts",
+    "psychology",
+    "whatif",
+    "truth",
+    "thoughtexperiment"
+  ],
+  "category_id": "27",
+  "handle": "",
+  "scenes": [
+    {
+      "stage": "PROLOGUE // TRUTH WAVE",
+      "accent": "cyan",
+      "narration": "What if at noon today...",
+      "pose": "closeup_dramatic",
+      "emotion": "shocked",
+      "lookAt": "center",
+      "prop": "eye_allseeing",
+      "crowd": true,
+      "sfx": "bass_drop",
+      "counter": {
+        "label": "GLOBAL HONESTY",
+        "from": 40,
+        "to": 100,
+        "suffix": "%",
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "DECEPTION BLOCK",
+        "badge": "GLOBAL",
+        "progress": 0.09,
+        "metrics": [
+          {
+            "label": "LIES ALLOWED",
+            "value": "ZERO"
+          },
+          {
+            "label": "AFFECTED",
+            "value": "8.1B"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "PROLOGUE // TRUTH WAVE",
+      "accent": "cyan",
+      "narration": "nobody on Earth could tell a lie?",
+      "pose": "explain",
+      "emotion": "shocked",
+      "lookAt": "center",
+      "prop": "galaxy_orb",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "DECEPTION BLOCK",
+        "badge": "GLOBAL",
+        "progress": 0.18,
+        "metrics": [
+          {
+            "label": "LIES ALLOWED",
+            "value": "ZERO"
+          },
+          {
+            "label": "AFFECTED",
+            "value": "8.1B"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "STAGE 01 // HOUR ONE",
+      "accent": "cyan",
+      "narration": "Commercials say, 'This soda is sugar water \u2014 please buy it anyway.'",
+      "pose": "confident",
+      "emotion": "smirk",
+      "lookAt": "prop",
+      "prop": "equations",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "MARKETING CRASH",
+        "badge": "STAGE 01",
+        "progress": 0.27,
+        "metrics": [
+          {
+            "label": "HYPE",
+            "value": "DEAD"
+          },
+          {
+            "label": "FINE PRINT",
+            "value": "SPOKEN"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "STAGE 02 // HOUR SIX",
+      "accent": "teal",
+      "narration": "By hour six, courts clear decades of cases in minutes.",
+      "pose": "point_up",
+      "emotion": "focused",
+      "lookAt": "prop",
+      "prop": "chess_king",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": {
+        "label": "SECRETS EXPOSED",
+        "from": 100,
+        "to": 4500000,
+        "scale": "log",
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "SYSTEM SHOCK",
+        "badge": "STAGE 02",
+        "progress": 0.36,
+        "metrics": [
+          {
+            "label": "COVERUPS",
+            "value": "EXPOSED"
+          },
+          {
+            "label": "TRIALS",
+            "value": "2 MIN"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "STAGE 02 // HOUR SIX",
+      "accent": "teal",
+      "narration": "Corrupt deals collapse live on television.",
+      "pose": "explain",
+      "emotion": "focused",
+      "lookAt": "prop",
+      "prop": "crown",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "SYSTEM SHOCK",
+        "badge": "STAGE 02",
+        "progress": 0.45,
+        "metrics": [
+          {
+            "label": "COVERUPS",
+            "value": "EXPOSED"
+          },
+          {
+            "label": "TRIALS",
+            "value": "2 MIN"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    },
+    {
+      "stage": "STAGE 03 // DAY TWO",
+      "accent": "teal",
+      "narration": "On day two, dinner tables turn into minefields.",
+      "pose": "shock",
+      "emotion": "overwhelmed",
+      "lookAt": "prop",
+      "prop": "mirror_split",
+      "crowd": true,
+      "sfx": "bass_drop",
+      "counter": {
+        "label": "AWKWARD TRUTHS",
+        "from": 1000,
+        "to": 90000000,
+        "scale": "log",
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "SOCIAL QUAKE",
+        "badge": "STAGE 03",
+        "progress": 0.55,
+        "metrics": [
+          {
+            "label": "DIPLOMACY",
+            "value": "SHAKEN"
+          },
+          {
+            "label": "SILENCE",
+            "value": "SURGING"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "STAGE 03 // DAY TWO",
+      "accent": "teal",
+      "narration": "Millions of fragile friendships shatter \u2014 over things nobody meant to say out loud.",
+      "pose": "overwhelmed",
+      "emotion": "overwhelmed",
+      "lookAt": "prop",
+      "prop": "warning",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "SOCIAL QUAKE",
+        "badge": "STAGE 03",
+        "progress": 0.64,
+        "metrics": [
+          {
+            "label": "DIPLOMACY",
+            "value": "SHAKEN"
+          },
+          {
+            "label": "SILENCE",
+            "value": "SURGING"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "STAGE 04 // WEEK TWO",
+      "accent": "gold",
+      "narration": "and start becoming kinder so they have nothing to hide.",
+      "pose": "point_up",
+      "emotion": "awe",
+      "lookAt": "center",
+      "prop": "brain",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "CULTURAL SHIFT",
+        "badge": "STAGE 04",
+        "progress": 0.73,
+        "metrics": [
+          {
+            "label": "FAKE SMILES",
+            "value": "GONE"
+          },
+          {
+            "label": "AUTHENTICITY",
+            "value": "NEW NORM"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "THE TWIST // THE SURPRISE",
+      "accent": "coral",
+      "narration": "they hear millions of quiet confessions of love and admiration that everyone was too scared to say.",
+      "pose": "point_up",
+      "emotion": "transcend",
+      "lookAt": "center",
+      "prop": "eye_allseeing",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "HIDDEN GOOD",
+        "badge": "TWIST",
+        "progress": 0.82,
+        "metrics": [
+          {
+            "label": "SECRET KINDNESS",
+            "value": "MASSIVE"
+          },
+          {
+            "label": "CONNECTION",
+            "value": "HEALED"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "We hide our worst thoughts out of shame...",
+      "pose": "closeup_dramatic",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "eye_allseeing",
+      "crowd": false,
+      "sfx": "riser",
+      "counter": null,
+      "hud": {
+        "title": "FINAL INSIGHT",
+        "badge": "SPEAK TRUTH",
+        "progress": 0.91,
+        "metrics": [
+          {
+            "label": "FEAR",
+            "value": "SILENCES"
+          },
+          {
+            "label": "TRUTH",
+            "value": "FREES"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "and our best ones out of fear.",
+      "pose": "explain",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "galaxy_orb",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": null,
+      "hud": {
+        "title": "FINAL INSIGHT",
+        "badge": "SPEAK TRUTH",
+        "progress": 0.08,
+        "metrics": [
+          {
+            "label": "FEAR",
+            "value": "SILENCES"
+          },
+          {
+            "label": "TRUTH",
+            "value": "FREES"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    }
+  ]
+}

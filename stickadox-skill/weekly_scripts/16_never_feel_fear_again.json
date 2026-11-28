@@ -1,0 +1,413 @@
+{
+  "slug": "never_feel_fear_again",
+  "title": "What If You Could Never Feel Fear Again #shorts",
+  "description": "Switching off your amygdala makes you completely fearless \u2014 until you discover the dark downside of having zero hesitation. #shorts #psychology #whatif",
+  "tags": [
+    "shorts",
+    "psychology",
+    "whatif",
+    "fear",
+    "thoughtexperiment"
+  ],
+  "category_id": "27",
+  "handle": "",
+  "scenes": [
+    {
+      "stage": "PROLOGUE // ZERO FEAR",
+      "accent": "cyan",
+      "narration": "What if your brain switched off fear...",
+      "pose": "closeup_dramatic",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "brain",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": {
+        "label": "FEAR RESPONSE",
+        "from": 100,
+        "to": 0,
+        "suffix": "%",
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "AMYGDALA MUTE",
+        "badge": "FEARLESS",
+        "progress": 0.09,
+        "metrics": [
+          {
+            "label": "HESITATION",
+            "value": "0.0 S"
+          },
+          {
+            "label": "HEARTBEAT",
+            "value": "CALM"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "PROLOGUE // ZERO FEAR",
+      "accent": "cyan",
+      "narration": "? You ask for the promotion, launch the business, and speak to crowds without sweating.",
+      "pose": "explain",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "neural_web",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "AMYGDALA MUTE",
+        "badge": "FEARLESS",
+        "progress": 0.18,
+        "metrics": [
+          {
+            "label": "HESITATION",
+            "value": "0.0 S"
+          },
+          {
+            "label": "HEARTBEAT",
+            "value": "CALM"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "STAGE 02 // MONTH ONE",
+      "accent": "teal",
+      "narration": "By month one, people call you legendary.",
+      "pose": "walk_forward",
+      "emotion": "confident",
+      "lookAt": "prop",
+      "prop": "crown",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": {
+        "label": "CORTISOL",
+        "from": 85,
+        "to": 5,
+        "suffix": "%",
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "ICE NERVES",
+        "badge": "STAGE 02",
+        "progress": 0.27,
+        "metrics": [
+          {
+            "label": "PANIC",
+            "value": "NONE"
+          },
+          {
+            "label": "RISK APPETITE",
+            "value": "RISING"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "STAGE 02 // MONTH ONE",
+      "accent": "teal",
+      "narration": "You walk past danger with a steady pulse \u2014 unbothered.",
+      "pose": "confident",
+      "emotion": "confident",
+      "lookAt": "prop",
+      "prop": "chess_king",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "ICE NERVES",
+        "badge": "STAGE 02",
+        "progress": 0.36,
+        "metrics": [
+          {
+            "label": "PANIC",
+            "value": "NONE"
+          },
+          {
+            "label": "RISK APPETITE",
+            "value": "RISING"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "STAGE 03 // MONTH FOUR",
+      "accent": "teal",
+      "narration": "You trust scammers, ignore flashing warnings, and gamble everything \u2014 because nothing feels risky.",
+      "pose": "confident",
+      "emotion": "thinking",
+      "lookAt": "prop",
+      "prop": "crown",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "BLIND SPOT",
+        "badge": "STAGE 03",
+        "progress": 0.45,
+        "metrics": [
+          {
+            "label": "CAUTION",
+            "value": "OFFLINE"
+          },
+          {
+            "label": "DANGER SENSE",
+            "value": "0%"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    },
+    {
+      "stage": "STAGE 04 // YEAR ONE",
+      "accent": "gold",
+      "narration": "you realize even thrill rides feel boring.",
+      "pose": "walk_forward",
+      "emotion": "overwhelmed",
+      "lookAt": "center",
+      "prop": "warning",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "FLATLINE EMOTION",
+        "badge": "STAGE 04",
+        "progress": 0.55,
+        "metrics": [
+          {
+            "label": "COURAGE",
+            "value": "IMPOSSIBLE"
+          },
+          {
+            "label": "THRILL",
+            "value": "DEAD"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "STAGE 04 // YEAR ONE",
+      "accent": "gold",
+      "narration": "Without fear, excitement disappears \u2014 and bravery stops existing.",
+      "pose": "walk_forward",
+      "emotion": "overwhelmed",
+      "lookAt": "center",
+      "prop": "warning",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "FLATLINE EMOTION",
+        "badge": "STAGE 04",
+        "progress": 0.64,
+        "metrics": [
+          {
+            "label": "COURAGE",
+            "value": "IMPOSSIBLE"
+          },
+          {
+            "label": "THRILL",
+            "value": "DEAD"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "THE TWIST // WHAT COURAGE IS",
+      "accent": "coral",
+      "narration": "you can only be brave when you are terrified.",
+      "pose": "closeup_dramatic",
+      "emotion": "twist",
+      "lookAt": "center",
+      "prop": "mirror_split",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "PSYCHOLOGY PARADOX",
+        "badge": "REVEALED",
+        "progress": 0.73,
+        "metrics": [
+          {
+            "label": "FEAR",
+            "value": "COMPASS"
+          },
+          {
+            "label": "BRAVERY",
+            "value": "ACTION + FEAR"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "THE TWIST // WHAT COURAGE IS",
+      "accent": "coral",
+      "narration": "Remove fear \u2014 and you aren't fearless, you're just reckless.",
+      "pose": "closeup_dramatic",
+      "emotion": "twist",
+      "lookAt": "center",
+      "prop": "mirror_split",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "PSYCHOLOGY PARADOX",
+        "badge": "REVEALED",
+        "progress": 0.82,
+        "metrics": [
+          {
+            "label": "FEAR",
+            "value": "COMPASS"
+          },
+          {
+            "label": "BRAVERY",
+            "value": "ACTION + FEAR"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "Don't wish away the fear...",
+      "pose": "closeup_dramatic",
+      "emotion": "focused",
+      "lookAt": "center",
+      "prop": "lock_unlock",
+      "crowd": false,
+      "sfx": "riser",
+      "counter": null,
+      "hud": {
+        "title": "FINAL INSIGHT",
+        "badge": "COURAGE",
+        "progress": 0.91,
+        "metrics": [
+          {
+            "label": "FEAR",
+            "value": "FUEL"
+          },
+          {
+            "label": "KEY",
+            "value": "MOVEMENT"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "Learn to walk forward while it sits in the passenger seat.",
+      "pose": "explain",
+      "emotion": "focused",
+      "lookAt": "center",
+      "prop": "maze",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": null,
+      "hud": {
+        "title": "FINAL INSIGHT",
+        "badge": "COURAGE",
+        "progress": 0.08,
+        "metrics": [
+          {
+            "label": "FEAR",
+            "value": "FUEL"
+          },
+          {
+            "label": "KEY",
+            "value": "MOVEMENT"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    }
+  ]
+}

@@ -1,0 +1,391 @@
+{
+  "slug": "download_any_skill_five_seconds",
+  "title": "What If You Could Download Any Skill In Five Seconds #shorts",
+  "description": "Instant Matrix-style skill downloads make you a master of everything by Friday \u2014 until you discover what instant mastery destroys. #shorts #psychology #whatif",
+  "tags": [
+    "shorts",
+    "psychology",
+    "whatif",
+    "skills",
+    "thoughtexperiment"
+  ],
+  "category_id": "27",
+  "handle": "",
+  "scenes": [
+    {
+      "stage": "PROLOGUE // SKILL DOWNLOAD",
+      "accent": "cyan",
+      "narration": "What if you could plug in...",
+      "pose": "closeup_dramatic",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "neural_web",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": {
+        "label": "DOWNLOAD TIME",
+        "from": 10000,
+        "to": 5,
+        "suffix": " SEC",
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "NEURAL UPLOAD",
+        "badge": "READY",
+        "progress": 0.1,
+        "metrics": [
+          {
+            "label": "OLD RULE",
+            "value": "10,000 HRS"
+          },
+          {
+            "label": "NEW RULE",
+            "value": "5 SEC"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "PROLOGUE // SKILL DOWNLOAD",
+      "accent": "cyan",
+      "narration": "and download any human skill in five seconds flat?",
+      "pose": "explain",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "brain",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "NEURAL UPLOAD",
+        "badge": "READY",
+        "progress": 0.2,
+        "metrics": [
+          {
+            "label": "OLD RULE",
+            "value": "10,000 HRS"
+          },
+          {
+            "label": "NEW RULE",
+            "value": "5 SEC"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "STAGE 01 // HOUR ONE",
+      "accent": "cyan",
+      "narration": "In hour one, you download six languages, gourmet cooking, and chess grandmastery.",
+      "pose": "point_up",
+      "emotion": "awe",
+      "lookAt": "prop",
+      "prop": "brain",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": {
+        "label": "SKILLS INSTALLED",
+        "from": 0,
+        "to": 18,
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "RAPID INSTALL",
+        "badge": "STAGE 01",
+        "progress": 0.3,
+        "metrics": [
+          {
+            "label": "IQ FEEL",
+            "value": "SURGING"
+          },
+          {
+            "label": "LIMITS",
+            "value": "GONE"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "STAGE 02 // WEEK ONE",
+      "accent": "teal",
+      "narration": "By week one, you can paint like Da Vinci and trade like a quant.",
+      "pose": "confident",
+      "emotion": "smirk",
+      "lookAt": "prop",
+      "prop": "crown",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": {
+        "label": "INCOME POTENTIAL",
+        "from": 50,
+        "to": 5000,
+        "prefix": "$",
+        "suffix": "K",
+        "scale": "log",
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "ULTIMATE RESUME",
+        "badge": "STAGE 02",
+        "progress": 0.4,
+        "metrics": [
+          {
+            "label": "DEMAND",
+            "value": "INFINITE"
+          },
+          {
+            "label": "EFFORT",
+            "value": "ZERO"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "STAGE 02 // WEEK ONE",
+      "accent": "teal",
+      "narration": "Every job offer on Earth lands in your inbox.",
+      "pose": "point_up",
+      "emotion": "smirk",
+      "lookAt": "prop",
+      "prop": "chess_king",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "ULTIMATE RESUME",
+        "badge": "STAGE 02",
+        "progress": 0.5,
+        "metrics": [
+          {
+            "label": "DEMAND",
+            "value": "INFINITE"
+          },
+          {
+            "label": "EFFORT",
+            "value": "ZERO"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    },
+    {
+      "stage": "STAGE 03 // MONTH ONE",
+      "accent": "teal",
+      "narration": "you sit at a grand piano and play a flawless masterpiece.",
+      "pose": "walk_forward",
+      "emotion": "thinking",
+      "lookAt": "prop",
+      "prop": "warning",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "DOPAMINE DROP",
+        "badge": "STAGE 03",
+        "progress": 0.6,
+        "metrics": [
+          {
+            "label": "PERFECTION",
+            "value": "100%"
+          },
+          {
+            "label": "JOY",
+            "value": "EMPTY"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "STAGE 04 // MONTH THREE",
+      "accent": "gold",
+      "narration": "Because your brain didn't earn a single note.",
+      "pose": "explain",
+      "emotion": "overwhelmed",
+      "lookAt": "center",
+      "prop": "maze",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": {
+        "label": "STRUGGLE LOGGED",
+        "from": 100,
+        "to": 0,
+        "suffix": " HRS",
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "EFFORT PARADOX",
+        "badge": "STAGE 04",
+        "progress": 0.7,
+        "metrics": [
+          {
+            "label": "SHORTCUT",
+            "value": "TAKEN"
+          },
+          {
+            "label": "FULFILLMENT",
+            "value": "MISSING"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "THE TWIST // THE REAL REWARD",
+      "accent": "coral",
+      "narration": "just so you can feel the joy of being bad at something and slowly getting better.",
+      "pose": "point_up",
+      "emotion": "twist",
+      "lookAt": "center",
+      "prop": "maze",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "HUMAN ENGINE",
+        "badge": "REVEALED",
+        "progress": 0.8,
+        "metrics": [
+          {
+            "label": "TROPHY",
+            "value": "BORING"
+          },
+          {
+            "label": "CLIMB",
+            "value": "THE PRIZE"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "You never wanted instant mastery...",
+      "pose": "closeup_dramatic",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "brain",
+      "crowd": false,
+      "sfx": "riser",
+      "counter": null,
+      "hud": {
+        "title": "FINAL TRUTH",
+        "badge": "THE JOURNEY",
+        "progress": 0.9,
+        "metrics": [
+          {
+            "label": "SHORTCUT",
+            "value": "HOLLOW"
+          },
+          {
+            "label": "CRAFT",
+            "value": "MEANING"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "You wanted the person you become while earning it.",
+      "pose": "explain",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "neural_web",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": null,
+      "hud": {
+        "title": "FINAL TRUTH",
+        "badge": "THE JOURNEY",
+        "progress": 0.08,
+        "metrics": [
+          {
+            "label": "SHORTCUT",
+            "value": "HOLLOW"
+          },
+          {
+            "label": "CRAFT",
+            "value": "MEANING"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    }
+  ]
+}

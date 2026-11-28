@@ -1,0 +1,384 @@
+{
+  "slug": "one_million_every_morning",
+  "title": "What If You Woke Up With One Million Dollars Every Morning #shorts",
+  "description": "One million dollars hits your account at 6 AM every day \u2014 with one catch that rewires how you see time forever. #shorts #psychology #whatif",
+  "tags": [
+    "shorts",
+    "psychology",
+    "whatif",
+    "money",
+    "time"
+  ],
+  "category_id": "27",
+  "handle": "",
+  "scenes": [
+    {
+      "stage": "PROLOGUE // 6 AM DEPOSIT",
+      "accent": "cyan",
+      "narration": "What if one million dollars...",
+      "pose": "closeup_dramatic",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "bar_chart",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": {
+        "label": "DAILY DEPOSIT",
+        "from": 0,
+        "to": 1000000,
+        "prefix": "$",
+        "scale": "log",
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "DAILY GRANT",
+        "badge": "RESET 00:00",
+        "progress": 0.1,
+        "metrics": [
+          {
+            "label": "DEPOSIT",
+            "value": "$1,000,000"
+          },
+          {
+            "label": "ROLLOVER",
+            "value": "$0.00"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "PROLOGUE // 6 AM DEPOSIT",
+      "accent": "cyan",
+      "narration": "hit your bank account every single morning at six AM?",
+      "pose": "explain",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "equations",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "DAILY GRANT",
+        "badge": "RESET 00:00",
+        "progress": 0.2,
+        "metrics": [
+          {
+            "label": "DEPOSIT",
+            "value": "$1,000,000"
+          },
+          {
+            "label": "ROLLOVER",
+            "value": "$0.00"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "STAGE 02 // DAY SEVEN",
+      "accent": "teal",
+      "narration": "By day seven, buying things feels like a chore.",
+      "pose": "idle_think",
+      "emotion": "thinking",
+      "lookAt": "prop",
+      "prop": "clock",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": {
+        "label": "NOVELTY LEFT",
+        "from": 100,
+        "to": 19,
+        "suffix": "%",
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "HEDONIC ADAPTATION",
+        "badge": "STAGE 02",
+        "progress": 0.3,
+        "metrics": [
+          {
+            "label": "STUFF",
+            "value": "BORING"
+          },
+          {
+            "label": "CLOCK",
+            "value": "TICKING"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "STAGE 02 // DAY SEVEN",
+      "accent": "teal",
+      "narration": "How many watches and cars can one human care about?",
+      "pose": "walk_forward",
+      "emotion": "thinking",
+      "lookAt": "prop",
+      "prop": "hourglass",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "HEDONIC ADAPTATION",
+        "badge": "STAGE 02",
+        "progress": 0.4,
+        "metrics": [
+          {
+            "label": "STUFF",
+            "value": "BORING"
+          },
+          {
+            "label": "CLOCK",
+            "value": "TICKING"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "STAGE 03 // DAY THIRTY",
+      "accent": "teal",
+      "narration": "By day thirty, you refuse to let a single dollar expire.",
+      "pose": "point_up",
+      "emotion": "confident",
+      "lookAt": "prop",
+      "prop": "neural_web",
+      "crowd": true,
+      "sfx": "bass_drop",
+      "counter": {
+        "label": "LIVES CHANGED",
+        "from": 1,
+        "to": 340,
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "IMPACT MODE",
+        "badge": "STAGE 03",
+        "progress": 0.5,
+        "metrics": [
+          {
+            "label": "WASTE",
+            "value": "0%"
+          },
+          {
+            "label": "PURPOSE",
+            "value": "SOARING"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    },
+    {
+      "stage": "STAGE 03 // DAY THIRTY",
+      "accent": "teal",
+      "narration": "You tip waitstaff ten grand, pay off hospital wings, and fund dreamers.",
+      "pose": "explain",
+      "emotion": "confident",
+      "lookAt": "prop",
+      "prop": "brain",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "IMPACT MODE",
+        "badge": "STAGE 03",
+        "progress": 0.6,
+        "metrics": [
+          {
+            "label": "WASTE",
+            "value": "0%"
+          },
+          {
+            "label": "PURPOSE",
+            "value": "SOARING"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "STAGE 04 // DAY ONE HUNDRED",
+      "accent": "gold",
+      "narration": "you realize you treat every morning with fierce intentionality",
+      "pose": "point_up",
+      "emotion": "transcend",
+      "lookAt": "center",
+      "prop": "clock",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "ZERO WASTE",
+        "badge": "STAGE 04",
+        "progress": 0.7,
+        "metrics": [
+          {
+            "label": "INTENTION",
+            "value": "100%"
+          },
+          {
+            "label": "FULFILLMENT",
+            "value": "PEAK"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "THE TWIST // YOU ALREADY HAVE IT",
+      "accent": "coral",
+      "narration": "you already wake up every morning with an account that resets to zero at midnight",
+      "pose": "overwhelmed",
+      "emotion": "twist",
+      "lookAt": "center",
+      "prop": "hourglass",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "REAL CURRENCY",
+        "badge": "REVEALED",
+        "progress": 0.8,
+        "metrics": [
+          {
+            "label": "DAILY GRANT",
+            "value": "86,400 SEC"
+          },
+          {
+            "label": "ROLLOVER",
+            "value": "NONE"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "You would never burn a million dollars scrolling in bed...",
+      "pose": "closeup_dramatic",
+      "emotion": "focused",
+      "lookAt": "center",
+      "prop": "hourglass",
+      "crowd": false,
+      "sfx": "riser",
+      "counter": null,
+      "hud": {
+        "title": "SPEND WISELY",
+        "badge": "TODAY",
+        "progress": 0.9,
+        "metrics": [
+          {
+            "label": "TIME",
+            "value": "PRICELESS"
+          },
+          {
+            "label": "RESET",
+            "value": "MIDNIGHT"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "So why are you burning your seconds?",
+      "pose": "explain",
+      "emotion": "focused",
+      "lookAt": "center",
+      "prop": "clock",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": null,
+      "hud": {
+        "title": "SPEND WISELY",
+        "badge": "TODAY",
+        "progress": 0.08,
+        "metrics": [
+          {
+            "label": "TIME",
+            "value": "PRICELESS"
+          },
+          {
+            "label": "RESET",
+            "value": "MIDNIGHT"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    }
+  ]
+}

@@ -1,0 +1,378 @@
+{
+  "slug": "one_hour_sleep_per_year",
+  "title": "What If Humans Only Needed One Hour Of Sleep A Year #shorts",
+  "description": "If all of humanity evolved to sleep one hour a year, here is how work, cities, and human ambition transform overnight. #shorts #psychology #whatif",
+  "tags": [
+    "shorts",
+    "psychology",
+    "whatif",
+    "society",
+    "thoughtexperiment"
+  ],
+  "category_id": "27",
+  "handle": "",
+  "scenes": [
+    {
+      "stage": "PROLOGUE // 24-HOUR SPECIES",
+      "accent": "cyan",
+      "narration": "What if every human on Earth...",
+      "pose": "closeup_dramatic",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "clock",
+      "crowd": true,
+      "sfx": "bass_drop",
+      "counter": {
+        "label": "AWAKE HOURS/YR",
+        "from": 5840,
+        "to": 8759,
+        "suffix": " HR",
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "GLOBAL EVOLUTION",
+        "badge": "AWAKE",
+        "progress": 0.1,
+        "metrics": [
+          {
+            "label": "ANNUAL SLEEP",
+            "value": "1 HOUR"
+          },
+          {
+            "label": "EXTRA LIFE",
+            "value": "+33%"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "PROLOGUE // 24-HOUR SPECIES",
+      "accent": "cyan",
+      "narration": "needed just one hour of sleep per year?",
+      "pose": "explain",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "hourglass",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "GLOBAL EVOLUTION",
+        "badge": "AWAKE",
+        "progress": 0.2,
+        "metrics": [
+          {
+            "label": "ANNUAL SLEEP",
+            "value": "1 HOUR"
+          },
+          {
+            "label": "EXTRA LIFE",
+            "value": "+33%"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "STAGE 01 // MONTH ONE",
+      "accent": "cyan",
+      "narration": "In month one, bedrooms turn into studios and gyms.",
+      "pose": "point_up",
+      "emotion": "awe",
+      "lookAt": "prop",
+      "prop": "equations",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": {
+        "label": "PROGRESS RATE",
+        "from": 100,
+        "to": 280,
+        "suffix": "%",
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "RENAISSANCE",
+        "badge": "STAGE 01",
+        "progress": 0.3,
+        "metrics": [
+          {
+            "label": "OUTPUT",
+            "value": "SOARING"
+          },
+          {
+            "label": "NIGHTLIFE",
+            "value": "24/7"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "STAGE 01 // MONTH ONE",
+      "accent": "cyan",
+      "narration": "Science, art, and coding leap forward at triple speed.",
+      "pose": "explain",
+      "emotion": "awe",
+      "lookAt": "prop",
+      "prop": "bar_chart",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "RENAISSANCE",
+        "badge": "STAGE 01",
+        "progress": 0.4,
+        "metrics": [
+          {
+            "label": "OUTPUT",
+            "value": "SOARING"
+          },
+          {
+            "label": "NIGHTLIFE",
+            "value": "24/7"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "STAGE 02 // YEAR ONE",
+      "accent": "teal",
+      "narration": "The eight-hour workday stretches \u2014 into a sixteen-hour normal shift.",
+      "pose": "confident",
+      "emotion": "thinking",
+      "lookAt": "prop",
+      "prop": "equations",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "MARKET ADJUSTMENT",
+        "badge": "STAGE 02",
+        "progress": 0.5,
+        "metrics": [
+          {
+            "label": "FREE TIME",
+            "value": "SHRINKING"
+          },
+          {
+            "label": "RENT",
+            "value": "DOUBLED"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    },
+    {
+      "stage": "STAGE 03 // YEAR THREE",
+      "accent": "teal",
+      "narration": "Electricity doubles, streets roar at three AM, and silence becomes a luxury for the ultra-rich.",
+      "pose": "walk_forward",
+      "emotion": "overwhelmed",
+      "lookAt": "prop",
+      "prop": "eye_allseeing",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "ALWAYS-ON WORLD",
+        "badge": "STAGE 03",
+        "progress": 0.6,
+        "metrics": [
+          {
+            "label": "QUIET HOURS",
+            "value": "ZERO"
+          },
+          {
+            "label": "BURNOUT",
+            "value": "SPREADING"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "STAGE 04 // THE ANNUAL HOUR",
+      "accent": "gold",
+      "narration": "The entire planet powers down for sixty glorious minutes \u2014 just to dream.",
+      "pose": "point_up",
+      "emotion": "transcend",
+      "lookAt": "center",
+      "prop": "clock",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "THE GREAT PAUSE",
+        "badge": "STAGE 04",
+        "progress": 0.7,
+        "metrics": [
+          {
+            "label": "DREAMING",
+            "value": "RARE"
+          },
+          {
+            "label": "VALUE",
+            "value": "PRICELESS"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "THE TWIST // PARKINSON'S LAW",
+      "accent": "coral",
+      "narration": "because society always expands its demands to swallow every spare hour we have.",
+      "pose": "closeup_dramatic",
+      "emotion": "twist",
+      "lookAt": "center",
+      "prop": "mirror_split",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "TIME TRAP",
+        "badge": "REVEALED",
+        "progress": 0.8,
+        "metrics": [
+          {
+            "label": "EXTRA HOURS",
+            "value": "CONSUMED"
+          },
+          {
+            "label": "REST",
+            "value": "STOLEN"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "More hours will never give you peace...",
+      "pose": "closeup_dramatic",
+      "emotion": "focused",
+      "lookAt": "center",
+      "prop": "clock",
+      "crowd": false,
+      "sfx": "riser",
+      "counter": null,
+      "hud": {
+        "title": "FINAL INSIGHT",
+        "badge": "BOUNDARIES",
+        "progress": 0.9,
+        "metrics": [
+          {
+            "label": "TIME",
+            "value": "FINITE"
+          },
+          {
+            "label": "GUARD IT",
+            "value": "DAILY"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "Only protecting the hours you already have will.",
+      "pose": "explain",
+      "emotion": "focused",
+      "lookAt": "center",
+      "prop": "hourglass",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": null,
+      "hud": {
+        "title": "FINAL INSIGHT",
+        "badge": "BOUNDARIES",
+        "progress": 0.08,
+        "metrics": [
+          {
+            "label": "TIME",
+            "value": "FINITE"
+          },
+          {
+            "label": "GUARD IT",
+            "value": "DAILY"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    }
+  ]
+}

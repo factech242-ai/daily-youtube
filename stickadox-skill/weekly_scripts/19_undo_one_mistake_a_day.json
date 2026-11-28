@@ -1,0 +1,412 @@
+{
+  "slug": "undo_one_mistake_a_day",
+  "title": "What If You Could Undo Any Mistake Once A Day #shorts",
+  "description": "One daily Ctrl-Z button for real life guarantees perfection \u2014 until you realize why a mistake-free life feels strangely empty. #shorts #psychology #whatif",
+  "tags": [
+    "shorts",
+    "psychology",
+    "whatif",
+    "regret",
+    "thoughtexperiment"
+  ],
+  "category_id": "27",
+  "handle": "",
+  "scenes": [
+    {
+      "stage": "PROLOGUE // DAILY CTRL-Z",
+      "accent": "cyan",
+      "narration": "What if you got one undo button...",
+      "pose": "closeup_dramatic",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "clock",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": {
+        "label": "DAILY REWINDS",
+        "from": 0,
+        "to": 1,
+        "suffix": "/DAY",
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "UNDO PROTOCOL",
+        "badge": "ARMED",
+        "progress": 0.09,
+        "metrics": [
+          {
+            "label": "WINDOW",
+            "value": "10 MIN"
+          },
+          {
+            "label": "USES",
+            "value": "1 DAILY"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "PROLOGUE // DAILY CTRL-Z",
+      "accent": "cyan",
+      "narration": "every single day? In week one, you crush job interviews and awkward texts.",
+      "pose": "explain",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "hourglass",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "UNDO PROTOCOL",
+        "badge": "ARMED",
+        "progress": 0.18,
+        "metrics": [
+          {
+            "label": "WINDOW",
+            "value": "10 MIN"
+          },
+          {
+            "label": "USES",
+            "value": "1 DAILY"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "STAGE 02 // MONTH THREE",
+      "accent": "teal",
+      "narration": "By month three, you never make a bad trade or take a wrong turn.",
+      "pose": "point_up",
+      "emotion": "focused",
+      "lookAt": "prop",
+      "prop": "bar_chart",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": {
+        "label": "PERFECT DAYS",
+        "from": 1,
+        "to": 90,
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "ZERO ERRORS",
+        "badge": "STAGE 02",
+        "progress": 0.27,
+        "metrics": [
+          {
+            "label": "WIN RATE",
+            "value": "99.8%"
+          },
+          {
+            "label": "STRESS",
+            "value": "LOW"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "STAGE 02 // MONTH THREE",
+      "accent": "teal",
+      "narration": "Your life looks effortlessly lucky to everyone.",
+      "pose": "explain",
+      "emotion": "focused",
+      "lookAt": "prop",
+      "prop": "equations",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "ZERO ERRORS",
+        "badge": "STAGE 02",
+        "progress": 0.36,
+        "metrics": [
+          {
+            "label": "WIN RATE",
+            "value": "99.8%"
+          },
+          {
+            "label": "STRESS",
+            "value": "LOW"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "STAGE 03 // YEAR ONE",
+      "accent": "teal",
+      "narration": "You spend all day hoarding your one undo",
+      "pose": "walk_forward",
+      "emotion": "thinking",
+      "lookAt": "prop",
+      "prop": "clock",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "HOARDING TRAP",
+        "badge": "STAGE 03",
+        "progress": 0.45,
+        "metrics": [
+          {
+            "label": "SPONTANEITY",
+            "value": "DROPPING"
+          },
+          {
+            "label": "OVERTHINKING",
+            "value": "HIGH"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    },
+    {
+      "stage": "STAGE 04 // YEAR THREE",
+      "accent": "gold",
+      "narration": "you realize you stopped making messy, funny memories.",
+      "pose": "confident",
+      "emotion": "overwhelmed",
+      "lookAt": "center",
+      "prop": "warning",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "SCRIPTED LIFE",
+        "badge": "STAGE 04",
+        "progress": 0.55,
+        "metrics": [
+          {
+            "label": "PERFECTION",
+            "value": "HIGH"
+          },
+          {
+            "label": "WARMTH",
+            "value": "FADING"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "STAGE 04 // YEAR THREE",
+      "accent": "gold",
+      "narration": "Every conversation feels rehearsed like a movie script.",
+      "pose": "confident",
+      "emotion": "overwhelmed",
+      "lookAt": "center",
+      "prop": "warning",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "SCRIPTED LIFE",
+        "badge": "STAGE 04",
+        "progress": 0.64,
+        "metrics": [
+          {
+            "label": "PERFECTION",
+            "value": "HIGH"
+          },
+          {
+            "label": "WARMTH",
+            "value": "FADING"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "THE TWIST // THE BEST ACCIDENT",
+      "accent": "coral",
+      "narration": "you look back and realize your closest friend",
+      "pose": "overwhelmed",
+      "emotion": "twist",
+      "lookAt": "center",
+      "prop": "eye_allseeing",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "SERENDIPITY",
+        "badge": "REVEALED",
+        "progress": 0.73,
+        "metrics": [
+          {
+            "label": "WRONG TURN",
+            "value": "RIGHT PATH"
+          },
+          {
+            "label": "CONTROL",
+            "value": "BLIND"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "THE TWIST // THE BEST ACCIDENT",
+      "accent": "coral",
+      "narration": "and your greatest break \u2014 only happened because of a 'mistake' you forgot to undo.",
+      "pose": "overwhelmed",
+      "emotion": "twist",
+      "lookAt": "center",
+      "prop": "eye_allseeing",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "SERENDIPITY",
+        "badge": "REVEALED",
+        "progress": 0.82,
+        "metrics": [
+          {
+            "label": "WRONG TURN",
+            "value": "RIGHT PATH"
+          },
+          {
+            "label": "CONTROL",
+            "value": "BLIND"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "Some mistakes aren't detours...",
+      "pose": "closeup_dramatic",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "maze",
+      "crowd": false,
+      "sfx": "riser",
+      "counter": null,
+      "hud": {
+        "title": "FINAL INSIGHT",
+        "badge": "EMBRACE",
+        "progress": 0.91,
+        "metrics": [
+          {
+            "label": "PERFECTION",
+            "value": "STERILE"
+          },
+          {
+            "label": "MISTAKES",
+            "value": "STORY"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "They are the secret doors that lead you where you belong.",
+      "pose": "explain",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "lock_unlock",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": null,
+      "hud": {
+        "title": "FINAL INSIGHT",
+        "badge": "EMBRACE",
+        "progress": 0.08,
+        "metrics": [
+          {
+            "label": "PERFECTION",
+            "value": "STERILE"
+          },
+          {
+            "label": "MISTAKES",
+            "value": "STORY"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    }
+  ]
+}

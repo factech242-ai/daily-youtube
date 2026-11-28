@@ -1,0 +1,413 @@
+{
+  "slug": "stopped_sleeping_forever",
+  "title": "What If You Stopped Sleeping Forever #shorts",
+  "description": "You gain eight extra hours every single night \u2014 until your brain reaches day eleven and starts dreaming while you are wide awake. #shorts #psychology #whatif #sleep",
+  "tags": [
+    "shorts",
+    "psychology",
+    "whatif",
+    "sleep",
+    "thoughtexperiment"
+  ],
+  "category_id": "27",
+  "handle": "",
+  "scenes": [
+    {
+      "stage": "PROLOGUE // ZERO SLEEP",
+      "accent": "cyan",
+      "narration": "What if you never slept again...",
+      "pose": "closeup_dramatic",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "clock",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": {
+        "label": "HOURS AWAKE",
+        "from": 0,
+        "to": 24,
+        "suffix": " HR",
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "CIRCADIAN OVERRIDE",
+        "badge": "INITIATED",
+        "progress": 0.09,
+        "metrics": [
+          {
+            "label": "SLEEP NEED",
+            "value": "0 HRS"
+          },
+          {
+            "label": "BONUS TIME",
+            "value": "+8 HR/DAY"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "PROLOGUE // ZERO SLEEP",
+      "accent": "cyan",
+      "narration": "starting tonight?",
+      "pose": "explain",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "hourglass",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "CIRCADIAN OVERRIDE",
+        "badge": "INITIATED",
+        "progress": 0.18,
+        "metrics": [
+          {
+            "label": "SLEEP NEED",
+            "value": "0 HRS"
+          },
+          {
+            "label": "BONUS TIME",
+            "value": "+8 HR/DAY"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "PROLOGUE // ZERO SLEEP",
+      "accent": "cyan",
+      "narration": "Eight extra hours every day \u2014 sounds like a cheat code.",
+      "pose": "explain",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "hourglass",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "CIRCADIAN OVERRIDE",
+        "badge": "INITIATED",
+        "progress": 0.27,
+        "metrics": [
+          {
+            "label": "SLEEP NEED",
+            "value": "0 HRS"
+          },
+          {
+            "label": "BONUS TIME",
+            "value": "+8 HR/DAY"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "STAGE 01 // 24 HOURS",
+      "accent": "cyan",
+      "narration": "Your mood spikes \u2014 your brain thinks you are hunting.",
+      "pose": "point_up",
+      "emotion": "smirk",
+      "lookAt": "prop",
+      "prop": "equations",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "STRESS BOOST",
+        "badge": "STAGE 01",
+        "progress": 0.36,
+        "metrics": [
+          {
+            "label": "ALERTNESS",
+            "value": "HIGH"
+          },
+          {
+            "label": "JUDGMENT",
+            "value": "SLIPPING"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "STAGE 02 // 72 HOURS",
+      "accent": "teal",
+      "narration": "You walk into a room \u2014 and forget why you exist there.",
+      "pose": "walk_forward",
+      "emotion": "thinking",
+      "lookAt": "prop",
+      "prop": "lock_unlock",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "SYNAPTIC FOG",
+        "badge": "STAGE 02",
+        "progress": 0.45,
+        "metrics": [
+          {
+            "label": "RECALL",
+            "value": "38%"
+          },
+          {
+            "label": "REACTION",
+            "value": "DELAYED"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    },
+    {
+      "stage": "STAGE 03 // DAY FIVE",
+      "accent": "teal",
+      "narration": "On day five, micro-sleeps hijack your cortex.",
+      "pose": "explain",
+      "emotion": "focused",
+      "lookAt": "prop",
+      "prop": "brain",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": {
+        "label": "BRAIN TOXINS",
+        "from": 10,
+        "to": 420,
+        "suffix": "%",
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "GLIAL BACKLOG",
+        "badge": "STAGE 03",
+        "progress": 0.55,
+        "metrics": [
+          {
+            "label": "MICROSLEEPS",
+            "value": "18/HR"
+          },
+          {
+            "label": "FOCUS",
+            "value": "CRITICAL"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "STAGE 03 // DAY FIVE",
+      "accent": "teal",
+      "narration": "Parts of your brain shut down \u2014 while your eyes stay open.",
+      "pose": "confident",
+      "emotion": "focused",
+      "lookAt": "prop",
+      "prop": "neural_web",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "GLIAL BACKLOG",
+        "badge": "STAGE 03",
+        "progress": 0.64,
+        "metrics": [
+          {
+            "label": "MICROSLEEPS",
+            "value": "18/HR"
+          },
+          {
+            "label": "FOCUS",
+            "value": "CRITICAL"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "STAGE 04 // DAY EIGHT",
+      "accent": "gold",
+      "narration": "Streetlights whisper your name as dreaming leaks straight into reality.",
+      "pose": "point_up",
+      "emotion": "awe",
+      "lookAt": "center",
+      "prop": "galaxy_orb",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "WAKING REM",
+        "badge": "HALLUCINATION",
+        "progress": 0.73,
+        "metrics": [
+          {
+            "label": "REALITY TEST",
+            "value": "FAILING"
+          },
+          {
+            "label": "PARANOIA",
+            "value": "94%"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "THE TWIST // DAY ELEVEN",
+      "accent": "coral",
+      "narration": "your brain didn't stop needing sleep \u2014 it stopped asking permission.",
+      "pose": "closeup_dramatic",
+      "emotion": "twist",
+      "lookAt": "center",
+      "prop": "mirror_split",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "NEURAL COLLAPSE",
+        "badge": "CRITICAL",
+        "progress": 0.82,
+        "metrics": [
+          {
+            "label": "IMMUNITY",
+            "value": "OFFLINE"
+          },
+          {
+            "label": "EGO",
+            "value": "DISSOLVING"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "THE TWIST // DAY ELEVEN",
+      "accent": "coral",
+      "narration": "You become trapped inside a waking nightmare. Sleep isn't wasted time...",
+      "pose": "closeup_dramatic",
+      "emotion": "twist",
+      "lookAt": "center",
+      "prop": "mirror_split",
+      "crowd": true,
+      "sfx": "riser",
+      "counter": null,
+      "hud": {
+        "title": "NEURAL COLLAPSE",
+        "badge": "CRITICAL",
+        "progress": 0.91,
+        "metrics": [
+          {
+            "label": "IMMUNITY",
+            "value": "OFFLINE"
+          },
+          {
+            "label": "EGO",
+            "value": "DISSOLVING"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "It is the nightly reset keeping you sane.",
+      "pose": "explain",
+      "emotion": "overwhelmed",
+      "lookAt": "center",
+      "prop": "warning",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": null,
+      "hud": {
+        "title": "HUMAN LIMIT",
+        "badge": "RESET",
+        "progress": 0.08,
+        "metrics": [
+          {
+            "label": "EXTRA TIME",
+            "value": "ILLUSION"
+          },
+          {
+            "label": "CURE",
+            "value": "REST"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    }
+  ]
+}

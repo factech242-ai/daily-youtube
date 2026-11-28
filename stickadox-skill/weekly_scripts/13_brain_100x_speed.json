@@ -1,0 +1,384 @@
+{
+  "slug": "brain_100x_speed",
+  "title": "What If Your Brain Ran At One Hundred Times Speed #shorts",
+  "description": "Thinking 100x faster turns a single second into nearly two minutes \u2014 until waiting for the world drives you to the edge. #shorts #psychology #whatif",
+  "tags": [
+    "shorts",
+    "psychology",
+    "whatif",
+    "brain",
+    "thoughtexperiment"
+  ],
+  "category_id": "27",
+  "handle": "",
+  "scenes": [
+    {
+      "stage": "PROLOGUE // 100\u00d7 OVERCLOCK",
+      "accent": "cyan",
+      "narration": "What if your brain ran...",
+      "pose": "closeup_dramatic",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "brain",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": {
+        "label": "COGNITIVE CLOCK",
+        "from": 1,
+        "to": 100,
+        "suffix": "\u00d7",
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "NEURAL OVERCLOCK",
+        "badge": "100\u00d7 SPEED",
+        "progress": 0.1,
+        "metrics": [
+          {
+            "label": "1 REAL SEC",
+            "value": "100 SUBJ SEC"
+          },
+          {
+            "label": "REFLEX",
+            "value": "GODLIKE"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "PROLOGUE // 100\u00d7 OVERCLOCK",
+      "accent": "cyan",
+      "narration": "one hundred times faster than every other human?",
+      "pose": "explain",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "neural_web",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "NEURAL OVERCLOCK",
+        "badge": "100\u00d7 SPEED",
+        "progress": 0.2,
+        "metrics": [
+          {
+            "label": "1 REAL SEC",
+            "value": "100 SUBJ SEC"
+          },
+          {
+            "label": "REFLEX",
+            "value": "GODLIKE"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "STAGE 01 // MINUTE ONE",
+      "accent": "cyan",
+      "narration": "You casually plan three moves, step around it, and catch it with one finger.",
+      "pose": "point_up",
+      "emotion": "smirk",
+      "lookAt": "prop",
+      "prop": "hourglass",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "BULLET TIME",
+        "badge": "STAGE 01",
+        "progress": 0.3,
+        "metrics": [
+          {
+            "label": "GRAVITY",
+            "value": "CRAWLING"
+          },
+          {
+            "label": "PRECISION",
+            "value": "100%"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "STAGE 02 // DAY ONE",
+      "accent": "teal",
+      "narration": "During an exam or chess game, you have subjective hours to think through every single move",
+      "pose": "point_up",
+      "emotion": "focused",
+      "lookAt": "prop",
+      "prop": "chess_king",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": {
+        "label": "MOVES ANALYZED",
+        "from": 10,
+        "to": 50000,
+        "scale": "log",
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "TACTICAL EDGE",
+        "badge": "STAGE 02",
+        "progress": 0.4,
+        "metrics": [
+          {
+            "label": "GENIUS",
+            "value": "INSTANT"
+          },
+          {
+            "label": "OPPONENTS",
+            "value": "FROZEN"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "STAGE 03 // WEEK ONE",
+      "accent": "teal",
+      "narration": "A single sentence takes ten excruciating subjective minutes to finish.",
+      "pose": "walk_forward",
+      "emotion": "overwhelmed",
+      "lookAt": "prop",
+      "prop": "clock",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "SPEECH LAG",
+        "badge": "STAGE 03",
+        "progress": 0.5,
+        "metrics": [
+          {
+            "label": "PATIENCE",
+            "value": "DRAINED"
+          },
+          {
+            "label": "VOICE",
+            "value": "DRAGGED"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    },
+    {
+      "stage": "STAGE 04 // MONTH ONE",
+      "accent": "gold",
+      "narration": "By month one, a red traffic light feels like a three-hour prison sentence.",
+      "pose": "levitate",
+      "emotion": "intense",
+      "lookAt": "center",
+      "prop": "equations",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": {
+        "label": "SUBJECTIVE YEARS",
+        "from": 0,
+        "to": 8,
+        "suffix": " YRS",
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "HARDWARE MISMATCH",
+        "badge": "STAGE 04",
+        "progress": 0.6,
+        "metrics": [
+          {
+            "label": "MIND",
+            "value": "100\u00d7"
+          },
+          {
+            "label": "MUSCLES",
+            "value": "1\u00d7"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "STAGE 04 // MONTH ONE",
+      "accent": "gold",
+      "narration": "Even your own body feels painfully slow to obey.",
+      "pose": "point_up",
+      "emotion": "intense",
+      "lookAt": "center",
+      "prop": "bar_chart",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "HARDWARE MISMATCH",
+        "badge": "STAGE 04",
+        "progress": 0.7,
+        "metrics": [
+          {
+            "label": "MIND",
+            "value": "100\u00d7"
+          },
+          {
+            "label": "MUSCLES",
+            "value": "1\u00d7"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "THE TWIST // ONE REAL YEAR",
+      "accent": "coral",
+      "narration": "in a single calendar year, you experience an entire century inside your head",
+      "pose": "closeup_dramatic",
+      "emotion": "twist",
+      "lookAt": "center",
+      "prop": "mirror_split",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "TEMPORAL PRISON",
+        "badge": "CRITICAL",
+        "progress": 0.8,
+        "metrics": [
+          {
+            "label": "REAL TIME",
+            "value": "1 YEAR"
+          },
+          {
+            "label": "MIND TIME",
+            "value": "100 YEARS"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "Moving faster than everyone else...",
+      "pose": "closeup_dramatic",
+      "emotion": "overwhelmed",
+      "lookAt": "center",
+      "prop": "clock",
+      "crowd": false,
+      "sfx": "riser",
+      "counter": null,
+      "hud": {
+        "title": "FINAL TRUTH",
+        "badge": "SLOW DOWN",
+        "progress": 0.9,
+        "metrics": [
+          {
+            "label": "SPEED",
+            "value": "ISOLATION"
+          },
+          {
+            "label": "PEACE",
+            "value": "RHYTHM"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "only turns the whole world into a waiting room.",
+      "pose": "explain",
+      "emotion": "overwhelmed",
+      "lookAt": "center",
+      "prop": "hourglass",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": null,
+      "hud": {
+        "title": "FINAL TRUTH",
+        "badge": "SLOW DOWN",
+        "progress": 0.08,
+        "metrics": [
+          {
+            "label": "SPEED",
+            "value": "ISOLATION"
+          },
+          {
+            "label": "PEACE",
+            "value": "RHYTHM"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    }
+  ]
+}

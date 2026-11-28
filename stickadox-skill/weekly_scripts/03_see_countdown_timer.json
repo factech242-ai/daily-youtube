@@ -1,0 +1,417 @@
+{
+  "slug": "see_countdown_timer",
+  "title": "What If You Could See Everyones Countdown Timer #shorts",
+  "description": "Glowing numbers float above every person you meet \u2014 until you look in a mirror and see what the timer actually counts. #shorts #psychology #whatif",
+  "tags": [
+    "shorts",
+    "psychology",
+    "whatif",
+    "time",
+    "thoughtexperiment"
+  ],
+  "category_id": "27",
+  "handle": "",
+  "scenes": [
+    {
+      "stage": "PROLOGUE // FLOATING NUMBERS",
+      "accent": "cyan",
+      "narration": "What if glowing numbers...",
+      "pose": "closeup_dramatic",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "hourglass",
+      "crowd": true,
+      "sfx": "bass_drop",
+      "counter": {
+        "label": "TIME REMAINING",
+        "from": 999999,
+        "to": 412890,
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "TEMPORAL VISION",
+        "badge": "ONLINE",
+        "progress": 0.09,
+        "metrics": [
+          {
+            "label": "VISIBLE TO",
+            "value": "ONLY YOU"
+          },
+          {
+            "label": "ACCURACY",
+            "value": "EXACT"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "PROLOGUE // FLOATING NUMBERS",
+      "accent": "cyan",
+      "narration": "floated above everyone's head? and pull them back from a speeding truck.",
+      "pose": "explain",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "clock",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "TEMPORAL VISION",
+        "badge": "ONLINE",
+        "progress": 0.18,
+        "metrics": [
+          {
+            "label": "VISIBLE TO",
+            "value": "ONLY YOU"
+          },
+          {
+            "label": "ACCURACY",
+            "value": "EXACT"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "STAGE 02 // MONTH ONE",
+      "accent": "teal",
+      "narration": "By month one, you become a silent guardian.",
+      "pose": "point_up",
+      "emotion": "focused",
+      "lookAt": "prop",
+      "prop": "eye_allseeing",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": {
+        "label": "LIVES ALTERED",
+        "from": 1,
+        "to": 37,
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "GUARDIAN MODE",
+        "badge": "STAGE 02",
+        "progress": 0.27,
+        "metrics": [
+          {
+            "label": "STRESS",
+            "value": "HIGH"
+          },
+          {
+            "label": "SLEEP",
+            "value": "MINIMAL"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "STAGE 02 // MONTH ONE",
+      "accent": "teal",
+      "narration": "Every crowd turns into a radar screen of fragile seconds.",
+      "pose": "explain",
+      "emotion": "focused",
+      "lookAt": "prop",
+      "prop": "galaxy_orb",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "GUARDIAN MODE",
+        "badge": "STAGE 02",
+        "progress": 0.36,
+        "metrics": [
+          {
+            "label": "STRESS",
+            "value": "HIGH"
+          },
+          {
+            "label": "SLEEP",
+            "value": "MINIMAL"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "STAGE 03 // YEAR ONE",
+      "accent": "teal",
+      "narration": "Every laugh with your family feels shadowed by ticking digits overhead.",
+      "pose": "walk_forward",
+      "emotion": "overwhelmed",
+      "lookAt": "prop",
+      "prop": "hourglass",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "EMOTIONAL TAX",
+        "badge": "STAGE 03",
+        "progress": 0.45,
+        "metrics": [
+          {
+            "label": "PEACE",
+            "value": "12%"
+          },
+          {
+            "label": "ANXIETY",
+            "value": "SEVERE"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    },
+    {
+      "stage": "STAGE 04 // THE ANOMALY",
+      "accent": "gold",
+      "narration": "everyone in your entire city drops to the exact same number \u2014 three hours.",
+      "pose": "point_up",
+      "emotion": "shocked",
+      "lookAt": "center",
+      "prop": "eye_allseeing",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "GLOBAL SYNC",
+        "badge": "ANOMALY",
+        "progress": 0.55,
+        "metrics": [
+          {
+            "label": "MATCHING",
+            "value": "100%"
+          },
+          {
+            "label": "CAUSE",
+            "value": "UNKNOWN"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "THE TWIST // THE MIRROR",
+      "accent": "coral",
+      "narration": "You race home and stare into the mirror...",
+      "pose": "overwhelmed",
+      "emotion": "twist",
+      "lookAt": "center",
+      "prop": "mirror_split",
+      "crowd": false,
+      "sfx": "riser",
+      "counter": {
+        "label": "YOUR DEPARTURE",
+        "from": 180,
+        "to": 0,
+        "suffix": " MIN",
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "TRUE MEANING",
+        "badge": "REVEALED",
+        "progress": 0.64,
+        "metrics": [
+          {
+            "label": "TARGET",
+            "value": "YOU"
+          },
+          {
+            "label": "NOT THEM",
+            "value": "YOURSELF"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "THE TWIST // THE MIRROR",
+      "accent": "coral",
+      "narration": "only to realize the timer never counted death",
+      "pose": "closeup_dramatic",
+      "emotion": "twist",
+      "lookAt": "center",
+      "prop": "warning",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "TRUE MEANING",
+        "badge": "REVEALED",
+        "progress": 0.73,
+        "metrics": [
+          {
+            "label": "TARGET",
+            "value": "YOU"
+          },
+          {
+            "label": "NOT THEM",
+            "value": "YOURSELF"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "THE TWIST // THE MIRROR",
+      "accent": "coral",
+      "narration": "it counted how long until you would see them for the last time.",
+      "pose": "closeup_dramatic",
+      "emotion": "twist",
+      "lookAt": "center",
+      "prop": "warning",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "TRUE MEANING",
+        "badge": "REVEALED",
+        "progress": 0.82,
+        "metrics": [
+          {
+            "label": "TARGET",
+            "value": "YOU"
+          },
+          {
+            "label": "NOT THEM",
+            "value": "YOURSELF"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "Every goodbye feels ordinary...",
+      "pose": "closeup_dramatic",
+      "emotion": "overwhelmed",
+      "lookAt": "center",
+      "prop": "hourglass",
+      "crowd": false,
+      "sfx": "riser",
+      "counter": null,
+      "hud": {
+        "title": "FINAL LESSON",
+        "badge": "VALUE TIME",
+        "progress": 0.91,
+        "metrics": [
+          {
+            "label": "PRESENCE",
+            "value": "PRICELESS"
+          },
+          {
+            "label": "REGRET",
+            "value": "AVOIDABLE"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "right up until the clock hits zero.",
+      "pose": "explain",
+      "emotion": "overwhelmed",
+      "lookAt": "center",
+      "prop": "clock",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": null,
+      "hud": {
+        "title": "FINAL LESSON",
+        "badge": "VALUE TIME",
+        "progress": 0.08,
+        "metrics": [
+          {
+            "label": "PRESENCE",
+            "value": "PRICELESS"
+          },
+          {
+            "label": "REGRET",
+            "value": "AVOIDABLE"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    }
+  ]
+}

@@ -1,0 +1,384 @@
+{
+  "slug": "see_every_missed_opportunity",
+  "title": "What If You Could See Every Missed Opportunity #shorts",
+  "description": "Glowing ghost paths show every road you didn't take \u2014 until one glowing branch shows what you actually dodged. #shorts #psychology #whatif",
+  "tags": [
+    "shorts",
+    "psychology",
+    "whatif",
+    "choices",
+    "thoughtexperiment"
+  ],
+  "category_id": "27",
+  "handle": "",
+  "scenes": [
+    {
+      "stage": "PROLOGUE // GHOST PATHS",
+      "accent": "cyan",
+      "narration": "What if glowing lines appeared around you...",
+      "pose": "closeup_dramatic",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "maze",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": {
+        "label": "BRANCHES VISIBLE",
+        "from": 1,
+        "to": 14800,
+        "scale": "log",
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "MULTIVERSE LENS",
+        "badge": "ACTIVE",
+        "progress": 0.1,
+        "metrics": [
+          {
+            "label": "WHAT-IFS",
+            "value": "VISIBLE"
+          },
+          {
+            "label": "FILTER",
+            "value": "NONE"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "PROLOGUE // GHOST PATHS",
+      "accent": "cyan",
+      "narration": "showing every opportunity you walked right past in life?",
+      "pose": "explain",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "lock_unlock",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "MULTIVERSE LENS",
+        "badge": "ACTIVE",
+        "progress": 0.2,
+        "metrics": [
+          {
+            "label": "WHAT-IFS",
+            "value": "VISIBLE"
+          },
+          {
+            "label": "FILTER",
+            "value": "NONE"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "STAGE 01 // HOUR ONE",
+      "accent": "cyan",
+      "narration": "That stranger you were too shy to say hello to.",
+      "pose": "overwhelmed",
+      "emotion": "shocked",
+      "lookAt": "prop",
+      "prop": "equations",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "REGRET SPIKE",
+        "badge": "STAGE 01",
+        "progress": 0.3,
+        "metrics": [
+          {
+            "label": "HINDSIGHT",
+            "value": "BRUTAL"
+          },
+          {
+            "label": "EGO",
+            "value": "BRUISED"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "STAGE 02 // DAY THREE",
+      "accent": "teal",
+      "narration": "By day three, every hallway glows with 'almosts.' You stop noticing where you are",
+      "pose": "idle_think",
+      "emotion": "overwhelmed",
+      "lookAt": "prop",
+      "prop": "mirror_split",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": {
+        "label": "REGRET INDEX",
+        "from": 20,
+        "to": 94,
+        "suffix": "%",
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "PARALYSIS",
+        "badge": "STAGE 02",
+        "progress": 0.4,
+        "metrics": [
+          {
+            "label": "FOCUS",
+            "value": "PAST"
+          },
+          {
+            "label": "JOY",
+            "value": "DRAINED"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "STAGE 03 // WEEK TWO",
+      "accent": "teal",
+      "narration": "Then in week two, you zoom closer on one shiny golden branch...",
+      "pose": "point_up",
+      "emotion": "curious",
+      "lookAt": "prop",
+      "prop": "eye_allseeing",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": {
+        "label": "FULL TIMELINES",
+        "from": 0,
+        "to": 100,
+        "suffix": "%",
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "DEEP ZOOM",
+        "badge": "STAGE 03",
+        "progress": 0.5,
+        "metrics": [
+          {
+            "label": "FIRST HALF",
+            "value": "GLITTER"
+          },
+          {
+            "label": "SECOND HALF",
+            "value": "HIDDEN"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    },
+    {
+      "stage": "STAGE 04 // THE UNSEEN CRASH",
+      "accent": "gold",
+      "narration": "That rejection steered you away from years of misery.",
+      "pose": "point_up",
+      "emotion": "awe",
+      "lookAt": "center",
+      "prop": "mirror_split",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "INVISIBLE SHIELD",
+        "badge": "STAGE 04",
+        "progress": 0.6,
+        "metrics": [
+          {
+            "label": "CLOSED DOORS",
+            "value": "PROTECTION"
+          },
+          {
+            "label": "SURVIVAL",
+            "value": "100%"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "THE TWIST // THE BRIGHTEST LINE",
+      "accent": "coral",
+      "narration": "Out of fourteen thousand branches, you finally see why regret lies",
+      "pose": "point_up",
+      "emotion": "transcend",
+      "lookAt": "center",
+      "prop": "eye_allseeing",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "BIAS EXPOSED",
+        "badge": "REVEALED",
+        "progress": 0.7,
+        "metrics": [
+          {
+            "label": "ALT PATHS",
+            "value": "FLAWED TOO"
+          },
+          {
+            "label": "YOUR PATH",
+            "value": "ALIVE"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "THE TWIST // THE BRIGHTEST LINE",
+      "accent": "coral",
+      "narration": "it only shows the highlight reel of the road you didn't take.",
+      "pose": "point_up",
+      "emotion": "transcend",
+      "lookAt": "center",
+      "prop": "eye_allseeing",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "BIAS EXPOSED",
+        "badge": "REVEALED",
+        "progress": 0.8,
+        "metrics": [
+          {
+            "label": "ALT PATHS",
+            "value": "FLAWED TOO"
+          },
+          {
+            "label": "YOUR PATH",
+            "value": "ALIVE"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "Every closed door you cried over...",
+      "pose": "closeup_dramatic",
+      "emotion": "smirk",
+      "lookAt": "center",
+      "prop": "lock_unlock",
+      "crowd": false,
+      "sfx": "riser",
+      "counter": null,
+      "hud": {
+        "title": "FINAL INSIGHT",
+        "badge": "TRUST PATH",
+        "progress": 0.9,
+        "metrics": [
+          {
+            "label": "REJECTION",
+            "value": "REDIRECTION"
+          },
+          {
+            "label": "NEXT DOOR",
+            "value": "AHEAD"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "might have been the exact miracle protecting your future.",
+      "pose": "explain",
+      "emotion": "smirk",
+      "lookAt": "center",
+      "prop": "maze",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": null,
+      "hud": {
+        "title": "FINAL INSIGHT",
+        "badge": "TRUST PATH",
+        "progress": 0.08,
+        "metrics": [
+          {
+            "label": "REJECTION",
+            "value": "REDIRECTION"
+          },
+          {
+            "label": "NEXT DOOR",
+            "value": "AHEAD"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    }
+  ]
+}

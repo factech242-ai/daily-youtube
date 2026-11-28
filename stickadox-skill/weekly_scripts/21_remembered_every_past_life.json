@@ -1,0 +1,376 @@
+{
+  "slug": "remembered_every_past_life",
+  "title": "What If You Remembered Every Past Life You Ever Lived #shorts",
+  "description": "Unlocking 100 past lives gives you ancient wisdom and mastery \u2014 until you meet someone you loved five centuries ago. #shorts #psychology #whatif",
+  "tags": [
+    "shorts",
+    "psychology",
+    "whatif",
+    "history",
+    "thoughtexperiment"
+  ],
+  "category_id": "27",
+  "handle": "",
+  "scenes": [
+    {
+      "stage": "PROLOGUE // AWAKENING",
+      "accent": "cyan",
+      "narration": "What if tonight...",
+      "pose": "closeup_dramatic",
+      "emotion": "awe",
+      "lookAt": "center",
+      "prop": "lock_unlock",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": {
+        "label": "LIVES UNLOCKED",
+        "from": 1,
+        "to": 112,
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "ANCESTRAL ARCHIVE",
+        "badge": "OPENED",
+        "progress": 0.1,
+        "metrics": [
+          {
+            "label": "ERAS",
+            "value": "112"
+          },
+          {
+            "label": "SPAN",
+            "value": "4,000 YRS"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "PROLOGUE // AWAKENING",
+      "accent": "cyan",
+      "narration": "a locked door opened inside your mind",
+      "pose": "explain",
+      "emotion": "awe",
+      "lookAt": "center",
+      "prop": "maze",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "ANCESTRAL ARCHIVE",
+        "badge": "OPENED",
+        "progress": 0.2,
+        "metrics": [
+          {
+            "label": "ERAS",
+            "value": "112"
+          },
+          {
+            "label": "SPAN",
+            "value": "4,000 YRS"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "STAGE 02 // MONTH ONE",
+      "accent": "teal",
+      "narration": "You survived plagues, empires, and shipwrecks \u2014 a delayed flight can't touch you.",
+      "pose": "confident",
+      "emotion": "confident",
+      "lookAt": "prop",
+      "prop": "chess_king",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "ANCIENT CALM",
+        "badge": "STAGE 02",
+        "progress": 0.3,
+        "metrics": [
+          {
+            "label": "PERSPECTIVE",
+            "value": "4,000 YRS"
+          },
+          {
+            "label": "PANIC",
+            "value": "ZERO"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "STAGE 03 // MONTH SIX",
+      "accent": "teal",
+      "narration": "Six months in, you walk through old cities and point out hidden vaults and lost streets",
+      "pose": "point_up",
+      "emotion": "focused",
+      "lookAt": "prop",
+      "prop": "maze",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": {
+        "label": "MYSTERIES SOLVED",
+        "from": 0,
+        "to": 38,
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "LIVING WITNESS",
+        "badge": "STAGE 03",
+        "progress": 0.4,
+        "metrics": [
+          {
+            "label": "ACCURACY",
+            "value": "100%"
+          },
+          {
+            "label": "FAME",
+            "value": "RISING"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "STAGE 04 // YEAR ONE",
+      "accent": "gold",
+      "narration": "you lock eyes with a stranger on a train",
+      "pose": "point_up",
+      "emotion": "shocked",
+      "lookAt": "center",
+      "prop": "clock",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "SOUL RECOGNITION",
+        "badge": "MATCH",
+        "progress": 0.5,
+        "metrics": [
+          {
+            "label": "YOU REMEMBER",
+            "value": "EVERYTHING"
+          },
+          {
+            "label": "THEY REMEMBER",
+            "value": "NOTHING"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    },
+    {
+      "stage": "STAGE 04 // YEAR ONE",
+      "accent": "gold",
+      "narration": "and recognize the exact person you lost in ancient Rome.",
+      "pose": "point_up",
+      "emotion": "shocked",
+      "lookAt": "center",
+      "prop": "clock",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "SOUL RECOGNITION",
+        "badge": "MATCH",
+        "progress": 0.6,
+        "metrics": [
+          {
+            "label": "YOU REMEMBER",
+            "value": "EVERYTHING"
+          },
+          {
+            "label": "THEY REMEMBER",
+            "value": "NOTHING"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "THE TWIST // WHY WE FORGET",
+      "accent": "coral",
+      "narration": "you carry a hundred lifetimes of grief, while everyone you loved starts fresh",
+      "pose": "closeup_dramatic",
+      "emotion": "twist",
+      "lookAt": "center",
+      "prop": "warning",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "HEAVY ARCHIVE",
+        "badge": "CRITICAL",
+        "progress": 0.7,
+        "metrics": [
+          {
+            "label": "WEIGHT",
+            "value": "IMMENSE"
+          },
+          {
+            "label": "BLANK SLATE",
+            "value": "GIFT"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "THE TWIST // WHY WE FORGET",
+      "accent": "coral",
+      "narration": "so you finally see why every new life begins blank.",
+      "pose": "closeup_dramatic",
+      "emotion": "twist",
+      "lookAt": "center",
+      "prop": "warning",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "HEAVY ARCHIVE",
+        "badge": "CRITICAL",
+        "progress": 0.8,
+        "metrics": [
+          {
+            "label": "WEIGHT",
+            "value": "IMMENSE"
+          },
+          {
+            "label": "BLANK SLATE",
+            "value": "GIFT"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "A fresh start isn't amnesia...",
+      "pose": "closeup_dramatic",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "galaxy_orb",
+      "crowd": false,
+      "sfx": "riser",
+      "counter": null,
+      "hud": {
+        "title": "FINAL INSIGHT",
+        "badge": "BEGIN AGAIN",
+        "progress": 0.9,
+        "metrics": [
+          {
+            "label": "PAST",
+            "value": "LEARNED"
+          },
+          {
+            "label": "NOW",
+            "value": "FRESH"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "It is the mercy that lets you love without fear again.",
+      "pose": "explain",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "eye_allseeing",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": null,
+      "hud": {
+        "title": "FINAL INSIGHT",
+        "badge": "BEGIN AGAIN",
+        "progress": 0.08,
+        "metrics": [
+          {
+            "label": "PAST",
+            "value": "LEARNED"
+          },
+          {
+            "label": "NOW",
+            "value": "FRESH"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    }
+  ]
+}

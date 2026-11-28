@@ -1,0 +1,419 @@
+{
+  "slug": "read_every_lie_instantly",
+  "title": "What If You Could Read Every Lie Instantly #shorts",
+  "description": "Spotting every lie with 100 percent accuracy turns you unstoppable \u2014 until you discover the tiny white lies holding society together. #shorts #psychology #whatif",
+  "tags": [
+    "shorts",
+    "psychology",
+    "whatif",
+    "lies",
+    "thoughtexperiment"
+  ],
+  "category_id": "27",
+  "handle": "",
+  "scenes": [
+    {
+      "stage": "PROLOGUE // LIE RADAR",
+      "accent": "cyan",
+      "narration": "What if every time someone lied to you...",
+      "pose": "closeup_dramatic",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "eye_allseeing",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": {
+        "label": "DETECTION RATE",
+        "from": 54,
+        "to": 100,
+        "suffix": "%",
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "TRUTH FILTER",
+        "badge": "ENABLED",
+        "progress": 0.09,
+        "metrics": [
+          {
+            "label": "HUMAN AVG",
+            "value": "54%"
+          },
+          {
+            "label": "SUBJECT",
+            "value": "100%"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "PROLOGUE // LIE RADAR",
+      "accent": "cyan",
+      "narration": "a red alarm flashed in your mind? On day one, it is hilarious.",
+      "pose": "explain",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "galaxy_orb",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "TRUTH FILTER",
+        "badge": "ENABLED",
+        "progress": 0.18,
+        "metrics": [
+          {
+            "label": "HUMAN AVG",
+            "value": "54%"
+          },
+          {
+            "label": "SUBJECT",
+            "value": "100%"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "STAGE 01 // DAY ONE",
+      "accent": "cyan",
+      "narration": "Politicians on TV, car salesmen, slick coworkers \u2014 red alarms everywhere.",
+      "pose": "point_up",
+      "emotion": "smirk",
+      "lookAt": "prop",
+      "prop": "equations",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "DAILY AUDIT",
+        "badge": "STAGE 01",
+        "progress": 0.27,
+        "metrics": [
+          {
+            "label": "SCAMS",
+            "value": "BLOCKED"
+          },
+          {
+            "label": "EDGE",
+            "value": "UNFAIR"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "STAGE 02 // MONTH ONE",
+      "accent": "teal",
+      "narration": "Within a month, you crush negotiations and poker tables.",
+      "pose": "point_up",
+      "emotion": "confident",
+      "lookAt": "prop",
+      "prop": "chess_king",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": {
+        "label": "WIN STREAK",
+        "from": 1,
+        "to": 94,
+        "suffix": "%",
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "NEGOTIATION GOD",
+        "badge": "STAGE 02",
+        "progress": 0.36,
+        "metrics": [
+          {
+            "label": "BLUFFS",
+            "value": "ZERO"
+          },
+          {
+            "label": "LEVERAGE",
+            "value": "MAX"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "STAGE 02 // MONTH ONE",
+      "accent": "teal",
+      "narration": "Nobody can bluff you \u2014 ever. 'I am not mad.' Red.",
+      "pose": "explain",
+      "emotion": "confident",
+      "lookAt": "prop",
+      "prop": "crown",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "NEGOTIATION GOD",
+        "badge": "STAGE 02",
+        "progress": 0.45,
+        "metrics": [
+          {
+            "label": "BLUFFS",
+            "value": "ZERO"
+          },
+          {
+            "label": "LEVERAGE",
+            "value": "MAX"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    },
+    {
+      "stage": "STAGE 04 // YEAR ONE",
+      "accent": "gold",
+      "narration": "After one year, you realize humans tell small gentle lies out of kindness",
+      "pose": "explain",
+      "emotion": "overwhelmed",
+      "lookAt": "center",
+      "prop": "mirror_split",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": {
+        "label": "TRUST REMAINING",
+        "from": 100,
+        "to": 18,
+        "suffix": "%",
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "PARANOIA INDEX",
+        "badge": "STAGE 04",
+        "progress": 0.55,
+        "metrics": [
+          {
+            "label": "INTIMACY",
+            "value": "FRAGILE"
+          },
+          {
+            "label": "OVERTHINKING",
+            "value": "MAX"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "STAGE 04 // YEAR ONE",
+      "accent": "gold",
+      "narration": "to soften a brutal world.",
+      "pose": "confident",
+      "emotion": "overwhelmed",
+      "lookAt": "center",
+      "prop": "warning",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "PARANOIA INDEX",
+        "badge": "STAGE 04",
+        "progress": 0.64,
+        "metrics": [
+          {
+            "label": "INTIMACY",
+            "value": "FRAGILE"
+          },
+          {
+            "label": "OVERTHINKING",
+            "value": "MAX"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "THE TWIST // YOUR OWN VOICE",
+      "accent": "coral",
+      "narration": "one night you tell yourself, 'I am okay.' And for the first time",
+      "pose": "closeup_dramatic",
+      "emotion": "twist",
+      "lookAt": "center",
+      "prop": "neural_web",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "INTERNAL ALERT",
+        "badge": "CRITICAL",
+        "progress": 0.73,
+        "metrics": [
+          {
+            "label": "SOURCE",
+            "value": "YOURSELF"
+          },
+          {
+            "label": "MASK",
+            "value": "SHATTERED"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "THE TWIST // YOUR OWN VOICE",
+      "accent": "coral",
+      "narration": "the alarm goes off inside your own head.",
+      "pose": "closeup_dramatic",
+      "emotion": "twist",
+      "lookAt": "center",
+      "prop": "neural_web",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "INTERNAL ALERT",
+        "badge": "CRITICAL",
+        "progress": 0.82,
+        "metrics": [
+          {
+            "label": "SOURCE",
+            "value": "YOURSELF"
+          },
+          {
+            "label": "MASK",
+            "value": "SHATTERED"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "The hardest lies to catch...",
+      "pose": "closeup_dramatic",
+      "emotion": "overwhelmed",
+      "lookAt": "center",
+      "prop": "eye_allseeing",
+      "crowd": false,
+      "sfx": "riser",
+      "counter": null,
+      "hud": {
+        "title": "FINAL TRUTH",
+        "badge": "HONESTY",
+        "progress": 0.91,
+        "metrics": [
+          {
+            "label": "HARDEST TRUTH",
+            "value": "WITHIN"
+          },
+          {
+            "label": "POWER",
+            "value": "HUMILITY"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "were never the ones other people told you.",
+      "pose": "explain",
+      "emotion": "overwhelmed",
+      "lookAt": "center",
+      "prop": "galaxy_orb",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": null,
+      "hud": {
+        "title": "FINAL TRUTH",
+        "badge": "HONESTY",
+        "progress": 0.08,
+        "metrics": [
+          {
+            "label": "HARDEST TRUTH",
+            "value": "WITHIN"
+          },
+          {
+            "label": "POWER",
+            "value": "HUMILITY"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    }
+  ]
+}

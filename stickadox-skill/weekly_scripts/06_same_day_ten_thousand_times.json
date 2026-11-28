@@ -1,0 +1,418 @@
+{
+  "slug": "same_day_ten_thousand_times",
+  "title": "What If You Lived The Same Day Ten Thousand Times #shorts",
+  "description": "Trapped in a 24-hour time loop for 27 years: here are the five psychological stages your mind actually goes through. #shorts #psychology #whatif",
+  "tags": [
+    "shorts",
+    "psychology",
+    "whatif",
+    "timeloop",
+    "thoughtexperiment"
+  ],
+  "category_id": "27",
+  "handle": "",
+  "scenes": [
+    {
+      "stage": "PROLOGUE // LOOP 0001",
+      "accent": "cyan",
+      "narration": "What if you woke up tomorrow...",
+      "pose": "closeup_dramatic",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "clock",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": {
+        "label": "LOOP COUNT",
+        "from": 1,
+        "to": 10000,
+        "scale": "log",
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "TEMPORAL LOOP",
+        "badge": "LOCKED",
+        "progress": 0.09,
+        "metrics": [
+          {
+            "label": "DURATION",
+            "value": "27.4 YRS"
+          },
+          {
+            "label": "DATE",
+            "value": "TUESDAY"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "PROLOGUE // LOOP 0001",
+      "accent": "cyan",
+      "narration": "and lived the exact same Tuesday \u2014 ten thousand times?",
+      "pose": "explain",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "hourglass",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "TEMPORAL LOOP",
+        "badge": "LOCKED",
+        "progress": 0.18,
+        "metrics": [
+          {
+            "label": "DURATION",
+            "value": "27.4 YRS"
+          },
+          {
+            "label": "DATE",
+            "value": "TUESDAY"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "STAGE 01 // LOOP 10",
+      "accent": "cyan",
+      "narration": "You eat anything, speak fearlessly, and spend every dollar",
+      "pose": "point_up",
+      "emotion": "smirk",
+      "lookAt": "prop",
+      "prop": "chess_king",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "ZERO CONSEQUENCE",
+        "badge": "STAGE 01",
+        "progress": 0.27,
+        "metrics": [
+          {
+            "label": "FEAR",
+            "value": "0%"
+          },
+          {
+            "label": "DOPAMINE",
+            "value": "PEAK"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "STAGE 02 // LOOP 500",
+      "accent": "teal",
+      "narration": "So you pivot to mastery \u2014 piano, languages, physics, martial arts.",
+      "pose": "explain",
+      "emotion": "focused",
+      "lookAt": "prop",
+      "prop": "bar_chart",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "POLYMATHEMA",
+        "badge": "STAGE 02",
+        "progress": 0.36,
+        "metrics": [
+          {
+            "label": "SKILLS",
+            "value": "MASTERED"
+          },
+          {
+            "label": "BOREDOM",
+            "value": "RISING"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "STAGE 03 // LOOP 3,000",
+      "accent": "teal",
+      "narration": "At loop three thousand, you memorize every stranger's heartbreak in town.",
+      "pose": "explain",
+      "emotion": "awe",
+      "lookAt": "prop",
+      "prop": "neural_web",
+      "crowd": true,
+      "sfx": "bass_drop",
+      "counter": {
+        "label": "LOOP NUMBER",
+        "from": 500,
+        "to": 3000,
+        "scale": "log",
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "OMNISCIENCE",
+        "badge": "STAGE 03",
+        "progress": 0.45,
+        "metrics": [
+          {
+            "label": "SURPRISES",
+            "value": "ZERO"
+          },
+          {
+            "label": "EMPATHY",
+            "value": "DEEP"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    },
+    {
+      "stage": "STAGE 03 // LOOP 3,000",
+      "accent": "teal",
+      "narration": "You can script an entire caf\u00e9's conversation before it begins.",
+      "pose": "confident",
+      "emotion": "awe",
+      "lookAt": "prop",
+      "prop": "brain",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "OMNISCIENCE",
+        "badge": "STAGE 03",
+        "progress": 0.55,
+        "metrics": [
+          {
+            "label": "SURPRISES",
+            "value": "ZERO"
+          },
+          {
+            "label": "EMPATHY",
+            "value": "DEEP"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "STAGE 04 // LOOP 9,999",
+      "accent": "gold",
+      "narration": "You spend whole days just watching sunlight move across a wall.",
+      "pose": "point_up",
+      "emotion": "transcend",
+      "lookAt": "center",
+      "prop": "clock",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "EGO SURRENDER",
+        "badge": "STAGE 04",
+        "progress": 0.64,
+        "metrics": [
+          {
+            "label": "ATTACHMENT",
+            "value": "GONE"
+          },
+          {
+            "label": "STILLNESS",
+            "value": "TOTAL"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "THE TWIST // WEDNESDAY",
+      "accent": "coral",
+      "narration": "Then on loop ten thousand and one...",
+      "pose": "overwhelmed",
+      "emotion": "twist",
+      "lookAt": "center",
+      "prop": "warning",
+      "crowd": false,
+      "sfx": "riser",
+      "counter": {
+        "label": "DO-OVERS LEFT",
+        "from": 10000,
+        "to": 0,
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "LOOP BROKEN",
+        "badge": "PERMANENT",
+        "progress": 0.73,
+        "metrics": [
+          {
+            "label": "NEW DAY",
+            "value": "WEDNESDAY"
+          },
+          {
+            "label": "STAKES",
+            "value": "REAL"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "THE TWIST // WEDNESDAY",
+      "accent": "coral",
+      "narration": "pure terror hits you, because now every single mistake is permanent again.",
+      "pose": "closeup_dramatic",
+      "emotion": "twist",
+      "lookAt": "center",
+      "prop": "mirror_split",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "LOOP BROKEN",
+        "badge": "PERMANENT",
+        "progress": 0.82,
+        "metrics": [
+          {
+            "label": "NEW DAY",
+            "value": "WEDNESDAY"
+          },
+          {
+            "label": "STAKES",
+            "value": "REAL"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "Most people don't need a time loop...",
+      "pose": "closeup_dramatic",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "mirror_split",
+      "crowd": false,
+      "sfx": "riser",
+      "counter": null,
+      "hud": {
+        "title": "WAKE UP",
+        "badge": "BREAK LOOP",
+        "progress": 0.91,
+        "metrics": [
+          {
+            "label": "ROUTINE",
+            "value": "TRAP"
+          },
+          {
+            "label": "CHOICE",
+            "value": "TODAY"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "to live the exact same day ten thousand times.",
+      "pose": "explain",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "warning",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": null,
+      "hud": {
+        "title": "WAKE UP",
+        "badge": "BREAK LOOP",
+        "progress": 0.08,
+        "metrics": [
+          {
+            "label": "ROUTINE",
+            "value": "TRAP"
+          },
+          {
+            "label": "CHOICE",
+            "value": "TODAY"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    }
+  ]
+}

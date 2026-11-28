@@ -1,0 +1,164 @@
+{
+  "slug": "iq_10_million",
+  "title": "What If You Had an IQ of 10,000,000? #shorts",
+  "description": "From IQ 100 to 10,000,000: every stage of superhuman intelligence ends in a chilling psychological twist. #shorts #psychology #whatif #thoughtexperiment",
+  "tags": ["shorts", "psychology", "whatif", "iq", "thoughtexperiment", "mindblowing"],
+  "category_id": "27",
+  "handle": "",
+  "scenes": [
+    {
+      "stage": "PROLOGUE // BASELINE",
+      "accent": "cyan",
+      "narration": "What if you woke up tomorrow... with an IQ of ten million? Sounds incredible — until you actually live through it.",
+      "pose": "closeup_dramatic",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "brain",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": { "label": "IQ INDEX", "from": 100, "to": 10000000, "scale": "log", "duration": 2.6 },
+      "hud": {
+        "title": "NEURAL SCAN",
+        "badge": "SPIKE DETECTED",
+        "progress": 0.14,
+        "metrics": [
+          { "label": "HUMAN AVG", "value": "100 IQ" },
+          { "label": "SUBJECT", "value": "10M IQ" }
+        ]
+      },
+      "camera": { "zoomFrom": 0.96, "zoomTo": 1.06, "panXFrom": 0, "panXTo": 0, "panYFrom": 14, "panYTo": -10 }
+    },
+    {
+      "stage": "STAGE 01 // 1,000 IQ",
+      "accent": "cyan",
+      "narration": "At one thousand IQ... every human conversation feels like slow motion. You finish people's sentences — before they even take a breath.",
+      "pose": "explain",
+      "emotion": "confident",
+      "lookAt": "prop",
+      "prop": "clock",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": { "label": "COGNITIVE LEVEL", "from": 100, "to": 1000, "suffix": " IQ", "duration": 1.8 },
+      "hud": {
+        "title": "PROCESSING RATIO",
+        "badge": "STAGE 01",
+        "progress": 0.28,
+        "metrics": [
+          { "label": "THOUGHT SPEED", "value": "120×" },
+          { "label": "SPEECH LAG", "value": "EXTREME" }
+        ]
+      },
+      "camera": { "zoomFrom": 0.95, "zoomTo": 1.04, "panXFrom": -12, "panXTo": 12, "panYFrom": 0, "panYTo": -8 }
+    },
+    {
+      "stage": "STAGE 02 // 50,000 IQ",
+      "accent": "teal",
+      "narration": "By fifty thousand IQ, nothing stays hidden. You glance at a stock chart... or a locked vault — and every secret pattern glows like neon ink.",
+      "pose": "point_up",
+      "emotion": "focused",
+      "lookAt": "prop",
+      "prop": "bar_chart",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": { "label": "COGNITIVE LEVEL", "from": 1000, "to": 50000, "scale": "log", "suffix": " IQ", "duration": 2.0 },
+      "hud": {
+        "title": "PATTERN ENGINE",
+        "badge": "STAGE 02",
+        "progress": 0.46,
+        "metrics": [
+          { "label": "PREDICTION", "value": "99.98%" },
+          { "label": "ERRORS", "value": "ZERO" }
+        ]
+      },
+      "camera": { "zoomFrom": 1.02, "zoomTo": 0.96, "panXFrom": 10, "panXTo": -10, "panYFrom": 8, "panYTo": -6 }
+    },
+    {
+      "stage": "STAGE 03 // 1,000,000 IQ",
+      "accent": "teal",
+      "narration": "At one million IQ, you solve cancer, fusion energy, and quantum gravity — all before lunch. Even grandmasters look like toddlers.",
+      "pose": "confident",
+      "emotion": "smirk",
+      "lookAt": "prop",
+      "prop": "equations",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": { "label": "COGNITIVE LEVEL", "from": 50000, "to": 1000000, "scale": "log", "suffix": " IQ", "duration": 2.1 },
+      "hud": {
+        "title": "SCIENTIFIC SINGULARITY",
+        "badge": "STAGE 03",
+        "progress": 0.68,
+        "metrics": [
+          { "label": "BREAKTHROUGHS", "value": "14,200+" },
+          { "label": "LIMITS", "value": "BROKEN" }
+        ]
+      },
+      "camera": { "zoomFrom": 0.95, "zoomTo": 1.07, "panXFrom": 0, "panXTo": 8, "panYFrom": 6, "panYTo": -14 }
+    },
+    {
+      "stage": "STAGE 04 // 10,000,000 IQ",
+      "accent": "gold",
+      "narration": "Then... you hit ten million. Words become too slow. You simulate entire universes — inside a single heartbeat.",
+      "pose": "levitate",
+      "emotion": "transcend",
+      "lookAt": "center",
+      "prop": "galaxy_orb",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": { "label": "PEAK SINGULARITY", "from": 1000000, "to": 10000000, "scale": "log", "suffix": " IQ", "duration": 2.2 },
+      "hud": {
+        "title": "TRANSCENDENCE",
+        "badge": "MAX LEVEL",
+        "progress": 0.88,
+        "metrics": [
+          { "label": "SIMULATIONS", "value": "INFINITE" },
+          { "label": "LANGUAGE", "value": "OBSOLETE" }
+        ]
+      },
+      "camera": { "zoomFrom": 0.94, "zoomTo": 1.09, "panXFrom": 0, "panXTo": 0, "panYFrom": 16, "panYTo": -18 }
+    },
+    {
+      "stage": "THE TWIST // TOTAL ISOLATION",
+      "accent": "coral",
+      "narration": "But here is the terrifying trap... You can never feel surprise, humor, or love again — because you already calculated every word your loved ones will ever say.",
+      "pose": "overwhelmed",
+      "emotion": "twist",
+      "lookAt": "center",
+      "prop": "warning",
+      "crowd": true,
+      "sfx": "riser",
+      "counter": { "label": "REMAINING EQUALS", "from": 8100000000, "to": 0, "scale": "linear", "duration": 2.0 },
+      "hud": {
+        "title": "PSYCHOLOGICAL COLLAPSE",
+        "badge": "CRITICAL",
+        "progress": 1.0,
+        "metrics": [
+          { "label": "SURPRISE", "value": "0.00%" },
+          { "label": "ISOLATION", "value": "ABSOLUTE" }
+        ]
+      },
+      "camera": { "zoomFrom": 1.08, "zoomTo": 0.97, "panXFrom": 0, "panXTo": 0, "panYFrom": -10, "panYTo": 10 }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "So your first truly genius decision? Building a machine to erase your own IQ... just to feel human again.",
+      "pose": "closeup_dramatic",
+      "emotion": "overwhelmed",
+      "lookAt": "center",
+      "prop": "mirror_split",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": null,
+      "hud": {
+        "title": "FINAL CHOICE",
+        "badge": "RESET",
+        "progress": 0.04,
+        "metrics": [
+          { "label": "KNOWLEDGE", "value": "EVERYTHING" },
+          { "label": "DESIRE", "value": "FORGET" }
+        ]
+      },
+      "camera": { "zoomFrom": 0.98, "zoomTo": 1.10, "panXFrom": 0, "panXTo": 0, "panYFrom": 0, "panYTo": -14 }
+    }
+  ]
+}

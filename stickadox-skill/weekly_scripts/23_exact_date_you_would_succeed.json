@@ -1,0 +1,383 @@
+{
+  "slug": "exact_date_you_would_succeed",
+  "title": "What If You Knew The Exact Date You Would Succeed #shorts",
+  "description": "An envelope tells you the exact day your biggest dream finally hits \u2014 and immediately triggers a bizarre psychological trap. #shorts #psychology #whatif",
+  "tags": [
+    "shorts",
+    "psychology",
+    "whatif",
+    "success",
+    "thoughtexperiment"
+  ],
+  "category_id": "27",
+  "handle": "",
+  "scenes": [
+    {
+      "stage": "PROLOGUE // THE ENVELOPE",
+      "accent": "cyan",
+      "narration": "What if you opened an envelope today...",
+      "pose": "closeup_dramatic",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "clock",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": {
+        "label": "DAYS TO SUCCESS",
+        "from": 0,
+        "to": 1460,
+        "suffix": " D",
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "DESTINY DATE",
+        "badge": "CONFIRMED",
+        "progress": 0.1,
+        "metrics": [
+          {
+            "label": "CERTAINTY",
+            "value": "100%"
+          },
+          {
+            "label": "WAIT",
+            "value": "4 YEARS"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "PROLOGUE // THE ENVELOPE",
+      "accent": "cyan",
+      "narration": "with the exact date you finally make it?",
+      "pose": "explain",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "hourglass",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "DESTINY DATE",
+        "badge": "CONFIRMED",
+        "progress": 0.2,
+        "metrics": [
+          {
+            "label": "CERTAINTY",
+            "value": "100%"
+          },
+          {
+            "label": "WAIT",
+            "value": "4 YEARS"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "STAGE 01 // MONTH ONE",
+      "accent": "cyan",
+      "narration": "Rejections bounce right off you \u2014 because you already know how the story ends.",
+      "pose": "point_up",
+      "emotion": "smirk",
+      "lookAt": "prop",
+      "prop": "equations",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "UNSHAKABLE FOCUS",
+        "badge": "STAGE 01",
+        "progress": 0.3,
+        "metrics": [
+          {
+            "label": "FEAR",
+            "value": "GONE"
+          },
+          {
+            "label": "OUTPUT",
+            "value": "3\u00d7"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "STAGE 02 // YEAR ONE",
+      "accent": "teal",
+      "narration": "By year one, you take bold swings nobody else dares.",
+      "pose": "point_up",
+      "emotion": "focused",
+      "lookAt": "prop",
+      "prop": "chess_king",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": {
+        "label": "BOLD RISKS",
+        "from": 0,
+        "to": 42,
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "LONG-TERM PLAY",
+        "badge": "STAGE 02",
+        "progress": 0.4,
+        "metrics": [
+          {
+            "label": "PATIENCE",
+            "value": "ELITE"
+          },
+          {
+            "label": "SKILLS",
+            "value": "COMPOUNDING"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "STAGE 02 // YEAR ONE",
+      "accent": "teal",
+      "narration": "You stop chasing shortcuts \u2014 and build something built to last.",
+      "pose": "explain",
+      "emotion": "focused",
+      "lookAt": "prop",
+      "prop": "crown",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "LONG-TERM PLAY",
+        "badge": "STAGE 02",
+        "progress": 0.5,
+        "metrics": [
+          {
+            "label": "PATIENCE",
+            "value": "ELITE"
+          },
+          {
+            "label": "SKILLS",
+            "value": "COMPOUNDING"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    },
+    {
+      "stage": "STAGE 03 // YEAR TWO",
+      "accent": "teal",
+      "narration": "why work so hard today?' So you skip a week \u2014 then a month.",
+      "pose": "walk_forward",
+      "emotion": "thinking",
+      "lookAt": "prop",
+      "prop": "clock",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "COMPLACENCY TRAP",
+        "badge": "STAGE 03",
+        "progress": 0.6,
+        "metrics": [
+          {
+            "label": "HUNGER",
+            "value": "FADING"
+          },
+          {
+            "label": "DRIFT",
+            "value": "DETECTED"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "THE TWIST // THE FINE PRINT",
+      "accent": "coral",
+      "narration": "Then you flip the envelope over and see the truth...",
+      "pose": "overwhelmed",
+      "emotion": "twist",
+      "lookAt": "center",
+      "prop": "mirror_split",
+      "crowd": false,
+      "sfx": "riser",
+      "counter": {
+        "label": "CAUSE & EFFECT",
+        "from": 0,
+        "to": 100,
+        "suffix": "%",
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "SELF-FULFILLING",
+        "badge": "REVEALED",
+        "progress": 0.7,
+        "metrics": [
+          {
+            "label": "BELIEF",
+            "value": "ENGINE"
+          },
+          {
+            "label": "ACTION",
+            "value": "KEY"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "THE TWIST // THE FINE PRINT",
+      "accent": "coral",
+      "narration": "that date was only guaranteed for the version of you who never stopped working",
+      "pose": "closeup_dramatic",
+      "emotion": "twist",
+      "lookAt": "center",
+      "prop": "warning",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "SELF-FULFILLING",
+        "badge": "REVEALED",
+        "progress": 0.8,
+        "metrics": [
+          {
+            "label": "BELIEF",
+            "value": "ENGINE"
+          },
+          {
+            "label": "ACTION",
+            "value": "KEY"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "Confidence doesn't predict your future...",
+      "pose": "closeup_dramatic",
+      "emotion": "confident",
+      "lookAt": "center",
+      "prop": "crown",
+      "crowd": false,
+      "sfx": "riser",
+      "counter": null,
+      "hud": {
+        "title": "FINAL INSIGHT",
+        "badge": "ACT NOW",
+        "progress": 0.9,
+        "metrics": [
+          {
+            "label": "WAITING",
+            "value": "FAILS"
+          },
+          {
+            "label": "BUILDING",
+            "value": "WINS"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "It creates the discipline that forces it to happen.",
+      "pose": "explain",
+      "emotion": "confident",
+      "lookAt": "center",
+      "prop": "chess_king",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": null,
+      "hud": {
+        "title": "FINAL INSIGHT",
+        "badge": "ACT NOW",
+        "progress": 0.08,
+        "metrics": [
+          {
+            "label": "WAITING",
+            "value": "FAILS"
+          },
+          {
+            "label": "BUILDING",
+            "value": "WINS"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    }
+  ]
+}

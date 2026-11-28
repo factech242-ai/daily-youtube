@@ -1,0 +1,418 @@
+{
+  "slug": "feel_zero_physical_pain",
+  "title": "What If You Could Feel Zero Physical Pain #shorts",
+  "description": "Turning off pain forever sounds invincible \u2014 until you learn what actually happens to people born with zero pain signals. #shorts #psychology #whatif #science",
+  "tags": [
+    "shorts",
+    "psychology",
+    "whatif",
+    "science",
+    "thoughtexperiment"
+  ],
+  "category_id": "27",
+  "handle": "",
+  "scenes": [
+    {
+      "stage": "PROLOGUE // PAIN OFF",
+      "accent": "cyan",
+      "narration": "What if your nervous system...",
+      "pose": "closeup_dramatic",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "brain",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": {
+        "label": "PAIN SIGNALS",
+        "from": 100,
+        "to": 0,
+        "suffix": "%",
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "NOCICEPTOR MUTE",
+        "badge": "ACTIVE",
+        "progress": 0.09,
+        "metrics": [
+          {
+            "label": "DISCOMFORT",
+            "value": "ZERO"
+          },
+          {
+            "label": "FEELING",
+            "value": "INVINCIBLE"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "PROLOGUE // PAIN OFF",
+      "accent": "cyan",
+      "narration": "deleted pain forever?",
+      "pose": "explain",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "neural_web",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "NOCICEPTOR MUTE",
+        "badge": "ACTIVE",
+        "progress": 0.18,
+        "metrics": [
+          {
+            "label": "DISCOMFORT",
+            "value": "ZERO"
+          },
+          {
+            "label": "FEELING",
+            "value": "INVINCIBLE"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "STAGE 01 // DAY ONE",
+      "accent": "cyan",
+      "narration": "You push past every gym limit \u2014 lifting heavier than your muscles ever allowed.",
+      "pose": "point_up",
+      "emotion": "smirk",
+      "lookAt": "prop",
+      "prop": "equations",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "LIMITER REMOVED",
+        "badge": "STAGE 01",
+        "progress": 0.27,
+        "metrics": [
+          {
+            "label": "FATIGUE",
+            "value": "MASKED"
+          },
+          {
+            "label": "STRAIN",
+            "value": "SILENT"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "STAGE 02 // WEEK ONE",
+      "accent": "teal",
+      "narration": "You burn your palm on a pan \u2014 and only notice from the smell.",
+      "pose": "overwhelmed",
+      "emotion": "shocked",
+      "lookAt": "prop",
+      "prop": "mirror_split",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "ALARM DISABLED",
+        "badge": "STAGE 02",
+        "progress": 0.36,
+        "metrics": [
+          {
+            "label": "REFLEX",
+            "value": "OFFLINE"
+          },
+          {
+            "label": "DAMAGE",
+            "value": "HIDDEN"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "STAGE 03 // MONTH ONE",
+      "accent": "teal",
+      "narration": "Within a month, you stop shifting posture in your sleep.",
+      "pose": "explain",
+      "emotion": "focused",
+      "lookAt": "prop",
+      "prop": "maze",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": {
+        "label": "JOINT WEAR",
+        "from": 10,
+        "to": 340,
+        "suffix": "%",
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "SILENT EROSION",
+        "badge": "STAGE 03",
+        "progress": 0.45,
+        "metrics": [
+          {
+            "label": "MICRO-TEARS",
+            "value": "RISING"
+          },
+          {
+            "label": "WARNINGS",
+            "value": "NONE"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    },
+    {
+      "stage": "STAGE 03 // MONTH ONE",
+      "accent": "teal",
+      "narration": "Your joints grind silently \u2014 without a single warning signal.",
+      "pose": "confident",
+      "emotion": "focused",
+      "lookAt": "prop",
+      "prop": "lock_unlock",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "SILENT EROSION",
+        "badge": "STAGE 03",
+        "progress": 0.55,
+        "metrics": [
+          {
+            "label": "MICRO-TEARS",
+            "value": "RISING"
+          },
+          {
+            "label": "WARNINGS",
+            "value": "NONE"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "STAGE 04 // YEAR ONE",
+      "accent": "gold",
+      "narration": "After one year, you live like a bomb disposal tech",
+      "pose": "idle_think",
+      "emotion": "overwhelmed",
+      "lookAt": "center",
+      "prop": "eye_allseeing",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": {
+        "label": "DAILY SELF-CHECKS",
+        "from": 0,
+        "to": 24,
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "MANUAL SURVIVAL",
+        "badge": "STAGE 04",
+        "progress": 0.64,
+        "metrics": [
+          {
+            "label": "PARANOIA",
+            "value": "HIGH"
+          },
+          {
+            "label": "FREEDOM",
+            "value": "GONE"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "STAGE 04 // YEAR ONE",
+      "accent": "gold",
+      "narration": "checking your own body in the mirror every hour for hidden fractures.",
+      "pose": "walk_forward",
+      "emotion": "overwhelmed",
+      "lookAt": "center",
+      "prop": "galaxy_orb",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "MANUAL SURVIVAL",
+        "badge": "STAGE 04",
+        "progress": 0.73,
+        "metrics": [
+          {
+            "label": "PARANOIA",
+            "value": "HIGH"
+          },
+          {
+            "label": "FREEDOM",
+            "value": "GONE"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "THE TWIST // THE BODYGUARD",
+      "accent": "coral",
+      "narration": "It was the most loyal bodyguard you ever had",
+      "pose": "closeup_dramatic",
+      "emotion": "twist",
+      "lookAt": "center",
+      "prop": "warning",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "BIOLOGICAL TRUTH",
+        "badge": "REVEALED",
+        "progress": 0.82,
+        "metrics": [
+          {
+            "label": "PAIN ROLE",
+            "value": "PROTECTOR"
+          },
+          {
+            "label": "WITHOUT IT",
+            "value": "FRAGILE"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "Sometimes the things that hurt the most...",
+      "pose": "closeup_dramatic",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "brain",
+      "crowd": false,
+      "sfx": "riser",
+      "counter": null,
+      "hud": {
+        "title": "FINAL INSIGHT",
+        "badge": "RESPECT",
+        "progress": 0.91,
+        "metrics": [
+          {
+            "label": "SIGNAL",
+            "value": "VITAL"
+          },
+          {
+            "label": "LESSON",
+            "value": "LISTEN"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "are the exact alarms keeping you whole.",
+      "pose": "explain",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "neural_web",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": null,
+      "hud": {
+        "title": "FINAL INSIGHT",
+        "badge": "RESPECT",
+        "progress": 0.08,
+        "metrics": [
+          {
+            "label": "SIGNAL",
+            "value": "VITAL"
+          },
+          {
+            "label": "LESSON",
+            "value": "LISTEN"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    }
+  ]
+}

@@ -1,0 +1,383 @@
+{
+  "slug": "switch_bodies_one_hour",
+  "title": "What If You Could Switch Bodies With Anyone For An Hour #shorts",
+  "description": "Stepping into billionaires, athletes, and celebrities for 60 minutes changes everything \u2014 until you switch with the person you envied most. #shorts #psychology #whatif",
+  "tags": [
+    "shorts",
+    "psychology",
+    "whatif",
+    "empathy",
+    "thoughtexperiment"
+  ],
+  "category_id": "27",
+  "handle": "",
+  "scenes": [
+    {
+      "stage": "PROLOGUE // BODY SWAP",
+      "accent": "cyan",
+      "narration": "What if you could step into anyone's body...",
+      "pose": "closeup_dramatic",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "mirror_split",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": {
+        "label": "SWAP WINDOW",
+        "from": 0,
+        "to": 60,
+        "suffix": " MIN",
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "CONSCIOUSNESS LINK",
+        "badge": "READY",
+        "progress": 0.1,
+        "metrics": [
+          {
+            "label": "TARGETS",
+            "value": "8.1 BILLION"
+          },
+          {
+            "label": "DURATION",
+            "value": "1 HOUR"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "PROLOGUE // BODY SWAP",
+      "accent": "cyan",
+      "narration": "for one full hour a day?",
+      "pose": "explain",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "warning",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "CONSCIOUSNESS LINK",
+        "badge": "READY",
+        "progress": 0.2,
+        "metrics": [
+          {
+            "label": "TARGETS",
+            "value": "8.1 BILLION"
+          },
+          {
+            "label": "DURATION",
+            "value": "1 HOUR"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "STAGE 02 // SWAP 05",
+      "accent": "teal",
+      "narration": "Next, you swap with a billionaire on a private jet.",
+      "pose": "explain",
+      "emotion": "thinking",
+      "lookAt": "prop",
+      "prop": "bar_chart",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": {
+        "label": "STRESS ALERTS",
+        "from": 0,
+        "to": 42,
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "BILLIONAIRE POV",
+        "badge": "STAGE 02",
+        "progress": 0.3,
+        "metrics": [
+          {
+            "label": "NET WORTH",
+            "value": "$4.2B"
+          },
+          {
+            "label": "PEACE",
+            "value": "11%"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "STAGE 02 // SWAP 05",
+      "accent": "teal",
+      "narration": "Then their phone buzzes \u2014 forty-two crises, zero real friends.",
+      "pose": "confident",
+      "emotion": "thinking",
+      "lookAt": "prop",
+      "prop": "equations",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "BILLIONAIRE POV",
+        "badge": "STAGE 02",
+        "progress": 0.4,
+        "metrics": [
+          {
+            "label": "NET WORTH",
+            "value": "$4.2B"
+          },
+          {
+            "label": "PEACE",
+            "value": "11%"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "STAGE 03 // SWAP 20",
+      "accent": "teal",
+      "narration": "Every 'perfect' life you enter carries invisible back pain, grief, or quiet fear.",
+      "pose": "walk_forward",
+      "emotion": "awe",
+      "lookAt": "prop",
+      "prop": "galaxy_orb",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "ILLUSION BROKEN",
+        "badge": "STAGE 03",
+        "progress": 0.5,
+        "metrics": [
+          {
+            "label": "FILTERS",
+            "value": "REMOVED"
+          },
+          {
+            "label": "EMPATHY",
+            "value": "SURGING"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    },
+    {
+      "stage": "STAGE 04 // SWAP 50",
+      "accent": "gold",
+      "narration": "Then you swap with a stranger laughing at a tiny coffee shop.",
+      "pose": "levitate",
+      "emotion": "transcend",
+      "lookAt": "center",
+      "prop": "galaxy_orb",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": {
+        "label": "INNER PEACE",
+        "from": 22,
+        "to": 96,
+        "suffix": "%",
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "QUIET RICHNESS",
+        "badge": "STAGE 04",
+        "progress": 0.6,
+        "metrics": [
+          {
+            "label": "STATUS",
+            "value": "LOW"
+          },
+          {
+            "label": "CONTENTMENT",
+            "value": "MAX"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "STAGE 04 // SWAP 50",
+      "accent": "gold",
+      "narration": "Almost no money \u2014 yet their chest feels strangely light and warm.",
+      "pose": "point_up",
+      "emotion": "transcend",
+      "lookAt": "center",
+      "prop": "eye_allseeing",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "QUIET RICHNESS",
+        "badge": "STAGE 04",
+        "progress": 0.7,
+        "metrics": [
+          {
+            "label": "STATUS",
+            "value": "LOW"
+          },
+          {
+            "label": "CONTENTMENT",
+            "value": "MAX"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "THE TWIST // BACK HOME",
+      "accent": "coral",
+      "narration": "When the hour ends and you snap back into your own body",
+      "pose": "overwhelmed",
+      "emotion": "twist",
+      "lookAt": "center",
+      "prop": "mirror_split",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "PERSPECTIVE FLIP",
+        "badge": "TWIST",
+        "progress": 0.8,
+        "metrics": [
+          {
+            "label": "YOUR LIFE",
+            "value": "UNDERRATED"
+          },
+          {
+            "label": "GRASS",
+            "value": "SAME GREEN"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "You only envy other people's lives...",
+      "pose": "closeup_dramatic",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "mirror_split",
+      "crowd": false,
+      "sfx": "riser",
+      "counter": null,
+      "hud": {
+        "title": "FINAL TRUTH",
+        "badge": "OWN YOURS",
+        "progress": 0.9,
+        "metrics": [
+          {
+            "label": "COMPARISON",
+            "value": "BLIND"
+          },
+          {
+            "label": "VALUE",
+            "value": "ALREADY HERE"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "because you never have to carry their invisible weight.",
+      "pose": "explain",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "warning",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": null,
+      "hud": {
+        "title": "FINAL TRUTH",
+        "badge": "OWN YOURS",
+        "progress": 0.08,
+        "metrics": [
+          {
+            "label": "COMPARISON",
+            "value": "BLIND"
+          },
+          {
+            "label": "VALUE",
+            "value": "ALREADY HERE"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "faceless-shorts-stickadox",
+  "version": "2.0.0",
+  "description": "Stickadox high-contrast dark-navy motion-graphics YouTube Shorts renderer (HTML5 Canvas/SVG + Headless Chromium + FFmpeg)",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "render": "node scripts/render.mjs",
+    "batch": "node scripts/batch.mjs"
+  },
+  "dependencies": {
+    "puppeteer-core": "^23.11.1"
+  }
+}

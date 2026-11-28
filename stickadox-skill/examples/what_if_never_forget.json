@@ -1,0 +1,164 @@
+{
+  "slug": "what_if_never_forget",
+  "title": "What If You Could Never Forget Anything? #shorts",
+  "description": "Perfect memory sounds like a superpower — until you reach year five and discover why forgetting saves your mind. #shorts #psychology #whatif #memory",
+  "tags": ["shorts", "psychology", "whatif", "memory", "thoughtexperiment", "mindblowing"],
+  "category_id": "27",
+  "handle": "",
+  "scenes": [
+    {
+      "stage": "PROLOGUE // TOTAL RECALL",
+      "accent": "cyan",
+      "narration": "What if your brain... deleted the ability to forget? Every second you live — locked in permanent high definition.",
+      "pose": "closeup_dramatic",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "brain",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": { "label": "MEMORY RETENTION", "from": 20, "to": 100, "suffix": "%", "duration": 2.2 },
+      "hud": {
+        "title": "HIPPOCAMPUS OVERRIDE",
+        "badge": "ACTIVE",
+        "progress": 0.14,
+        "metrics": [
+          { "label": "AVG RETENTION", "value": "20%" },
+          { "label": "SUBJECT", "value": "100.0%" }
+        ]
+      },
+      "camera": { "zoomFrom": 0.96, "zoomTo": 1.06, "panXFrom": 0, "panXTo": 0, "panYFrom": 12, "panYTo": -10 }
+    },
+    {
+      "stage": "STAGE 01 // DAY ONE",
+      "accent": "cyan",
+      "narration": "On day one... it feels like a superpower. You flip through a textbook once — and remember every single word and page number.",
+      "pose": "explain",
+      "emotion": "confident",
+      "lookAt": "prop",
+      "prop": "lock_unlock",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": { "label": "BOOKS MEMORIZED", "from": 0, "to": 40, "duration": 1.8 },
+      "hud": {
+        "title": "RECALL ENGINE",
+        "badge": "STAGE 01",
+        "progress": 0.28,
+        "metrics": [
+          { "label": "ACCURACY", "value": "100%" },
+          { "label": "STUDY TIME", "value": "4 MIN" }
+        ]
+      },
+      "camera": { "zoomFrom": 0.95, "zoomTo": 1.04, "panXFrom": -12, "panXTo": 12, "panYFrom": 0, "panYTo": -8 }
+    },
+    {
+      "stage": "STAGE 02 // MONTH ONE",
+      "accent": "teal",
+      "narration": "By month one, you never lose an argument. You recall exact timestamps, facial twitches, and promises — word for word.",
+      "pose": "confident",
+      "emotion": "smirk",
+      "lookAt": "prop",
+      "prop": "chess_king",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": { "label": "DETAILS STORED", "from": 1000, "to": 1000000, "scale": "log", "duration": 2.0 },
+      "hud": {
+        "title": "SOCIAL ADVANTAGE",
+        "badge": "STAGE 02",
+        "progress": 0.46,
+        "metrics": [
+          { "label": "LIE DETECTION", "value": "99.4%" },
+          { "label": "WIN RATE", "value": "100%" }
+        ]
+      },
+      "camera": { "zoomFrom": 1.02, "zoomTo": 0.96, "panXFrom": 10, "panXTo": -10, "panYFrom": 8, "panYTo": -6 }
+    },
+    {
+      "stage": "STAGE 03 // YEAR ONE",
+      "accent": "teal",
+      "narration": "After one year, you speak twelve languages fluently. You master markets, music, and code — effortlessly.",
+      "pose": "point_up",
+      "emotion": "focused",
+      "lookAt": "prop",
+      "prop": "neural_web",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": { "label": "LANGUAGES MASTERED", "from": 1, "to": 12, "duration": 1.9 },
+      "hud": {
+        "title": "SKILL ACQUISITION",
+        "badge": "STAGE 03",
+        "progress": 0.66,
+        "metrics": [
+          { "label": "LANGUAGES", "value": "12" },
+          { "label": "MASTERY", "value": "INSTANT" }
+        ]
+      },
+      "camera": { "zoomFrom": 0.95, "zoomTo": 1.06, "panXFrom": 0, "panXTo": 8, "panYFrom": 6, "panYTo": -12 }
+    },
+    {
+      "stage": "STAGE 04 // YEAR FIVE",
+      "accent": "gold",
+      "narration": "Five years in... time itself starts to blur. A Tuesday from four years ago feels just as loud and sharp as right now.",
+      "pose": "levitate",
+      "emotion": "transcend",
+      "lookAt": "center",
+      "prop": "hourglass",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": { "label": "ACTIVE MEMORIES", "from": 1000000, "to": 150000000, "scale": "log", "duration": 2.2 },
+      "hud": {
+        "title": "TEMPORAL LOAD",
+        "badge": "OVERCLOCK",
+        "progress": 0.86,
+        "metrics": [
+          { "label": "CLARITY", "value": "4K RAW" },
+          { "label": "TIME FADE", "value": "0.00%" }
+        ]
+      },
+      "camera": { "zoomFrom": 0.94, "zoomTo": 1.08, "panXFrom": 0, "panXTo": 0, "panYFrom": 14, "panYTo": -16 }
+    },
+    {
+      "stage": "THE TWIST // ZERO HEALING",
+      "accent": "coral",
+      "narration": "Then... the nightmare begins. Every heartbreak, every embarrassment, every mistake — never fades. Your worst day hits just as hard ten years later.",
+      "pose": "overwhelmed",
+      "emotion": "twist",
+      "lookAt": "center",
+      "prop": "warning",
+      "crowd": true,
+      "sfx": "riser",
+      "counter": { "label": "PAIN DECAY", "from": 100, "to": 0, "suffix": "%", "duration": 2.0 },
+      "hud": {
+        "title": "EMOTIONAL OVERLOAD",
+        "badge": "CRITICAL",
+        "progress": 1.0,
+        "metrics": [
+          { "label": "FORGIVENESS", "value": "FAILED" },
+          { "label": "HEALING", "value": "0.00%" }
+        ]
+      },
+      "camera": { "zoomFrom": 1.08, "zoomTo": 0.97, "panXFrom": 0, "panXTo": 0, "panYFrom": -10, "panYTo": 10 }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "Because forgetting isn't a flaw in the human brain... It is the only thing that lets you survive.",
+      "pose": "closeup_dramatic",
+      "emotion": "overwhelmed",
+      "lookAt": "center",
+      "prop": "mirror_split",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": null,
+      "hud": {
+        "title": "PSYCHOLOGICAL TRUTH",
+        "badge": "END",
+        "progress": 0.04,
+        "metrics": [
+          { "label": "MEMORY", "value": "CURSE" },
+          { "label": "FORGETTING", "value": "MERCY" }
+        ]
+      },
+      "camera": { "zoomFrom": 0.98, "zoomTo": 1.10, "panXFrom": 0, "panXTo": 0, "panYFrom": 0, "panYTo": -14 }
+    }
+  ]
+}

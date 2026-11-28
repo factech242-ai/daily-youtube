@@ -1,0 +1,385 @@
+{
+  "slug": "unlimited_money_never_spend_on_yourself",
+  "title": "What If You Had Unlimited Money But Could Never Spend It On Yourself #shorts",
+  "description": "An infinite bank card that declines every time you buy something for yourself \u2014 here is how it quietly makes you the most powerful person alive. #shorts #psychology #whatif",
+  "tags": [
+    "shorts",
+    "psychology",
+    "whatif",
+    "wealth",
+    "thoughtexperiment"
+  ],
+  "category_id": "27",
+  "handle": "",
+  "scenes": [
+    {
+      "stage": "PROLOGUE // THE RULE",
+      "accent": "cyan",
+      "narration": "What if you were handed a black card with infinite money...",
+      "pose": "closeup_dramatic",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "lock_unlock",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": {
+        "label": "SELF SPEND LIMIT",
+        "from": 1000000,
+        "to": 0,
+        "prefix": "$",
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "INFINITE ACCOUNT",
+        "badge": "RESTRICTED",
+        "progress": 0.1,
+        "metrics": [
+          {
+            "label": "BALANCE",
+            "value": "INFINITE"
+          },
+          {
+            "label": "FOR YOU",
+            "value": "$0.00"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "PROLOGUE // THE RULE",
+      "accent": "cyan",
+      "narration": "with one strict rule?",
+      "pose": "explain",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "maze",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "INFINITE ACCOUNT",
+        "badge": "RESTRICTED",
+        "progress": 0.2,
+        "metrics": [
+          {
+            "label": "BALANCE",
+            "value": "INFINITE"
+          },
+          {
+            "label": "FOR YOU",
+            "value": "$0.00"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "STAGE 01 // DAY ONE",
+      "accent": "cyan",
+      "narration": "You buy the stranger behind you breakfast \u2014 approved fast.",
+      "pose": "confident",
+      "emotion": "thinking",
+      "lookAt": "prop",
+      "prop": "equations",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "RULE VERIFIED",
+        "badge": "STAGE 01",
+        "progress": 0.3,
+        "metrics": [
+          {
+            "label": "SELF BUY",
+            "value": "DECLINED"
+          },
+          {
+            "label": "GIFT BUY",
+            "value": "APPROVED"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "STAGE 02 // MONTH ONE",
+      "accent": "teal",
+      "narration": "By month one, you wipe out medical debt for your entire neighborhood.",
+      "pose": "point_up",
+      "emotion": "confident",
+      "lookAt": "prop",
+      "prop": "neural_web",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": {
+        "label": "DEBT ERASED",
+        "from": 0,
+        "to": 18000000,
+        "prefix": "$",
+        "scale": "log",
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "RIPPLE EFFECT",
+        "badge": "STAGE 02",
+        "progress": 0.4,
+        "metrics": [
+          {
+            "label": "FAMILIES",
+            "value": "4,200"
+          },
+          {
+            "label": "GRATITUDE",
+            "value": "MASSIVE"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "STAGE 03 // YEAR ONE",
+      "accent": "teal",
+      "narration": "After one year, you fund clean water, cancer labs, and free schools across continents.",
+      "pose": "levitate",
+      "emotion": "awe",
+      "lookAt": "prop",
+      "prop": "galaxy_orb",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": {
+        "label": "PROJECTS FUNDED",
+        "from": 10,
+        "to": 4800,
+        "scale": "log",
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "GLOBAL IMPACT",
+        "badge": "STAGE 03",
+        "progress": 0.5,
+        "metrics": [
+          {
+            "label": "INFLUENCE",
+            "value": "UNMATCHED"
+          },
+          {
+            "label": "EGO",
+            "value": "QUIET"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    },
+    {
+      "stage": "STAGE 04 // THE BOOMERANG",
+      "accent": "gold",
+      "narration": "people you saved start cooking your meals, offering you homes, and protecting you for free.",
+      "pose": "point_up",
+      "emotion": "smirk",
+      "lookAt": "center",
+      "prop": "chess_king",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "RECIPROCITY LAW",
+        "badge": "STAGE 04",
+        "progress": 0.6,
+        "metrics": [
+          {
+            "label": "PERSONAL COST",
+            "value": "$0"
+          },
+          {
+            "label": "LOYALTY",
+            "value": "PRICELESS"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "THE TWIST // TRUE WEALTH",
+      "accent": "coral",
+      "narration": "You end up living richer, safer, and happier than any billionaire",
+      "pose": "point_up",
+      "emotion": "transcend",
+      "lookAt": "center",
+      "prop": "crown",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "WEALTH PARADOX",
+        "badge": "REVEALED",
+        "progress": 0.7,
+        "metrics": [
+          {
+            "label": "OWNERSHIP",
+            "value": "ZERO"
+          },
+          {
+            "label": "ABUNDANCE",
+            "value": "INFINITE"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "THE TWIST // TRUE WEALTH",
+      "accent": "coral",
+      "narration": "without ever owning a single thing in your own name.",
+      "pose": "point_up",
+      "emotion": "transcend",
+      "lookAt": "center",
+      "prop": "crown",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "WEALTH PARADOX",
+        "badge": "REVEALED",
+        "progress": 0.8,
+        "metrics": [
+          {
+            "label": "OWNERSHIP",
+            "value": "ZERO"
+          },
+          {
+            "label": "ABUNDANCE",
+            "value": "INFINITE"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "Money spent on yourself buys comfort...",
+      "pose": "closeup_dramatic",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "crown",
+      "crowd": false,
+      "sfx": "riser",
+      "counter": null,
+      "hud": {
+        "title": "FINAL INSIGHT",
+        "badge": "GENEROSITY",
+        "progress": 0.9,
+        "metrics": [
+          {
+            "label": "HOARDING",
+            "value": "SMALL"
+          },
+          {
+            "label": "GIVING",
+            "value": "POWER"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "Money spent lifting others builds a kingdom.",
+      "pose": "explain",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "chess_king",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": null,
+      "hud": {
+        "title": "FINAL INSIGHT",
+        "badge": "GENEROSITY",
+        "progress": 0.08,
+        "metrics": [
+          {
+            "label": "HOARDING",
+            "value": "SMALL"
+          },
+          {
+            "label": "GIVING",
+            "value": "POWER"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    }
+  ]
+}

@@ -1,0 +1,419 @@
+{
+  "slug": "money_disappeared_tonight",
+  "title": "What If Money Disappeared From Earth Tonight #shorts",
+  "description": "Every bank balance, bill, and coin vanishes at midnight \u2014 here is how human psychology rebuilds power in 30 days. #shorts #psychology #whatif",
+  "tags": [
+    "shorts",
+    "psychology",
+    "whatif",
+    "money",
+    "thoughtexperiment"
+  ],
+  "category_id": "27",
+  "handle": "",
+  "scenes": [
+    {
+      "stage": "PROLOGUE // ZERO BALANCE",
+      "accent": "cyan",
+      "narration": "What if every dollar on Earth...",
+      "pose": "closeup_dramatic",
+      "emotion": "shocked",
+      "lookAt": "center",
+      "prop": "bar_chart",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": {
+        "label": "GLOBAL WEALTH",
+        "from": 450000000,
+        "to": 0,
+        "prefix": "$",
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "ECONOMIC RESET",
+        "badge": "ZEROED",
+        "progress": 0.09,
+        "metrics": [
+          {
+            "label": "BANKS",
+            "value": "EMPTY"
+          },
+          {
+            "label": "DEBT",
+            "value": "ERASED"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "PROLOGUE // ZERO BALANCE",
+      "accent": "cyan",
+      "narration": "vanished at midnight?",
+      "pose": "explain",
+      "emotion": "shocked",
+      "lookAt": "center",
+      "prop": "equations",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "ECONOMIC RESET",
+        "badge": "ZEROED",
+        "progress": 0.18,
+        "metrics": [
+          {
+            "label": "BANKS",
+            "value": "EMPTY"
+          },
+          {
+            "label": "DEBT",
+            "value": "ERASED"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "STAGE 01 // HOUR SIX",
+      "accent": "cyan",
+      "narration": "Nobody shows up to deliver groceries \u2014 because why work for nothing?",
+      "pose": "confident",
+      "emotion": "thinking",
+      "lookAt": "prop",
+      "prop": "hourglass",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "SUPPLY FREEZE",
+        "badge": "STAGE 01",
+        "progress": 0.27,
+        "metrics": [
+          {
+            "label": "TRUCKS",
+            "value": "PARKED"
+          },
+          {
+            "label": "SHELVES",
+            "value": "EMPTYING"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "STAGE 02 // DAY THREE",
+      "accent": "teal",
+      "narration": "On day three, the old billionaires lose everything.",
+      "pose": "confident",
+      "emotion": "focused",
+      "lookAt": "prop",
+      "prop": "crown",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": {
+        "label": "SKILL VALUE",
+        "from": 100,
+        "to": 1200,
+        "suffix": "%",
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "STATUS FLIP",
+        "badge": "STAGE 02",
+        "progress": 0.36,
+        "metrics": [
+          {
+            "label": "USEFUL SKILLS",
+            "value": "KING"
+          },
+          {
+            "label": "STATUS",
+            "value": "REWRITTEN"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "STAGE 02 // DAY THREE",
+      "accent": "teal",
+      "narration": ", a mechanic or a farmer holds more power than a CEO.",
+      "pose": "point_up",
+      "emotion": "focused",
+      "lookAt": "prop",
+      "prop": "chess_king",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "STATUS FLIP",
+        "badge": "STAGE 02",
+        "progress": 0.45,
+        "metrics": [
+          {
+            "label": "USEFUL SKILLS",
+            "value": "KING"
+          },
+          {
+            "label": "STATUS",
+            "value": "REWRITTEN"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    },
+    {
+      "stage": "STAGE 03 // DAY TEN",
+      "accent": "teal",
+      "narration": "By day ten, pure barter breaks down.",
+      "pose": "idle_think",
+      "emotion": "curious",
+      "lookAt": "prop",
+      "prop": "maze",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": {
+        "label": "BARTER FRICTION",
+        "from": 10,
+        "to": 96,
+        "suffix": "%",
+        "duration": 1.35
+      },
+      "hud": {
+        "title": "COORDINATION WALL",
+        "badge": "STAGE 03",
+        "progress": 0.55,
+        "metrics": [
+          {
+            "label": "TRADES",
+            "value": "STALLED"
+          },
+          {
+            "label": "TRUST",
+            "value": "LOCAL ONLY"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    },
+    {
+      "stage": "STAGE 03 // DAY TEN",
+      "accent": "teal",
+      "narration": "Try trading a haircut for electricity \u2014 and everyone realizes why currency was invented.",
+      "pose": "walk_forward",
+      "emotion": "curious",
+      "lookAt": "prop",
+      "prop": "lock_unlock",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "COORDINATION WALL",
+        "badge": "STAGE 03",
+        "progress": 0.64,
+        "metrics": [
+          {
+            "label": "TRADES",
+            "value": "STALLED"
+          },
+          {
+            "label": "TRUST",
+            "value": "LOCAL ONLY"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.06,
+        "zoomTo": 0.97,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": -6,
+        "panYTo": 6
+      }
+    },
+    {
+      "stage": "STAGE 04 // DAY TWENTY",
+      "accent": "gold",
+      "narration": "people start trading coffee beans, battery packs, and favors",
+      "pose": "explain",
+      "emotion": "awe",
+      "lookAt": "center",
+      "prop": "brain",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "EMERGENT MONEY",
+        "badge": "STAGE 04",
+        "progress": 0.73,
+        "metrics": [
+          {
+            "label": "TOKENS",
+            "value": "REBORN"
+          },
+          {
+            "label": "MARKETS",
+            "value": "RESTARTING"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": 6,
+        "panYTo": -8
+      }
+    },
+    {
+      "stage": "STAGE 04 // DAY TWENTY",
+      "accent": "gold",
+      "narration": "inventing a brand-new currency without even noticing.",
+      "pose": "explain",
+      "emotion": "awe",
+      "lookAt": "center",
+      "prop": "brain",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "EMERGENT MONEY",
+        "badge": "STAGE 04",
+        "progress": 0.82,
+        "metrics": [
+          {
+            "label": "TOKENS",
+            "value": "REBORN"
+          },
+          {
+            "label": "MARKETS",
+            "value": "RESTARTING"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": -8,
+        "panYTo": 8
+      }
+    },
+    {
+      "stage": "THE TWIST // WHAT MONEY REALLY IS",
+      "accent": "coral",
+      "narration": "within thirty days, money returns under a new name Erase every coin on Earth...",
+      "pose": "point_up",
+      "emotion": "transcend",
+      "lookAt": "center",
+      "prop": "eye_allseeing",
+      "crowd": false,
+      "sfx": "riser",
+      "counter": null,
+      "hud": {
+        "title": "PSYCHOLOGY OF VALUE",
+        "badge": "REVEALED",
+        "progress": 0.91,
+        "metrics": [
+          {
+            "label": "PAPER",
+            "value": "ILLUSION"
+          },
+          {
+            "label": "REAL ENGINE",
+            "value": "TRUST"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.08,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "and humanity will reinvent it before the month ends.",
+      "pose": "explain",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "warning",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": null,
+      "hud": {
+        "title": "FINAL INSIGHT",
+        "badge": "HUMAN NATURE",
+        "progress": 0.08,
+        "metrics": [
+          {
+            "label": "CURRENCY",
+            "value": "INEVITABLE"
+          },
+          {
+            "label": "VALUE",
+            "value": "USEFULNESS"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      }
+    }
+  ]
+}
