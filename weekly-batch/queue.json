@@ -246,8 +246,12 @@
     "filename": "19_What_If_You_Could_Undo_Any_Mistake_Once_A_Day.mp4",
     "publish_at": "2026-12-17T11:30:00Z",
     "uploaded": false,
-    "size_mb": 5.23,
-    "duration_sec": 29.08
+    "size_mb": 5.09,
+    "duration_sec": 29.07,
+    "environment": "noir_spotlight",
+    "palette": "amber_gold",
+    "hud_style": "kinetic_callout",
+    "visual_signature": "noir_spotlight + amber_gold + kinetic_callout"
   },
   {
     "index": 20,
@@ -256,8 +260,12 @@
     "filename": "20_What_If_You_Could_Hear_Everyones_True_Opinion_Of_You.mp4",
     "publish_at": "2026-12-18T11:30:00Z",
     "uploaded": false,
-    "size_mb": 5.58,
-    "duration_sec": 30.7
+    "size_mb": 5.17,
+    "duration_sec": 30.7,
+    "environment": "isometric_room",
+    "palette": "emerald_mint",
+    "hud_style": "progress_gauge",
+    "visual_signature": "isometric_room + emerald_mint + progress_gauge"
   },
   {
     "index": 21,
@@ -266,8 +274,12 @@
     "filename": "21_What_If_You_Remembered_Every_Past_Life_You_Ever_Lived.mp4",
     "publish_at": "2026-12-19T11:30:00Z",
     "uploaded": false,
-    "size_mb": 4.91,
-    "duration_sec": 27.29
+    "size_mb": 4.16,
+    "duration_sec": 27.29,
+    "environment": "split_vs_arena",
+    "palette": "cyan_blue",
+    "hud_style": "stat_counter",
+    "visual_signature": "split_vs_arena + cyan_blue + stat_counter"
   },
   {
     "index": 22,
