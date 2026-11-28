@@ -288,8 +288,12 @@
     "filename": "22_What_If_You_Could_Turn_Invisible_Whenever_You_Wanted.mp4",
     "publish_at": "2026-12-20T11:30:00Z",
     "uploaded": false,
-    "size_mb": 4.79,
-    "duration_sec": 25.98
+    "size_mb": 7.79,
+    "duration_sec": 25.98,
+    "environment": "matrix_data_void",
+    "palette": "monochrome",
+    "hud_style": "split_badge",
+    "visual_signature": "matrix_data_void + monochrome + split_badge"
   },
   {
     "index": 23,
@@ -298,8 +302,12 @@
     "filename": "23_What_If_You_Knew_The_Exact_Date_You_Would_Succeed.mp4",
     "publish_at": "2026-12-21T11:30:00Z",
     "uploaded": false,
-    "size_mb": 4.76,
-    "duration_sec": 26.45
+    "size_mb": 4.61,
+    "duration_sec": 26.45,
+    "environment": "halftone_editorial",
+    "palette": "crimson_coral",
+    "hud_style": "holo_card",
+    "visual_signature": "halftone_editorial + crimson_coral + holo_card"
   },
   {
     "index": 24,
@@ -308,8 +316,12 @@
     "filename": "24_What_If_You_Could_Download_Any_Skill_In_Five_Seconds.mp4",
     "publish_at": "2026-12-22T11:30:00Z",
     "uploaded": false,
-    "size_mb": 5,
-    "duration_sec": 27.26
+    "size_mb": 4.69,
+    "duration_sec": 27.26,
+    "environment": "dark_neon_grid",
+    "palette": "violet_magenta",
+    "hud_style": "kinetic_callout",
+    "visual_signature": "dark_neon_grid + violet_magenta + kinetic_callout"
   },
   {
     "index": 25,
