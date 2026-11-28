@@ -10,7 +10,7 @@
     "thoughtexperiment"
   ],
   "category_id": "27",
-  "handle": "",
+  "handle": "FACTECK",
   "scenes": [
     {
       "stage": "PROLOGUE // POPULATION ONE",
@@ -50,7 +50,8 @@
         "panXTo": 0,
         "panYFrom": 10,
         "panYTo": -10
-      }
+      },
+      "framing": "side_ots"
     },
     {
       "stage": "PROLOGUE // POPULATION ONE",
@@ -59,7 +60,7 @@
       "pose": "explain",
       "emotion": "shocked",
       "lookAt": "center",
-      "prop": "eye_allseeing",
+      "prop": "radar",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -85,7 +86,8 @@
         "panXTo": 12,
         "panYFrom": -6,
         "panYTo": 6
-      }
+      },
+      "framing": "closeup_reaction"
     },
     {
       "stage": "STAGE 01 // DAY ONE",
@@ -94,7 +96,7 @@
       "pose": "confident",
       "emotion": "curious",
       "lookAt": "prop",
-      "prop": "chess_king",
+      "prop": "crown",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -120,7 +122,8 @@
         "panXTo": -12,
         "panYFrom": 6,
         "panYTo": -8
-      }
+      },
+      "framing": "topdown_iso"
     },
     {
       "stage": "STAGE 02 // WEEK ONE",
@@ -129,7 +132,7 @@
       "pose": "explain",
       "emotion": "awe",
       "lookAt": "prop",
-      "prop": "hourglass",
+      "prop": "clock",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -155,7 +158,8 @@
         "panXTo": 10,
         "panYFrom": -8,
         "panYTo": 8
-      }
+      },
+      "framing": "dolly_zoom"
     },
     {
       "stage": "STAGE 03 // MONTH THREE",
@@ -164,7 +168,7 @@
       "pose": "confident",
       "emotion": "thinking",
       "lookAt": "prop",
-      "prop": "lock_unlock",
+      "prop": "maze",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -190,7 +194,8 @@
         "panXTo": 0,
         "panYFrom": 12,
         "panYTo": -12
-      }
+      },
+      "framing": "wide_establishing"
     },
     {
       "stage": "STAGE 04 // YEAR TWO",
@@ -199,7 +204,7 @@
       "pose": "idle_think",
       "emotion": "overwhelmed",
       "lookAt": "center",
-      "prop": "neural_web",
+      "prop": "radar",
       "crowd": false,
       "sfx": "bass_drop",
       "counter": {
@@ -230,7 +235,8 @@
         "panXTo": 0,
         "panYFrom": 10,
         "panYTo": -10
-      }
+      },
+      "framing": "side_ots"
     },
     {
       "stage": "STAGE 04 // YEAR TWO",
@@ -239,7 +245,7 @@
       "pose": "walk_forward",
       "emotion": "overwhelmed",
       "lookAt": "center",
-      "prop": "brain",
+      "prop": "neural_web",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -265,7 +271,8 @@
         "panXTo": 12,
         "panYFrom": -6,
         "panYTo": 6
-      }
+      },
+      "framing": "closeup_reaction"
     },
     {
       "stage": "THE TWIST // THE KNOCK",
@@ -274,7 +281,7 @@
       "pose": "overwhelmed",
       "emotion": "twist",
       "lookAt": "center",
-      "prop": "mirror_split",
+      "prop": "heart_pulse",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -300,7 +307,8 @@
         "panXTo": -12,
         "panYFrom": 6,
         "panYTo": -8
-      }
+      },
+      "framing": "topdown_iso"
     },
     {
       "stage": "THE TWIST // THE KNOCK",
@@ -309,7 +317,7 @@
       "pose": "overwhelmed",
       "emotion": "twist",
       "lookAt": "center",
-      "prop": "mirror_split",
+      "prop": "warning",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -335,7 +343,8 @@
         "panXTo": 10,
         "panYFrom": -8,
         "panYTo": 8
-      }
+      },
+      "framing": "dolly_zoom"
     },
     {
       "stage": "FINAL REALIZATION",
@@ -370,7 +379,8 @@
         "panXTo": 0,
         "panYFrom": 12,
         "panYTo": -12
-      }
+      },
+      "framing": "wide_establishing"
     },
     {
       "stage": "FINAL REALIZATION",
@@ -379,7 +389,7 @@
       "pose": "explain",
       "emotion": "overwhelmed",
       "lookAt": "center",
-      "prop": "warning",
+      "prop": "galaxy_orb",
       "crowd": false,
       "sfx": "bass_drop",
       "counter": null,
@@ -405,7 +415,12 @@
         "panXTo": 0,
         "panYFrom": 10,
         "panYTo": -10
-      }
+      },
+      "framing": "side_ots"
     }
-  ]
+  ],
+  "environment": "blueprint_lab",
+  "palette": "violet_magenta",
+  "hud_style": "progress_gauge",
+  "visual_signature": "blueprint_lab + violet_magenta + progress_gauge"
 }

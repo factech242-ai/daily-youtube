@@ -1,0 +1,429 @@
+{
+  "slug": "gravity_five_seconds",
+  "title": "What If Gravity Stopped For Five Seconds #shorts",
+  "description": "Just five seconds without Earth's gravity is enough to lift oceans, crack cities, and reveal the quiet force holding our world together. #shorts #science #whatif #physics",
+  "tags": [
+    "shorts",
+    "science",
+    "whatif",
+    "physics",
+    "thoughtexperiment"
+  ],
+  "category_id": "27",
+  "handle": "FACTECK",
+  "scenes": [
+    {
+      "stage": "PROLOGUE // 0.00 G",
+      "accent": "cyan",
+      "narration": "What if Earth's gravity shut off for five seconds?",
+      "pose": "closeup_dramatic",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "magnet_gravity",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": {
+        "label": "GRAVITY",
+        "from": 9.8,
+        "to": 0.0,
+        "decimals": 1,
+        "suffix": " G",
+        "duration": 1.2
+      },
+      "hud": {
+        "title": "GRAVITY FIELD",
+        "badge": "OFFLINE",
+        "progress": 0.1,
+        "metrics": [
+          {
+            "label": "NORMAL",
+            "value": "9.8 m/s\u00b2"
+          },
+          {
+            "label": "CURRENT",
+            "value": "0.0 m/s\u00b2"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 10,
+        "panYTo": -10
+      },
+      "framing": "dolly_zoom"
+    },
+    {
+      "stage": "SECOND 01 // LIFTOFF",
+      "accent": "cyan",
+      "narration": "Second one: nothing holds you. Cars, oceans, and people lift straight upward.",
+      "pose": "levitate",
+      "emotion": "shocked",
+      "lookAt": "prop",
+      "prop": "galaxy_orb",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": {
+        "label": "ALTITUDE",
+        "from": 0,
+        "to": 16,
+        "suffix": " FT",
+        "duration": 1.3
+      },
+      "hud": {
+        "title": "ANCHOR LOST",
+        "badge": "SEC 01",
+        "progress": 0.2,
+        "metrics": [
+          {
+            "label": "WEIGHT",
+            "value": "0 LBS"
+          },
+          {
+            "label": "DRIFT",
+            "value": "UPWARD"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": -12,
+        "panXTo": 12,
+        "panYFrom": 6,
+        "panYTo": -8
+      },
+      "framing": "wide_establishing"
+    },
+    {
+      "stage": "SECOND 02 // SPINNING EARTH",
+      "accent": "cyan",
+      "narration": "Second two: Earth spins beneath you at one thousand miles per hour.",
+      "pose": "shock",
+      "emotion": "shocked",
+      "lookAt": "prop",
+      "prop": "clock",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": {
+        "label": "SURFACE SPIN",
+        "from": 0,
+        "to": 1000,
+        "suffix": " MPH",
+        "duration": 1.3
+      },
+      "hud": {
+        "title": "ROTATIONAL DRIFT",
+        "badge": "SEC 02",
+        "progress": 0.3,
+        "metrics": [
+          {
+            "label": "EQUATOR",
+            "value": "1,037 MPH"
+          },
+          {
+            "label": "MOMENTUM",
+            "value": "TANGENT"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.06,
+        "panXFrom": 12,
+        "panXTo": -12,
+        "panYFrom": -6,
+        "panYTo": 6
+      },
+      "framing": "side_ots"
+    },
+    {
+      "stage": "SECOND 03 // AIR LOSS",
+      "accent": "teal",
+      "narration": "Second three: the atmosphere rushes toward space as air pressure plummets.",
+      "pose": "explain",
+      "emotion": "focused",
+      "lookAt": "prop",
+      "prop": "equations",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": {
+        "label": "AIR PRESSURE",
+        "from": 100,
+        "to": 38,
+        "suffix": "%",
+        "duration": 1.3
+      },
+      "hud": {
+        "title": "ATMOSPHERE LEAK",
+        "badge": "SEC 03",
+        "progress": 0.42,
+        "metrics": [
+          {
+            "label": "OXYGEN",
+            "value": "ESCAPING"
+          },
+          {
+            "label": "EARS",
+            "value": "POPPING"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.05,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 10,
+        "panYFrom": 8,
+        "panYTo": -8
+      },
+      "framing": "closeup_reaction"
+    },
+    {
+      "stage": "SECOND 04 // FRACTURE",
+      "accent": "teal",
+      "narration": "Second four: buildings crack, rivers float, and loose debris fills the sky.",
+      "pose": "point_up",
+      "emotion": "awe",
+      "lookAt": "prop",
+      "prop": "bar_chart",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": {
+        "label": "ALTITUDE",
+        "from": 16,
+        "to": 180,
+        "suffix": " FT",
+        "duration": 1.3
+      },
+      "hud": {
+        "title": "STRUCTURAL STRESS",
+        "badge": "SEC 04",
+        "progress": 0.56,
+        "metrics": [
+          {
+            "label": "OCEANS",
+            "value": "RISING"
+          },
+          {
+            "label": "DEBRIS",
+            "value": "AIRBORNE"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.94,
+        "zoomTo": 1.07,
+        "panXFrom": -10,
+        "panXTo": 0,
+        "panYFrom": 12,
+        "panYTo": -12
+      },
+      "framing": "topdown_iso"
+    },
+    {
+      "stage": "SECOND 05 // PEAK SILENCE",
+      "accent": "gold",
+      "narration": "Second five: you drift hundreds of feet high in eerie silence.",
+      "pose": "levitate",
+      "emotion": "transcend",
+      "lookAt": "center",
+      "prop": "neural_web",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": {
+        "label": "COUNTDOWN",
+        "from": 5,
+        "to": 0,
+        "suffix": " SEC",
+        "duration": 1.3
+      },
+      "hud": {
+        "title": "ZERO-G PEAK",
+        "badge": "SEC 05",
+        "progress": 0.72,
+        "metrics": [
+          {
+            "label": "HEIGHT",
+            "value": "240 FT"
+          },
+          {
+            "label": "SOUND",
+            "value": "SILENT"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.95,
+        "zoomTo": 1.09,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 14,
+        "panYTo": -14
+      },
+      "framing": "dolly_zoom"
+    },
+    {
+      "stage": "SECOND 06 // SNAPBACK",
+      "accent": "coral",
+      "narration": "Then gravity snaps back on \u2014 dropping the entire sky at once.",
+      "pose": "overwhelmed",
+      "emotion": "twist",
+      "lookAt": "center",
+      "prop": "hourglass",
+      "crowd": true,
+      "sfx": "riser",
+      "counter": {
+        "label": "FALL SPEED",
+        "from": 0,
+        "to": 85,
+        "suffix": " MPH",
+        "duration": 1.2
+      },
+      "hud": {
+        "title": "GRAVITY RESTORED",
+        "badge": "IMPACT",
+        "progress": 0.86,
+        "metrics": [
+          {
+            "label": "FORCE",
+            "value": "9.8 m/s\u00b2"
+          },
+          {
+            "label": "STATUS",
+            "value": "FREEFALL"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.09,
+        "zoomTo": 0.96,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": -12,
+        "panYTo": 12
+      },
+      "framing": "wide_establishing"
+    },
+    {
+      "stage": "AFTERMATH // SHOCKWAVES",
+      "accent": "coral",
+      "narration": "Oceans slam back down, launching colossal shockwaves across every coast.",
+      "pose": "shock",
+      "emotion": "shocked",
+      "lookAt": "prop",
+      "prop": "warning",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": {
+        "label": "TSUNAMI WALL",
+        "from": 0,
+        "to": 900,
+        "suffix": " FT",
+        "duration": 1.3
+      },
+      "hud": {
+        "title": "GLOBAL IMPACT",
+        "badge": "CRITICAL",
+        "progress": 0.96,
+        "metrics": [
+          {
+            "label": "COASTLINES",
+            "value": "FLOODED"
+          },
+          {
+            "label": "DURATION",
+            "value": "ONLY 5 S"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.96,
+        "zoomTo": 1.07,
+        "panXFrom": 10,
+        "panXTo": -10,
+        "panYFrom": 6,
+        "panYTo": -6
+      },
+      "framing": "side_ots"
+    },
+    {
+      "stage": "THE TWIST // UNSEEN FORCE",
+      "accent": "coral",
+      "narration": "The twist? You never notice gravity until it leaves.",
+      "pose": "idle_think",
+      "emotion": "curious",
+      "lookAt": "prop",
+      "prop": "mirror_split",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "HIDDEN REALITY",
+        "badge": "TWIST",
+        "progress": 1.0,
+        "metrics": [
+          {
+            "label": "VISIBILITY",
+            "value": "ZERO"
+          },
+          {
+            "label": "IMPORTANCE",
+            "value": "TOTAL"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 1.04,
+        "zoomTo": 0.97,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 0,
+        "panYTo": -6
+      },
+      "framing": "closeup_reaction"
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "The quietest force in your life is the one holding everything together.",
+      "pose": "closeup_dramatic",
+      "emotion": "focused",
+      "lookAt": "center",
+      "prop": "magnet_gravity",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": null,
+      "hud": {
+        "title": "FINAL INSIGHT",
+        "badge": "PERSPECTIVE",
+        "progress": 0.08,
+        "metrics": [
+          {
+            "label": "SILENT",
+            "value": "ALWAYS ON"
+          },
+          {
+            "label": "VALUE",
+            "value": "EVERYTHING"
+          }
+        ]
+      },
+      "camera": {
+        "zoomFrom": 0.98,
+        "zoomTo": 1.1,
+        "panXFrom": 0,
+        "panXTo": 0,
+        "panYFrom": 4,
+        "panYTo": -12
+      },
+      "framing": "topdown_iso"
+    }
+  ],
+  "environment": "split_vs_arena",
+  "palette": "monochrome",
+  "hud_style": "stat_counter",
+  "visual_signature": "split_vs_arena + monochrome + stat_counter"
+}

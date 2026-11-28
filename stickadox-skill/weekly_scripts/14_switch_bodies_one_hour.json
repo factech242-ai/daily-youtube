@@ -10,7 +10,7 @@
     "thoughtexperiment"
   ],
   "category_id": "27",
-  "handle": "",
+  "handle": "FACTECK",
   "scenes": [
     {
       "stage": "PROLOGUE // BODY SWAP",
@@ -51,7 +51,8 @@
         "panXTo": 0,
         "panYFrom": 10,
         "panYTo": -10
-      }
+      },
+      "framing": "dolly_zoom"
     },
     {
       "stage": "PROLOGUE // BODY SWAP",
@@ -60,7 +61,7 @@
       "pose": "explain",
       "emotion": "curious",
       "lookAt": "center",
-      "prop": "warning",
+      "prop": "mask",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -86,7 +87,8 @@
         "panXTo": 12,
         "panYFrom": -6,
         "panYTo": 6
-      }
+      },
+      "framing": "wide_establishing"
     },
     {
       "stage": "STAGE 02 // SWAP 05",
@@ -95,7 +97,7 @@
       "pose": "explain",
       "emotion": "thinking",
       "lookAt": "prop",
-      "prop": "bar_chart",
+      "prop": "crown",
       "crowd": false,
       "sfx": "auto",
       "counter": {
@@ -126,7 +128,8 @@
         "panXTo": -12,
         "panYFrom": 6,
         "panYTo": -8
-      }
+      },
+      "framing": "side_ots"
     },
     {
       "stage": "STAGE 02 // SWAP 05",
@@ -135,7 +138,7 @@
       "pose": "confident",
       "emotion": "thinking",
       "lookAt": "prop",
-      "prop": "equations",
+      "prop": "bar_chart",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -161,7 +164,8 @@
         "panXTo": 10,
         "panYFrom": -8,
         "panYTo": 8
-      }
+      },
+      "framing": "closeup_reaction"
     },
     {
       "stage": "STAGE 03 // SWAP 20",
@@ -170,7 +174,7 @@
       "pose": "walk_forward",
       "emotion": "awe",
       "lookAt": "prop",
-      "prop": "galaxy_orb",
+      "prop": "eye_allseeing",
       "crowd": true,
       "sfx": "auto",
       "counter": null,
@@ -196,7 +200,8 @@
         "panXTo": 0,
         "panYFrom": 12,
         "panYTo": -12
-      }
+      },
+      "framing": "topdown_iso"
     },
     {
       "stage": "STAGE 04 // SWAP 50",
@@ -205,7 +210,7 @@
       "pose": "levitate",
       "emotion": "transcend",
       "lookAt": "center",
-      "prop": "galaxy_orb",
+      "prop": "heart_pulse",
       "crowd": false,
       "sfx": "bass_drop",
       "counter": {
@@ -237,7 +242,8 @@
         "panXTo": 0,
         "panYFrom": 10,
         "panYTo": -10
-      }
+      },
+      "framing": "dolly_zoom"
     },
     {
       "stage": "STAGE 04 // SWAP 50",
@@ -246,7 +252,7 @@
       "pose": "point_up",
       "emotion": "transcend",
       "lookAt": "center",
-      "prop": "eye_allseeing",
+      "prop": "galaxy_orb",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -272,7 +278,8 @@
         "panXTo": 12,
         "panYFrom": -6,
         "panYTo": 6
-      }
+      },
+      "framing": "wide_establishing"
     },
     {
       "stage": "THE TWIST // BACK HOME",
@@ -281,7 +288,7 @@
       "pose": "overwhelmed",
       "emotion": "twist",
       "lookAt": "center",
-      "prop": "mirror_split",
+      "prop": "warning",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -307,7 +314,8 @@
         "panXTo": -12,
         "panYFrom": 6,
         "panYTo": -8
-      }
+      },
+      "framing": "side_ots"
     },
     {
       "stage": "FINAL REALIZATION",
@@ -316,7 +324,7 @@
       "pose": "closeup_dramatic",
       "emotion": "curious",
       "lookAt": "center",
-      "prop": "mirror_split",
+      "prop": "mask",
       "crowd": false,
       "sfx": "riser",
       "counter": null,
@@ -342,7 +350,8 @@
         "panXTo": 10,
         "panYFrom": -8,
         "panYTo": 8
-      }
+      },
+      "framing": "closeup_reaction"
     },
     {
       "stage": "FINAL REALIZATION",
@@ -351,7 +360,7 @@
       "pose": "explain",
       "emotion": "curious",
       "lookAt": "center",
-      "prop": "warning",
+      "prop": "mirror_split",
       "crowd": false,
       "sfx": "bass_drop",
       "counter": null,
@@ -377,7 +386,12 @@
         "panXTo": 0,
         "panYFrom": 12,
         "panYTo": -12
-      }
+      },
+      "framing": "topdown_iso"
     }
-  ]
+  ],
+  "environment": "split_vs_arena",
+  "palette": "cyan_blue",
+  "hud_style": "progress_gauge",
+  "visual_signature": "split_vs_arena + cyan_blue + progress_gauge"
 }

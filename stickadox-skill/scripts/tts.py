@@ -287,11 +287,18 @@ async def build_narration(script_path: Path, work_dir: Path, voice: str, rate: s
     if timeline_scenes:
         timeline_scenes[-1]["end"] = round(actual_dur, 4)
 
+    env_name = script.get("environment", "dark_neon_grid")
+    pal_name = script.get("palette", "cyan_blue")
+    hud_name = script.get("hud_style", "holo_card")
     manifest = {
         "title": script.get("title", "Untitled Short"),
         "description": script.get("description", ""),
         "tags": script.get("tags", []),
-        "handle": script.get("handle", ""),
+        "handle": script.get("handle", "FACTECK"),
+        "environment": env_name,
+        "palette": pal_name,
+        "hud_style": hud_name,
+        "visual_signature": script.get("visual_signature", f"{env_name} + {pal_name} + {hud_name}"),
         "voice": used_voice,
         "rate": rate,
         "pitch": pitch,

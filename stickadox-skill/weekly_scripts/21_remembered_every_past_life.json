@@ -10,7 +10,7 @@
     "thoughtexperiment"
   ],
   "category_id": "27",
-  "handle": "",
+  "handle": "FACTECK",
   "scenes": [
     {
       "stage": "PROLOGUE // AWAKENING",
@@ -19,7 +19,7 @@
       "pose": "closeup_dramatic",
       "emotion": "awe",
       "lookAt": "center",
-      "prop": "lock_unlock",
+      "prop": "hourglass",
       "crowd": false,
       "sfx": "bass_drop",
       "counter": {
@@ -50,7 +50,8 @@
         "panXTo": 0,
         "panYFrom": 10,
         "panYTo": -10
-      }
+      },
+      "framing": "side_ots"
     },
     {
       "stage": "PROLOGUE // AWAKENING",
@@ -59,7 +60,7 @@
       "pose": "explain",
       "emotion": "awe",
       "lookAt": "center",
-      "prop": "maze",
+      "prop": "lock_unlock",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -85,7 +86,8 @@
         "panXTo": 12,
         "panYFrom": -6,
         "panYTo": 6
-      }
+      },
+      "framing": "closeup_reaction"
     },
     {
       "stage": "STAGE 02 // MONTH ONE",
@@ -94,7 +96,7 @@
       "pose": "confident",
       "emotion": "confident",
       "lookAt": "prop",
-      "prop": "chess_king",
+      "prop": "brain",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -120,7 +122,8 @@
         "panXTo": -12,
         "panYFrom": 6,
         "panYTo": -8
-      }
+      },
+      "framing": "topdown_iso"
     },
     {
       "stage": "STAGE 03 // MONTH SIX",
@@ -129,7 +132,7 @@
       "pose": "point_up",
       "emotion": "focused",
       "lookAt": "prop",
-      "prop": "maze",
+      "prop": "crown",
       "crowd": false,
       "sfx": "bass_drop",
       "counter": {
@@ -160,7 +163,8 @@
         "panXTo": 10,
         "panYFrom": -8,
         "panYTo": 8
-      }
+      },
+      "framing": "dolly_zoom"
     },
     {
       "stage": "STAGE 04 // YEAR ONE",
@@ -169,7 +173,7 @@
       "pose": "point_up",
       "emotion": "shocked",
       "lookAt": "center",
-      "prop": "clock",
+      "prop": "calendar",
       "crowd": true,
       "sfx": "auto",
       "counter": null,
@@ -195,7 +199,8 @@
         "panXTo": 0,
         "panYFrom": 12,
         "panYTo": -12
-      }
+      },
+      "framing": "wide_establishing"
     },
     {
       "stage": "STAGE 04 // YEAR ONE",
@@ -204,7 +209,7 @@
       "pose": "point_up",
       "emotion": "shocked",
       "lookAt": "center",
-      "prop": "clock",
+      "prop": "maze",
       "crowd": true,
       "sfx": "auto",
       "counter": null,
@@ -230,7 +235,8 @@
         "panXTo": 0,
         "panYFrom": 10,
         "panYTo": -10
-      }
+      },
+      "framing": "side_ots"
     },
     {
       "stage": "THE TWIST // WHY WE FORGET",
@@ -239,7 +245,7 @@
       "pose": "closeup_dramatic",
       "emotion": "twist",
       "lookAt": "center",
-      "prop": "warning",
+      "prop": "hourglass",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -265,7 +271,8 @@
         "panXTo": 12,
         "panYFrom": -6,
         "panYTo": 6
-      }
+      },
+      "framing": "closeup_reaction"
     },
     {
       "stage": "THE TWIST // WHY WE FORGET",
@@ -274,7 +281,7 @@
       "pose": "closeup_dramatic",
       "emotion": "twist",
       "lookAt": "center",
-      "prop": "warning",
+      "prop": "mirror_split",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -300,7 +307,8 @@
         "panXTo": -12,
         "panYFrom": 6,
         "panYTo": -8
-      }
+      },
+      "framing": "topdown_iso"
     },
     {
       "stage": "FINAL REALIZATION",
@@ -309,7 +317,7 @@
       "pose": "closeup_dramatic",
       "emotion": "curious",
       "lookAt": "center",
-      "prop": "galaxy_orb",
+      "prop": "dna_helix",
       "crowd": false,
       "sfx": "riser",
       "counter": null,
@@ -335,7 +343,8 @@
         "panXTo": 10,
         "panYFrom": -8,
         "panYTo": 8
-      }
+      },
+      "framing": "dolly_zoom"
     },
     {
       "stage": "FINAL REALIZATION",
@@ -344,7 +353,7 @@
       "pose": "explain",
       "emotion": "curious",
       "lookAt": "center",
-      "prop": "eye_allseeing",
+      "prop": "galaxy_orb",
       "crowd": false,
       "sfx": "bass_drop",
       "counter": null,
@@ -370,7 +379,12 @@
         "panXTo": 0,
         "panYFrom": 12,
         "panYTo": -12
-      }
+      },
+      "framing": "wide_establishing"
     }
-  ]
+  ],
+  "environment": "split_vs_arena",
+  "palette": "cyan_blue",
+  "hud_style": "stat_counter",
+  "visual_signature": "split_vs_arena + cyan_blue + stat_counter"
 }

@@ -3,10 +3,10 @@
 Builds/updates weekly-batch/queue.json and copies all verified .mp4 files into
 weekly-batch/videos/ with sequential 1-video-per-day publish_at timestamps at
 17:00 IST (11:30:00Z).
-- Never touches already uploaded (uploaded=True) entries.
-- Replaces any existing unuploaded (uploaded=False) MP4s in place (preserving publish_at)
-  when newer renders exist in manifest.
-- Appends brand-new videos sequentially starting the day after the latest publish_at.
+- Logs visual_signature (environment + palette + hud_style) in queue.json.
+- Enforces uniqueness: no two unuploaded videos share the same visual_signature
+  or back-to-back environment.
+- Refreshes unuploaded MP4s in place while preserving publish_at dates and uploaded=True rows.
 """
 
 import argparse
@@ -68,16 +68,24 @@ def main():
         if not src_mp4.exists():
             continue
 
+        env_name = v.get("environment", "dark_neon_grid")
+        pal_name = v.get("palette", "cyan_blue")
+        hud_name = v.get("hud_style", "holo_card")
+        vis_sig = v.get("visual_signature", f"{env_name} + {pal_name} + {hud_name}")
+
         if title in by_title:
             item = by_title[title]
             if item.get("uploaded", False):
                 continue
-            # Refresh unuploaded MP4 in place while preserving publish_at and index
             dst_mp4 = videos_dir / item["filename"]
             shutil.copy2(src_mp4, dst_mp4)
             item["description"] = v["description"]
             item["size_mb"] = v.get("ffprobe", {}).get("size_mb")
             item["duration_sec"] = v.get("ffprobe", {}).get("duration_sec")
+            item["environment"] = env_name
+            item["palette"] = pal_name
+            item["hud_style"] = hud_name
+            item["visual_signature"] = vis_sig
             replaced += 1
             continue
 
@@ -94,14 +102,33 @@ def main():
             "uploaded": False,
             "size_mb": v.get("ffprobe", {}).get("size_mb"),
             "duration_sec": v.get("ffprobe", {}).get("duration_sec"),
+            "environment": env_name,
+            "palette": pal_name,
+            "hud_style": hud_name,
+            "visual_signature": vis_sig,
         }
         existing.append(entry)
         by_title[title] = entry
         cursor_dt += timedelta(days=1)
         added += 1
 
+    # Validate Visual DNA uniqueness across pending entries that have visual_signature set
+    seen_sigs = set()
+    prev_env = None
+    for item in existing:
+        if item.get("uploaded", False) or not item.get("visual_signature"):
+            continue
+        sig = item["visual_signature"]
+        env = item.get("environment")
+        if sig in seen_sigs:
+            raise ValueError(f"Duplicate visual_signature detected in queue: {sig} ({item['title']})")
+        if prev_env and env == prev_env:
+            raise ValueError(f"Back-to-back duplicate environment detected: {env} ({item['title']})")
+        seen_sigs.add(sig)
+        prev_env = env
+
     queue_path.write_text(json.dumps(existing, indent=2) + "\n", encoding="utf-8")
-    print(f"[queue] Updated {queue_path}: added={added}, replaced_unuploaded={replaced}, total={len(existing)}")
+    print(f"[queue] Updated {queue_path}: added={added}, replaced_unuploaded={replaced}, total={len(existing)} (Visual DNA verified unique)")
 
 
 if __name__ == "__main__":

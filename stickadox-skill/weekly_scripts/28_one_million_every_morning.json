@@ -10,7 +10,7 @@
     "time"
   ],
   "category_id": "27",
-  "handle": "",
+  "handle": "FACTECK",
   "scenes": [
     {
       "stage": "PROLOGUE // 6 AM DEPOSIT",
@@ -19,7 +19,7 @@
       "pose": "closeup_dramatic",
       "emotion": "curious",
       "lookAt": "center",
-      "prop": "bar_chart",
+      "prop": "coin_stack",
       "crowd": false,
       "sfx": "bass_drop",
       "counter": {
@@ -52,7 +52,8 @@
         "panXTo": 0,
         "panYFrom": 10,
         "panYTo": -10
-      }
+      },
+      "framing": "topdown_iso"
     },
     {
       "stage": "PROLOGUE // 6 AM DEPOSIT",
@@ -61,7 +62,7 @@
       "pose": "explain",
       "emotion": "curious",
       "lookAt": "center",
-      "prop": "equations",
+      "prop": "vault",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -87,7 +88,8 @@
         "panXTo": 12,
         "panYFrom": -6,
         "panYTo": 6
-      }
+      },
+      "framing": "dolly_zoom"
     },
     {
       "stage": "STAGE 02 // DAY SEVEN",
@@ -96,7 +98,7 @@
       "pose": "idle_think",
       "emotion": "thinking",
       "lookAt": "prop",
-      "prop": "clock",
+      "prop": "crown",
       "crowd": false,
       "sfx": "auto",
       "counter": {
@@ -128,7 +130,8 @@
         "panXTo": -12,
         "panYFrom": 6,
         "panYTo": -8
-      }
+      },
+      "framing": "wide_establishing"
     },
     {
       "stage": "STAGE 02 // DAY SEVEN",
@@ -137,7 +140,7 @@
       "pose": "walk_forward",
       "emotion": "thinking",
       "lookAt": "prop",
-      "prop": "hourglass",
+      "prop": "clock",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -163,7 +166,8 @@
         "panXTo": 10,
         "panYFrom": -8,
         "panYTo": 8
-      }
+      },
+      "framing": "side_ots"
     },
     {
       "stage": "STAGE 03 // DAY THIRTY",
@@ -203,7 +207,8 @@
         "panXTo": 0,
         "panYFrom": 12,
         "panYTo": -12
-      }
+      },
+      "framing": "closeup_reaction"
     },
     {
       "stage": "STAGE 03 // DAY THIRTY",
@@ -212,7 +217,7 @@
       "pose": "explain",
       "emotion": "confident",
       "lookAt": "prop",
-      "prop": "brain",
+      "prop": "hourglass",
       "crowd": true,
       "sfx": "auto",
       "counter": null,
@@ -238,7 +243,8 @@
         "panXTo": 0,
         "panYFrom": 10,
         "panYTo": -10
-      }
+      },
+      "framing": "topdown_iso"
     },
     {
       "stage": "STAGE 04 // DAY ONE HUNDRED",
@@ -247,7 +253,7 @@
       "pose": "point_up",
       "emotion": "transcend",
       "lookAt": "center",
-      "prop": "clock",
+      "prop": "coin_stack",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -273,7 +279,8 @@
         "panXTo": 12,
         "panYFrom": -6,
         "panYTo": 6
-      }
+      },
+      "framing": "dolly_zoom"
     },
     {
       "stage": "THE TWIST // YOU ALREADY HAVE IT",
@@ -282,7 +289,7 @@
       "pose": "overwhelmed",
       "emotion": "twist",
       "lookAt": "center",
-      "prop": "hourglass",
+      "prop": "clock",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -308,7 +315,8 @@
         "panXTo": -12,
         "panYFrom": 6,
         "panYTo": -8
-      }
+      },
+      "framing": "wide_establishing"
     },
     {
       "stage": "FINAL REALIZATION",
@@ -317,7 +325,7 @@
       "pose": "closeup_dramatic",
       "emotion": "focused",
       "lookAt": "center",
-      "prop": "hourglass",
+      "prop": "vault",
       "crowd": false,
       "sfx": "riser",
       "counter": null,
@@ -343,7 +351,8 @@
         "panXTo": 10,
         "panYFrom": -8,
         "panYTo": 8
-      }
+      },
+      "framing": "side_ots"
     },
     {
       "stage": "FINAL REALIZATION",
@@ -352,7 +361,7 @@
       "pose": "explain",
       "emotion": "focused",
       "lookAt": "center",
-      "prop": "clock",
+      "prop": "hourglass",
       "crowd": false,
       "sfx": "bass_drop",
       "counter": null,
@@ -378,7 +387,12 @@
         "panXTo": 0,
         "panYFrom": 12,
         "panYTo": -12
-      }
+      },
+      "framing": "closeup_reaction"
     }
-  ]
+  ],
+  "environment": "isometric_room",
+  "palette": "cyan_blue",
+  "hud_style": "progress_gauge",
+  "visual_signature": "isometric_room + cyan_blue + progress_gauge"
 }

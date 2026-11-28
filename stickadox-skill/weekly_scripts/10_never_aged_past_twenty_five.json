@@ -10,7 +10,7 @@
     "thoughtexperiment"
   ],
   "category_id": "27",
-  "handle": "",
+  "handle": "FACTECK",
   "scenes": [
     {
       "stage": "PROLOGUE // AGE LOCKED",
@@ -19,7 +19,7 @@
       "pose": "closeup_dramatic",
       "emotion": "curious",
       "lookAt": "center",
-      "prop": "hourglass",
+      "prop": "dna_helix",
       "crowd": false,
       "sfx": "bass_drop",
       "counter": {
@@ -51,7 +51,8 @@
         "panXTo": 0,
         "panYFrom": 10,
         "panYTo": -10
-      }
+      },
+      "framing": "wide_establishing"
     },
     {
       "stage": "PROLOGUE // AGE LOCKED",
@@ -60,7 +61,7 @@
       "pose": "explain",
       "emotion": "curious",
       "lookAt": "center",
-      "prop": "clock",
+      "prop": "hourglass",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -86,7 +87,8 @@
         "panXTo": 12,
         "panYFrom": -6,
         "panYTo": 6
-      }
+      },
+      "framing": "side_ots"
     },
     {
       "stage": "STAGE 01 // YEAR 50",
@@ -95,7 +97,7 @@
       "pose": "point_up",
       "emotion": "smirk",
       "lookAt": "prop",
-      "prop": "equations",
+      "prop": "bar_chart",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -121,7 +123,8 @@
         "panXTo": -12,
         "panYFrom": 6,
         "panYTo": -8
-      }
+      },
+      "framing": "closeup_reaction"
     },
     {
       "stage": "STAGE 02 // YEAR 120",
@@ -130,7 +133,7 @@
       "pose": "walk_forward",
       "emotion": "focused",
       "lookAt": "prop",
-      "prop": "lock_unlock",
+      "prop": "calendar",
       "crowd": true,
       "sfx": "auto",
       "counter": {
@@ -161,7 +164,8 @@
         "panXTo": 10,
         "panYFrom": -8,
         "panYTo": 8
-      }
+      },
+      "framing": "topdown_iso"
     },
     {
       "stage": "STAGE 02 // YEAR 120",
@@ -170,7 +174,7 @@
       "pose": "confident",
       "emotion": "focused",
       "lookAt": "prop",
-      "prop": "maze",
+      "prop": "lock_unlock",
       "crowd": true,
       "sfx": "auto",
       "counter": null,
@@ -196,7 +200,8 @@
         "panXTo": 0,
         "panYFrom": 12,
         "panYTo": -12
-      }
+      },
+      "framing": "dolly_zoom"
     },
     {
       "stage": "STAGE 03 // YEAR 300",
@@ -237,7 +242,8 @@
         "panXTo": 0,
         "panYFrom": 10,
         "panYTo": -10
-      }
+      },
+      "framing": "wide_establishing"
     },
     {
       "stage": "STAGE 03 // YEAR 300",
@@ -246,7 +252,7 @@
       "pose": "explain",
       "emotion": "awe",
       "lookAt": "prop",
-      "prop": "hourglass",
+      "prop": "brain",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -272,7 +278,8 @@
         "panXTo": 12,
         "panYFrom": -6,
         "panYTo": 6
-      }
+      },
+      "framing": "side_ots"
     },
     {
       "stage": "STAGE 04 // YEAR 1,000",
@@ -281,7 +288,7 @@
       "pose": "point_up",
       "emotion": "overwhelmed",
       "lookAt": "center",
-      "prop": "neural_web",
+      "prop": "dna_helix",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -307,7 +314,8 @@
         "panXTo": -12,
         "panYFrom": 6,
         "panYTo": -8
-      }
+      },
+      "framing": "closeup_reaction"
     },
     {
       "stage": "THE TWIST // THE URGENCY",
@@ -316,7 +324,7 @@
       "pose": "closeup_dramatic",
       "emotion": "twist",
       "lookAt": "center",
-      "prop": "mirror_split",
+      "prop": "warning",
       "crowd": true,
       "sfx": "auto",
       "counter": null,
@@ -342,7 +350,8 @@
         "panXTo": 10,
         "panYFrom": -8,
         "panYTo": 8
-      }
+      },
+      "framing": "topdown_iso"
     },
     {
       "stage": "FINAL REALIZATION",
@@ -377,7 +386,8 @@
         "panXTo": 0,
         "panYFrom": 12,
         "panYTo": -12
-      }
+      },
+      "framing": "dolly_zoom"
     },
     {
       "stage": "FINAL REALIZATION",
@@ -386,7 +396,7 @@
       "pose": "explain",
       "emotion": "curious",
       "lookAt": "center",
-      "prop": "clock",
+      "prop": "calendar",
       "crowd": false,
       "sfx": "bass_drop",
       "counter": null,
@@ -412,7 +422,12 @@
         "panXTo": 0,
         "panYFrom": 10,
         "panYTo": -10
-      }
+      },
+      "framing": "wide_establishing"
     }
-  ]
+  ],
+  "environment": "offwhite_studio",
+  "palette": "crimson_coral",
+  "hud_style": "kinetic_callout",
+  "visual_signature": "offwhite_studio + crimson_coral + kinetic_callout"
 }

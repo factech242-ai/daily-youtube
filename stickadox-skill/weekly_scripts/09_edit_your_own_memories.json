@@ -10,7 +10,7 @@
     "thoughtexperiment"
   ],
   "category_id": "27",
-  "handle": "",
+  "handle": "FACTECK",
   "scenes": [
     {
       "stage": "PROLOGUE // MEMORY EDITOR",
@@ -50,7 +50,8 @@
         "panXTo": 0,
         "panYFrom": 10,
         "panYTo": -10
-      }
+      },
+      "framing": "dolly_zoom"
     },
     {
       "stage": "PROLOGUE // MEMORY EDITOR",
@@ -59,7 +60,7 @@
       "pose": "explain",
       "emotion": "curious",
       "lookAt": "center",
-      "prop": "neural_web",
+      "prop": "lock_unlock",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -85,7 +86,8 @@
         "panXTo": 12,
         "panYFrom": -6,
         "panYTo": 6
-      }
+      },
+      "framing": "wide_establishing"
     },
     {
       "stage": "STAGE 01 // WEEK ONE",
@@ -94,7 +96,7 @@
       "pose": "confident",
       "emotion": "smirk",
       "lookAt": "prop",
-      "prop": "lock_unlock",
+      "prop": "neural_web",
       "crowd": false,
       "sfx": "auto",
       "counter": {
@@ -125,7 +127,8 @@
         "panXTo": -12,
         "panYFrom": 6,
         "panYTo": -8
-      }
+      },
+      "framing": "side_ots"
     },
     {
       "stage": "STAGE 01 // WEEK ONE",
@@ -134,7 +137,7 @@
       "pose": "point_up",
       "emotion": "smirk",
       "lookAt": "prop",
-      "prop": "maze",
+      "prop": "heart_pulse",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -160,7 +163,8 @@
         "panXTo": 10,
         "panYFrom": -8,
         "panYTo": 8
-      }
+      },
+      "framing": "closeup_reaction"
     },
     {
       "stage": "STAGE 02 // MONTH ONE",
@@ -169,7 +173,7 @@
       "pose": "confident",
       "emotion": "confident",
       "lookAt": "prop",
-      "prop": "brain",
+      "prop": "maze",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -195,7 +199,8 @@
         "panXTo": 0,
         "panYFrom": 12,
         "panYTo": -12
-      }
+      },
+      "framing": "topdown_iso"
     },
     {
       "stage": "STAGE 03 // MONTH SIX",
@@ -204,7 +209,7 @@
       "pose": "shock",
       "emotion": "shocked",
       "lookAt": "prop",
-      "prop": "maze",
+      "prop": "crown",
       "crowd": false,
       "sfx": "bass_drop",
       "counter": {
@@ -235,7 +240,8 @@
         "panXTo": 0,
         "panYFrom": 10,
         "panYTo": -10
-      }
+      },
+      "framing": "dolly_zoom"
     },
     {
       "stage": "STAGE 04 // YEAR TWO",
@@ -244,7 +250,7 @@
       "pose": "point_up",
       "emotion": "awe",
       "lookAt": "center",
-      "prop": "chess_king",
+      "prop": "mask",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -270,7 +276,8 @@
         "panXTo": 12,
         "panYFrom": -6,
         "panYTo": 6
-      }
+      },
+      "framing": "wide_establishing"
     },
     {
       "stage": "THE TWIST // THE STRANGER",
@@ -279,7 +286,7 @@
       "pose": "closeup_dramatic",
       "emotion": "twist",
       "lookAt": "center",
-      "prop": "mirror_split",
+      "prop": "warning",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -305,7 +312,8 @@
         "panXTo": -12,
         "panYFrom": 6,
         "panYTo": -8
-      }
+      },
+      "framing": "side_ots"
     },
     {
       "stage": "FINAL REALIZATION",
@@ -340,7 +348,8 @@
         "panXTo": 10,
         "panYFrom": -8,
         "panYTo": 8
-      }
+      },
+      "framing": "closeup_reaction"
     },
     {
       "stage": "FINAL REALIZATION",
@@ -349,7 +358,7 @@
       "pose": "explain",
       "emotion": "overwhelmed",
       "lookAt": "center",
-      "prop": "warning",
+      "prop": "brain",
       "crowd": false,
       "sfx": "bass_drop",
       "counter": null,
@@ -375,7 +384,12 @@
         "panXTo": 0,
         "panYFrom": 12,
         "panYTo": -12
-      }
+      },
+      "framing": "topdown_iso"
     }
-  ]
+  ],
+  "environment": "blueprint_lab",
+  "palette": "cyan_blue",
+  "hud_style": "split_badge",
+  "visual_signature": "blueprint_lab + cyan_blue + split_badge"
 }

@@ -10,7 +10,7 @@
     "thoughtexperiment"
   ],
   "category_id": "27",
-  "handle": "",
+  "handle": "FACTECK",
   "scenes": [
     {
       "stage": "PROLOGUE // SKILL DOWNLOAD",
@@ -19,7 +19,7 @@
       "pose": "closeup_dramatic",
       "emotion": "curious",
       "lookAt": "center",
-      "prop": "neural_web",
+      "prop": "lightning",
       "crowd": false,
       "sfx": "bass_drop",
       "counter": {
@@ -51,7 +51,8 @@
         "panXTo": 0,
         "panYFrom": 10,
         "panYTo": -10
-      }
+      },
+      "framing": "dolly_zoom"
     },
     {
       "stage": "PROLOGUE // SKILL DOWNLOAD",
@@ -60,7 +61,7 @@
       "pose": "explain",
       "emotion": "curious",
       "lookAt": "center",
-      "prop": "brain",
+      "prop": "neural_web",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -86,7 +87,8 @@
         "panXTo": 12,
         "panYFrom": -6,
         "panYTo": 6
-      }
+      },
+      "framing": "wide_establishing"
     },
     {
       "stage": "STAGE 01 // HOUR ONE",
@@ -126,7 +128,8 @@
         "panXTo": -12,
         "panYFrom": 6,
         "panYTo": -8
-      }
+      },
+      "framing": "side_ots"
     },
     {
       "stage": "STAGE 02 // WEEK ONE",
@@ -169,7 +172,8 @@
         "panXTo": 10,
         "panYFrom": -8,
         "panYTo": 8
-      }
+      },
+      "framing": "closeup_reaction"
     },
     {
       "stage": "STAGE 02 // WEEK ONE",
@@ -178,7 +182,7 @@
       "pose": "point_up",
       "emotion": "smirk",
       "lookAt": "prop",
-      "prop": "chess_king",
+      "prop": "coin_stack",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -204,7 +208,8 @@
         "panXTo": 0,
         "panYFrom": 12,
         "panYTo": -12
-      }
+      },
+      "framing": "topdown_iso"
     },
     {
       "stage": "STAGE 03 // MONTH ONE",
@@ -213,7 +218,7 @@
       "pose": "walk_forward",
       "emotion": "thinking",
       "lookAt": "prop",
-      "prop": "warning",
+      "prop": "mirror_split",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -239,7 +244,8 @@
         "panXTo": 0,
         "panYFrom": 10,
         "panYTo": -10
-      }
+      },
+      "framing": "dolly_zoom"
     },
     {
       "stage": "STAGE 04 // MONTH THREE",
@@ -280,7 +286,8 @@
         "panXTo": 12,
         "panYFrom": -6,
         "panYTo": 6
-      }
+      },
+      "framing": "wide_establishing"
     },
     {
       "stage": "THE TWIST // THE REAL REWARD",
@@ -289,7 +296,7 @@
       "pose": "point_up",
       "emotion": "twist",
       "lookAt": "center",
-      "prop": "maze",
+      "prop": "lock_unlock",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -315,7 +322,8 @@
         "panXTo": -12,
         "panYFrom": 6,
         "panYTo": -8
-      }
+      },
+      "framing": "side_ots"
     },
     {
       "stage": "FINAL REALIZATION",
@@ -324,7 +332,7 @@
       "pose": "closeup_dramatic",
       "emotion": "curious",
       "lookAt": "center",
-      "prop": "brain",
+      "prop": "lightning",
       "crowd": false,
       "sfx": "riser",
       "counter": null,
@@ -350,7 +358,8 @@
         "panXTo": 10,
         "panYFrom": -8,
         "panYTo": 8
-      }
+      },
+      "framing": "closeup_reaction"
     },
     {
       "stage": "FINAL REALIZATION",
@@ -359,7 +368,7 @@
       "pose": "explain",
       "emotion": "curious",
       "lookAt": "center",
-      "prop": "neural_web",
+      "prop": "brain",
       "crowd": false,
       "sfx": "bass_drop",
       "counter": null,
@@ -385,7 +394,12 @@
         "panXTo": 0,
         "panYFrom": 12,
         "panYTo": -12
-      }
+      },
+      "framing": "topdown_iso"
     }
-  ]
+  ],
+  "environment": "dark_neon_grid",
+  "palette": "violet_magenta",
+  "hud_style": "kinetic_callout",
+  "visual_signature": "dark_neon_grid + violet_magenta + kinetic_callout"
 }

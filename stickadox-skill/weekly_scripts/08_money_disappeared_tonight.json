@@ -10,7 +10,7 @@
     "thoughtexperiment"
   ],
   "category_id": "27",
-  "handle": "",
+  "handle": "FACTECK",
   "scenes": [
     {
       "stage": "PROLOGUE // ZERO BALANCE",
@@ -19,7 +19,7 @@
       "pose": "closeup_dramatic",
       "emotion": "shocked",
       "lookAt": "center",
-      "prop": "bar_chart",
+      "prop": "vault",
       "crowd": false,
       "sfx": "bass_drop",
       "counter": {
@@ -51,7 +51,8 @@
         "panXTo": 0,
         "panYFrom": 10,
         "panYTo": -10
-      }
+      },
+      "framing": "topdown_iso"
     },
     {
       "stage": "PROLOGUE // ZERO BALANCE",
@@ -60,7 +61,7 @@
       "pose": "explain",
       "emotion": "shocked",
       "lookAt": "center",
-      "prop": "equations",
+      "prop": "coin_stack",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -86,7 +87,8 @@
         "panXTo": 12,
         "panYFrom": -6,
         "panYTo": 6
-      }
+      },
+      "framing": "dolly_zoom"
     },
     {
       "stage": "STAGE 01 // HOUR SIX",
@@ -95,7 +97,7 @@
       "pose": "confident",
       "emotion": "thinking",
       "lookAt": "prop",
-      "prop": "hourglass",
+      "prop": "clock",
       "crowd": true,
       "sfx": "auto",
       "counter": null,
@@ -121,7 +123,8 @@
         "panXTo": -12,
         "panYFrom": 6,
         "panYTo": -8
-      }
+      },
+      "framing": "wide_establishing"
     },
     {
       "stage": "STAGE 02 // DAY THREE",
@@ -162,7 +165,8 @@
         "panXTo": 10,
         "panYFrom": -8,
         "panYTo": 8
-      }
+      },
+      "framing": "side_ots"
     },
     {
       "stage": "STAGE 02 // DAY THREE",
@@ -171,7 +175,7 @@
       "pose": "point_up",
       "emotion": "focused",
       "lookAt": "prop",
-      "prop": "chess_king",
+      "prop": "maze",
       "crowd": true,
       "sfx": "auto",
       "counter": null,
@@ -197,7 +201,8 @@
         "panXTo": 0,
         "panYFrom": 12,
         "panYTo": -12
-      }
+      },
+      "framing": "closeup_reaction"
     },
     {
       "stage": "STAGE 03 // DAY TEN",
@@ -206,7 +211,7 @@
       "pose": "idle_think",
       "emotion": "curious",
       "lookAt": "prop",
-      "prop": "maze",
+      "prop": "bar_chart",
       "crowd": false,
       "sfx": "bass_drop",
       "counter": {
@@ -238,7 +243,8 @@
         "panXTo": 0,
         "panYFrom": 10,
         "panYTo": -10
-      }
+      },
+      "framing": "topdown_iso"
     },
     {
       "stage": "STAGE 03 // DAY TEN",
@@ -247,7 +253,7 @@
       "pose": "walk_forward",
       "emotion": "curious",
       "lookAt": "prop",
-      "prop": "lock_unlock",
+      "prop": "neural_web",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -273,7 +279,8 @@
         "panXTo": 12,
         "panYFrom": -6,
         "panYTo": 6
-      }
+      },
+      "framing": "dolly_zoom"
     },
     {
       "stage": "STAGE 04 // DAY TWENTY",
@@ -282,7 +289,7 @@
       "pose": "explain",
       "emotion": "awe",
       "lookAt": "center",
-      "prop": "brain",
+      "prop": "coin_stack",
       "crowd": true,
       "sfx": "auto",
       "counter": null,
@@ -308,7 +315,8 @@
         "panXTo": -12,
         "panYFrom": 6,
         "panYTo": -8
-      }
+      },
+      "framing": "wide_establishing"
     },
     {
       "stage": "STAGE 04 // DAY TWENTY",
@@ -317,7 +325,7 @@
       "pose": "explain",
       "emotion": "awe",
       "lookAt": "center",
-      "prop": "brain",
+      "prop": "galaxy_orb",
       "crowd": true,
       "sfx": "auto",
       "counter": null,
@@ -343,7 +351,8 @@
         "panXTo": 10,
         "panYFrom": -8,
         "panYTo": 8
-      }
+      },
+      "framing": "side_ots"
     },
     {
       "stage": "THE TWIST // WHAT MONEY REALLY IS",
@@ -352,7 +361,7 @@
       "pose": "point_up",
       "emotion": "transcend",
       "lookAt": "center",
-      "prop": "eye_allseeing",
+      "prop": "vault",
       "crowd": false,
       "sfx": "riser",
       "counter": null,
@@ -378,7 +387,8 @@
         "panXTo": 0,
         "panYFrom": 12,
         "panYTo": -12
-      }
+      },
+      "framing": "closeup_reaction"
     },
     {
       "stage": "FINAL REALIZATION",
@@ -387,7 +397,7 @@
       "pose": "explain",
       "emotion": "curious",
       "lookAt": "center",
-      "prop": "warning",
+      "prop": "mirror_split",
       "crowd": false,
       "sfx": "bass_drop",
       "counter": null,
@@ -413,7 +423,12 @@
         "panXTo": 0,
         "panYFrom": 10,
         "panYTo": -10
-      }
+      },
+      "framing": "topdown_iso"
     }
-  ]
+  ],
+  "environment": "dark_neon_grid",
+  "palette": "monochrome",
+  "hud_style": "kinetic_callout",
+  "visual_signature": "dark_neon_grid + monochrome + kinetic_callout"
 }

@@ -170,6 +170,9 @@ function main() {
       ? data.description
       : `${data.description} ${hashtags}`.trim();
 
+    const envName = data.environment || 'dark_neon_grid';
+    const palName = data.palette || 'cyan_blue';
+    const hudName = data.hud_style || 'holo_card';
     existingMap.set(globalNum, {
       index: globalNum,
       day: dayOffset,
@@ -182,6 +185,10 @@ function main() {
       description: fullDesc,
       tags: data.tags || ['shorts', 'psychology', 'whatif'],
       category_id: data.category_id || '27',
+      environment: envName,
+      palette: palName,
+      hud_style: hudName,
+      visual_signature: data.visual_signature || `${envName} + ${palName} + ${hudName}`,
       ffprobe: probeReport,
     });
 

@@ -10,7 +10,7 @@
     "thoughtexperiment"
   ],
   "category_id": "27",
-  "handle": "",
+  "handle": "FACTECK",
   "scenes": [
     {
       "stage": "PROLOGUE // 100\u00d7 OVERCLOCK",
@@ -19,7 +19,7 @@
       "pose": "closeup_dramatic",
       "emotion": "curious",
       "lookAt": "center",
-      "prop": "brain",
+      "prop": "lightning",
       "crowd": false,
       "sfx": "bass_drop",
       "counter": {
@@ -51,7 +51,8 @@
         "panXTo": 0,
         "panYFrom": 10,
         "panYTo": -10
-      }
+      },
+      "framing": "topdown_iso"
     },
     {
       "stage": "PROLOGUE // 100\u00d7 OVERCLOCK",
@@ -60,7 +61,7 @@
       "pose": "explain",
       "emotion": "curious",
       "lookAt": "center",
-      "prop": "neural_web",
+      "prop": "brain",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -86,7 +87,8 @@
         "panXTo": 12,
         "panYFrom": -6,
         "panYTo": 6
-      }
+      },
+      "framing": "dolly_zoom"
     },
     {
       "stage": "STAGE 01 // MINUTE ONE",
@@ -95,7 +97,7 @@
       "pose": "point_up",
       "emotion": "smirk",
       "lookAt": "prop",
-      "prop": "hourglass",
+      "prop": "clock",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -121,7 +123,8 @@
         "panXTo": -12,
         "panYFrom": 6,
         "panYTo": -8
-      }
+      },
+      "framing": "wide_establishing"
     },
     {
       "stage": "STAGE 02 // DAY ONE",
@@ -162,7 +165,8 @@
         "panXTo": 10,
         "panYFrom": -8,
         "panYTo": 8
-      }
+      },
+      "framing": "side_ots"
     },
     {
       "stage": "STAGE 03 // WEEK ONE",
@@ -171,7 +175,7 @@
       "pose": "walk_forward",
       "emotion": "overwhelmed",
       "lookAt": "prop",
-      "prop": "clock",
+      "prop": "hourglass",
       "crowd": true,
       "sfx": "auto",
       "counter": null,
@@ -197,7 +201,8 @@
         "panXTo": 0,
         "panYFrom": 12,
         "panYTo": -12
-      }
+      },
+      "framing": "closeup_reaction"
     },
     {
       "stage": "STAGE 04 // MONTH ONE",
@@ -238,7 +243,8 @@
         "panXTo": 0,
         "panYFrom": 10,
         "panYTo": -10
-      }
+      },
+      "framing": "topdown_iso"
     },
     {
       "stage": "STAGE 04 // MONTH ONE",
@@ -247,7 +253,7 @@
       "pose": "point_up",
       "emotion": "intense",
       "lookAt": "center",
-      "prop": "bar_chart",
+      "prop": "lightning",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -273,7 +279,8 @@
         "panXTo": 12,
         "panYFrom": -6,
         "panYTo": 6
-      }
+      },
+      "framing": "dolly_zoom"
     },
     {
       "stage": "THE TWIST // ONE REAL YEAR",
@@ -282,7 +289,7 @@
       "pose": "closeup_dramatic",
       "emotion": "twist",
       "lookAt": "center",
-      "prop": "mirror_split",
+      "prop": "warning",
       "crowd": true,
       "sfx": "auto",
       "counter": null,
@@ -308,7 +315,8 @@
         "panXTo": -12,
         "panYFrom": 6,
         "panYTo": -8
-      }
+      },
+      "framing": "wide_establishing"
     },
     {
       "stage": "FINAL REALIZATION",
@@ -343,7 +351,8 @@
         "panXTo": 10,
         "panYFrom": -8,
         "panYTo": 8
-      }
+      },
+      "framing": "side_ots"
     },
     {
       "stage": "FINAL REALIZATION",
@@ -352,7 +361,7 @@
       "pose": "explain",
       "emotion": "overwhelmed",
       "lookAt": "center",
-      "prop": "hourglass",
+      "prop": "brain",
       "crowd": false,
       "sfx": "bass_drop",
       "counter": null,
@@ -378,7 +387,12 @@
         "panXTo": 0,
         "panYFrom": 12,
         "panYTo": -12
-      }
+      },
+      "framing": "closeup_reaction"
     }
-  ]
+  ],
+  "environment": "isometric_room",
+  "palette": "emerald_mint",
+  "hud_style": "kinetic_callout",
+  "visual_signature": "isometric_room + emerald_mint + kinetic_callout"
 }

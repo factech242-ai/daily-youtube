@@ -10,7 +10,7 @@
     "thoughtexperiment"
   ],
   "category_id": "27",
-  "handle": "",
+  "handle": "FACTECK",
   "scenes": [
     {
       "stage": "PROLOGUE // THE RULE",
@@ -19,7 +19,7 @@
       "pose": "closeup_dramatic",
       "emotion": "curious",
       "lookAt": "center",
-      "prop": "lock_unlock",
+      "prop": "vault",
       "crowd": false,
       "sfx": "bass_drop",
       "counter": {
@@ -51,7 +51,8 @@
         "panXTo": 0,
         "panYFrom": 10,
         "panYTo": -10
-      }
+      },
+      "framing": "closeup_reaction"
     },
     {
       "stage": "PROLOGUE // THE RULE",
@@ -60,7 +61,7 @@
       "pose": "explain",
       "emotion": "curious",
       "lookAt": "center",
-      "prop": "maze",
+      "prop": "coin_stack",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -86,7 +87,8 @@
         "panXTo": 12,
         "panYFrom": -6,
         "panYTo": 6
-      }
+      },
+      "framing": "topdown_iso"
     },
     {
       "stage": "STAGE 01 // DAY ONE",
@@ -95,7 +97,7 @@
       "pose": "confident",
       "emotion": "thinking",
       "lookAt": "prop",
-      "prop": "equations",
+      "prop": "lock_unlock",
       "crowd": true,
       "sfx": "auto",
       "counter": null,
@@ -121,7 +123,8 @@
         "panXTo": -12,
         "panYFrom": 6,
         "panYTo": -8
-      }
+      },
+      "framing": "dolly_zoom"
     },
     {
       "stage": "STAGE 02 // MONTH ONE",
@@ -130,7 +133,7 @@
       "pose": "point_up",
       "emotion": "confident",
       "lookAt": "prop",
-      "prop": "neural_web",
+      "prop": "bar_chart",
       "crowd": true,
       "sfx": "auto",
       "counter": {
@@ -163,7 +166,8 @@
         "panXTo": 10,
         "panYFrom": -8,
         "panYTo": 8
-      }
+      },
+      "framing": "wide_establishing"
     },
     {
       "stage": "STAGE 03 // YEAR ONE",
@@ -172,7 +176,7 @@
       "pose": "levitate",
       "emotion": "awe",
       "lookAt": "prop",
-      "prop": "galaxy_orb",
+      "prop": "neural_web",
       "crowd": false,
       "sfx": "bass_drop",
       "counter": {
@@ -204,7 +208,8 @@
         "panXTo": 0,
         "panYFrom": 12,
         "panYTo": -12
-      }
+      },
+      "framing": "side_ots"
     },
     {
       "stage": "STAGE 04 // THE BOOMERANG",
@@ -213,7 +218,7 @@
       "pose": "point_up",
       "emotion": "smirk",
       "lookAt": "center",
-      "prop": "chess_king",
+      "prop": "galaxy_orb",
       "crowd": true,
       "sfx": "auto",
       "counter": null,
@@ -239,7 +244,8 @@
         "panXTo": 0,
         "panYFrom": 10,
         "panYTo": -10
-      }
+      },
+      "framing": "closeup_reaction"
     },
     {
       "stage": "THE TWIST // TRUE WEALTH",
@@ -274,7 +280,8 @@
         "panXTo": 12,
         "panYFrom": -6,
         "panYTo": 6
-      }
+      },
+      "framing": "topdown_iso"
     },
     {
       "stage": "THE TWIST // TRUE WEALTH",
@@ -283,7 +290,7 @@
       "pose": "point_up",
       "emotion": "transcend",
       "lookAt": "center",
-      "prop": "crown",
+      "prop": "chess_king",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -309,7 +316,8 @@
         "panXTo": -12,
         "panYFrom": 6,
         "panYTo": -8
-      }
+      },
+      "framing": "dolly_zoom"
     },
     {
       "stage": "FINAL REALIZATION",
@@ -318,7 +326,7 @@
       "pose": "closeup_dramatic",
       "emotion": "curious",
       "lookAt": "center",
-      "prop": "crown",
+      "prop": "coin_stack",
       "crowd": false,
       "sfx": "riser",
       "counter": null,
@@ -344,7 +352,8 @@
         "panXTo": 10,
         "panYFrom": -8,
         "panYTo": 8
-      }
+      },
+      "framing": "wide_establishing"
     },
     {
       "stage": "FINAL REALIZATION",
@@ -353,7 +362,7 @@
       "pose": "explain",
       "emotion": "curious",
       "lookAt": "center",
-      "prop": "chess_king",
+      "prop": "vault",
       "crowd": false,
       "sfx": "bass_drop",
       "counter": null,
@@ -379,7 +388,12 @@
         "panXTo": 0,
         "panYFrom": 12,
         "panYTo": -12
-      }
+      },
+      "framing": "side_ots"
     }
-  ]
+  ],
+  "environment": "noir_spotlight",
+  "palette": "monochrome",
+  "hud_style": "kinetic_callout",
+  "visual_signature": "noir_spotlight + monochrome + kinetic_callout"
 }

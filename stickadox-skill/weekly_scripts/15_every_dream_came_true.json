@@ -10,7 +10,7 @@
     "thoughtexperiment"
   ],
   "category_id": "27",
-  "handle": "",
+  "handle": "FACTECK",
   "scenes": [
     {
       "stage": "PROLOGUE // DREAM MANIFEST",
@@ -51,7 +51,8 @@
         "panXTo": 0,
         "panYFrom": 10,
         "panYTo": -10
-      }
+      },
+      "framing": "wide_establishing"
     },
     {
       "stage": "PROLOGUE // DREAM MANIFEST",
@@ -60,7 +61,7 @@
       "pose": "explain",
       "emotion": "curious",
       "lookAt": "center",
-      "prop": "eye_allseeing",
+      "prop": "crown",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -86,7 +87,8 @@
         "panXTo": 12,
         "panYFrom": -6,
         "panYTo": 6
-      }
+      },
+      "framing": "side_ots"
     },
     {
       "stage": "STAGE 01 // NIGHT ONE",
@@ -95,7 +97,7 @@
       "pose": "confident",
       "emotion": "awe",
       "lookAt": "prop",
-      "prop": "crown",
+      "prop": "maze",
       "crowd": false,
       "sfx": "auto",
       "counter": {
@@ -126,7 +128,8 @@
         "panXTo": -12,
         "panYFrom": 6,
         "panYTo": -8
-      }
+      },
+      "framing": "closeup_reaction"
     },
     {
       "stage": "STAGE 01 // NIGHT ONE",
@@ -135,7 +138,7 @@
       "pose": "point_up",
       "emotion": "awe",
       "lookAt": "prop",
-      "prop": "chess_king",
+      "prop": "brain",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -161,7 +164,8 @@
         "panXTo": 10,
         "panYFrom": -8,
         "panYTo": 8
-      }
+      },
+      "framing": "topdown_iso"
     },
     {
       "stage": "STAGE 02 // NIGHT FIVE",
@@ -170,7 +174,7 @@
       "pose": "walk_forward",
       "emotion": "thinking",
       "lookAt": "prop",
-      "prop": "lock_unlock",
+      "prop": "heart_pulse",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -196,7 +200,8 @@
         "panXTo": 0,
         "panYFrom": 12,
         "panYTo": -12
-      }
+      },
+      "framing": "dolly_zoom"
     },
     {
       "stage": "STAGE 04 // 3 AM NIGHTMARE",
@@ -205,7 +210,7 @@
       "pose": "overwhelmed",
       "emotion": "shocked",
       "lookAt": "center",
-      "prop": "mirror_split",
+      "prop": "warning",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -231,7 +236,8 @@
         "panXTo": 0,
         "panYFrom": 10,
         "panYTo": -10
-      }
+      },
+      "framing": "wide_establishing"
     },
     {
       "stage": "THE TWIST // THE SAFE SANDBOX",
@@ -240,7 +246,7 @@
       "pose": "closeup_dramatic",
       "emotion": "twist",
       "lookAt": "center",
-      "prop": "galaxy_orb",
+      "prop": "eye_allseeing",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -266,7 +272,8 @@
         "panXTo": 12,
         "panYFrom": -6,
         "panYTo": 6
-      }
+      },
+      "framing": "side_ots"
     },
     {
       "stage": "FINAL REALIZATION",
@@ -301,7 +308,8 @@
         "panXTo": -12,
         "panYFrom": 6,
         "panYTo": -8
-      }
+      },
+      "framing": "closeup_reaction"
     },
     {
       "stage": "FINAL REALIZATION",
@@ -310,7 +318,7 @@
       "pose": "explain",
       "emotion": "curious",
       "lookAt": "center",
-      "prop": "warning",
+      "prop": "galaxy_orb",
       "crowd": false,
       "sfx": "bass_drop",
       "counter": null,
@@ -336,7 +344,12 @@
         "panXTo": 10,
         "panYFrom": -8,
         "panYTo": 8
-      }
+      },
+      "framing": "topdown_iso"
     }
-  ]
+  ],
+  "environment": "matrix_data_void",
+  "palette": "monochrome",
+  "hud_style": "stat_counter",
+  "visual_signature": "matrix_data_void + monochrome + stat_counter"
 }

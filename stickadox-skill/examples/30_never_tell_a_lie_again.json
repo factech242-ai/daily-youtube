@@ -1,0 +1,230 @@
+{
+  "slug": "never_tell_a_lie_again",
+  "title": "What If You Could Never Tell A Lie Again #shorts",
+  "description": "Losing the ability to tell even a tiny white lie wrecks your first week — until month three reveals a surprising psychological superpower. #shorts #psychology #whatif #honesty",
+  "tags": ["shorts", "psychology", "whatif", "honesty", "thoughtexperiment"],
+  "category_id": "27",
+  "handle": "",
+  "scenes": [
+    {
+      "stage": "PROLOGUE // TRUTH LOCK",
+      "accent": "cyan",
+      "narration": "What if your mouth refused to speak a single lie — forever?",
+      "pose": "closeup_dramatic",
+      "emotion": "curious",
+      "lookAt": "center",
+      "prop": "lock_unlock",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": { "label": "HONESTY RATE", "from": 60, "to": 100, "suffix": "%", "duration": 1.2 },
+      "hud": {
+        "title": "TRUTH PROTOCOL",
+        "badge": "LOCKED",
+        "progress": 0.10,
+        "metrics": [
+          { "label": "WHITE LIES", "value": "BLOCKED" },
+          { "label": "FILTER", "value": "0.0%" }
+        ]
+      },
+      "camera": { "zoomFrom": 0.96, "zoomTo": 1.07, "panXFrom": 0, "panXTo": 0, "panYFrom": 10, "panYTo": -10 }
+    },
+    {
+      "stage": "HOUR 01 // WORKPLACE",
+      "accent": "cyan",
+      "narration": "Hour one: you tell your boss their big idea makes zero sense.",
+      "pose": "shock",
+      "emotion": "shocked",
+      "lookAt": "prop",
+      "prop": "warning",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": { "label": "CAREER RISK", "from": 10, "to": 94, "suffix": "%", "duration": 1.3 },
+      "hud": {
+        "title": "MEETING SHOCK",
+        "badge": "HR 01",
+        "progress": 0.20,
+        "metrics": [
+          { "label": "ROOM", "value": "SILENT" },
+          { "label": "POLITENESS", "value": "GONE" }
+        ]
+      },
+      "camera": { "zoomFrom": 1.05, "zoomTo": 0.96, "panXFrom": -12, "panXTo": 12, "panYFrom": 6, "panYTo": -8 }
+    },
+    {
+      "stage": "HOUR 06 // SMALL TALK",
+      "accent": "cyan",
+      "narration": "Hour six: polite compliments vanish. Fake praise won't even leave your throat.",
+      "pose": "explain",
+      "emotion": "overwhelmed",
+      "lookAt": "prop",
+      "prop": "mirror_split",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": null,
+      "hud": {
+        "title": "SOCIAL FRICTION",
+        "badge": "HR 06",
+        "progress": 0.30,
+        "metrics": [
+          { "label": "FAKE SMILES", "value": "0" },
+          { "label": "TENSION", "value": "HIGH" }
+        ]
+      },
+      "camera": { "zoomFrom": 0.95, "zoomTo": 1.06, "panXFrom": 12, "panXTo": -12, "panYFrom": -6, "panYTo": 6 }
+    },
+    {
+      "stage": "DAY 02 // SILENCE SPEAKS",
+      "accent": "teal",
+      "narration": "Day two: friends stop asking how they look — because your silence says everything.",
+      "pose": "idle_think",
+      "emotion": "thinking",
+      "lookAt": "prop",
+      "prop": "eye_allseeing",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": { "label": "AWKWARD PAUSES", "from": 0, "to": 64, "duration": 1.3 },
+      "hud": {
+        "title": "BLUNT REALITY",
+        "badge": "DAY 02",
+        "progress": 0.42,
+        "metrics": [
+          { "label": "EXCUSES", "value": "IMPOSSIBLE" },
+          { "label": "CLARITY", "value": "BRUTAL" }
+        ]
+      },
+      "camera": { "zoomFrom": 1.05, "zoomTo": 0.96, "panXFrom": 0, "panXTo": 10, "panYFrom": 8, "panYTo": -8 }
+    },
+    {
+      "stage": "WEEK 01 // BOUNDARIES",
+      "accent": "teal",
+      "narration": "Week one: fake plans end when you calmly say, 'I'd rather stay home.'",
+      "pose": "confident",
+      "emotion": "smirk",
+      "lookAt": "prop",
+      "prop": "clock",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": { "label": "FREE HOURS GAINED", "from": 0, "to": 18, "suffix": " HR", "duration": 1.3 },
+      "hud": {
+        "title": "CLEAN BOUNDARIES",
+        "badge": "WEEK 01",
+        "progress": 0.56,
+        "metrics": [
+          { "label": "GUILT", "value": "DROPPING" },
+          { "label": "PEACE", "value": "RISING" }
+        ]
+      },
+      "camera": { "zoomFrom": 0.94, "zoomTo": 1.07, "panXFrom": -10, "panXTo": 0, "panYFrom": 12, "panYTo": -12 }
+    },
+    {
+      "stage": "MONTH 01 // THE FILTER",
+      "accent": "teal",
+      "narration": "Month one: every shallow, fake friendship quietly evaporates overnight.",
+      "pose": "point_up",
+      "emotion": "focused",
+      "lookAt": "prop",
+      "prop": "bar_chart",
+      "crowd": true,
+      "sfx": "auto",
+      "counter": { "label": "FAKE TIES LEFT", "from": 45, "to": 0, "duration": 1.3 },
+      "hud": {
+        "title": "CIRCLE PURGE",
+        "badge": "MONTH 01",
+        "progress": 0.68,
+        "metrics": [
+          { "label": "NOISE", "value": "ZERO" },
+          { "label": "LOYALTY", "value": "REAL" }
+        ]
+      },
+      "camera": { "zoomFrom": 1.04, "zoomTo": 0.96, "panXFrom": 8, "panXTo": -8, "panYFrom": -6, "panYTo": 6 }
+    },
+    {
+      "stage": "MONTH 03 // SUPERPOWER",
+      "accent": "gold",
+      "narration": "Month three: people trust your word more than a signed contract.",
+      "pose": "levitate",
+      "emotion": "transcend",
+      "lookAt": "center",
+      "prop": "crown",
+      "crowd": true,
+      "sfx": "bass_drop",
+      "counter": { "label": "TRUST SCORE", "from": 40, "to": 100, "suffix": "%", "duration": 1.3 },
+      "hud": {
+        "title": "IRON REPUTATION",
+        "badge": "MONTH 03",
+        "progress": 0.82,
+        "metrics": [
+          { "label": "CREDIBILITY", "value": "ABSOLUTE" },
+          { "label": "INFLUENCE", "value": "MAX" }
+        ]
+      },
+      "camera": { "zoomFrom": 0.95, "zoomTo": 1.09, "panXFrom": 0, "panXTo": 0, "panYFrom": 14, "panYTo": -14 }
+    },
+    {
+      "stage": "YEAR 01 // ZERO WEIGHT",
+      "accent": "gold",
+      "narration": "Year one: you feel fearless — with zero hidden versions of yourself to track.",
+      "pose": "confident",
+      "emotion": "awe",
+      "lookAt": "prop",
+      "prop": "neural_web",
+      "crowd": false,
+      "sfx": "auto",
+      "counter": { "label": "MENTAL LOAD", "from": 100, "to": 12, "suffix": "%", "duration": 1.3 },
+      "hud": {
+        "title": "COGNITIVE RELIEF",
+        "badge": "YEAR 01",
+        "progress": 0.92,
+        "metrics": [
+          { "label": "ANXIETY", "value": "LOW" },
+          { "label": "IDENTITY", "value": "ONE" }
+        ]
+      },
+      "camera": { "zoomFrom": 1.06, "zoomTo": 0.97, "panXFrom": -8, "panXTo": 8, "panYFrom": 4, "panYTo": -6 }
+    },
+    {
+      "stage": "THE TWIST // THE MASK",
+      "accent": "coral",
+      "narration": "The twist? Most stress never comes from truth — it comes from managing masks.",
+      "pose": "overwhelmed",
+      "emotion": "twist",
+      "lookAt": "center",
+      "prop": "mirror_split",
+      "crowd": false,
+      "sfx": "riser",
+      "counter": { "label": "MASKS WORN", "from": 12, "to": 0, "duration": 1.2 },
+      "hud": {
+        "title": "PSYCHOLOGY TRUTH",
+        "badge": "TWIST",
+        "progress": 1.0,
+        "metrics": [
+          { "label": "HIDING", "value": "EXHAUSTING" },
+          { "label": "TRUTH", "value": "LIGHT" }
+        ]
+      },
+      "camera": { "zoomFrom": 1.08, "zoomTo": 0.96, "panXFrom": 0, "panXTo": 0, "panYFrom": -10, "panYTo": 10 }
+    },
+    {
+      "stage": "FINAL REALIZATION",
+      "accent": "coral",
+      "narration": "Drop the mask today — and feel how light your mind finally becomes.",
+      "pose": "closeup_dramatic",
+      "emotion": "focused",
+      "lookAt": "center",
+      "prop": "galaxy_orb",
+      "crowd": false,
+      "sfx": "bass_drop",
+      "counter": null,
+      "hud": {
+        "title": "FINAL INSIGHT",
+        "badge": "BE REAL",
+        "progress": 0.08,
+        "metrics": [
+          { "label": "PRETENDING", "value": "HEAVY" },
+          { "label": "HONESTY", "value": "FREEDOM" }
+        ]
+      },
+      "camera": { "zoomFrom": 0.98, "zoomTo": 1.10, "panXFrom": 0, "panXTo": 0, "panYFrom": 4, "panYTo": -12 }
+    }
+  ]
+}

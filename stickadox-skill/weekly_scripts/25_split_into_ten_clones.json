@@ -10,7 +10,7 @@
     "thoughtexperiment"
   ],
   "category_id": "27",
-  "handle": "",
+  "handle": "FACTECK",
   "scenes": [
     {
       "stage": "PROLOGUE // 10\u00d7 YOU",
@@ -19,7 +19,7 @@
       "pose": "closeup_dramatic",
       "emotion": "curious",
       "lookAt": "center",
-      "prop": "neural_web",
+      "prop": "dna_helix",
       "crowd": true,
       "sfx": "bass_drop",
       "counter": {
@@ -50,7 +50,8 @@
         "panXTo": 0,
         "panYFrom": 10,
         "panYTo": -10
-      }
+      },
+      "framing": "wide_establishing"
     },
     {
       "stage": "PROLOGUE // 10\u00d7 YOU",
@@ -59,7 +60,7 @@
       "pose": "explain",
       "emotion": "curious",
       "lookAt": "center",
-      "prop": "brain",
+      "prop": "neural_web",
       "crowd": true,
       "sfx": "auto",
       "counter": null,
@@ -85,7 +86,8 @@
         "panXTo": 12,
         "panYFrom": -6,
         "panYTo": 6
-      }
+      },
+      "framing": "side_ots"
     },
     {
       "stage": "STAGE 01 // WEEK ONE",
@@ -94,7 +96,7 @@
       "pose": "point_up",
       "emotion": "smirk",
       "lookAt": "prop",
-      "prop": "equations",
+      "prop": "bar_chart",
       "crowd": true,
       "sfx": "auto",
       "counter": null,
@@ -120,7 +122,8 @@
         "panXTo": -12,
         "panYFrom": 6,
         "panYTo": -8
-      }
+      },
+      "framing": "closeup_reaction"
     },
     {
       "stage": "STAGE 03 // MONTH THREE",
@@ -129,7 +132,7 @@
       "pose": "overwhelmed",
       "emotion": "overwhelmed",
       "lookAt": "prop",
-      "prop": "brain",
+      "prop": "chess_king",
       "crowd": false,
       "sfx": "bass_drop",
       "counter": {
@@ -161,7 +164,8 @@
         "panXTo": 10,
         "panYFrom": -8,
         "panYTo": 8
-      }
+      },
+      "framing": "topdown_iso"
     },
     {
       "stage": "STAGE 04 // DAY 100",
@@ -170,7 +174,7 @@
       "pose": "overwhelmed",
       "emotion": "shocked",
       "lookAt": "center",
-      "prop": "warning",
+      "prop": "brain",
       "crowd": true,
       "sfx": "auto",
       "counter": null,
@@ -196,7 +200,8 @@
         "panXTo": 0,
         "panYFrom": 12,
         "panYTo": -12
-      }
+      },
+      "framing": "dolly_zoom"
     },
     {
       "stage": "STAGE 04 // DAY 100",
@@ -205,7 +210,7 @@
       "pose": "overwhelmed",
       "emotion": "shocked",
       "lookAt": "center",
-      "prop": "warning",
+      "prop": "mirror_split",
       "crowd": true,
       "sfx": "auto",
       "counter": null,
@@ -231,7 +236,8 @@
         "panXTo": 0,
         "panYFrom": 10,
         "panYTo": -10
-      }
+      },
+      "framing": "wide_establishing"
     },
     {
       "stage": "THE TWIST // WHO IS THE ORIGINAL",
@@ -240,7 +246,7 @@
       "pose": "closeup_dramatic",
       "emotion": "twist",
       "lookAt": "center",
-      "prop": "mirror_split",
+      "prop": "mask",
       "crowd": true,
       "sfx": "auto",
       "counter": null,
@@ -266,7 +272,8 @@
         "panXTo": 12,
         "panYFrom": -6,
         "panYTo": 6
-      }
+      },
+      "framing": "side_ots"
     },
     {
       "stage": "THE TWIST // WHO IS THE ORIGINAL",
@@ -275,7 +282,7 @@
       "pose": "closeup_dramatic",
       "emotion": "twist",
       "lookAt": "center",
-      "prop": "mirror_split",
+      "prop": "warning",
       "crowd": true,
       "sfx": "auto",
       "counter": null,
@@ -301,7 +308,8 @@
         "panXTo": -12,
         "panYFrom": 6,
         "panYTo": -8
-      }
+      },
+      "framing": "closeup_reaction"
     },
     {
       "stage": "FINAL REALIZATION",
@@ -310,7 +318,7 @@
       "pose": "closeup_dramatic",
       "emotion": "focused",
       "lookAt": "center",
-      "prop": "mirror_split",
+      "prop": "dna_helix",
       "crowd": false,
       "sfx": "riser",
       "counter": null,
@@ -336,7 +344,8 @@
         "panXTo": 10,
         "panYFrom": -8,
         "panYTo": 8
-      }
+      },
+      "framing": "topdown_iso"
     },
     {
       "stage": "FINAL REALIZATION",
@@ -345,7 +354,7 @@
       "pose": "explain",
       "emotion": "focused",
       "lookAt": "center",
-      "prop": "warning",
+      "prop": "mirror_split",
       "crowd": false,
       "sfx": "bass_drop",
       "counter": null,
@@ -371,7 +380,12 @@
         "panXTo": 0,
         "panYFrom": 12,
         "panYTo": -12
-      }
+      },
+      "framing": "dolly_zoom"
     }
-  ]
+  ],
+  "environment": "noir_spotlight",
+  "palette": "crimson_coral",
+  "hud_style": "stat_counter",
+  "visual_signature": "noir_spotlight + crimson_coral + stat_counter"
 }

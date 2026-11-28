@@ -10,7 +10,7 @@
     "thoughtexperiment"
   ],
   "category_id": "27",
-  "handle": "",
+  "handle": "FACTECK",
   "scenes": [
     {
       "stage": "PROLOGUE // LOOP 0001",
@@ -51,7 +51,8 @@
         "panXTo": 0,
         "panYFrom": 10,
         "panYTo": -10
-      }
+      },
+      "framing": "side_ots"
     },
     {
       "stage": "PROLOGUE // LOOP 0001",
@@ -86,7 +87,8 @@
         "panXTo": 12,
         "panYFrom": -6,
         "panYTo": 6
-      }
+      },
+      "framing": "closeup_reaction"
     },
     {
       "stage": "STAGE 01 // LOOP 10",
@@ -121,7 +123,8 @@
         "panXTo": -12,
         "panYFrom": 6,
         "panYTo": -8
-      }
+      },
+      "framing": "topdown_iso"
     },
     {
       "stage": "STAGE 02 // LOOP 500",
@@ -156,7 +159,8 @@
         "panXTo": 10,
         "panYFrom": -8,
         "panYTo": 8
-      }
+      },
+      "framing": "dolly_zoom"
     },
     {
       "stage": "STAGE 03 // LOOP 3,000",
@@ -197,7 +201,8 @@
         "panXTo": 0,
         "panYFrom": 12,
         "panYTo": -12
-      }
+      },
+      "framing": "wide_establishing"
     },
     {
       "stage": "STAGE 03 // LOOP 3,000",
@@ -232,7 +237,8 @@
         "panXTo": 0,
         "panYFrom": 10,
         "panYTo": -10
-      }
+      },
+      "framing": "side_ots"
     },
     {
       "stage": "STAGE 04 // LOOP 9,999",
@@ -267,7 +273,8 @@
         "panXTo": 12,
         "panYFrom": -6,
         "panYTo": 6
-      }
+      },
+      "framing": "closeup_reaction"
     },
     {
       "stage": "THE TWIST // WEDNESDAY",
@@ -307,7 +314,8 @@
         "panXTo": -12,
         "panYFrom": 6,
         "panYTo": -8
-      }
+      },
+      "framing": "topdown_iso"
     },
     {
       "stage": "THE TWIST // WEDNESDAY",
@@ -342,7 +350,8 @@
         "panXTo": 10,
         "panYFrom": -8,
         "panYTo": 8
-      }
+      },
+      "framing": "dolly_zoom"
     },
     {
       "stage": "FINAL REALIZATION",
@@ -377,7 +386,8 @@
         "panXTo": 0,
         "panYFrom": 12,
         "panYTo": -12
-      }
+      },
+      "framing": "wide_establishing"
     },
     {
       "stage": "FINAL REALIZATION",
@@ -412,7 +422,12 @@
         "panXTo": 0,
         "panYFrom": 10,
         "panYTo": -10
-      }
+      },
+      "framing": "side_ots"
     }
-  ]
+  ],
+  "environment": "matrix_data_void",
+  "palette": "emerald_mint",
+  "hud_style": "progress_gauge",
+  "visual_signature": "matrix_data_void + emerald_mint + progress_gauge"
 }

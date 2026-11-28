@@ -10,7 +10,7 @@
     "thoughtexperiment"
   ],
   "category_id": "27",
-  "handle": "",
+  "handle": "FACTECK",
   "scenes": [
     {
       "stage": "PROLOGUE // LIE RADAR",
@@ -51,7 +51,8 @@
         "panXTo": 0,
         "panYFrom": 10,
         "panYTo": -10
-      }
+      },
+      "framing": "wide_establishing"
     },
     {
       "stage": "PROLOGUE // LIE RADAR",
@@ -86,7 +87,8 @@
         "panXTo": 12,
         "panYFrom": -6,
         "panYTo": 6
-      }
+      },
+      "framing": "side_ots"
     },
     {
       "stage": "STAGE 01 // DAY ONE",
@@ -121,7 +123,8 @@
         "panXTo": -12,
         "panYFrom": 6,
         "panYTo": -8
-      }
+      },
+      "framing": "closeup_reaction"
     },
     {
       "stage": "STAGE 02 // MONTH ONE",
@@ -162,7 +165,8 @@
         "panXTo": 10,
         "panYFrom": -8,
         "panYTo": 8
-      }
+      },
+      "framing": "topdown_iso"
     },
     {
       "stage": "STAGE 02 // MONTH ONE",
@@ -197,7 +201,8 @@
         "panXTo": 0,
         "panYFrom": 12,
         "panYTo": -12
-      }
+      },
+      "framing": "dolly_zoom"
     },
     {
       "stage": "STAGE 04 // YEAR ONE",
@@ -238,7 +243,8 @@
         "panXTo": 0,
         "panYFrom": 10,
         "panYTo": -10
-      }
+      },
+      "framing": "wide_establishing"
     },
     {
       "stage": "STAGE 04 // YEAR ONE",
@@ -273,7 +279,8 @@
         "panXTo": 12,
         "panYFrom": -6,
         "panYTo": 6
-      }
+      },
+      "framing": "side_ots"
     },
     {
       "stage": "THE TWIST // YOUR OWN VOICE",
@@ -308,7 +315,8 @@
         "panXTo": -12,
         "panYFrom": 6,
         "panYTo": -8
-      }
+      },
+      "framing": "closeup_reaction"
     },
     {
       "stage": "THE TWIST // YOUR OWN VOICE",
@@ -343,7 +351,8 @@
         "panXTo": 10,
         "panYFrom": -8,
         "panYTo": 8
-      }
+      },
+      "framing": "topdown_iso"
     },
     {
       "stage": "FINAL REALIZATION",
@@ -378,7 +387,8 @@
         "panXTo": 0,
         "panYFrom": 12,
         "panYTo": -12
-      }
+      },
+      "framing": "dolly_zoom"
     },
     {
       "stage": "FINAL REALIZATION",
@@ -413,7 +423,12 @@
         "panXTo": 0,
         "panYFrom": 10,
         "panYTo": -10
-      }
+      },
+      "framing": "wide_establishing"
     }
-  ]
+  ],
+  "environment": "split_vs_arena",
+  "palette": "amber_gold",
+  "hud_style": "kinetic_callout",
+  "visual_signature": "split_vs_arena + amber_gold + kinetic_callout"
 }

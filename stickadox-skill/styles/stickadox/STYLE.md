@@ -1,126 +1,69 @@
-# Stickadox Motion-Graphics Style Guide (`stickadox`)
+# FACTECK Stickadox — Modular Visual DNA Style Guide (`stickadox`)
 
-High-contrast, dark-navy motion-graphics aesthetic modeled on **Stickadox** (*"What If You Had an IQ of 10,000,000"*). Every frame is rendered through **HTML5 Canvas + inline SVG + CSS Glow Filters** inside **Headless Chromium (Puppeteer)** and piped directly into **FFmpeg** (`1080x1920`, `30fps`, `libx264`, `-pix_fmt yuv420p`, `AAC 192k`, `+faststart`).
+Cohesive, high-contrast **FACTECK Stickadox** motion-graphics identity engineered so every Short is unmistakably part of the same channel (sculptural stickman character, bold word-highlighted captions, snappy 28–38s pacing) while **never repeating the exact same scenario or visual combination across a 28-video batch**.
 
----
-
-## 1. Color Palette & Lighting
-
-| Token | Hex | Usage |
-|---|---|---|
-| Midnight Navy (Edge) | `#0A0E1A` | Deep studio backdrop perimeter & vignette |
-| Royal Midnight (Core) | `#141C33` | Upper-center radial backdrop illumination |
-| Obsidian Fill | `#0B1224` | Stickman head & torso interior fill |
-| Neon Rim White | `#F0F8FF` | Character head/limb outline core + eyes & eyebrows |
-| Electric Cyan (Default) | `#38BDF8` | Volumetric spotlight cones, rim aura, default HUD & counters |
-| Cyber Teal (Escalation) | `#14F1D9` | Breakthrough / mastery stages, solved mazes, energy rings |
-| Signal Gold (Peak) | `#FBBF24` | Active spoken caption highlight, crowns, hourglasses, peak counters |
-| Alert Coral (Twist) | `#FF5A5F` | Warnings, cognitive overload, psychological twist endings |
-
-- **Lighting stack:** Radial midnight gradient → faint perspective floor grid → 3 sweeping screen-blended volumetric spotlight cones → 72 deterministic parallax dust particles → subtle cinema vignette.
-- **Glow:** Real Chromium SVG `<filter>` + CSS `drop-shadow` + `text-shadow` blooms — never flat unlit shapes.
+Every frame renders via **HTML5 Canvas + inline SVG + CSS Glow** in **Headless Chromium (Puppeteer)** piped directly into **FFmpeg** (`1080x1920`, `30fps`, `libx264 -preset fast -crf 23 -pix_fmt yuv420p`, `aac -b:a 128k`, `-movflags +faststart`, `~4–7 MB`).
 
 ---
 
-## 2. Character Spec (Rim-Lit Vector Stickman)
+## 1. Modular Visual DNA System (4 Independent Layers = 240+ Unique Looks)
 
-Never draw raw 2px PIL lines. Every character is a sculptural, glowing rim-lit vector figure:
-- **Head:** Dark radial-shaded obsidian sphere (`r=78`) with 5.5px `#F0F8FF` neon rim, outer accent halo, and upper-left specular crescent.
-- **Eyes & Eyebrows:** Pure glowing white oval/almond eyes with periodic natural blinks (~3.4s cycle), directional gaze (`lookAt`), and floating animated eyebrows.
-- **Body & Limbs:** Tapered dark-filled capsule torso + double-stroked rounded Bezier limbs (bright neon rim outside, `#0B1224` core inside) with subtle breathing idle motion.
+Every video logs its **`visual_signature`** (`"<environment> + <palette> + <hud_style>"`) in `weekly-batch/queue.json`. Across any 28-video batch: **zero duplicate signatures** and **zero back-to-back repeated environments or palettes**.
 
-### Supported Poses (`scene.pose`)
-`idle_think` · `explain` · `point_up` · `shock` · `levitate` · `overwhelmed` · `confident` · `hold_prop` · `walk_forward` · `closeup_dramatic`
+### Layer A — 8 Rotating Environments (`environment`)
+| Key | Look & Atmosphere |
+|---|---|
+| `dark_neon_grid` | Midnight-blue radial gradient (`#0A0E1A`→`#141C33`), neon perspective floor grid, sweeping spotlights, bokeh dust |
+| `offwhite_studio` | Clean architectural off-white studio (`#FFFFFF`→`#CBD5E1`), dark ink stickman with accent rim, high-contrast frosted dark caption pill |
+| `blueprint_lab` | Deep engineering navy (`#041124`→`#103460`), fine + major technical gridlines, corner registration crosshairs |
+| `noir_spotlight` | Warm dark tungsten noir stage (`#231B15`→`#060504`), dramatic overhead spotlight cone, glossy stage floor reflection |
+| `isometric_room` | Minimalist 3D geometric studio corner with twin angled walls, glowing center light strip, isometric floor tiles |
+| `split_vs_arena` | High-contrast diagonal split-screen arena with electric glowing divider beam |
+| `matrix_data_void` | Deep cyber void (`#03080B`→`#0B1D22`) with gently falling vertical telemetry/binary data streams & scanlines |
+| `halftone_editorial` | Bold graphic-editorial backdrop (`#15162C`→`#1D1A3B`), Ben-Day halftone dot matrices, diagonal graphic band & framed border |
 
-### Supported Emotions (`scene.emotion`)
-`curious` · `thinking` · `focused` · `intense` · `confident` · `smirk` · `shocked` · `awe` · `overwhelmed` · `transcend` · `twist`
+### Layer B — 6 Rotating Accent Color Palettes (`palette`)
+- `cyan_blue` (`#38BDF8` / `#0EA5E9`)
+- `crimson_coral` (`#FF5A5F` / `#F43F5E`)
+- `emerald_mint` (`#10B981` / `#14F1D9`)
+- `amber_gold` (`#FBBF24` / `#F59E0B`)
+- `violet_magenta` (`#C084FC` / `#EC4899`)
+- `monochrome` (`#F8FAFC` / `#FFFFFF` high-contrast stark editorial; paired only with dark stages)
 
-### Supported Accent Props (`scene.prop`)
-`brain` · `neural_web` · `equations` · `hourglass` · `eye_allseeing` · `chess_king` · `galaxy_orb` · `warning` · `bar_chart` · `clock` · `lock_unlock` · `crown` · `maze` · `mirror_split` · `none`
+### Layer C — 5 Dynamic Camera & Framing Styles (`scene.framing`)
+**Never hold the same framing for two consecutive scenes:**
+- `wide_establishing` — Full-body wide composition showing full stage architecture (`scale 0.90`)
+- `side_ots` — Dynamic 3/4 over-the-shoulder foreground/midground split with `-1.6°` tilt (`scale 1.20`)
+- `closeup_reaction` — Punchy reaction close-up spotlighting eyes & eyebrows (`scale 1.32`, safely above captions)
+- `topdown_iso` — Elevated isometric angle with concentric elliptical stage rings under feet
+- `dolly_zoom` — Dramatic smooth push-in zoom (`0.90 → 1.14`) locking onto the beat climax
 
----
-
-## 3. Motion, HUD, Counters & Safe Zones
-
-| Vertical Band (`y` px) | Element | Rules |
-|---|---|---|
-| `44–60` | Progress bar | Thin glowing accent bar tracking total short progress |
-| `84–148` | Stage pill | e.g., `STAGE 03 // 100,000 IQ` with pulsing status dot |
-| `175–365` | Rolling number counter | `tabular-nums`, cubic-bezier / log count-up (`from` → `to`), peak scale pulse |
-| `386–575` | Glowing HUD / data card | Glassmorphic dark-navy card with corner brackets, 2 telemetry boxes, animated fill bar |
-| `610–1390` | Stage (Stickman + Prop) | Camera-rigged zone (`zoomFrom/To`, `panX/Y`, 180ms entry punch + subtle flash cut) |
-| `1480–1660` | Word-highlighted captions | Mobile-safe zone cleanly below stickman feet; 2–3 words per beat, 76px Inter Black uppercase, active word popped & lit |
-| `1780–1820` | Subtle footer tag | Optional muted channel handle |
-
-- **Never let props, HUD cards, or limbs collide with the caption zone (`y: 1480–1660`).**
-- **Camera motion:** Every scene smoothly eases (`easeInOutCubic`) from `zoomFrom` → `zoomTo` and `panXFrom/panYFrom` → `panXTo/panYTo`, with an exponential entry punch on each cut.
-
----
-
-## 4. Fast-Paced Voiceover, Cinema BGM & Crisp 0.15s SFX
-
-- **Storytelling Voice (`scripts/tts.py`):** Warm, natural English storytelling voice via `edge-tts` — **`en-US-BrianMultilingualNeural`** or **`en-US-AndrewMultilingualNeural`** (with automatic fallback chain to `en-US-AndrewNeural` / `en-US-BrianNeural`), tuned for snappy high-retention pacing (**`rate="+18%"`**, **`pitch="-2Hz"`**).
-- **Zero Dead-Air Silence (`scripts/tts.py`):**
-  - Strip leading and internal pauses cleanly per scene via FFmpeg:
-    `silenceremove=start_periods=1:start_silence=0.03:start_threshold=-40dB:stop_periods=-1:stop_duration=0.15:stop_threshold=-40dB`
-  - Only a micro `30ms` breath gap separates cuts so every sentence flows straight into the next.
-- **Tight Script Formatting (`85–110 words` max, `28–38 seconds` total):**
-  - Zero filler lines or repetitive examples — every single scene is 1 short punchy sentence (`8–12 words`, ~`2.5–3.5 seconds`).
-  - Use `...` and `—` sparingly for sharp hook emphasis; write numbers as spoken (`"ten million"`).
-- **Studio Microphone Mastering (`scripts/tts.py`):**
-  - `highpass=f=65`, warmth EQ **`equalizer=f=180:t=q:w=1:g=2`**, presence `3200Hz +1.2dB`, and broadcast loudness normalization **`loudnorm=I=-16:TP=-1.5:LRA=11`**.
-- **Cinematic Audio Assets (`assets/audio/`, auto-generated by `scripts/generate_assets.py`):**
-  - `dark_ambient_bgm.wav` — 64s loopable dark-ambient / suspenseful C-minor synth pad + subtle 60-BPM pulse (or custom `bgm.mp3`/`bgm.wav`).
-  - `whoosh.wav` (`0.16s`) — Crisp stereo snap-whoosh for rapid scene cuts.
-  - `pop.wav` (`0.075s`) — Crisp glass UI pop on HUD card & counter reveals.
-  - `riser.wav` (`0.90s`) & `bass_drop.wav` (`0.52s`) — Tight suspense swell and sub-bass punch for hooks, peaks, and twist reveals.
-- **3-Layer FFmpeg Cinema Mix (`scripts/sfx.py` via `sidechaincompress` + `amix`):**
-  - **Voiceover:** `0 dB` (studio-mastered, loud & clear).
-  - **Background ambient music:** `-22 dB` base, sidechain-ducked by narrator down to **`-22 dB` to `-25 dB`**.
-  - **Transition & UI SFX:** `-13 dB` (`-12 dB` to `-15 dB` target), clean limiter (`alimiter=limit=0.95`).
-- **Lightweight Output Encoding (`scripts/render.mjs`):**
-  - `1080x1920`, `30fps`, `libx264 -preset fast -crf 23 -pix_fmt yuv420p -movflags +faststart`, `aac -b:a 128k` → **`~4–8 MB` per Short**.
-- **Rapid-Cut Retention Structure (`28–38s`, `9–12 scenes`, max `3.5s` per scene):**
-  1. **Scenes 1–2 (Hook, 0–6s, `cyan`):** Instant "What if..." hook + immediate first visual payoff (`bass_drop`, dramatic close-up + counter).
-  2. **Scenes 3–7 (Rapid Escalation, `cyan` → `teal`):** Fast 2.5–3.5s cuts climbing through quantifiable stages (`whoosh` + `pop`, rolling counters, changing poses & props).
-  3. **Scene 8 (Peak, `gold`):** Extreme climax (`levitate` + `bass_drop`).
-  4. **Scenes 9–10 (Twist + Loop, `coral`):** Chilling psychological twist (`riser` → `bass_drop`) + sharp closing line that loops back to the hook.
+### Layer D — 5 Rotating HUD & Graphic Overlays (`hud_style`)
+- `stat_counter` — Hero rolling tabular-nums counter + sleek compact metric chips
+- `progress_gauge` — 12-segment glowing meter bar + animated percentage readout
+- `holo_card` — Glassmorphic corner-bracketed dual-metric holographic card
+- `split_badge` — High-contrast left-vs-right comparison cards with glowing `VS` emblem
+- `kinetic_callout` — Floating kinetic callout banner with animated dashed SVG pointer arrow aimed at the prop
 
 ---
 
-## 5. Script JSON Schema
+## 2. Story-Matched Custom Props & Character Rig
 
-```json
-{
-  "slug": "iq_10_million",
-  "title": "What If You Had an IQ of 10,000,000? #shorts",
-  "description": "What actually happens as your IQ climbs from 100 to 10,000,000? #shorts #psychology #whatif",
-  "tags": ["shorts", "psychology", "whatif", "iq", "thoughtexperiment"],
-  "category_id": "27",
-  "handle": "",
-  "scenes": [
-    {
-      "stage": "HOOK // BASELINE",
-      "accent": "cyan",
-      "narration": "What if you woke up tomorrow with an IQ of ten million?",
-      "pose": "closeup_dramatic",
-      "emotion": "curious",
-      "lookAt": "center",
-      "prop": "brain",
-      "crowd": false,
-      "sfx": "impact",
-      "counter": { "label": "IQ LEVEL", "from": 100, "to": 10000000, "scale": "log", "duration": 2.4 },
-      "hud": {
-        "title": "COGNITIVE BASELINE",
-        "badge": "ANOMALY",
-        "progress": 0.15,
-        "metrics": [
-          { "label": "HUMAN AVG", "value": "100 IQ" },
-          { "label": "TARGET", "value": "10,000,000" }
-        ]
-      },
-      "camera": { "zoomFrom": 0.96, "zoomTo": 1.07, "panXFrom": 0, "panXTo": 0, "panYFrom": 10, "panYTo": -12 }
-    }
-  ]
-}
-```
+- **Cohesive Stickman Brand:** Sculptural dark-obsidian circular head (`r=78`), bold neon/ink rim outline, expressive blinking white eyes & dynamic floating eyebrows, smooth breathing & arm gesture sway.
+- **Poses (`scene.pose`):** `idle_think` · `explain` · `point_up` · `shock` · `levitate` · `overwhelmed` · `confident` · `hold_prop` · `walk_forward` · `closeup_dramatic`
+- **Emotions (`scene.emotion`):** `curious` · `thinking` · `focused` · `intense` · `confident` · `smirk` · `shocked` · `awe` · `overwhelmed` · `transcend` · `twist`
+- **24 Story-Matched Custom Props (`scene.prop`):**
+  - *Time / Aging / Dates:* `clock`, `hourglass`, `calendar`
+  - *Money / Wealth / Markets:* `vault`, `coin_stack`, `bar_chart`, `crown`
+  - *Psychology / Mind / Memory:* `brain`, `neural_web`, `maze`, `mirror_split`
+  - *Secrets / Lies / Fear / Protection:* `lock_unlock`, `shield`, `mask`, `radar`, `eye_allseeing`, `warning`
+  - *Science / Speed / Biology / Power:* `dna_helix`, `heart_pulse`, `lightning`, `magnet_gravity`, `galaxy_orb`, `equations`, `chess_king`
+
+---
+
+## 3. Safe Zones, Audio & Fast-Paced Retention
+
+- **Vertical Safe Zones:** Progress bar (`y: 44`), Stage pill (`y: 82`), Rolling counter (`y: 170–360`), Modular HUD (`y: 374–565`), Stage (`y: 610–1390`), Word-highlighted captions (`y: 1480–1660`), Footer watermark (`y: 1785`).
+- **Voiceover (`scripts/tts.py`):** `en-US-BrianMultilingualNeural` / `en-US-AndrewMultilingualNeural`, `--rate=+18%`, `--pitch=-2Hz`, FFmpeg `silenceremove=start_periods=1:start_silence=0.03:start_threshold=-40dB:stop_periods=-1:stop_duration=0.15:stop_threshold=-40dB`, warmth EQ `equalizer=f=180:t=q:w=1:g=2`, and `loudnorm=I=-16:TP=-1.5:LRA=11`.
+- **3-Layer Cinema Mix (`scripts/sfx.py`):** Voiceover `0 dB` + sidechain-ducked dark ambient synth BGM (`-22 dB..-25 dB`) + crisp `0.16s` `whoosh.wav` / `0.075s` `pop.wav` / `riser.wav` / `bass_drop.wav` at `-13 dB`.
+- **Target Specs:** `28–38s`, `85–110 words`, `9–12 rapid scenes` (2.5–3.5s/cut), `libx264 -preset fast -crf 23 -pix_fmt yuv420p` + `aac 128k` (`~4–7 MB`).

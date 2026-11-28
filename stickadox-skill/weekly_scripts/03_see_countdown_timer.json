@@ -10,7 +10,7 @@
     "thoughtexperiment"
   ],
   "category_id": "27",
-  "handle": "",
+  "handle": "FACTECK",
   "scenes": [
     {
       "stage": "PROLOGUE // FLOATING NUMBERS",
@@ -50,7 +50,8 @@
         "panXTo": 0,
         "panYFrom": 10,
         "panYTo": -10
-      }
+      },
+      "framing": "topdown_iso"
     },
     {
       "stage": "PROLOGUE // FLOATING NUMBERS",
@@ -85,7 +86,8 @@
         "panXTo": 12,
         "panYFrom": -6,
         "panYTo": 6
-      }
+      },
+      "framing": "dolly_zoom"
     },
     {
       "stage": "STAGE 02 // MONTH ONE",
@@ -125,7 +127,8 @@
         "panXTo": -12,
         "panYFrom": 6,
         "panYTo": -8
-      }
+      },
+      "framing": "wide_establishing"
     },
     {
       "stage": "STAGE 02 // MONTH ONE",
@@ -160,7 +163,8 @@
         "panXTo": 10,
         "panYFrom": -8,
         "panYTo": 8
-      }
+      },
+      "framing": "side_ots"
     },
     {
       "stage": "STAGE 03 // YEAR ONE",
@@ -195,7 +199,8 @@
         "panXTo": 0,
         "panYFrom": 12,
         "panYTo": -12
-      }
+      },
+      "framing": "closeup_reaction"
     },
     {
       "stage": "STAGE 04 // THE ANOMALY",
@@ -230,7 +235,8 @@
         "panXTo": 0,
         "panYFrom": 10,
         "panYTo": -10
-      }
+      },
+      "framing": "topdown_iso"
     },
     {
       "stage": "THE TWIST // THE MIRROR",
@@ -271,7 +277,8 @@
         "panXTo": 12,
         "panYFrom": -6,
         "panYTo": 6
-      }
+      },
+      "framing": "dolly_zoom"
     },
     {
       "stage": "THE TWIST // THE MIRROR",
@@ -306,7 +313,8 @@
         "panXTo": -12,
         "panYFrom": 6,
         "panYTo": -8
-      }
+      },
+      "framing": "wide_establishing"
     },
     {
       "stage": "THE TWIST // THE MIRROR",
@@ -341,7 +349,8 @@
         "panXTo": 10,
         "panYFrom": -8,
         "panYTo": 8
-      }
+      },
+      "framing": "side_ots"
     },
     {
       "stage": "FINAL REALIZATION",
@@ -376,7 +385,8 @@
         "panXTo": 0,
         "panYFrom": 12,
         "panYTo": -12
-      }
+      },
+      "framing": "closeup_reaction"
     },
     {
       "stage": "FINAL REALIZATION",
@@ -411,7 +421,12 @@
         "panXTo": 0,
         "panYFrom": 10,
         "panYTo": -10
-      }
+      },
+      "framing": "topdown_iso"
     }
-  ]
+  ],
+  "environment": "noir_spotlight",
+  "palette": "crimson_coral",
+  "hud_style": "split_badge",
+  "visual_signature": "noir_spotlight + crimson_coral + split_badge"
 }

@@ -10,7 +10,7 @@
     "thoughtexperiment"
   ],
   "category_id": "27",
-  "handle": "",
+  "handle": "FACTECK",
   "scenes": [
     {
       "stage": "PROLOGUE // GHOST PATHS",
@@ -51,7 +51,8 @@
         "panXTo": 0,
         "panYFrom": 10,
         "panYTo": -10
-      }
+      },
+      "framing": "closeup_reaction"
     },
     {
       "stage": "PROLOGUE // GHOST PATHS",
@@ -60,7 +61,7 @@
       "pose": "explain",
       "emotion": "curious",
       "lookAt": "center",
-      "prop": "lock_unlock",
+      "prop": "radar",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -86,7 +87,8 @@
         "panXTo": 12,
         "panYFrom": -6,
         "panYTo": 6
-      }
+      },
+      "framing": "topdown_iso"
     },
     {
       "stage": "STAGE 01 // HOUR ONE",
@@ -95,7 +97,7 @@
       "pose": "overwhelmed",
       "emotion": "shocked",
       "lookAt": "prop",
-      "prop": "equations",
+      "prop": "bar_chart",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -121,7 +123,8 @@
         "panXTo": -12,
         "panYFrom": 6,
         "panYTo": -8
-      }
+      },
+      "framing": "dolly_zoom"
     },
     {
       "stage": "STAGE 02 // DAY THREE",
@@ -162,7 +165,8 @@
         "panXTo": 10,
         "panYFrom": -8,
         "panYTo": 8
-      }
+      },
+      "framing": "wide_establishing"
     },
     {
       "stage": "STAGE 03 // WEEK TWO",
@@ -203,7 +207,8 @@
         "panXTo": 0,
         "panYFrom": 12,
         "panYTo": -12
-      }
+      },
+      "framing": "side_ots"
     },
     {
       "stage": "STAGE 04 // THE UNSEEN CRASH",
@@ -212,7 +217,7 @@
       "pose": "point_up",
       "emotion": "awe",
       "lookAt": "center",
-      "prop": "mirror_split",
+      "prop": "shield",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -238,7 +243,8 @@
         "panXTo": 0,
         "panYFrom": 10,
         "panYTo": -10
-      }
+      },
+      "framing": "closeup_reaction"
     },
     {
       "stage": "THE TWIST // THE BRIGHTEST LINE",
@@ -247,7 +253,7 @@
       "pose": "point_up",
       "emotion": "transcend",
       "lookAt": "center",
-      "prop": "eye_allseeing",
+      "prop": "warning",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -273,7 +279,8 @@
         "panXTo": 12,
         "panYFrom": -6,
         "panYTo": 6
-      }
+      },
+      "framing": "topdown_iso"
     },
     {
       "stage": "THE TWIST // THE BRIGHTEST LINE",
@@ -282,7 +289,7 @@
       "pose": "point_up",
       "emotion": "transcend",
       "lookAt": "center",
-      "prop": "eye_allseeing",
+      "prop": "galaxy_orb",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -308,7 +315,8 @@
         "panXTo": -12,
         "panYFrom": 6,
         "panYTo": -8
-      }
+      },
+      "framing": "dolly_zoom"
     },
     {
       "stage": "FINAL REALIZATION",
@@ -317,7 +325,7 @@
       "pose": "closeup_dramatic",
       "emotion": "smirk",
       "lookAt": "center",
-      "prop": "lock_unlock",
+      "prop": "maze",
       "crowd": false,
       "sfx": "riser",
       "counter": null,
@@ -343,7 +351,8 @@
         "panXTo": 10,
         "panYFrom": -8,
         "panYTo": 8
-      }
+      },
+      "framing": "wide_establishing"
     },
     {
       "stage": "FINAL REALIZATION",
@@ -352,7 +361,7 @@
       "pose": "explain",
       "emotion": "smirk",
       "lookAt": "center",
-      "prop": "maze",
+      "prop": "lock_unlock",
       "crowd": false,
       "sfx": "bass_drop",
       "counter": null,
@@ -378,7 +387,12 @@
         "panXTo": 0,
         "panYFrom": 12,
         "panYTo": -12
-      }
+      },
+      "framing": "side_ots"
     }
-  ]
+  ],
+  "environment": "noir_spotlight",
+  "palette": "emerald_mint",
+  "hud_style": "kinetic_callout",
+  "visual_signature": "noir_spotlight + emerald_mint + kinetic_callout"
 }

@@ -10,7 +10,7 @@
     "thoughtexperiment"
   ],
   "category_id": "27",
-  "handle": "",
+  "handle": "FACTECK",
   "scenes": [
     {
       "stage": "PROLOGUE // RING OF GYGES",
@@ -51,7 +51,8 @@
         "panXTo": 0,
         "panYFrom": 10,
         "panYTo": -10
-      }
+      },
+      "framing": "closeup_reaction"
     },
     {
       "stage": "PROLOGUE // RING OF GYGES",
@@ -60,7 +61,7 @@
       "pose": "explain",
       "emotion": "curious",
       "lookAt": "center",
-      "prop": "galaxy_orb",
+      "prop": "radar",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -86,7 +87,8 @@
         "panXTo": 12,
         "panYFrom": -6,
         "panYTo": 6
-      }
+      },
+      "framing": "topdown_iso"
     },
     {
       "stage": "PROLOGUE // RING OF GYGES",
@@ -95,7 +97,7 @@
       "pose": "explain",
       "emotion": "curious",
       "lookAt": "center",
-      "prop": "galaxy_orb",
+      "prop": "lock_unlock",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -121,7 +123,8 @@
         "panXTo": -12,
         "panYFrom": 6,
         "panYTo": -8
-      }
+      },
+      "framing": "dolly_zoom"
     },
     {
       "stage": "STAGE 01 // DAY ONE",
@@ -130,7 +133,7 @@
       "pose": "confident",
       "emotion": "smirk",
       "lookAt": "prop",
-      "prop": "maze",
+      "prop": "chess_king",
       "crowd": true,
       "sfx": "auto",
       "counter": null,
@@ -156,7 +159,8 @@
         "panXTo": 10,
         "panYFrom": -8,
         "panYTo": 8
-      }
+      },
+      "framing": "wide_establishing"
     },
     {
       "stage": "STAGE 02 // WEEK TWO",
@@ -165,7 +169,7 @@
       "pose": "walk_forward",
       "emotion": "focused",
       "lookAt": "prop",
-      "prop": "crown",
+      "prop": "bar_chart",
       "crowd": true,
       "sfx": "auto",
       "counter": null,
@@ -191,7 +195,8 @@
         "panXTo": 0,
         "panYFrom": 12,
         "panYTo": -12
-      }
+      },
+      "framing": "side_ots"
     },
     {
       "stage": "STAGE 03 // MONTH TWO",
@@ -200,7 +205,7 @@
       "pose": "confident",
       "emotion": "intense",
       "lookAt": "prop",
-      "prop": "equations",
+      "prop": "mask",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -226,7 +231,8 @@
         "panXTo": 0,
         "panYFrom": 10,
         "panYTo": -10
-      }
+      },
+      "framing": "closeup_reaction"
     },
     {
       "stage": "STAGE 04 // YEAR ONE",
@@ -235,7 +241,7 @@
       "pose": "point_up",
       "emotion": "overwhelmed",
       "lookAt": "center",
-      "prop": "warning",
+      "prop": "mirror_split",
       "crowd": true,
       "sfx": "auto",
       "counter": null,
@@ -261,7 +267,8 @@
         "panXTo": 12,
         "panYFrom": -6,
         "panYTo": 6
-      }
+      },
+      "framing": "topdown_iso"
     },
     {
       "stage": "THE TWIST // WHO YOU REALLY ARE",
@@ -270,7 +277,7 @@
       "pose": "closeup_dramatic",
       "emotion": "twist",
       "lookAt": "center",
-      "prop": "mirror_split",
+      "prop": "warning",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -296,7 +303,8 @@
         "panXTo": -12,
         "panYFrom": 6,
         "panYTo": -8
-      }
+      },
+      "framing": "dolly_zoom"
     },
     {
       "stage": "FINAL REALIZATION",
@@ -305,7 +313,7 @@
       "pose": "closeup_dramatic",
       "emotion": "focused",
       "lookAt": "center",
-      "prop": "crown",
+      "prop": "shield",
       "crowd": false,
       "sfx": "riser",
       "counter": null,
@@ -331,7 +339,8 @@
         "panXTo": 10,
         "panYFrom": -8,
         "panYTo": 8
-      }
+      },
+      "framing": "wide_establishing"
     },
     {
       "stage": "FINAL REALIZATION",
@@ -340,7 +349,7 @@
       "pose": "explain",
       "emotion": "focused",
       "lookAt": "center",
-      "prop": "chess_king",
+      "prop": "crown",
       "crowd": false,
       "sfx": "bass_drop",
       "counter": null,
@@ -366,7 +375,12 @@
         "panXTo": 0,
         "panYFrom": 12,
         "panYTo": -12
-      }
+      },
+      "framing": "side_ots"
     }
-  ]
+  ],
+  "environment": "matrix_data_void",
+  "palette": "monochrome",
+  "hud_style": "split_badge",
+  "visual_signature": "matrix_data_void + monochrome + split_badge"
 }

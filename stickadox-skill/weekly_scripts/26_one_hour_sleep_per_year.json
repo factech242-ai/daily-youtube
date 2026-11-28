@@ -10,7 +10,7 @@
     "thoughtexperiment"
   ],
   "category_id": "27",
-  "handle": "",
+  "handle": "FACTECK",
   "scenes": [
     {
       "stage": "PROLOGUE // 24-HOUR SPECIES",
@@ -51,7 +51,8 @@
         "panXTo": 0,
         "panYFrom": 10,
         "panYTo": -10
-      }
+      },
+      "framing": "side_ots"
     },
     {
       "stage": "PROLOGUE // 24-HOUR SPECIES",
@@ -60,7 +61,7 @@
       "pose": "explain",
       "emotion": "curious",
       "lookAt": "center",
-      "prop": "hourglass",
+      "prop": "calendar",
       "crowd": true,
       "sfx": "auto",
       "counter": null,
@@ -86,7 +87,8 @@
         "panXTo": 12,
         "panYFrom": -6,
         "panYTo": 6
-      }
+      },
+      "framing": "closeup_reaction"
     },
     {
       "stage": "STAGE 01 // MONTH ONE",
@@ -127,7 +129,8 @@
         "panXTo": -12,
         "panYFrom": 6,
         "panYTo": -8
-      }
+      },
+      "framing": "topdown_iso"
     },
     {
       "stage": "STAGE 01 // MONTH ONE",
@@ -162,7 +165,8 @@
         "panXTo": 10,
         "panYFrom": -8,
         "panYTo": 8
-      }
+      },
+      "framing": "dolly_zoom"
     },
     {
       "stage": "STAGE 02 // YEAR ONE",
@@ -171,7 +175,7 @@
       "pose": "confident",
       "emotion": "thinking",
       "lookAt": "prop",
-      "prop": "equations",
+      "prop": "galaxy_orb",
       "crowd": true,
       "sfx": "auto",
       "counter": null,
@@ -197,7 +201,8 @@
         "panXTo": 0,
         "panYFrom": 12,
         "panYTo": -12
-      }
+      },
+      "framing": "wide_establishing"
     },
     {
       "stage": "STAGE 03 // YEAR THREE",
@@ -206,7 +211,7 @@
       "pose": "walk_forward",
       "emotion": "overwhelmed",
       "lookAt": "prop",
-      "prop": "eye_allseeing",
+      "prop": "heart_pulse",
       "crowd": true,
       "sfx": "auto",
       "counter": null,
@@ -232,7 +237,8 @@
         "panXTo": 0,
         "panYFrom": 10,
         "panYTo": -10
-      }
+      },
+      "framing": "side_ots"
     },
     {
       "stage": "STAGE 04 // THE ANNUAL HOUR",
@@ -241,7 +247,7 @@
       "pose": "point_up",
       "emotion": "transcend",
       "lookAt": "center",
-      "prop": "clock",
+      "prop": "hourglass",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -267,7 +273,8 @@
         "panXTo": 12,
         "panYFrom": -6,
         "panYTo": 6
-      }
+      },
+      "framing": "closeup_reaction"
     },
     {
       "stage": "THE TWIST // PARKINSON'S LAW",
@@ -276,7 +283,7 @@
       "pose": "closeup_dramatic",
       "emotion": "twist",
       "lookAt": "center",
-      "prop": "mirror_split",
+      "prop": "warning",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -302,7 +309,8 @@
         "panXTo": -12,
         "panYFrom": 6,
         "panYTo": -8
-      }
+      },
+      "framing": "topdown_iso"
     },
     {
       "stage": "FINAL REALIZATION",
@@ -311,7 +319,7 @@
       "pose": "closeup_dramatic",
       "emotion": "focused",
       "lookAt": "center",
-      "prop": "clock",
+      "prop": "calendar",
       "crowd": false,
       "sfx": "riser",
       "counter": null,
@@ -337,7 +345,8 @@
         "panXTo": 10,
         "panYFrom": -8,
         "panYTo": 8
-      }
+      },
+      "framing": "dolly_zoom"
     },
     {
       "stage": "FINAL REALIZATION",
@@ -346,7 +355,7 @@
       "pose": "explain",
       "emotion": "focused",
       "lookAt": "center",
-      "prop": "hourglass",
+      "prop": "clock",
       "crowd": false,
       "sfx": "bass_drop",
       "counter": null,
@@ -372,7 +381,12 @@
         "panXTo": 0,
         "panYFrom": 12,
         "panYTo": -12
-      }
+      },
+      "framing": "wide_establishing"
     }
-  ]
+  ],
+  "environment": "blueprint_lab",
+  "palette": "amber_gold",
+  "hud_style": "holo_card",
+  "visual_signature": "blueprint_lab + amber_gold + holo_card"
 }

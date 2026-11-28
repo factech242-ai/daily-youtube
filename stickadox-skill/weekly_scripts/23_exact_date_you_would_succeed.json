@@ -10,7 +10,7 @@
     "thoughtexperiment"
   ],
   "category_id": "27",
-  "handle": "",
+  "handle": "FACTECK",
   "scenes": [
     {
       "stage": "PROLOGUE // THE ENVELOPE",
@@ -19,7 +19,7 @@
       "pose": "closeup_dramatic",
       "emotion": "curious",
       "lookAt": "center",
-      "prop": "clock",
+      "prop": "calendar",
       "crowd": false,
       "sfx": "bass_drop",
       "counter": {
@@ -51,7 +51,8 @@
         "panXTo": 0,
         "panYFrom": 10,
         "panYTo": -10
-      }
+      },
+      "framing": "topdown_iso"
     },
     {
       "stage": "PROLOGUE // THE ENVELOPE",
@@ -60,7 +61,7 @@
       "pose": "explain",
       "emotion": "curious",
       "lookAt": "center",
-      "prop": "hourglass",
+      "prop": "clock",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -86,7 +87,8 @@
         "panXTo": 12,
         "panYFrom": -6,
         "panYTo": 6
-      }
+      },
+      "framing": "dolly_zoom"
     },
     {
       "stage": "STAGE 01 // MONTH ONE",
@@ -95,7 +97,7 @@
       "pose": "point_up",
       "emotion": "smirk",
       "lookAt": "prop",
-      "prop": "equations",
+      "prop": "bar_chart",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -121,7 +123,8 @@
         "panXTo": -12,
         "panYFrom": 6,
         "panYTo": -8
-      }
+      },
+      "framing": "wide_establishing"
     },
     {
       "stage": "STAGE 02 // YEAR ONE",
@@ -161,7 +164,8 @@
         "panXTo": 10,
         "panYFrom": -8,
         "panYTo": 8
-      }
+      },
+      "framing": "side_ots"
     },
     {
       "stage": "STAGE 02 // YEAR ONE",
@@ -170,7 +174,7 @@
       "pose": "explain",
       "emotion": "focused",
       "lookAt": "prop",
-      "prop": "crown",
+      "prop": "hourglass",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -196,7 +200,8 @@
         "panXTo": 0,
         "panYFrom": 12,
         "panYTo": -12
-      }
+      },
+      "framing": "closeup_reaction"
     },
     {
       "stage": "STAGE 03 // YEAR TWO",
@@ -205,7 +210,7 @@
       "pose": "walk_forward",
       "emotion": "thinking",
       "lookAt": "prop",
-      "prop": "clock",
+      "prop": "warning",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -231,7 +236,8 @@
         "panXTo": 0,
         "panYFrom": 10,
         "panYTo": -10
-      }
+      },
+      "framing": "topdown_iso"
     },
     {
       "stage": "THE TWIST // THE FINE PRINT",
@@ -240,7 +246,7 @@
       "pose": "overwhelmed",
       "emotion": "twist",
       "lookAt": "center",
-      "prop": "mirror_split",
+      "prop": "calendar",
       "crowd": false,
       "sfx": "riser",
       "counter": {
@@ -272,7 +278,8 @@
         "panXTo": 12,
         "panYFrom": -6,
         "panYTo": 6
-      }
+      },
+      "framing": "dolly_zoom"
     },
     {
       "stage": "THE TWIST // THE FINE PRINT",
@@ -281,7 +288,7 @@
       "pose": "closeup_dramatic",
       "emotion": "twist",
       "lookAt": "center",
-      "prop": "warning",
+      "prop": "mirror_split",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -307,7 +314,8 @@
         "panXTo": -12,
         "panYFrom": 6,
         "panYTo": -8
-      }
+      },
+      "framing": "wide_establishing"
     },
     {
       "stage": "FINAL REALIZATION",
@@ -316,7 +324,7 @@
       "pose": "closeup_dramatic",
       "emotion": "confident",
       "lookAt": "center",
-      "prop": "crown",
+      "prop": "lightning",
       "crowd": false,
       "sfx": "riser",
       "counter": null,
@@ -342,7 +350,8 @@
         "panXTo": 10,
         "panYFrom": -8,
         "panYTo": 8
-      }
+      },
+      "framing": "side_ots"
     },
     {
       "stage": "FINAL REALIZATION",
@@ -351,7 +360,7 @@
       "pose": "explain",
       "emotion": "confident",
       "lookAt": "center",
-      "prop": "chess_king",
+      "prop": "crown",
       "crowd": false,
       "sfx": "bass_drop",
       "counter": null,
@@ -377,7 +386,12 @@
         "panXTo": 0,
         "panYFrom": 12,
         "panYTo": -12
-      }
+      },
+      "framing": "closeup_reaction"
     }
-  ]
+  ],
+  "environment": "halftone_editorial",
+  "palette": "crimson_coral",
+  "hud_style": "holo_card",
+  "visual_signature": "halftone_editorial + crimson_coral + holo_card"
 }

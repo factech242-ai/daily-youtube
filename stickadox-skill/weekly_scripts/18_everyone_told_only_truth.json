@@ -10,7 +10,7 @@
     "thoughtexperiment"
   ],
   "category_id": "27",
-  "handle": "",
+  "handle": "FACTECK",
   "scenes": [
     {
       "stage": "PROLOGUE // TRUTH WAVE",
@@ -19,7 +19,7 @@
       "pose": "closeup_dramatic",
       "emotion": "shocked",
       "lookAt": "center",
-      "prop": "eye_allseeing",
+      "prop": "mask",
       "crowd": true,
       "sfx": "bass_drop",
       "counter": {
@@ -51,7 +51,8 @@
         "panXTo": 0,
         "panYFrom": 10,
         "panYTo": -10
-      }
+      },
+      "framing": "topdown_iso"
     },
     {
       "stage": "PROLOGUE // TRUTH WAVE",
@@ -60,7 +61,7 @@
       "pose": "explain",
       "emotion": "shocked",
       "lookAt": "center",
-      "prop": "galaxy_orb",
+      "prop": "eye_allseeing",
       "crowd": true,
       "sfx": "auto",
       "counter": null,
@@ -86,7 +87,8 @@
         "panXTo": 12,
         "panYFrom": -6,
         "panYTo": 6
-      }
+      },
+      "framing": "dolly_zoom"
     },
     {
       "stage": "STAGE 01 // HOUR ONE",
@@ -95,7 +97,7 @@
       "pose": "confident",
       "emotion": "smirk",
       "lookAt": "prop",
-      "prop": "equations",
+      "prop": "bar_chart",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -121,7 +123,8 @@
         "panXTo": -12,
         "panYFrom": 6,
         "panYTo": -8
-      }
+      },
+      "framing": "wide_establishing"
     },
     {
       "stage": "STAGE 02 // HOUR SIX",
@@ -162,7 +165,8 @@
         "panXTo": 10,
         "panYFrom": -8,
         "panYTo": 8
-      }
+      },
+      "framing": "side_ots"
     },
     {
       "stage": "STAGE 02 // HOUR SIX",
@@ -171,7 +175,7 @@
       "pose": "explain",
       "emotion": "focused",
       "lookAt": "prop",
-      "prop": "crown",
+      "prop": "mirror_split",
       "crowd": true,
       "sfx": "auto",
       "counter": null,
@@ -197,7 +201,8 @@
         "panXTo": 0,
         "panYFrom": 12,
         "panYTo": -12
-      }
+      },
+      "framing": "closeup_reaction"
     },
     {
       "stage": "STAGE 03 // DAY TWO",
@@ -206,7 +211,7 @@
       "pose": "shock",
       "emotion": "overwhelmed",
       "lookAt": "prop",
-      "prop": "mirror_split",
+      "prop": "radar",
       "crowd": true,
       "sfx": "bass_drop",
       "counter": {
@@ -238,7 +243,8 @@
         "panXTo": 0,
         "panYFrom": 10,
         "panYTo": -10
-      }
+      },
+      "framing": "topdown_iso"
     },
     {
       "stage": "STAGE 03 // DAY TWO",
@@ -247,7 +253,7 @@
       "pose": "overwhelmed",
       "emotion": "overwhelmed",
       "lookAt": "prop",
-      "prop": "warning",
+      "prop": "neural_web",
       "crowd": true,
       "sfx": "auto",
       "counter": null,
@@ -273,7 +279,8 @@
         "panXTo": 12,
         "panYFrom": -6,
         "panYTo": 6
-      }
+      },
+      "framing": "dolly_zoom"
     },
     {
       "stage": "STAGE 04 // WEEK TWO",
@@ -282,7 +289,7 @@
       "pose": "point_up",
       "emotion": "awe",
       "lookAt": "center",
-      "prop": "brain",
+      "prop": "galaxy_orb",
       "crowd": false,
       "sfx": "auto",
       "counter": null,
@@ -308,7 +315,8 @@
         "panXTo": -12,
         "panYFrom": 6,
         "panYTo": -8
-      }
+      },
+      "framing": "wide_establishing"
     },
     {
       "stage": "THE TWIST // THE SURPRISE",
@@ -317,7 +325,7 @@
       "pose": "point_up",
       "emotion": "transcend",
       "lookAt": "center",
-      "prop": "eye_allseeing",
+      "prop": "mask",
       "crowd": true,
       "sfx": "auto",
       "counter": null,
@@ -343,7 +351,8 @@
         "panXTo": 10,
         "panYFrom": -8,
         "panYTo": 8
-      }
+      },
+      "framing": "side_ots"
     },
     {
       "stage": "FINAL REALIZATION",
@@ -378,7 +387,8 @@
         "panXTo": 0,
         "panYFrom": 12,
         "panYTo": -12
-      }
+      },
+      "framing": "closeup_reaction"
     },
     {
       "stage": "FINAL REALIZATION",
@@ -387,7 +397,7 @@
       "pose": "explain",
       "emotion": "curious",
       "lookAt": "center",
-      "prop": "galaxy_orb",
+      "prop": "shield",
       "crowd": false,
       "sfx": "bass_drop",
       "counter": null,
@@ -413,7 +423,12 @@
         "panXTo": 0,
         "panYFrom": 10,
         "panYTo": -10
-      }
+      },
+      "framing": "topdown_iso"
     }
-  ]
+  ],
+  "environment": "blueprint_lab",
+  "palette": "violet_magenta",
+  "hud_style": "stat_counter",
+  "visual_signature": "blueprint_lab + violet_magenta + stat_counter"
 }
