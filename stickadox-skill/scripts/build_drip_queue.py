@@ -68,10 +68,10 @@ def main():
         if not src_mp4.exists():
             continue
 
-        env_name = v.get("environment", "dark_neon_grid")
-        pal_name = v.get("palette", "cyan_blue")
-        hud_name = v.get("hud_style", "holo_card")
-        vis_sig = v.get("visual_signature", f"{env_name} + {pal_name} + {hud_name}")
+        env_name = v.get("environment")
+        pal_name = v.get("palette")
+        hud_name = v.get("hud_style")
+        vis_sig = v.get("visual_signature")
 
         if title in by_title:
             item = by_title[title]
@@ -82,10 +82,11 @@ def main():
             item["description"] = v["description"]
             item["size_mb"] = v.get("ffprobe", {}).get("size_mb")
             item["duration_sec"] = v.get("ffprobe", {}).get("duration_sec")
-            item["environment"] = env_name
-            item["palette"] = pal_name
-            item["hud_style"] = hud_name
-            item["visual_signature"] = vis_sig
+            if vis_sig:
+                item["environment"] = env_name
+                item["palette"] = pal_name
+                item["hud_style"] = hud_name
+                item["visual_signature"] = vis_sig
             replaced += 1
             continue
 
@@ -102,11 +103,12 @@ def main():
             "uploaded": False,
             "size_mb": v.get("ffprobe", {}).get("size_mb"),
             "duration_sec": v.get("ffprobe", {}).get("duration_sec"),
-            "environment": env_name,
-            "palette": pal_name,
-            "hud_style": hud_name,
-            "visual_signature": vis_sig,
         }
+        if vis_sig:
+            entry["environment"] = env_name
+            entry["palette"] = pal_name
+            entry["hud_style"] = hud_name
+            entry["visual_signature"] = vis_sig
         existing.append(entry)
         by_title[title] = entry
         cursor_dt += timedelta(days=1)
@@ -117,6 +119,7 @@ def main():
     prev_env = None
     for item in existing:
         if item.get("uploaded", False) or not item.get("visual_signature"):
+            prev_env = None
             continue
         sig = item["visual_signature"]
         env = item.get("environment")
