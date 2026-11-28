@@ -78,8 +78,12 @@
     "filename": "07_What_If_You_Could_Feel_Zero_Physical_Pain.mp4",
     "publish_at": "2026-12-05T11:30:00Z",
     "uploaded": false,
-    "size_mb": 5.26,
-    "duration_sec": 27.83
+    "size_mb": 4.81,
+    "duration_sec": 27.83,
+    "environment": "halftone_editorial",
+    "palette": "cyan_blue",
+    "hud_style": "holo_card",
+    "visual_signature": "halftone_editorial + cyan_blue + holo_card"
   },
   {
     "index": 8,
@@ -88,8 +92,12 @@
     "filename": "08_What_If_Money_Disappeared_From_Earth_Tonight.mp4",
     "publish_at": "2026-12-06T11:30:00Z",
     "uploaded": false,
-    "size_mb": 5.75,
-    "duration_sec": 30.93
+    "size_mb": 5.61,
+    "duration_sec": 30.93,
+    "environment": "dark_neon_grid",
+    "palette": "monochrome",
+    "hud_style": "kinetic_callout",
+    "visual_signature": "dark_neon_grid + monochrome + kinetic_callout"
   },
   {
     "index": 9,
@@ -98,8 +106,12 @@
     "filename": "09_What_If_You_Could_Edit_Your_Own_Memories.mp4",
     "publish_at": "2026-12-07T11:30:00Z",
     "uploaded": false,
-    "size_mb": 4.74,
-    "duration_sec": 26.21
+    "size_mb": 4.69,
+    "duration_sec": 26.21,
+    "environment": "blueprint_lab",
+    "palette": "cyan_blue",
+    "hud_style": "split_badge",
+    "visual_signature": "blueprint_lab + cyan_blue + split_badge"
   },
   {
     "index": 10,
