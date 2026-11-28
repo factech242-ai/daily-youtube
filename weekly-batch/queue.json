@@ -162,8 +162,12 @@
     "filename": "13_What_If_Your_Brain_Ran_At_One_Hundred_Times_Speed.mp4",
     "publish_at": "2026-12-11T11:30:00Z",
     "uploaded": false,
-    "size_mb": 5.4,
-    "duration_sec": 30.07
+    "size_mb": 5.42,
+    "duration_sec": 30.07,
+    "environment": "isometric_room",
+    "palette": "emerald_mint",
+    "hud_style": "kinetic_callout",
+    "visual_signature": "isometric_room + emerald_mint + kinetic_callout"
   },
   {
     "index": 14,
@@ -172,8 +176,12 @@
     "filename": "14_What_If_You_Could_Switch_Bodies_With_Anyone_For_An_Hour.mp4",
     "publish_at": "2026-12-12T11:30:00Z",
     "uploaded": false,
-    "size_mb": 5.17,
-    "duration_sec": 27.52
+    "size_mb": 4.45,
+    "duration_sec": 27.52,
+    "environment": "split_vs_arena",
+    "palette": "cyan_blue",
+    "hud_style": "progress_gauge",
+    "visual_signature": "split_vs_arena + cyan_blue + progress_gauge"
   },
   {
     "index": 15,
@@ -182,8 +190,12 @@
     "filename": "15_What_If_Every_Dream_You_Had_Came_True.mp4",
     "publish_at": "2026-12-13T11:30:00Z",
     "uploaded": false,
-    "size_mb": 4.65,
-    "duration_sec": 26.32
+    "size_mb": 7.74,
+    "duration_sec": 26.32,
+    "environment": "matrix_data_void",
+    "palette": "monochrome",
+    "hud_style": "stat_counter",
+    "visual_signature": "matrix_data_void + monochrome + stat_counter"
   },
   {
     "index": 16,
