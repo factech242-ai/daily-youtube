@@ -330,8 +330,12 @@
     "filename": "25_What_If_You_Could_Split_Yourself_Into_Ten_Clones.mp4",
     "publish_at": "2026-12-23T11:30:00Z",
     "uploaded": false,
-    "size_mb": 5.09,
-    "duration_sec": 27.26
+    "size_mb": 4.46,
+    "duration_sec": 27.27,
+    "environment": "noir_spotlight",
+    "palette": "crimson_coral",
+    "hud_style": "stat_counter",
+    "visual_signature": "noir_spotlight + crimson_coral + stat_counter"
   },
   {
     "index": 26,
@@ -340,8 +344,12 @@
     "filename": "26_What_If_Humans_Only_Needed_One_Hour_Of_Sleep_A_Year.mp4",
     "publish_at": "2026-12-24T11:30:00Z",
     "uploaded": false,
-    "size_mb": 5.49,
-    "duration_sec": 30.35
+    "size_mb": 5.78,
+    "duration_sec": 30.35,
+    "environment": "blueprint_lab",
+    "palette": "amber_gold",
+    "hud_style": "holo_card",
+    "visual_signature": "blueprint_lab + amber_gold + holo_card"
   },
   {
     "index": 27,
@@ -350,8 +358,12 @@
     "filename": "27_What_If_You_Could_See_Every_Missed_Opportunity.mp4",
     "publish_at": "2026-12-25T11:30:00Z",
     "uploaded": false,
-    "size_mb": 5.07,
-    "duration_sec": 28.84
+    "size_mb": 4.96,
+    "duration_sec": 28.84,
+    "environment": "noir_spotlight",
+    "palette": "emerald_mint",
+    "hud_style": "kinetic_callout",
+    "visual_signature": "noir_spotlight + emerald_mint + kinetic_callout"
   },
   {
     "index": 28,
