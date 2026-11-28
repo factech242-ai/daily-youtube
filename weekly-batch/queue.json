@@ -400,7 +400,11 @@
     "filename": "30_What_If_You_Could_Never_Tell_A_Lie_Again.mp4",
     "publish_at": "2026-12-28T11:30:00Z",
     "uploaded": false,
-    "size_mb": 6.14,
-    "duration_sec": 35.7
+    "size_mb": 9.84,
+    "duration_sec": 35.7,
+    "environment": "matrix_data_void",
+    "palette": "crimson_coral",
+    "hud_style": "split_badge",
+    "visual_signature": "matrix_data_void + crimson_coral + split_badge"
   }
 ]
