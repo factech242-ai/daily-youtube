@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """
-Fast-paced, natural human English storytelling voiceover via edge-tts
-(en-US-BrianMultilingualNeural / en-US-AndrewMultilingualNeural, rate="+18%", pitch="-2Hz"),
-with FFmpeg dead-air silence stripping (silenceremove=stop_periods=-1:stop_duration=0.15:stop_threshold=-40dB),
-studio mic mastering (equalizer + loudnorm), and exact post-trim word alignment for Stickadox captions.
+Natural, conversational human English YouTube-creator storytelling voiceover via edge-tts
+(en-US-AndrewNeural / en-US-BrianNeural, rate="+6%", pitch="+0Hz" — NO robotic over-speeding),
+with FFmpeg dead-air silence stripping (>150ms via silenceremove),
+creator-mic mastering (gentle compression + warmth/clarity EQ + loudnorm),
+and exact post-trim word alignment for FACTECK Stickadox captions.
 """
 
 import argparse
@@ -18,15 +19,15 @@ from pathlib import Path
 import edge_tts
 import numpy as np
 
-DEFAULT_VOICE = "en-US-BrianMultilingualNeural"
+DEFAULT_VOICE = "en-US-AndrewNeural"
 VOICE_FALLBACK_CHAIN = [
-    "en-US-AndrewMultilingualNeural",
-    "en-US-BrianMultilingualNeural",
     "en-US-AndrewNeural",
     "en-US-BrianNeural",
+    "en-US-BrianMultilingualNeural",
+    "en-US-ChristopherNeural",
 ]
-DEFAULT_RATE = "+18%"
-DEFAULT_PITCH = "-2Hz"
+DEFAULT_RATE = "+6%"
+DEFAULT_PITCH = "+0Hz"
 SCENE_GAP_SEC = 0.03
 
 
@@ -266,11 +267,12 @@ async def build_narration(script_path: Path, work_dir: Path, voice: str, rate: s
         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True,
     )
 
-    # Studio microphone mastering: clean low-cut + warmth EQ (180Hz +2dB) + broadcast loudnorm (-16 LUFS)
+    # Creator-mic mastering: clean low-cut + gentle compression + warmth/clarity EQ + loudnorm (-16 LUFS)
     master_filter = (
-        "highpass=f=65,"
-        "equalizer=f=180:t=q:w=1:g=2,"
-        "equalizer=f=3200:t=q:w=1.2:g=1.2,"
+        "highpass=f=70,"
+        "acompressor=threshold=-20dB:ratio=2.8:attack=12:release=140:makeup=2,"
+        "equalizer=f=180:t=q:w=1.1:g=1.8,"
+        "equalizer=f=3400:t=q:w=1.2:g=1.6,"
         "loudnorm=I=-16:TP=-1.5:LRA=11"
     )
     subprocess.run(

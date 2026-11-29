@@ -93,8 +93,9 @@ Alternate shots on every single cut:
 
 ---
 
-## 6. Safe Zones, Captions & Audio Mastering
+## 6. Safe Zones, Captions & Natural Creator Audio Mastering
 
 - **Vertical Safe Zones:** Top progress hairline (`y: 26`), optional minimal stat callout on 1–2 scenes (`y: 78–200`), full visual storytelling stage (`y: 60–1480`), high-contrast 3-word highlighted captions with dark readability gradient (`y: 1515–1685`), subtle `FACTECK` watermark (`y: 1835`).
-- **Voiceover (`scripts/tts.py`):** `en-US-BrianMultilingualNeural`, `--rate=+18%`, `--pitch=-2Hz`, FFmpeg `silenceremove` dead-air stripping (`> 0.15s`), warmth EQ (`180Hz +2dB`), `loudnorm=I=-16:TP=-1.5:LRA=11`.
+- **Natural Voiceover (`scripts/tts.py`):** `en-US-AndrewNeural` (fallback `en-US-BrianNeural`), natural **`--rate=+6%`** (`+4%` to `+8%` max — NEVER robotic `+18%`), `--pitch=+0Hz`, FFmpeg `silenceremove` stripping dead gaps `> 150ms`, creator-mic mastering (`highpass=f=70`, gentle `acompressor=threshold=-20dB:ratio=2.8`, warmth EQ `180Hz +1.8dB`, clarity EQ `3400Hz +1.6dB`, `loudnorm=I=-16:TP=-1.5:LRA=11`).
+- **Spoken Delivery:** Write conversational scripts (`75–95 words` -> `28–38s`) with contractions (*"didn't"*, *"that's"*, *"here's"*), casual transitions (*"And get this —"*, *"Turns out..."*), and natural punctuation so the voice breathes like a real creator.
 - **3-Layer Cinema Mix (`scripts/sfx.py`):** Voice `0 dB` + sidechain-ducked dark ambient BGM (`-22 dB..-25 dB`) + crisp `0.16s` `whoosh.wav` / `0.075s` `pop.wav` / `riser.wav` / `bass_drop.wav` at `-13 dB`.

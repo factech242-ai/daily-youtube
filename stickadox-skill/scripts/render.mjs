@@ -38,9 +38,9 @@ function parseArgs(argv) {
     script: null,
     output: null,
     fps: 30,
-    voice: process.env.STICKADOX_VOICE || 'en-US-BrianMultilingualNeural',
-    rate: process.env.STICKADOX_RATE || '+18%',
-    pitch: process.env.STICKADOX_PITCH || '-2Hz',
+    voice: process.env.STICKADOX_VOICE || 'en-US-AndrewNeural',
+    rate: process.env.STICKADOX_RATE || '+6%',
+    pitch: process.env.STICKADOX_PITCH || '+0Hz',
     format: 'jpeg', // 'jpeg' (q=93, fast) or 'png' (lossless)
     workers: Math.min(3, Math.max(1, os.cpus().length)),
     contactSheet: null,
