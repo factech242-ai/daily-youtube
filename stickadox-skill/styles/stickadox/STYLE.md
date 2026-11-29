@@ -1,69 +1,91 @@
-# FACTECK Stickadox — Modular Visual DNA Style Guide (`stickadox`)
+# FACTECK Stickadox v3.0 — Scene-by-Scene Visual Storytelling Style Guide (`stickadox`)
 
-Cohesive, high-contrast **FACTECK Stickadox** motion-graphics identity engineered so every Short is unmistakably part of the same channel (sculptural stickman character, bold word-highlighted captions, snappy 28–38s pacing) while **never repeating the exact same scenario or visual combination across a 28-video batch**.
-
-Every frame renders via **HTML5 Canvas + inline SVG + CSS Glow** in **Headless Chromium (Puppeteer)** piped directly into **FFmpeg** (`1080x1920`, `30fps`, `libx264 -preset fast -crf 23 -pix_fmt yuv420p`, `aac -b:a 128k`, `-movflags +faststart`, `~4–7 MB`).
+High-retention vertical (`1080x1920`, `30fps`) motion-graphics visual system where **every single scene cut (every 2.5–3.8 seconds)** changes the illustrated environment, lighting/color grade, camera angle, and physical prop interaction — permanently banning static single-background layouts, permanent top HUD boxes, and generic floating icons.
 
 ---
 
-## 1. Modular Visual DNA System (4 Independent Layers = 240+ Unique Looks)
+## 1. Core Visual Architecture (3-Layer Depth Per Scene)
 
-Every video logs its **`visual_signature`** (`"<environment> + <palette> + <hud_style>"`) in `weekly-batch/queue.json`. Across any 28-video batch: **zero duplicate signatures** and **zero back-to-back repeated environments or palettes**.
+Every scene renders on **HTML5 Canvas + inline SVG** in **Headless Chromium (Puppeteer)** piped directly into **FFmpeg** (`libx264 -preset fast -crf 23 -pix_fmt yuv420p`, `aac -b:a 128k`, `-movflags +faststart`):
 
-### Layer A — 8 Rotating Environments (`environment`)
-| Key | Look & Atmosphere |
+1. **Far Parallax Environment Layer (`scene.setting` + `scene.palette`):** Full-bleed illustrated room, street, vault, kitchen, gym, X-ray scanner, bedroom, bathroom, rooftop, or split-screen moving at `0.35x` camera parallax.
+2. **Midground Interactive Actor + Prop Layer (`scene.action`):** Our signature sculptural dark-obsidian FACTECK stickman with luminous rim lighting and blinking expressive eyes **physically engaging with the environment** (lifting a bending steel barbell, touching a glowing red stove pan, gazing into a beveled mirror with independent reflection, lying twisted in bed beside a `03:14` clock, sprinting down a neon avenue, etc.).
+3. **Foreground Atmosphere & Cut Transitions:** Volumetric light cones, animated rising smoke/steam, floating gym chalk, sparks, MRI scanlines, shallow vignette, and crisp `0.12s` accent cut-flashes synced to `whoosh`/`pop` SFX.
+
+**HUD Discipline:** `show_hud` is **`false` on 80%+ of scenes**. Only **1–2 key numeric scenes per video** display a minimal compact stat callout (`hud_callout: { value, label }`), keeping the entire 9:16 screen devoted to visual storytelling.
+
+---
+
+## 2. 16 Full-Bleed Illustrated Environments (`scene.setting`)
+
+Never hold the same environment on two consecutive scenes:
+
+| Setting Key | Visual World & Architectural Storytelling |
 |---|---|
-| `dark_neon_grid` | Midnight-blue radial gradient (`#0A0E1A`→`#141C33`), neon perspective floor grid, sweeping spotlights, bokeh dust |
-| `offwhite_studio` | Clean architectural off-white studio (`#FFFFFF`→`#CBD5E1`), dark ink stickman with accent rim, high-contrast frosted dark caption pill |
-| `blueprint_lab` | Deep engineering navy (`#041124`→`#103460`), fine + major technical gridlines, corner registration crosshairs |
-| `noir_spotlight` | Warm dark tungsten noir stage (`#231B15`→`#060504`), dramatic overhead spotlight cone, glossy stage floor reflection |
-| `isometric_room` | Minimalist 3D geometric studio corner with twin angled walls, glowing center light strip, isometric floor tiles |
-| `split_vs_arena` | High-contrast diagonal split-screen arena with electric glowing divider beam |
-| `matrix_data_void` | Deep cyber void (`#03080B`→`#0B1D22`) with gently falling vertical telemetry/binary data streams & scanlines |
-| `halftone_editorial` | Bold graphic-editorial backdrop (`#15162C`→`#1D1A3B`), Ben-Day halftone dot matrices, diagonal graphic band & framed border |
-
-### Layer B — 6 Rotating Accent Color Palettes (`palette`)
-- `cyan_blue` (`#38BDF8` / `#0EA5E9`)
-- `crimson_coral` (`#FF5A5F` / `#F43F5E`)
-- `emerald_mint` (`#10B981` / `#14F1D9`)
-- `amber_gold` (`#FBBF24` / `#F59E0B`)
-- `violet_magenta` (`#C084FC` / `#EC4899`)
-- `monochrome` (`#F8FAFC` / `#FFFFFF` high-contrast stark editorial; paired only with dark stages)
-
-### Layer C — 5 Dynamic Camera & Framing Styles (`scene.framing`)
-**Never hold the same framing for two consecutive scenes:**
-- `wide_establishing` — Full-body wide composition showing full stage architecture (`scale 0.90`)
-- `side_ots` — Dynamic 3/4 over-the-shoulder foreground/midground split with `-1.6°` tilt (`scale 1.20`)
-- `closeup_reaction` — Punchy reaction close-up spotlighting eyes & eyebrows (`scale 1.32`, safely above captions)
-- `topdown_iso` — Elevated isometric angle with concentric elliptical stage rings under feet
-- `dolly_zoom` — Dramatic smooth push-in zoom (`0.90 → 1.14`) locking onto the beat climax
-
-### Layer D — 5 Rotating HUD & Graphic Overlays (`hud_style`)
-- `stat_counter` — Hero rolling tabular-nums counter + sleek compact metric chips
-- `progress_gauge` — 12-segment glowing meter bar + animated percentage readout
-- `holo_card` — Glassmorphic corner-bracketed dual-metric holographic card
-- `split_badge` — High-contrast left-vs-right comparison cards with glowing `VS` emblem
-- `kinetic_callout` — Floating kinetic callout banner with animated dashed SVG pointer arrow aimed at the prop
+| `gym_floor` | Industrial gym: brick wall, overhead tungsten cones, squat rack silhouette, weight plates, perspective rubber floor tiles |
+| `kitchen_stove` | Moody kitchen: subway tile backsplash, range hood light wash, hanging utensils, granite counter, stainless stove with red knob |
+| `xray_anatomy` | Medical radiograph lab: diagnostic teal grid, concentric MRI rings, registration crosshairs, glowing internal scan backlight |
+| `bedroom_night` | Moonlit indigo bedroom: Venetian-blind window with glowing moon, angled moonlight shafts across wall, hardwood floor |
+| `bathroom_mirror` | Cool mint ceramic tiled bathroom, glowing vanity sconce bulbs, beveled mirror frame, marble sink counter |
+| `city_street` | Atmospheric twilight metropolis: towering lit skyscrapers, glowing streetlamps with bokeh halos, wet reflective crosswalk asphalt |
+| `crowd_street` | Dense metropolitan avenue / plaza filled with animated commuter silhouettes isolating the illuminated hero stickman |
+| `bank_vault` | Reinforced steel chamber with massive circular spoke vault door in background and marble floor |
+| `office_desk` | Corner glass office with twilight window panels and sleek executive / trading desk foreground |
+| `spotlight_stage` | High-contrast theatrical noir stage with dramatic volumetric overhead spotlight cone and glowing floor pool |
+| `rooftop_edge` | Epic sunset coral-violet skyscraper rooftop overlooking glowing horizon sun and city skyline silhouettes |
+| `cosmic_void` | Deep space nebula with glowing curved planetary horizon below for zero-gravity / cosmic beats |
+| `clockwork_chamber` | Surreal bronze mechanical clock interior with giant dial ring, sweeping tick marks, and warm gear glow |
+| `mind_labyrinth` | Receding Escher-style geometric perspective corridors for psychology, memory, and consciousness beats |
+| `courtroom_spotlight` | Stark interrogation / truth room with harsh overhead lamp cone and dark metal table |
+| `split_comparison` | High-contrast 50/50 split-screen (Cool Cyan left vs Crimson Alert right) with central glowing divider beam & dual headers |
 
 ---
 
-## 2. Story-Matched Custom Props & Character Rig
+## 3. 11 Per-Scene Lighting & Color Grades (`scene.palette`)
 
-- **Cohesive Stickman Brand:** Sculptural dark-obsidian circular head (`r=78`), bold neon/ink rim outline, expressive blinking white eyes & dynamic floating eyebrows, smooth breathing & arm gesture sway.
-- **Poses (`scene.pose`):** `idle_think` · `explain` · `point_up` · `shock` · `levitate` · `overwhelmed` · `confident` · `hold_prop` · `walk_forward` · `closeup_dramatic`
-- **Emotions (`scene.emotion`):** `curious` · `thinking` · `focused` · `intense` · `confident` · `smirk` · `shocked` · `awe` · `overwhelmed` · `transcend` · `twist`
-- **24 Story-Matched Custom Props (`scene.prop`):**
-  - *Time / Aging / Dates:* `clock`, `hourglass`, `calendar`
-  - *Money / Wealth / Markets:* `vault`, `coin_stack`, `bar_chart`, `crown`
-  - *Psychology / Mind / Memory:* `brain`, `neural_web`, `maze`, `mirror_split`
-  - *Secrets / Lies / Fear / Protection:* `lock_unlock`, `shield`, `mask`, `radar`, `eye_allseeing`, `warning`
-  - *Science / Speed / Biology / Power:* `dna_helix`, `heart_pulse`, `lightning`, `magnet_gravity`, `galaxy_orb`, `equations`, `chess_king`
+Never repeat the same color grade on consecutive scenes:
+- `warm_amber` · `crimson_alert` · `cool_cyan` · `medical_xray` · `emerald_neon` · `sunset_coral` · `violet_dream` · `noir_gold` · `mint_bathroom` · `midnight_indigo` · `clean_daylight`
 
 ---
 
-## 3. Safe Zones, Audio & Fast-Paced Retention
+## 4. 16 Interactive Character + Prop Action Rigs (`scene.action`)
 
-- **Vertical Safe Zones:** Progress bar (`y: 44`), Stage pill (`y: 82`), Rolling counter (`y: 170–360`), Modular HUD (`y: 374–565`), Stage (`y: 610–1390`), Word-highlighted captions (`y: 1480–1660`), Footer watermark (`y: 1785`).
-- **Voiceover (`scripts/tts.py`):** `en-US-BrianMultilingualNeural` / `en-US-AndrewMultilingualNeural`, `--rate=+18%`, `--pitch=-2Hz`, FFmpeg `silenceremove=start_periods=1:start_silence=0.03:start_threshold=-40dB:stop_periods=-1:stop_duration=0.15:stop_threshold=-40dB`, warmth EQ `equalizer=f=180:t=q:w=1:g=2`, and `loudnorm=I=-16:TP=-1.5:LRA=11`.
-- **3-Layer Cinema Mix (`scripts/sfx.py`):** Voiceover `0 dB` + sidechain-ducked dark ambient synth BGM (`-22 dB..-25 dB`) + crisp `0.16s` `whoosh.wav` / `0.075s` `pop.wav` / `riser.wav` / `bass_drop.wav` at `-13 dB`.
-- **Target Specs:** `28–38s`, `85–110 words`, `9–12 rapid scenes` (2.5–3.5s/cut), `libx264 -preset fast -crf 23 -pix_fmt yuv420p` + `aac 128k` (`~4–7 MB`).
+Zero generic floating icons — the stickman directly interacts with physical objects:
+- `lift_barbell` — Athletic wide stance pressing a heavy flexing steel barbell with stacked weight plates overhead
+- `touch_hot_pan` — Side-profile reaching over kitchen counter to grip a glowing cherry-red sizzling skillet with rising smoke
+- `hand_closeup` — Macro close-up of oversized forearm & hand hovering/touching glowing red coils with dense rising smoke plumes
+- `xray_zoom` — Full-screen translucent skeletal torso/ribs/arms with live sweeping MRI scanline and pulsing crimson muscle-tear hotspots
+- `sleep_bed` — Stickman twisted awkwardly under blanket on bed beside glowing `03:14` digital nightstand clock
+- `mirror_gaze` — Over-the-shoulder foreground silhouette staring into steamy beveled mirror while independent reflection reacts inside
+- `split_dual` — Two contrasting stickmen side-by-side across the 50/50 split screen (e.g., healthy cyan state vs damaged crimson state)
+- `face_closeup` — Extreme cinematic close-up (`r=210` head + broad shoulders) spotlighting dramatic eyes, brows, and side rim light
+- `desk_work` — Seated leaning over glowing dual monitor terminal displaying live animated waveforms
+- `hold_cash_vault` — Holding glowing gold/cash bar flanked by towering stacks of cash and gold inside vault
+- `sprint_action` — Leaning side-profile high-speed sprint with pumping limbs and horizontal speed streaks
+- `push_clock_gears` — Bracing both hands against a giant rotating bronze clockwork gear
+- `float_zero_g` — Tilted weightless zero-gravity float surrounded by drifting everyday objects
+- `crowd_standout` — Illuminated hero isolated amidst animated silhouette commuters
+- `collapse_kneel` — Dramatic low-angle kneeling/overwhelmed emotional twist beat
+- `walk_corridor` — Dynamic striding silhouette advancing through an environmental corridor, street, or rooftop
+
+---
+
+## 5. 8 Dynamic Non-Repeating Camera Shots (`scene.shot`)
+
+Alternate shots on every single cut:
+- `wide_env` — Wide establishing pan + subtle zoom showing full architecture
+- `low_angle` — Dramatic `-1.35°` upward crane angle for heroic or ominous beats
+- `side_profile` — Horizontal tracking pan (`-22px → +22px`) accentuating left-to-right interaction
+- `closeup_object` — Tight macro push-in (`1.00 → 1.11`) on hand + interactive object
+- `closeup_face` — Intimate slow push-in (`0.98 → 1.08`) locking onto expressive eyes
+- `ots_mirror` — Over-the-shoulder depth framing (large foreground silhouette + sharp midground reflection)
+- `xray_diagram` — Smooth diagnostic zoom (`0.97 → 1.06`) over translucent internal anatomy
+- `split_screen` — Locked high-contrast 50/50 side-by-side comparison
+
+---
+
+## 6. Safe Zones, Captions & Audio Mastering
+
+- **Vertical Safe Zones:** Top progress hairline (`y: 26`), optional minimal stat callout on 1–2 scenes (`y: 78–200`), full visual storytelling stage (`y: 60–1480`), high-contrast 3-word highlighted captions with dark readability gradient (`y: 1515–1685`), subtle `FACTECK` watermark (`y: 1835`).
+- **Voiceover (`scripts/tts.py`):** `en-US-BrianMultilingualNeural`, `--rate=+18%`, `--pitch=-2Hz`, FFmpeg `silenceremove` dead-air stripping (`> 0.15s`), warmth EQ (`180Hz +2dB`), `loudnorm=I=-16:TP=-1.5:LRA=11`.
+- **3-Layer Cinema Mix (`scripts/sfx.py`):** Voice `0 dB` + sidechain-ducked dark ambient BGM (`-22 dB..-25 dB`) + crisp `0.16s` `whoosh.wav` / `0.075s` `pop.wav` / `riser.wav` / `bass_drop.wav` at `-13 dB`.

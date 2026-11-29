@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
-<title>FACTECK Stickadox — Modular Visual DNA Renderer</title>
+<title>FACTECK Stickadox v3.0 — Scene-by-Scene Visual Storytelling Engine</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -11,7 +11,7 @@
     width: 1080px;
     height: 1920px;
     overflow: hidden;
-    background: #0A0E1A;
+    background: #080B14;
     font-family: 'Inter', 'DejaVu Sans', system-ui, -apple-system, sans-serif;
     color: #F8FAFC;
     -webkit-font-smoothing: antialiased;
@@ -22,10 +22,10 @@
     width: 1080px;
     height: 1920px;
     overflow: hidden;
-    background: #0A0E1A;
+    background: #080B14;
   }
 
-  canvas#bg-canvas {
+  canvas#scene-canvas {
     position: absolute;
     inset: 0;
     width: 1080px;
@@ -39,7 +39,7 @@
     width: 1080px;
     height: 1920px;
     z-index: 2;
-    transform-origin: 540px 920px;
+    transform-origin: 540px 880px;
     will-change: transform, opacity;
   }
 
@@ -51,1399 +51,1519 @@
     overflow: visible;
   }
 
-  /* Top progress track */
+  canvas#fx-canvas {
+    position: absolute;
+    inset: 0;
+    width: 1080px;
+    height: 1920px;
+    z-index: 4;
+    pointer-events: none;
+  }
+
+  /* Subtle unobtrusive top progress hairline */
   #progress-track {
     position: absolute;
-    top: 44px;
-    left: 72px;
-    right: 72px;
-    height: 6px;
-    background: rgba(148, 163, 184, 0.22);
+    top: 26px;
+    left: 56px;
+    right: 56px;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.16);
     border-radius: 999px;
-    z-index: 10;
+    z-index: 12;
     overflow: hidden;
   }
   #progress-fill { height: 100%; width: 0%; border-radius: 999px; }
 
-  /* Stage pill */
-  #stage-pill-wrap {
+  /* Optional minimal stat callout — ONLY shown on 1-2 key numeric scenes per video */
+  #mini-hud {
     position: absolute;
-    top: 82px;
-    left: 0;
-    right: 0;
-    display: flex;
-    justify-content: center;
-    z-index: 10;
-  }
-  #stage-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 14px;
-    padding: 12px 28px;
-    border-radius: 999px;
-    background: rgba(10, 16, 34, 0.86);
-    border: 1.5px solid rgba(56, 189, 248, 0.55);
-    font-size: 24px;
-    font-weight: 800;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: #E2F1FF;
-  }
-  #stage-dot { width: 12px; height: 12px; border-radius: 50%; }
-
-  /* Rolling Number Counter */
-  #counter-wrap {
-    position: absolute;
-    top: 170px;
-    left: 60px;
-    right: 60px;
-    display: flex;
+    top: 78px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: none;
     flex-direction: column;
     align-items: center;
-    z-index: 10;
-    opacity: 0;
+    padding: 16px 38px 18px;
+    border-radius: 20px;
+    background: rgba(8, 12, 24, 0.78);
+    border: 2px solid rgba(56, 189, 248, 0.65);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+    z-index: 11;
+    min-width: 340px;
+    max-width: 780px;
   }
-  #counter-label {
-    font-size: 24px;
+  #mini-hud-label {
+    font-size: 21px;
     font-weight: 800;
-    letter-spacing: 0.22em;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: #94A3B8;
-    margin-bottom: 6px;
+    color: #CBD5E1;
+    margin-bottom: 4px;
+    white-space: nowrap;
   }
-  #counter-value {
-    font-size: 110px;
+  #mini-hud-val {
+    font-size: 64px;
     font-weight: 900;
-    line-height: 1.02;
+    line-height: 1.05;
     letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
-    color: #F8FAFC;
+    color: #FFFFFF;
+    white-space: nowrap;
   }
 
-  /* 1. Holo Card HUD */
-  #hud-holo {
+  /* Split-screen top labels (only shown in split_comparison scenes) */
+  #split-headers {
     position: absolute;
-    top: 382px;
-    left: 84px;
-    width: 912px;
-    padding: 22px 28px;
-    border-radius: 22px;
-    background: linear-gradient(145deg, rgba(14, 22, 44, 0.88), rgba(8, 12, 26, 0.92));
-    border: 1.5px solid rgba(56, 189, 248, 0.5);
-    z-index: 9;
+    top: 96px;
+    left: 36px;
+    right: 36px;
     display: none;
+    grid-template-columns: 1fr 1fr;
+    gap: 44px;
+    z-index: 11;
   }
-  .hud-corner {
-    position: absolute;
-    width: 16px;
-    height: 16px;
-    border-style: solid;
-    opacity: 0.92;
-  }
-  .hud-corner.tl { top: -2px; left: -2px; border-width: 3px 0 0 3px; border-top-left-radius: 10px; }
-  .hud-corner.tr { top: -2px; right: -2px; border-width: 3px 3px 0 0; border-top-right-radius: 10px; }
-  .hud-corner.bl { bottom: -2px; left: -2px; border-width: 0 0 3px 3px; border-bottom-left-radius: 10px; }
-  .hud-corner.br { bottom: -2px; right: -2px; border-width: 0 3px 3px 0; border-bottom-right-radius: 10px; }
-  #hud-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-  #hud-title { font-size: 24px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #E2E8F0; }
-  #hud-badge { font-size: 20px; font-weight: 800; letter-spacing: 0.1em; padding: 5px 14px; border-radius: 8px; text-transform: uppercase; }
-  #hud-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 14px; }
-  .hud-metric-box { background: rgba(6, 10, 22, 0.65); border: 1px solid rgba(148, 163, 184, 0.18); border-radius: 12px; padding: 12px 16px; }
-  .hud-metric-label { font-size: 18px; font-weight: 700; letter-spacing: 0.1em; color: #94A3B8; text-transform: uppercase; margin-bottom: 4px; }
-  .hud-metric-val { font-size: 30px; font-weight: 900; color: #F8FAFC; font-variant-numeric: tabular-nums; }
-  #hud-bar-wrap { height: 10px; width: 100%; border-radius: 999px; background: rgba(148, 163, 184, 0.16); overflow: hidden; }
-  #hud-bar-fill { height: 100%; width: 50%; border-radius: 999px; }
-
-  /* 2. Progress Gauge HUD */
-  #hud-gauge {
-    position: absolute;
-    top: 382px;
-    left: 84px;
-    width: 912px;
-    padding: 22px 28px;
-    border-radius: 20px;
-    background: rgba(10, 16, 32, 0.88);
-    border: 1.5px solid rgba(56, 189, 248, 0.5);
-    z-index: 9;
-    display: none;
-  }
-  #gauge-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
-  #gauge-title { font-size: 26px; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; color: #F8FAFC; }
-  #gauge-pct { font-size: 42px; font-weight: 900; font-variant-numeric: tabular-nums; }
-  #gauge-segs { display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; margin-bottom: 12px; }
-  .g-seg { height: 22px; border-radius: 6px; background: rgba(148, 163, 184, 0.18); }
-  #gauge-sub { display: flex; justify-content: space-between; font-size: 20px; font-weight: 700; color: #CBD5E1; letter-spacing: 0.08em; text-transform: uppercase; }
-
-  /* 3. Split Comparison Badge HUD */
-  #hud-split {
-    position: absolute;
-    top: 382px;
-    left: 72px;
-    width: 936px;
-    display: none;
-    grid-template-columns: 1fr 96px 1fr;
-    align-items: center;
-    gap: 12px;
-    z-index: 9;
-  }
-  .split-card {
-    padding: 20px 24px;
-    border-radius: 18px;
-    background: rgba(10, 16, 32, 0.90);
-    border: 2px solid rgba(148, 163, 184, 0.3);
+  .split-hdr {
     text-align: center;
+    padding: 14px 18px;
+    border-radius: 16px;
+    background: rgba(8, 12, 24, 0.78);
+    border: 2px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
   }
-  .split-lbl { font-size: 19px; font-weight: 800; letter-spacing: 0.14em; color: #94A3B8; text-transform: uppercase; margin-bottom: 6px; }
-  .split-val { font-size: 34px; font-weight: 900; color: #F8FAFC; }
-  #split-vs {
-    width: 82px;
-    height: 82px;
-    margin: 0 auto;
-    border-radius: 50%;
+  .split-hdr-title {
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+  }
+  .split-hdr-sub {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #CBD5E1;
+    margin-top: 4px;
+  }
+
+  /* Crisp bottom readability gradient for captions */
+  #caption-scrim {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 490px;
+    background: linear-gradient(180deg, rgba(6, 9, 18, 0) 0%, rgba(6, 9, 18, 0.72) 48%, rgba(6, 9, 18, 0.94) 100%);
+    z-index: 9;
+    pointer-events: none;
+  }
+
+  /* Punchy FACTECK word-highlighted captions */
+  #caption-wrap {
+    position: absolute;
+    left: 52px;
+    right: 52px;
+    top: 1515px;
+    min-height: 170px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 28px;
-    font-weight: 900;
-    letter-spacing: 0.06em;
-    color: #0A0E1A;
+    z-index: 12;
   }
-
-  /* 4. Kinetic Callout Arrow HUD */
-  #hud-callout {
-    position: absolute;
-    top: 374px;
-    left: 96px;
-    width: 888px;
-    display: none;
-    align-items: center;
-    justify-content: space-between;
-    padding: 20px 28px;
-    border-radius: 16px;
-    background: rgba(10, 16, 32, 0.90);
-    border-left: 8px solid #38BDF8;
-    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
-    z-index: 9;
-  }
-  #callout-left { display: flex; flex-direction: column; gap: 6px; }
-  #callout-kicker { font-size: 20px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; }
-  #callout-main { font-size: 36px; font-weight: 900; color: #F8FAFC; letter-spacing: -0.01em; }
-  #callout-right { text-align: right; }
-  #callout-stat-lbl { font-size: 18px; font-weight: 700; color: #94A3B8; letter-spacing: 0.12em; text-transform: uppercase; }
-  #callout-stat-val { font-size: 34px; font-weight: 900; color: #F8FAFC; }
-
-  /* 5. Minimal Stat Banner (for stat_counter mode) */
-  #hud-stat-bar {
-    position: absolute;
-    top: 392px;
-    left: 160px;
-    right: 160px;
-    display: none;
-    justify-content: center;
-    gap: 22px;
-    z-index: 9;
-  }
-  .stat-chip {
-    padding: 12px 24px;
-    border-radius: 14px;
-    background: rgba(10, 16, 32, 0.88);
-    border: 1.5px solid rgba(56, 189, 248, 0.48);
-    font-size: 22px;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    color: #F8FAFC;
-    text-transform: uppercase;
-  }
-
-  /* Word-highlighted Captions (mobile safe zone y: 1480 - 1660) */
-  #caption-zone {
-    position: absolute;
-    top: 1480px;
-    left: 68px;
-    right: 68px;
-    min-height: 175px;
+  #caption-box {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    align-content: center;
-    gap: 14px 28px;
-    z-index: 15;
+    align-items: center;
+    gap: 12px 24px;
     text-align: center;
-  }
-  #caption-zone.light-bg {
-    background: rgba(11, 17, 32, 0.90);
-    border-radius: 26px;
-    padding: 20px 28px;
-    box-shadow: 0 18px 42px rgba(15, 23, 42, 0.28);
+    max-width: 960px;
+    padding: 12px 22px;
+    border-radius: 22px;
   }
   .cap-word {
     display: inline-block;
-    font-size: 74px;
+    font-size: 62px;
     font-weight: 900;
-    line-height: 1.08;
-    letter-spacing: -0.015em;
+    line-height: 1.12;
+    letter-spacing: 0.01em;
     text-transform: uppercase;
-    color: #F8FAFC;
-    -webkit-text-stroke: 3px rgba(6, 10, 22, 0.92);
+    color: #FFFFFF;
+    text-shadow:
+      0 5px 0 rgba(4, 7, 15, 0.95),
+      0 0 22px rgba(4, 7, 15, 0.9),
+      0 10px 28px rgba(0, 0, 0, 0.85);
+    -webkit-text-stroke: 2px rgba(4, 7, 15, 0.75);
     paint-order: stroke fill;
-    text-shadow: 0 6px 24px rgba(0, 0, 0, 0.92);
-    transform-origin: center bottom;
   }
-  .cap-word.active { transform: scale(1.11) translateY(-4px); }
-  .cap-word.spoken { color: #CBD5E1; }
+  .cap-word.active {
+    transform: scale(1.10) translateY(-3px);
+    margin: 0 6px;
+  }
 
-  #flash-overlay {
+  #watermark {
     position: absolute;
-    inset: 0;
-    z-index: 20;
-    pointer-events: none;
-    opacity: 0;
-  }
-  #footer-tag {
-    position: absolute;
-    bottom: 108px;
+    bottom: 62px;
     left: 0;
     right: 0;
     text-align: center;
-    font-size: 21px;
+    font-size: 19px;
     font-weight: 800;
-    letter-spacing: 0.24em;
+    letter-spacing: 0.34em;
     text-transform: uppercase;
-    color: rgba(148, 163, 184, 0.45);
-    z-index: 10;
+    color: rgba(226, 232, 240, 0.42);
+    z-index: 12;
+  }
+
+  #flash-cut {
+    position: absolute;
+    inset: 0;
+    z-index: 15;
+    pointer-events: none;
+    opacity: 0;
+    background: #FFFFFF;
   }
 </style>
 </head>
 <body>
-  <div id="stage">
-    <canvas id="bg-canvas" width="1080" height="1920"></canvas>
+<div id="stage">
+  <canvas id="scene-canvas" width="1080" height="1920"></canvas>
+  <div id="camera-rig">
+    <svg id="world-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="glow-soft" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="8" result="b" />
+          <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+        <filter id="glow-strong" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="16" result="b" />
+          <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+        <filter id="glow-aura" x="-80%" y="-80%" width="260%" height="260%">
+          <feGaussianBlur stdDeviation="48" />
+        </filter>
+        <clipPath id="mirror-clip">
+          <rect x="330" y="295" width="490" height="710" rx="28" />
+        </clipPath>
+        <clipPath id="split-left-clip">
+          <rect x="0" y="0" width="540" height="1920" />
+        </clipPath>
+        <clipPath id="split-right-clip">
+          <rect x="540" y="0" width="540" height="1920" />
+        </clipPath>
+      </defs>
+      <g id="world-midground"></g>
+      <g id="world-actors"></g>
+      <g id="world-foreground"></g>
+    </svg>
+  </div>
+  <canvas id="fx-canvas" width="1080" height="1920"></canvas>
 
-    <div id="camera-rig">
-      <svg id="world-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <radialGradient id="head-fill-dark" cx="40%" cy="32%" r="68%">
-            <stop offset="0%" stop-color="#1E293B" />
-            <stop offset="58%" stop-color="#0D152B" />
-            <stop offset="100%" stop-color="#060A14" />
-          </radialGradient>
-          <radialGradient id="head-fill-light" cx="38%" cy="30%" r="70%">
-            <stop offset="0%" stop-color="#1E293B" />
-            <stop offset="65%" stop-color="#0F172A" />
-            <stop offset="100%" stop-color="#020617" />
-          </radialGradient>
-        </defs>
-        <g id="svg-backdrop-layer"></g>
-        <g id="svg-crowd-layer"></g>
-        <g id="svg-callout-layer"></g>
-        <g id="svg-prop-layer"></g>
-        <g id="svg-character-layer"></g>
-      </svg>
-    </div>
+  <div id="progress-track"><div id="progress-fill"></div></div>
 
-    <div id="progress-track"><div id="progress-fill"></div></div>
-    <div id="stage-pill-wrap"><div id="stage-pill"><span id="stage-dot"></span><span id="stage-pill-text">STAGE 01</span></div></div>
-    <div id="counter-wrap"><div id="counter-label">METRIC</div><div id="counter-value">0</div></div>
-
-    <!-- HUD 1: Holo Card -->
-    <div id="hud-holo">
-      <div class="hud-corner tl"></div><div class="hud-corner tr"></div>
-      <div class="hud-corner bl"></div><div class="hud-corner br"></div>
-      <div id="hud-header"><div id="hud-title">TELEMETRY</div><div id="hud-badge">ACTIVE</div></div>
-      <div id="hud-metrics">
-        <div class="hud-metric-box"><div class="hud-metric-label" id="hud-m1-label">A</div><div class="hud-metric-val" id="hud-m1-val">1</div></div>
-        <div class="hud-metric-box"><div class="hud-metric-label" id="hud-m2-label">B</div><div class="hud-metric-val" id="hud-m2-val">2</div></div>
-      </div>
-      <div id="hud-bar-wrap"><div id="hud-bar-fill"></div></div>
-    </div>
-
-    <!-- HUD 2: Segmented Progress Gauge -->
-    <div id="hud-gauge">
-      <div id="gauge-top"><div id="gauge-title">INTENSITY</div><div id="gauge-pct">50%</div></div>
-      <div id="gauge-segs"></div>
-      <div id="gauge-sub"><span id="gauge-sub-l">A</span><span id="gauge-sub-r">B</span></div>
-    </div>
-
-    <!-- HUD 3: Split Comparison Badge -->
-    <div id="hud-split">
-      <div class="split-card" id="split-left"><div class="split-lbl" id="split-l-lbl">BEFORE</div><div class="split-val" id="split-l-val">100</div></div>
-      <div id="split-vs">VS</div>
-      <div class="split-card" id="split-right"><div class="split-lbl" id="split-r-lbl">AFTER</div><div class="split-val" id="split-r-val">MAX</div></div>
-    </div>
-
-    <!-- HUD 4: Kinetic Callout -->
-    <div id="hud-callout">
-      <div id="callout-left"><div id="callout-kicker">LIVE SIGNAL</div><div id="callout-main">SHIFT DETECTED</div></div>
-      <div id="callout-right"><div id="callout-stat-lbl">METRIC</div><div id="callout-stat-val">100%</div></div>
-    </div>
-
-    <!-- HUD 5: Compact Stat Chips -->
-    <div id="hud-stat-bar">
-      <div class="stat-chip" id="chip-1">A: 1</div>
-      <div class="stat-chip" id="chip-2">B: 2</div>
-    </div>
-
-    <div id="caption-zone"></div>
-    <div id="footer-tag"></div>
-    <div id="flash-overlay"></div>
+  <div id="mini-hud">
+    <div id="mini-hud-label">STAT</div>
+    <div id="mini-hud-val">0</div>
   </div>
 
+  <div id="split-headers">
+    <div class="split-hdr" id="split-hdr-l">
+      <div class="split-hdr-title" id="split-l-title">BEFORE</div>
+      <div class="split-hdr-sub" id="split-l-sub">NORMAL</div>
+    </div>
+    <div class="split-hdr" id="split-hdr-r">
+      <div class="split-hdr-title" id="split-r-title">AFTER</div>
+      <div class="split-hdr-sub" id="split-r-sub">CHANGED</div>
+    </div>
+  </div>
+
+  <div id="caption-scrim"></div>
+  <div id="caption-wrap"><div id="caption-box"></div></div>
+  <div id="watermark">FACTECK</div>
+  <div id="flash-cut"></div>
+</div>
+
 <script>
-(function () {
-  const W = 1080, H = 1920, SVG_NS = 'http://www.w3.org/2000/svg';
+(() => {
+  const W = 1080, H = 1920;
+  const SVG_NS = 'http://www.w3.org/2000/svg';
 
-  // 6 Rotating Brand Palettes
+  const sceneCanvas = document.getElementById('scene-canvas');
+  const sctx = sceneCanvas.getContext('2d');
+  const fxCanvas = document.getElementById('fx-canvas');
+  const fctx = fxCanvas.getContext('2d');
+
+  const cameraRig = document.getElementById('camera-rig');
+  const midLayer = document.getElementById('world-midground');
+  const actorLayer = document.getElementById('world-actors');
+  const fgLayer = document.getElementById('world-foreground');
+
+  const progressFill = document.getElementById('progress-fill');
+  const miniHud = document.getElementById('mini-hud');
+  const miniHudLabel = document.getElementById('mini-hud-label');
+  const miniHudVal = document.getElementById('mini-hud-val');
+  const splitHeaders = document.getElementById('split-headers');
+  const splitHdrL = document.getElementById('split-hdr-l');
+  const splitHdrR = document.getElementById('split-hdr-r');
+  const splitLTitle = document.getElementById('split-l-title');
+  const splitLSub = document.getElementById('split-l-sub');
+  const splitRTitle = document.getElementById('split-r-title');
+  const splitRSub = document.getElementById('split-r-sub');
+  const captionBox = document.getElementById('caption-box');
+  const flashCut = document.getElementById('flash-cut');
+
+  // ── 9 Rich Scene-Level Color Grades & Lighting Palettes ───────────────
   const PALETTES = {
-    cyan_blue:     { hex: '#38BDF8', bright: '#7DD3FC', rgb: '56, 189, 248',  grad: ['#38BDF8', '#0EA5E9'], hi: '#FBBF24', hiRgb: '251, 191, 36' },
-    crimson_coral: { hex: '#FF5A5F', bright: '#FDA4AF', rgb: '255, 90, 95',   grad: ['#FF5A5F', '#F43F5E'], hi: '#FF5A5F', hiRgb: '255, 90, 95' },
-    emerald_mint:  { hex: '#14F1D9', bright: '#6EE7B7', rgb: '20, 241, 217',  grad: ['#10B981', '#14F1D9'], hi: '#14F1D9', hiRgb: '20, 241, 217' },
-    amber_gold:    { hex: '#FBBF24', bright: '#FDE68A', rgb: '251, 191, 36',  grad: ['#FBBF24', '#F59E0B'], hi: '#FBBF24', hiRgb: '251, 191, 36' },
-    violet_magenta:{ hex: '#C084FC', bright: '#F0ABFC', rgb: '192, 132, 252', grad: ['#A855F7', '#EC4899'], hi: '#F472B6', hiRgb: '244, 114, 182' },
-    monochrome:    { hex: '#F8FAFC', bright: '#FFFFFF', rgb: '248, 250, 252', grad: ['#FFFFFF', '#94A3B8'], hi: '#38BDF8', hiRgb: '56, 189, 248' }
+    warm_amber:     { accent: '#FBBF24', accent2: '#F97316', rgb: '251,191,36', bg0: '#1D130A', bg1: '#311E0E', bg2: '#0B0704', floor: '#17110C', rim: '#FDE68A', capGlow: 'rgba(251,191,36,0.7)', light: false },
+    crimson_alert:  { accent: '#FF4D5A', accent2: '#FB923C', rgb: '255,77,90',  bg0: '#24090D', bg1: '#3D0F16', bg2: '#0D0305', floor: '#1A080B', rim: '#FCA5A5', capGlow: 'rgba(255,77,90,0.75)', light: false },
+    cool_cyan:      { accent: '#38BDF8', accent2: '#22D3EE', rgb: '56,189,248', bg0: '#091529', bg1: '#122A4A', bg2: '#040914', floor: '#0B1628', rim: '#BAE6FD', capGlow: 'rgba(56,189,248,0.72)', light: false },
+    medical_xray:   { accent: '#2DD4BF', accent2: '#FF4D6D', rgb: '45,212,191', bg0: '#041A21', bg1: '#093440', bg2: '#020B0F', floor: '#05171D', rim: '#5EEAD4', capGlow: 'rgba(45,212,191,0.72)', light: false },
+    emerald_neon:   { accent: '#10B981', accent2: '#34D399', rgb: '16,185,129', bg0: '#061B15', bg1: '#0D3327', bg2: '#030C09', floor: '#071813', rim: '#A7F3D0', capGlow: 'rgba(16,185,129,0.72)', light: false },
+    sunset_coral:   { accent: '#FB7185', accent2: '#FBBF24', rgb: '251,113,133',bg0: '#2A142D', bg1: '#5E2438', bg2: '#120816', floor: '#180B1C', rim: '#FDE68A', capGlow: 'rgba(251,113,133,0.72)', light: false },
+    violet_dream:   { accent: '#C084FC', accent2: '#F472B6', rgb: '192,132,252',bg0: '#160B2E', bg1: '#2A1454', bg2: '#090414', floor: '#110922', rim: '#E9D5FF', capGlow: 'rgba(192,132,252,0.72)', light: false },
+    noir_gold:      { accent: '#F59E0B', accent2: '#FDE68A', rgb: '245,158,11', bg0: '#17120C', bg1: '#292014', bg2: '#060504', floor: '#120E0A', rim: '#FEF3C7', capGlow: 'rgba(245,158,11,0.72)', light: false },
+    mint_bathroom:  { accent: '#5EEAD4', accent2: '#38BDF8', rgb: '94,234,212', bg0: '#0E2429', bg1: '#193C44', bg2: '#071317', floor: '#0D1E23', rim: '#CCFBF1', capGlow: 'rgba(94,234,212,0.7)', light: false },
+    midnight_indigo:{ accent: '#818CF8', accent2: '#38BDF8', rgb: '129,140,248',bg0: '#090D24', bg1: '#161F4D', bg2: '#040612', floor: '#0B1029', rim: '#C7D2FE', capGlow: 'rgba(129,140,248,0.72)', light: false },
+    clean_daylight: { accent: '#F43F5E', accent2: '#0284C7', rgb: '244,63,94',  bg0: '#EEF2F7', bg1: '#CBD5E1', bg2: '#94A3B8', floor: '#CBD5E1', rim: '#0F172A', capGlow: 'rgba(244,63,94,0.7)', light: true },
   };
 
-  // Legacy per-scene accent override map (for twist coral escalation when appropriate)
-  const LEGACY_ACCENT = {
-    cyan: PALETTES.cyan_blue,
-    teal: PALETTES.emerald_mint,
-    gold: PALETTES.amber_gold,
-    coral: PALETTES.crimson_coral
+  // Fallback mapping for legacy v2 palettes
+  const PALETTE_ALIAS = {
+    cyan_blue: 'cool_cyan',
+    crimson_coral: 'crimson_alert',
+    emerald_mint: 'emerald_neon',
+    amber_gold: 'warm_amber',
+    violet_magenta: 'violet_dream',
+    monochrome: 'noir_gold',
   };
 
-  function clamp01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
-  function lerp(a, b, t) { return a + (b - a) * t; }
-  function easeOutCubic(t) { t = clamp01(t); return 1 - Math.pow(1 - t, 3); }
-  function easeInOutCubic(t) { t = clamp01(t); return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
-  function easeOutExpo(t) { t = clamp01(t); return t === 1 ? 1 : 1 - Math.pow(2, -10 * t); }
-  function easeOutBack(t) { t = clamp01(t); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); }
+  function getPalette(name) {
+    const key = PALETTE_ALIAS[name] || name || 'cool_cyan';
+    return PALETTES[key] || PALETTES.cool_cyan;
+  }
 
+  // Deterministic PRNG for particles/stars/chalk/smoke
   function mulberry32(seed) {
-    return function () {
-      let t = (seed += 0x6D2B79F5);
-      t = Math.imul(t ^ (t >>> 15), t | 1);
-      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    let a = seed >>> 0;
+    return function() {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
       return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
     };
   }
-  const rand = mulberry32(242026);
-  const particles = Array.from({ length: 68 }, () => ({
-    x: rand() * W, y: rand() * H, r: 1.5 + rand() * 4.8,
-    depth: 0.35 + rand() * 1.1, vx: (rand() - 0.5) * 16, vy: -(14 + rand() * 30),
-    phase: rand() * Math.PI * 2, alpha: 0.16 + rand() * 0.45
+  const rng = mulberry32(20261129);
+  const PARTICLES = Array.from({ length: 65 }, () => ({
+    x: rng() * W,
+    y: rng() * H,
+    r: 1.5 + rng() * 4.5,
+    vx: (rng() - 0.5) * 30,
+    vy: -18 - rng() * 55,
+    ph: rng() * Math.PI * 2,
+    alpha: 0.2 + rng() * 0.55,
   }));
-  const matrixCols = Array.from({ length: 22 }, (_, i) => ({
-    x: 28 + i * 48,
-    speed: 90 + rand() * 160,
-    offset: rand() * 1920,
-    len: 7 + Math.floor(rand() * 8)
-  }));
-
-  // Build 12 segments for gauge HUD once
-  const elGaugeSegs = document.getElementById('gauge-segs');
-  const gaugeSegEls = [];
-  for (let i = 0; i < 12; i++) {
-    const d = document.createElement('div');
-    d.className = 'g-seg';
-    elGaugeSegs.appendChild(d);
-    gaugeSegEls.push(d);
-  }
-
-  const canvas = document.getElementById('bg-canvas');
-  const ctx = canvas.getContext('2d');
-  const elCamera = document.getElementById('camera-rig');
-  const elBackdrop = document.getElementById('svg-backdrop-layer');
-  const elCrowd = document.getElementById('svg-crowd-layer');
-  const elCalloutSvg = document.getElementById('svg-callout-layer');
-  const elProp = document.getElementById('svg-prop-layer');
-  const elChar = document.getElementById('svg-character-layer');
-
-  const elProgress = document.getElementById('progress-fill');
-  const elStagePill = document.getElementById('stage-pill');
-  const elStageDot = document.getElementById('stage-dot');
-  const elStageText = document.getElementById('stage-pill-text');
-  const elCounterWrap = document.getElementById('counter-wrap');
-  const elCounterLabel = document.getElementById('counter-label');
-  const elCounterVal = document.getElementById('counter-value');
-
-  const elHudHolo = document.getElementById('hud-holo');
-  const elHudGauge = document.getElementById('hud-gauge');
-  const elHudSplit = document.getElementById('hud-split');
-  const elHudCallout = document.getElementById('hud-callout');
-  const elHudStatBar = document.getElementById('hud-stat-bar');
-  const elCaption = document.getElementById('caption-zone');
-  const elFooter = document.getElementById('footer-tag');
-  const elFlash = document.getElementById('flash-overlay');
 
   let MANIFEST = null;
-  const bgCache = new Map();
+  const BG_CACHE = new Map();
 
-  window.loadManifest = function (manifest) {
-    MANIFEST = manifest;
-    bgCache.clear();
-    elFooter.textContent = manifest.handle || 'FACTECK';
-    const isLight = (manifest.environment === 'offwhite_studio');
-    elCaption.className = isLight ? 'light-bg' : '';
-    elFooter.style.color = isLight ? 'rgba(15, 23, 42, 0.45)' : 'rgba(148, 163, 184, 0.42)';
-    for (const sc of MANIFEST.scenes) {
-      sc._chunks = buildCaptionChunks(sc.words || [], sc.start, sc.end, sc.narration || '');
-    }
-    return true;
-  };
-
-  function buildCaptionChunks(words, start, end, fallbackText) {
-    let wlist = words;
-    if (!wlist || !wlist.length) {
-      const tokens = fallbackText.trim().split(/\s+/).filter(Boolean);
-      const dur = Math.max(0.5, end - start);
-      const step = dur / Math.max(1, tokens.length);
-      wlist = tokens.map((w, i) => ({ word: w, start: start + i * step, end: start + (i + 1) * step }));
-    }
-    const chunks = [];
-    let cur = [], charLen = 0;
-    for (let i = 0; i < wlist.length; i++) {
-      const item = wlist[i];
-      const clean = item.word.replace(/[^\w'-]/g, '');
-      const nextLen = charLen + clean.length + 1;
-      if (cur.length >= 3 || (cur.length >= 2 && nextLen > 16)) {
-        chunks.push({ words: cur, start: cur[0].start, end: cur[cur.length - 1].end });
-        cur = []; charLen = 0;
-      }
-      cur.push(item);
-      charLen += clean.length + 1;
-      if (/[.!?]$/.test(item.word) && cur.length >= 2) {
-        chunks.push({ words: cur, start: cur[0].start, end: cur[cur.length - 1].end });
-        cur = []; charLen = 0;
-      }
-    }
-    if (cur.length) chunks.push({ words: cur, start: cur[0].start, end: cur[cur.length - 1].end });
-    for (let i = 0; i < chunks.length - 1; i++) chunks[i].displayEnd = chunks[i + 1].start;
-    if (chunks.length) {
-      chunks[0].displayStart = Math.min(chunks[0].start, start);
-      chunks[chunks.length - 1].displayEnd = Math.max(chunks[chunks.length - 1].end, end);
-    }
-    return chunks;
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  function easeOutCubic(x) { return 1 - Math.pow(1 - clamp(x, 0, 1), 3); }
+  function easeOutBack(x) {
+    const c1 = 1.70158, c3 = c1 + 1, t = clamp(x, 0, 1);
+    return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+  }
+  function el(tag, attrs = {}, parent = null) {
+    const n = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, String(v));
+    if (parent) parent.appendChild(n);
+    return n;
   }
 
-  function svgEl(tag, attrs = {}, parent = null) {
-    const el = document.createElementNS(SVG_NS, tag);
-    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
-    if (parent) parent.appendChild(el);
-    return el;
-  }
+  // ── Cached Static Layered Environment Backdrops (16 Distinct Worlds) ──
+  function getEnvironmentLayer(setting, palKey) {
+    const key = `${setting}__${palKey}`;
+    if (BG_CACHE.has(key)) return BG_CACHE.get(key);
 
-  // Build cached static environment canvas per (env + paletteKey)
-  function getStaticEnvironment(env, palKey, acc) {
-    const cacheKey = `${env}::${palKey}`;
-    if (bgCache.has(cacheKey)) return bgCache.get(cacheKey);
-
+    const pal = getPalette(palKey);
     const off = document.createElement('canvas');
-    off.width = W; off.height = H;
-    const o = off.getContext('2d');
+    off.width = W;
+    off.height = H;
+    const c = off.getContext('2d');
 
-    if (env === 'offwhite_studio') {
-      const g = o.createRadialGradient(540, 760, 80, 540, 960, 1250);
-      g.addColorStop(0, '#FFFFFF');
-      g.addColorStop(0.55, '#F1F5F9');
-      g.addColorStop(1, '#CBD5E1');
-      o.fillStyle = g;
-      o.fillRect(0, 0, W, H);
-      // Soft architectural panel frames
-      o.strokeStyle = 'rgba(15, 23, 42, 0.08)';
-      o.lineWidth = 2;
-      o.strokeRect(48, 48, W - 96, H - 96);
-      o.beginPath(); o.moveTo(0, 1210); o.lineTo(W, 1210); o.stroke();
-      // Subtle accent corner wash
-      const wash = o.createRadialGradient(540, 900, 40, 540, 900, 540);
-      wash.addColorStop(0, `rgba(${acc.rgb}, 0.14)`);
-      wash.addColorStop(1, 'rgba(255,255,255,0)');
-      o.fillStyle = wash;
-      o.fillRect(0, 0, W, H);
-    } else if (env === 'blueprint_lab') {
-      const g = o.createRadialGradient(540, 840, 80, 540, 960, 1220);
-      g.addColorStop(0, '#103460');
-      g.addColorStop(0.6, '#09203F');
-      g.addColorStop(1, '#041124');
-      o.fillStyle = g;
-      o.fillRect(0, 0, W, H);
-      // Fine engineering blueprint grid + major lines
-      o.strokeStyle = 'rgba(125, 211, 252, 0.08)';
-      o.lineWidth = 1;
-      for (let x = 0; x <= W; x += 36) { o.beginPath(); o.moveTo(x, 0); o.lineTo(x, H); o.stroke(); }
-      for (let y = 0; y <= H; y += 36) { o.beginPath(); o.moveTo(0, y); o.lineTo(W, y); o.stroke(); }
-      o.strokeStyle = `rgba(${acc.rgb}, 0.18)`;
-      o.lineWidth = 1.6;
-      for (let x = 0; x <= W; x += 180) { o.beginPath(); o.moveTo(x, 0); o.lineTo(x, H); o.stroke(); }
-      for (let y = 0; y <= H; y += 180) { o.beginPath(); o.moveTo(0, y); o.lineTo(W, y); o.stroke(); }
-      // Blueprint registration crosshairs
-      o.strokeStyle = `rgba(${acc.rgb}, 0.35)`;
-      o.lineWidth = 2;
-      for (const [cx, cy] of [[72, 160], [W - 72, 160], [72, 1740], [W - 72, 1740]]) {
-        o.beginPath(); o.moveTo(cx - 16, cy); o.lineTo(cx + 16, cy); o.moveTo(cx, cy - 16); o.lineTo(cx, cy + 16); o.stroke();
+    // Base atmospheric gradient
+    const g = c.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, pal.bg0);
+    g.addColorStop(0.55, pal.bg1);
+    g.addColorStop(1, pal.bg2);
+    c.fillStyle = g;
+    c.fillRect(0, 0, W, H);
+
+    if (setting === 'gym_floor') {
+      // Industrial gym wall bricks/panels
+      c.fillStyle = 'rgba(0,0,0,0.28)';
+      for (let y = 80; y < 1160; y += 110) {
+        c.fillRect(0, y, W, 3);
       }
-    } else if (env === 'noir_spotlight') {
-      const g = o.createRadialGradient(540, 620, 40, 540, 960, 1180);
-      g.addColorStop(0, '#231B15');
-      g.addColorStop(0.42, '#130F0C');
-      g.addColorStop(1, '#060504');
-      o.fillStyle = g;
-      o.fillRect(0, 0, W, H);
-      // Warm tungsten overhead cone
-      const cone = o.createLinearGradient(540, 0, 540, 1460);
-      cone.addColorStop(0, 'rgba(251, 191, 36, 0.24)');
-      cone.addColorStop(0.55, `rgba(${acc.rgb}, 0.08)`);
-      cone.addColorStop(1, 'rgba(0,0,0,0)');
-      o.fillStyle = cone;
-      o.beginPath(); o.moveTo(410, 0); o.lineTo(670, 0); o.lineTo(1020, 1480); o.lineTo(60, 1480); o.closePath(); o.fill();
-      // Subtle glossy stage floor reflection line
-      const floor = o.createLinearGradient(0, 1210, 0, H);
-      floor.addColorStop(0, 'rgba(255, 255, 255, 0.06)');
-      floor.addColorStop(1, 'rgba(0, 0, 0, 0.45)');
-      o.fillStyle = floor;
-      o.fillRect(0, 1210, W, H - 1210);
-    } else if (env === 'isometric_room') {
-      o.fillStyle = '#0B1020';
-      o.fillRect(0, 0, W, H);
-      // Left & right angled isometric studio walls
-      const lw = o.createLinearGradient(0, 0, 540, 1200);
-      lw.addColorStop(0, '#162038'); lw.addColorStop(1, '#0D1426');
-      o.fillStyle = lw;
-      o.beginPath(); o.moveTo(0, 0); o.lineTo(540, 0); o.lineTo(540, 1160); o.lineTo(0, 1340); o.closePath(); o.fill();
-      const rw = o.createLinearGradient(540, 0, W, 1200);
-      rw.addColorStop(0, '#121A30'); rw.addColorStop(1, '#090F1E');
-      o.fillStyle = rw;
-      o.beginPath(); o.moveTo(540, 0); o.lineTo(W, 0); o.lineTo(W, 1340); o.lineTo(540, 1160); o.closePath(); o.fill();
-      // Isometric floor diamond
-      const fl = o.createLinearGradient(540, 1160, 540, H);
-      fl.addColorStop(0, '#192542'); fl.addColorStop(1, '#0A0F1E');
-      o.fillStyle = fl;
-      o.beginPath(); o.moveTo(540, 1160); o.lineTo(W, 1340); o.lineTo(W, H); o.lineTo(0, H); o.lineTo(0, 1340); o.closePath(); o.fill();
-      // Glowing architectural corner strip
-      o.strokeStyle = `rgba(${acc.rgb}, 0.55)`;
-      o.lineWidth = 4;
-      o.beginPath(); o.moveTo(540, 0); o.lineTo(540, 1160); o.stroke();
-      o.strokeStyle = `rgba(${acc.rgb}, 0.25)`;
-      o.lineWidth = 2.5;
-      o.beginPath(); o.moveTo(0, 1340); o.lineTo(540, 1160); o.lineTo(W, 1340); o.stroke();
-      // Isometric floor tiles
-      o.strokeStyle = `rgba(${acc.rgb}, 0.11)`;
-      o.lineWidth = 1.4;
-      for (let k = 1; k <= 7; k++) {
-        const yOff = k * 90;
-        o.beginPath(); o.moveTo(540, 1160 + yOff); o.lineTo(W, 1340 + yOff); o.stroke();
-        o.beginPath(); o.moveTo(540, 1160 + yOff); o.lineTo(0, 1340 + yOff); o.stroke();
+      // Overhead industrial light fixtures + warm tungsten cones
+      for (const lx of [220, 540, 860]) {
+        const cone = c.createRadialGradient(lx, 120, 10, lx, 620, 440);
+        cone.addColorStop(0, `rgba(${pal.rgb},0.34)`);
+        cone.addColorStop(0.6, `rgba(${pal.rgb},0.08)`);
+        cone.addColorStop(1, 'rgba(0,0,0,0)');
+        c.fillStyle = cone;
+        c.fillRect(lx - 450, 80, 900, 1080);
+        c.fillStyle = '#2B221B';
+        c.fillRect(lx - 65, 65, 130, 26);
+        c.fillStyle = '#FEF3C7';
+        c.fillRect(lx - 48, 91, 96, 10);
       }
-    } else if (env === 'split_vs_arena') {
-      // Left deep dark-navy vs Right tinted arena split along dramatic diagonal
-      o.fillStyle = '#0A0F1F';
-      o.fillRect(0, 0, W, H);
-      const leftG = o.createLinearGradient(0, 0, 540, H);
-      leftG.addColorStop(0, '#141E3A'); leftG.addColorStop(1, '#090D1A');
-      o.fillStyle = leftG;
-      o.beginPath(); o.moveTo(0, 0); o.lineTo(620, 0); o.lineTo(460, H); o.lineTo(0, H); o.closePath(); o.fill();
-
-      const rightG = o.createLinearGradient(540, 0, W, H);
-      rightG.addColorStop(0, `rgba(${acc.rgb}, 0.22)`); rightG.addColorStop(1, '#090C16');
-      o.fillStyle = rightG;
-      o.beginPath(); o.moveTo(620, 0); o.lineTo(W, 0); o.lineTo(W, H); o.lineTo(460, H); o.closePath(); o.fill();
-
-      // Electric diagonal divider beam
-      o.strokeStyle = `rgba(${acc.rgb}, 0.65)`;
-      o.lineWidth = 4;
-      o.beginPath(); o.moveTo(620, 0); o.lineTo(460, H); o.stroke();
-      o.strokeStyle = `rgba(${acc.rgb}, 0.18)`;
-      o.lineWidth = 22;
-      o.beginPath(); o.moveTo(620, 0); o.lineTo(460, H); o.stroke();
-    } else if (env === 'matrix_data_void') {
-      const g = o.createRadialGradient(540, 900, 60, 540, 960, 1220);
-      g.addColorStop(0, '#0B1D22');
-      g.addColorStop(0.55, '#061116');
-      g.addColorStop(1, '#03080B');
-      o.fillStyle = g;
-      o.fillRect(0, 0, W, H);
-      // Subtle cyber scanlines
-      o.fillStyle = `rgba(${acc.rgb}, 0.03)`;
-      for (let y = 0; y < H; y += 8) o.fillRect(0, y, W, 2);
-      const aura = o.createRadialGradient(540, 920, 30, 540, 920, 480);
-      aura.addColorStop(0, `rgba(${acc.rgb}, 0.20)`);
-      aura.addColorStop(1, 'rgba(0,0,0,0)');
-      o.fillStyle = aura;
-      o.fillRect(0, 0, W, H);
-    } else if (env === 'halftone_editorial') {
-      const g = o.createLinearGradient(0, 0, W, H);
-      g.addColorStop(0, '#15162C');
-      g.addColorStop(0.5, '#1D1A3B');
-      g.addColorStop(1, '#0E0E1E');
-      o.fillStyle = g;
-      o.fillRect(0, 0, W, H);
-      // Graphic diagonal editorial stripe
-      o.fillStyle = `rgba(${acc.rgb}, 0.10)`;
-      o.beginPath(); o.moveTo(0, 560); o.lineTo(W, 380); o.lineTo(W, 740); o.lineTo(0, 920); o.closePath(); o.fill();
-      // Crisp Ben-Day halftone dot matrix clusters
-      o.fillStyle = `rgba(${acc.rgb}, 0.16)`;
-      for (let y = 120; y < 1780; y += 34) {
-        for (let x = 44; x < W - 44; x += 34) {
-          const dist = Math.hypot(x - 540, y - 920);
-          if (dist > 340 && dist < 760) {
-            const r = Math.max(1.5, 5.2 - (dist - 340) / 110);
-            o.beginPath(); o.arc(x, y, r, 0, Math.PI * 2); o.fill();
+      // Background squat rack & weight plate silhouettes
+      c.strokeStyle = 'rgba(255,255,255,0.12)';
+      c.lineWidth = 14;
+      c.strokeRect(110, 410, 280, 740);
+      c.strokeRect(700, 460, 260, 690);
+      c.lineWidth = 6;
+      for (let y = 520; y <= 980; y += 90) {
+        c.beginPath(); c.moveTo(110, y); c.lineTo(390, y); c.stroke();
+      }
+      // Wall mirror strip behind rack
+      c.fillStyle = 'rgba(255,255,255,0.05)';
+      c.fillRect(60, 360, 960, 520);
+      // Weight plate rack on right
+      for (let i = 0; i < 4; i++) {
+        c.fillStyle = 'rgba(15,12,10,0.75)';
+        c.strokeStyle = `rgba(${pal.rgb},0.35)`;
+        c.lineWidth = 4;
+        c.beginPath();
+        c.arc(885 - i * 28, 1065, 58 - i * 8, 0, Math.PI * 2);
+        c.fill(); c.stroke();
+      }
+      // Rubber mat gym floor with perspective tiles
+      const fg = c.createLinearGradient(0, 1140, 0, H);
+      fg.addColorStop(0, '#1B140E');
+      fg.addColorStop(1, '#090705');
+      c.fillStyle = fg;
+      c.fillRect(0, 1140, W, H - 1140);
+      c.strokeStyle = `rgba(${pal.rgb},0.22)`;
+      c.lineWidth = 3;
+      c.beginPath(); c.moveTo(0, 1140); c.lineTo(W, 1140); c.stroke();
+      for (let i = -5; i <= 5; i++) {
+        c.strokeStyle = 'rgba(255,255,255,0.06)';
+        c.beginPath(); c.moveTo(540 + i * 95, 1140); c.lineTo(540 + i * 240, H); c.stroke();
+      }
+    } else if (setting === 'kitchen_stove') {
+      // Kitchen subway tile backsplash
+      c.fillStyle = '#1E1412';
+      c.fillRect(0, 0, W, 1080);
+      c.strokeStyle = 'rgba(255,220,190,0.08)';
+      c.lineWidth = 2;
+      for (let row = 0; row < 16; row++) {
+        const y = 180 + row * 56;
+        c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke();
+        const offX = (row % 2) * 60;
+        for (let x = -60; x < W + 60; x += 120) {
+          c.beginPath(); c.moveTo(x + offX, y); c.lineTo(x + offX, y + 56); c.stroke();
+        }
+      }
+      // Range hood overhead
+      c.fillStyle = '#272022';
+      c.beginPath();
+      c.moveTo(390, 0); c.lineTo(690, 0); c.lineTo(840, 260); c.lineTo(240, 260);
+      c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(255,255,255,0.16)';
+      c.lineWidth = 3; c.stroke();
+      // Under-hood warm light wash
+      const hoodGlow = c.createRadialGradient(540, 270, 20, 540, 720, 540);
+      hoodGlow.addColorStop(0, 'rgba(255,180,100,0.28)');
+      hoodGlow.addColorStop(0.55, 'rgba(255,80,40,0.12)');
+      hoodGlow.addColorStop(1, 'rgba(0,0,0,0)');
+      c.fillStyle = hoodGlow;
+      c.fillRect(0, 240, W, 1000);
+      // Hanging kitchen utensils silhouettes on left wall
+      c.strokeStyle = 'rgba(255,255,255,0.2)';
+      c.lineWidth = 5;
+      c.beginPath(); c.moveTo(80, 420); c.lineTo(310, 420); c.stroke();
+      for (const ux of [125, 195, 265]) {
+        c.beginPath(); c.moveTo(ux, 420); c.lineTo(ux, 545); c.stroke();
+        c.fillStyle = 'rgba(255,255,255,0.14)';
+        c.beginPath(); c.arc(ux, 565, 22, 0, Math.PI * 2); c.fill();
+      }
+      // Dark granite countertop & stainless stove front
+      c.fillStyle = '#141012';
+      c.fillRect(0, 1060, W, 860);
+      c.fillStyle = '#2C252A';
+      c.fillRect(0, 1060, W, 42);
+      // Oven door & stove knobs below counter
+      c.fillStyle = '#1E1A1E';
+      c.fillRect(360, 1110, 620, 760);
+      c.strokeStyle = 'rgba(255,255,255,0.14)';
+      c.lineWidth = 4;
+      c.strokeRect(360, 1110, 620, 760);
+      for (let k = 0; k < 4; k++) {
+        c.fillStyle = k === 1 ? '#FF4D5A' : '#475569';
+        c.beginPath(); c.arc(465 + k * 130, 1165, 22, 0, Math.PI * 2); c.fill();
+      }
+    } else if (setting === 'xray_anatomy') {
+      // Deep medical radiograph studio with fine diagnostic grid
+      c.strokeStyle = 'rgba(45,212,191,0.09)';
+      c.lineWidth = 1.5;
+      for (let x = 0; x <= W; x += 60) {
+        c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke();
+      }
+      for (let y = 0; y <= H; y += 60) {
+        c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke();
+      }
+      // Radial MRI ring backlight
+      const rg = c.createRadialGradient(540, 860, 60, 540, 860, 520);
+      rg.addColorStop(0, 'rgba(45,212,191,0.28)');
+      rg.addColorStop(0.6, 'rgba(255,77,109,0.10)');
+      rg.addColorStop(1, 'rgba(0,0,0,0)');
+      c.fillStyle = rg;
+      c.fillRect(0, 260, W, 1200);
+      // Concentric diagnostic scanner rings
+      c.strokeStyle = 'rgba(45,212,191,0.24)';
+      c.lineWidth = 2;
+      for (const r of [240, 360, 470]) {
+        c.beginPath(); c.arc(540, 860, r, 0, Math.PI * 2); c.stroke();
+      }
+      // Corner film registration marks
+      c.strokeStyle = 'rgba(94,234,212,0.45)';
+      c.lineWidth = 3;
+      for (const [cx, cy] of [[70, 110], [W - 70, 110], [70, 1450], [W - 70, 1450]]) {
+        c.beginPath(); c.moveTo(cx - 24, cy); c.lineTo(cx + 24, cy); c.stroke();
+        c.beginPath(); c.moveTo(cx, cy - 24); c.lineTo(cx, cy + 24); c.stroke();
+      }
+    } else if (setting === 'bedroom_night') {
+      // Bedroom wall + tall moonlit window on right
+      c.fillStyle = '#090E24';
+      c.fillRect(0, 0, W, 1260);
+      // Window frame
+      c.fillStyle = '#1E3A8A';
+      c.fillRect(620, 220, 360, 540);
+      // Glowing full moon outside window
+      const moon = c.createRadialGradient(845, 340, 12, 845, 340, 180);
+      moon.addColorStop(0, 'rgba(224,231,255,0.95)');
+      moon.addColorStop(0.25, 'rgba(129,140,248,0.45)');
+      moon.addColorStop(1, 'rgba(30,58,138,0)');
+      c.fillStyle = moon;
+      c.fillRect(620, 220, 360, 540);
+      // Venetian blinds slats
+      c.fillStyle = 'rgba(7,10,28,0.72)';
+      for (let y = 240; y < 750; y += 34) {
+        c.fillRect(620, y, 360, 14);
+      }
+      c.strokeStyle = '#334155';
+      c.lineWidth = 10;
+      c.strokeRect(620, 220, 360, 540);
+      // Angled moonlight shafts projected diagonally across bedroom wall
+      c.save();
+      c.fillStyle = 'rgba(129,140,248,0.11)';
+      for (let i = 0; i < 6; i++) {
+        c.beginPath();
+        c.moveTo(620, 260 + i * 76);
+        c.lineTo(620, 300 + i * 76);
+        c.lineTo(40, 690 + i * 76);
+        c.lineTo(40, 645 + i * 76);
+        c.closePath();
+        c.fill();
+      }
+      c.restore();
+      // Bedroom hardwood floor
+      c.fillStyle = '#070A18';
+      c.fillRect(0, 1240, W, H - 1240);
+      c.strokeStyle = 'rgba(129,140,248,0.22)';
+      c.lineWidth = 3;
+      c.beginPath(); c.moveTo(0, 1240); c.lineTo(W, 1240); c.stroke();
+    } else if (setting === 'bathroom_mirror') {
+      // Cool mint ceramic tile wall
+      c.fillStyle = '#0F252B';
+      c.fillRect(0, 0, W, 1280);
+      c.strokeStyle = 'rgba(153,246,228,0.09)';
+      c.lineWidth = 2;
+      for (let x = 0; x <= W; x += 90) {
+        c.beginPath(); c.moveTo(x, 0); c.lineTo(x, 1280); c.stroke();
+      }
+      for (let y = 0; y <= 1280; y += 90) {
+        c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke();
+      }
+      // Vanity light bar & glowing bulbs above mirror
+      c.fillStyle = '#1E293B';
+      c.fillRect(340, 195, 470, 28);
+      for (const bx of [395, 515, 635, 755]) {
+        const bg = c.createRadialGradient(bx, 220, 6, bx, 260, 130);
+        bg.addColorStop(0, 'rgba(240,253,250,0.95)');
+        bg.addColorStop(0.35, 'rgba(94,234,212,0.35)');
+        bg.addColorStop(1, 'rgba(0,0,0,0)');
+        c.fillStyle = bg;
+        c.fillRect(bx - 130, 130, 260, 260);
+        c.fillStyle = '#F0FDFA';
+        c.beginPath(); c.arc(bx, 225, 16, 0, Math.PI * 2); c.fill();
+      }
+      // Marble sink vanity counter at bottom
+      c.fillStyle = '#142930';
+      c.fillRect(0, 1180, W, 740);
+      c.fillStyle = '#274954';
+      c.fillRect(0, 1180, W, 34);
+    } else if (setting === 'city_street' || setting === 'crowd_street') {
+      // Twilight / neon metropolis skyline
+      const buildings = [
+        [20, 420, 145, 760], [150, 280, 165, 900], [305, 500, 130, 680],
+        [430, 220, 190, 960], [610, 380, 155, 800], [755, 260, 170, 920], [915, 440, 155, 740]
+      ];
+      for (const [bx, by, bw, bh] of buildings) {
+        c.fillStyle = 'rgba(6,10,22,0.82)';
+        c.fillRect(bx, by, bw, bh);
+        c.strokeStyle = `rgba(${pal.rgb},0.16)`;
+        c.lineWidth = 2;
+        c.strokeRect(bx, by, bw, bh);
+        // Lit windows
+        for (let wy = by + 26; wy < 1120; wy += 42) {
+          for (let wx = bx + 18; wx < bx + bw - 26; wx += 34) {
+            if (((wx * 13 + wy * 7) % 11) > 4) {
+              c.fillStyle = ((wx + wy) % 3 === 0) ? `rgba(${pal.rgb},0.35)` : 'rgba(254,243,199,0.22)';
+              c.fillRect(wx, wy, 18, 22);
+            }
           }
         }
       }
-      // Editorial bold frame border
-      o.strokeStyle = `rgba(${acc.rgb}, 0.40)`;
-      o.lineWidth = 4;
-      o.strokeRect(36, 36, W - 72, H - 72);
+      // Streetlamps with soft bokeh halos
+      for (const lx of [165, 915]) {
+        c.strokeStyle = '#334155';
+        c.lineWidth = 8;
+        c.beginPath(); c.moveTo(lx, 560); c.lineTo(lx, 1180); c.stroke();
+        const lg = c.createRadialGradient(lx, 560, 8, lx, 620, 220);
+        lg.addColorStop(0, `rgba(${pal.rgb},0.75)`);
+        lg.addColorStop(0.45, `rgba(${pal.rgb},0.18)`);
+        lg.addColorStop(1, 'rgba(0,0,0,0)');
+        c.fillStyle = lg;
+        c.fillRect(lx - 220, 380, 440, 480);
+      }
+      // Wet reflective asphalt street
+      const st = c.createLinearGradient(0, 1170, 0, H);
+      st.addColorStop(0, '#0C1222');
+      st.addColorStop(1, '#04060D');
+      c.fillStyle = st;
+      c.fillRect(0, 1170, W, H - 1170);
+      // Crosswalk / road center dashes
+      c.fillStyle = `rgba(${pal.rgb},0.22)`;
+      for (let i = 0; i < 6; i++) {
+        const y = 1210 + i * 95;
+        const w = 12 + i * 8;
+        c.fillRect(540 - w / 2, y, w, 46);
+      }
+    } else if (setting === 'bank_vault') {
+      // Reinforced steel walls & massive circular vault door in background
+      c.fillStyle = '#0D131C';
+      c.fillRect(0, 0, W, 1220);
+      const vg = c.createRadialGradient(540, 620, 50, 540, 620, 480);
+      vg.addColorStop(0, `rgba(${pal.rgb},0.25)`);
+      vg.addColorStop(1, 'rgba(0,0,0,0)');
+      c.fillStyle = vg;
+      c.fillRect(0, 120, W, 1080);
+      // Circular steel vault door
+      c.strokeStyle = 'rgba(203,213,225,0.22)';
+      c.lineWidth = 22;
+      c.beginPath(); c.arc(540, 620, 320, 0, Math.PI * 2); c.stroke();
+      c.lineWidth = 8;
+      c.beginPath(); c.arc(540, 620, 240, 0, Math.PI * 2); c.stroke();
+      for (let a = 0; a < 8; a++) {
+        const rad = (a * Math.PI) / 4;
+        c.beginPath();
+        c.moveTo(540 + Math.cos(rad) * 70, 620 + Math.sin(rad) * 70);
+        c.lineTo(540 + Math.cos(rad) * 240, 620 + Math.sin(rad) * 240);
+        c.stroke();
+      }
+      // Vault marble floor
+      c.fillStyle = '#0A0E14';
+      c.fillRect(0, 1200, W, H - 1200);
+      c.strokeStyle = `rgba(${pal.rgb},0.28)`;
+      c.lineWidth = 3;
+      c.beginPath(); c.moveTo(0, 1200); c.lineTo(W, 1200); c.stroke();
+    } else if (setting === 'office_desk') {
+      // Corner glass office with twilight blinds
+      c.fillStyle = '#0C1426';
+      c.fillRect(0, 0, W, 1140);
+      c.fillStyle = 'rgba(56,189,248,0.08)';
+      c.fillRect(90, 180, 900, 640);
+      c.strokeStyle = 'rgba(148,163,184,0.16)';
+      c.lineWidth = 6;
+      c.strokeRect(90, 180, 900, 640);
+      for (let x = 270; x < 990; x += 180) {
+        c.beginPath(); c.moveTo(x, 180); c.lineTo(x, 820); c.stroke();
+      }
+      // Sleek office desk surface
+      c.fillStyle = '#182236';
+      c.fillRect(0, 1080, W, 840);
+      c.fillStyle = '#293752';
+      c.fillRect(0, 1080, W, 32);
+    } else if (setting === 'spotlight_stage') {
+      // Theatrical noir spotlight cone from overhead
+      c.fillStyle = '#090706';
+      c.fillRect(0, 0, W, H);
+      const cone = c.createLinearGradient(540, 0, 540, 1340);
+      cone.addColorStop(0, `rgba(${pal.rgb},0.46)`);
+      cone.addColorStop(0.65, `rgba(${pal.rgb},0.14)`);
+      cone.addColorStop(1, 'rgba(0,0,0,0)');
+      c.fillStyle = cone;
+      c.beginPath();
+      c.moveTo(410, 0); c.lineTo(670, 0); c.lineTo(960, 1340); c.lineTo(120, 1340);
+      c.closePath(); c.fill();
+      // Glossy stage floor + glowing spotlight pool
+      c.fillStyle = '#110E0B';
+      c.fillRect(0, 1210, W, H - 1210);
+      const pool = c.createRadialGradient(540, 1290, 20, 540, 1290, 380);
+      pool.addColorStop(0, `rgba(${pal.rgb},0.34)`);
+      pool.addColorStop(1, 'rgba(0,0,0,0)');
+      c.fillStyle = pool;
+      c.fillRect(100, 1180, 880, 280);
+    } else if (setting === 'rooftop_edge') {
+      // Dramatic glowing coral-violet twilight horizon
+      const sky = c.createLinearGradient(0, 0, 0, 1260);
+      sky.addColorStop(0, '#130A26');
+      sky.addColorStop(0.48, '#3B1842');
+      sky.addColorStop(0.82, '#9A3448');
+      sky.addColorStop(1, '#F59E0B');
+      c.fillStyle = sky;
+      c.fillRect(0, 0, W, 1260);
+      // Glowing sun/horizon halo
+      const sun = c.createRadialGradient(540, 1100, 30, 540, 1100, 460);
+      sun.addColorStop(0, 'rgba(254,243,199,0.85)');
+      sun.addColorStop(0.35, 'rgba(251,146,60,0.45)');
+      sun.addColorStop(1, 'rgba(0,0,0,0)');
+      c.fillStyle = sun;
+      c.fillRect(0, 620, W, 640);
+      // Distant city skyline silhouettes
+      const skyline = [[0, 960, 110], [105, 870, 95], [195, 920, 120], [310, 810, 85], [685, 830, 110], [790, 910, 100], [885, 845, 195]];
+      c.fillStyle = 'rgba(18,8,24,0.86)';
+      for (const [sx, sy, sw] of skyline) c.fillRect(sx, sy, sw, 1260 - sy);
+      // Rooftop concrete parapet ledge
+      c.fillStyle = '#120C1A';
+      c.fillRect(0, 1180, W, H - 1180);
+      c.fillStyle = '#2A1D38';
+      c.fillRect(0, 1180, W, 38);
+    } else if (setting === 'cosmic_void') {
+      // Deep space nebula & glowing Earth horizon curve
+      const sp = c.createRadialGradient(540, 540, 50, 540, 700, 920);
+      sp.addColorStop(0, `rgba(${pal.rgb},0.22)`);
+      sp.addColorStop(0.5, '#090F26');
+      sp.addColorStop(1, '#02040A');
+      c.fillStyle = sp;
+      c.fillRect(0, 0, W, H);
+      // Planet curvature glow at bottom
+      const curve = c.createRadialGradient(540, 2120, 740, 540, 2120, 1120);
+      curve.addColorStop(0, '#091529');
+      curve.addColorStop(0.84, '#0EA5E9');
+      curve.addColorStop(0.92, 'rgba(56,189,248,0.35)');
+      curve.addColorStop(1, 'rgba(0,0,0,0)');
+      c.fillStyle = curve;
+      c.fillRect(0, 900, W, 1020);
+    } else if (setting === 'clockwork_chamber') {
+      // Surreal bronze mechanical clockwork interior
+      c.fillStyle = '#140E08';
+      c.fillRect(0, 0, W, H);
+      const cg = c.createRadialGradient(540, 740, 40, 540, 740, 620);
+      cg.addColorStop(0, 'rgba(251,191,36,0.28)');
+      cg.addColorStop(1, 'rgba(0,0,0,0)');
+      c.fillStyle = cg;
+      c.fillRect(0, 0, W, H);
+      // Giant subtle clock dial numerals ring
+      c.strokeStyle = 'rgba(251,191,36,0.20)';
+      c.lineWidth = 6;
+      c.beginPath(); c.arc(540, 740, 420, 0, Math.PI * 2); c.stroke();
+      for (let i = 0; i < 12; i++) {
+        const a = (i * Math.PI) / 6;
+        c.beginPath();
+        c.moveTo(540 + Math.cos(a) * 380, 740 + Math.sin(a) * 380);
+        c.lineTo(540 + Math.cos(a) * 420, 740 + Math.sin(a) * 420);
+        c.stroke();
+      }
+      c.fillStyle = '#0B0805';
+      c.fillRect(0, 1240, W, H - 1240);
+    } else if (setting === 'mind_labyrinth') {
+      // Perspective receding geometric archways
+      for (let i = 0; i < 7; i++) {
+        const s = 1 - i * 0.115;
+        const bw = W * s, bh = 1180 * s;
+        const bx = (W - bw) / 2, by = 140 + (1180 - bh) * 0.42;
+        c.strokeStyle = `rgba(${pal.rgb},${0.32 - i * 0.035})`;
+        c.lineWidth = 4;
+        c.strokeRect(bx, by, bw, bh);
+      }
+      c.fillStyle = '#080514';
+      c.fillRect(0, 1240, W, H - 1240);
+    } else if (setting === 'courtroom_spotlight') {
+      // Stark interrogation room concrete + swinging lamp cone
+      c.fillStyle = '#0D1017';
+      c.fillRect(0, 0, W, 1180);
+      const ig = c.createRadialGradient(540, 320, 20, 540, 880, 660);
+      ig.addColorStop(0, 'rgba(248,250,252,0.34)');
+      ig.addColorStop(0.5, `rgba(${pal.rgb},0.10)`);
+      ig.addColorStop(1, 'rgba(0,0,0,0)');
+      c.fillStyle = ig;
+      c.fillRect(0, 160, W, 1240);
+      // Metal interrogation table
+      c.fillStyle = '#1E293B';
+      c.fillRect(140, 1120, 800, 42);
+      c.fillStyle = '#0F172A';
+      c.fillRect(220, 1162, 34, 480);
+      c.fillRect(826, 1162, 34, 480);
+    } else if (setting === 'split_comparison') {
+      // High-contrast 50/50 split screen: Left Cool Cyan vs Right Crimson Alert
+      const gl = c.createLinearGradient(0, 0, 0, H);
+      gl.addColorStop(0, '#072236'); gl.addColorStop(0.6, '#0E3A54'); gl.addColorStop(1, '#04101A');
+      c.fillStyle = gl; c.fillRect(0, 0, 540, H);
+
+      const gr = c.createLinearGradient(0, 0, 0, H);
+      gr.addColorStop(0, '#330A12'); gr.addColorStop(0.6, '#57111F'); gr.addColorStop(1, '#140407');
+      c.fillStyle = gr; c.fillRect(540, 0, 540, H);
+
+      // Subtle distinct floor planes
+      c.fillStyle = 'rgba(0,0,0,0.38)';
+      c.fillRect(0, 1220, W, H - 1220);
+      c.strokeStyle = 'rgba(56,189,248,0.4)'; c.lineWidth = 3;
+      c.beginPath(); c.moveTo(0, 1220); c.lineTo(540, 1220); c.stroke();
+      c.strokeStyle = 'rgba(255,77,90,0.45)';
+      c.beginPath(); c.moveTo(540, 1220); c.lineTo(W, 1220); c.stroke();
     } else {
-      // Default: dark_neon_grid (classic Stickadox midnight-blue)
-      const bgGrad = o.createRadialGradient(540, 740, 60, 540, 960, 1180);
-      bgGrad.addColorStop(0, '#16213E');
-      bgGrad.addColorStop(0.45, '#10182E');
-      bgGrad.addColorStop(0.82, '#0B1020');
-      bgGrad.addColorStop(1, '#070A14');
-      o.fillStyle = bgGrad;
-      o.fillRect(0, 0, W, H);
-      const aura = o.createRadialGradient(540, 920, 30, 540, 920, 540);
-      aura.addColorStop(0, `rgba(${acc.rgb}, 0.22)`);
-      aura.addColorStop(0.45, `rgba(${acc.rgb}, 0.08)`);
-      aura.addColorStop(1, 'rgba(10, 14, 26, 0)');
-      o.fillStyle = aura;
-      o.fillRect(0, 0, W, H);
-      o.strokeStyle = `rgba(${acc.rgb}, 0.07)`;
-      o.lineWidth = 1.2;
-      const horizonY = 1200;
-      for (let i = -8; i <= 8; i++) {
-        o.beginPath(); o.moveTo(540 + i * 38, horizonY); o.lineTo(540 + i * 255, H + 40); o.stroke();
-      }
-      for (let r = 0; r < 9; r++) {
-        const y = horizonY + Math.pow(r / 8, 1.85) * (H - horizonY + 30);
-        o.beginPath(); o.moveTo(0, y); o.lineTo(W, y); o.stroke();
-      }
-      const vig = o.createRadialGradient(540, 960, 440, 540, 960, 1260);
-      vig.addColorStop(0, 'rgba(6, 9, 18, 0)');
-      vig.addColorStop(1, 'rgba(4, 7, 15, 0.68)');
-      o.fillStyle = vig;
-      o.fillRect(0, 0, W, H);
+      // Clean editorial studio fallback
+      const sg = c.createRadialGradient(540, 740, 80, 540, 820, 780);
+      sg.addColorStop(0, pal.bg1);
+      sg.addColorStop(1, pal.bg2);
+      c.fillStyle = sg;
+      c.fillRect(0, 0, W, H);
+      c.fillStyle = pal.floor;
+      c.fillRect(0, 1220, W, H - 1220);
     }
 
-    bgCache.set(cacheKey, off);
+    // Subtle cinematic edge vignette
+    const vig = c.createRadialGradient(W / 2, H * 0.48, 300, W / 2, H * 0.5, 1180);
+    vig.addColorStop(0, 'rgba(0,0,0,0)');
+    vig.addColorStop(1, 'rgba(0,0,0,0.52)');
+    c.fillStyle = vig;
+    c.fillRect(0, 0, W, H);
+
+    BG_CACHE.set(key, off);
     return off;
   }
 
-  function drawBackground(t, env, palKey, acc, camPanX, camPanY) {
-    ctx.drawImage(getStaticEnvironment(env, palKey, acc), 0, 0);
+  // ── Expressive FACTECK Stickman Building Blocks ───────────────────────
+  function drawStickmanEyes(g, cx, cy, r, emotion, t, accent, flipX = 1) {
+    const blinkCycle = (t * 0.92 + 0.3) % 3.6;
+    const blink = blinkCycle > 3.46 ? 0.14 : 1.0;
+    const eyeSpread = r * 0.34;
+    const eyeY = cy - r * 0.04;
+    const eyeRx = r * 0.145;
+    const eyeRy = (emotion === 'shocked' || emotion === 'awe' ? r * 0.21 : r * 0.165) * blink;
 
-    // Environment-specific live animation overlays
-    if (env === 'matrix_data_void') {
-      ctx.save();
-      ctx.font = '700 22px monospace';
-      const glyphs = '01Δ∑π8492';
-      for (let i = 0; i < matrixCols.length; i++) {
-        const col = matrixCols[i];
-        const headY = (col.offset + t * col.speed) % (H + 280);
-        for (let k = 0; k < col.len; k++) {
-          const gy = headY - k * 28;
-          if (gy < -30 || gy > H + 30) continue;
-          const alpha = (1 - k / col.len) * (k === 0 ? 0.52 : 0.24);
-          ctx.fillStyle = `rgba(${acc.rgb}, ${alpha.toFixed(3)})`;
-          ctx.fillText(glyphs[(i + k + Math.floor(t * 4)) % glyphs.length], col.x, gy);
+    const eyeColor = emotion === 'twist' || emotion === 'intense' ? '#FF4D5A' : '#FFFFFF';
+    const pupilShift = (emotion === 'curious' ? 4 : emotion === 'smirk' ? 5 : 0) * flipX;
+
+    for (const side of [-1, 1]) {
+      const ex = cx + side * eyeSpread;
+      el('ellipse', { cx: ex, cy: eyeY, rx: eyeRx, ry: eyeRy, fill: eyeColor }, g);
+      if (blink > 0.4) {
+        const pr = emotion === 'shocked' ? r * 0.048 : r * 0.065;
+        el('circle', { cx: ex + pupilShift, cy: eyeY + 2, r: pr, fill: '#060A14' }, g);
+        el('circle', { cx: ex + pupilShift + pr * 0.45, cy: eyeY - pr * 0.35, r: pr * 0.34, fill: '#FFFFFF' }, g);
+      }
+    }
+
+    // Expressive eyebrows
+    const bStroke = emotion === 'twist' || emotion === 'intense' ? '#FF4D5A' : accent;
+    const by = eyeY - r * 0.29;
+    const bw = r * 0.28;
+    const sw = Math.max(5, r * 0.085);
+    if (emotion === 'focused' || emotion === 'intense' || emotion === 'twist') {
+      el('line', { x1: cx - eyeSpread - bw * 0.5, y1: by - 6, x2: cx - eyeSpread + bw * 0.5, y2: by + 10, stroke: bStroke, 'stroke-width': sw, 'stroke-linecap': 'round' }, g);
+      el('line', { x1: cx + eyeSpread - bw * 0.5, y1: by + 10, x2: cx + eyeSpread + bw * 0.5, y2: by - 6, stroke: bStroke, 'stroke-width': sw, 'stroke-linecap': 'round' }, g);
+    } else if (emotion === 'shocked' || emotion === 'overwhelmed') {
+      el('path', { d: `M ${cx - eyeSpread - bw * 0.5} ${by + 4} Q ${cx - eyeSpread} ${by - 14} ${cx - eyeSpread + bw * 0.5} ${by + 2}`, stroke: bStroke, 'stroke-width': sw, fill: 'none', 'stroke-linecap': 'round' }, g);
+      el('path', { d: `M ${cx + eyeSpread - bw * 0.5} ${by + 2} Q ${cx + eyeSpread} ${by - 14} ${cx + eyeSpread + bw * 0.5} ${by + 4}`, stroke: bStroke, 'stroke-width': sw, fill: 'none', 'stroke-linecap': 'round' }, g);
+    } else if (emotion === 'curious' || emotion === 'thinking') {
+      el('line', { x1: cx - eyeSpread - bw * 0.5, y1: by + 2, x2: cx - eyeSpread + bw * 0.5, y2: by + 2, stroke: bStroke, 'stroke-width': sw, 'stroke-linecap': 'round' }, g);
+      el('path', { d: `M ${cx + eyeSpread - bw * 0.5} ${by + 2} Q ${cx + eyeSpread} ${by - 12} ${cx + eyeSpread + bw * 0.5} ${by - 4}`, stroke: bStroke, 'stroke-width': sw, fill: 'none', 'stroke-linecap': 'round' }, g);
+    } else if (emotion === 'confident' || emotion === 'smirk') {
+      el('path', { d: `M ${cx - eyeSpread - bw * 0.5} ${by + 4} Q ${cx - eyeSpread} ${by - 6} ${cx - eyeSpread + bw * 0.5} ${by + 4}`, stroke: bStroke, 'stroke-width': sw, fill: 'none', 'stroke-linecap': 'round' }, g);
+      el('path', { d: `M ${cx + eyeSpread - bw * 0.5} ${by + 2} Q ${cx + eyeSpread} ${by - 10} ${cx + eyeSpread + bw * 0.5} ${by}`, stroke: bStroke, 'stroke-width': sw, fill: 'none', 'stroke-linecap': 'round' }, g);
+    }
+  }
+
+  function drawLimb(g, x1, y1, mx, my, x2, y2, rimColor, thickness = 24) {
+    // Outer neon rim stroke + dark obsidian inner core = signature FACTECK sculptural stickman
+    const d = `M ${x1} ${y1} Q ${mx} ${my} ${x2} ${y2}`;
+    el('path', { d, stroke: rimColor, 'stroke-width': thickness + 8, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', filter: 'url(#glow-soft)' }, g);
+    el('path', { d, stroke: '#080C18', 'stroke-width': thickness, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
+  }
+
+  function drawHead(g, cx, cy, r, rimColor, emotion, t, accent, flipX = 1, backView = false) {
+    el('circle', { cx, cy, r: r + 4, fill: 'none', stroke: rimColor, 'stroke-width': 7, filter: 'url(#glow-soft)' }, g);
+    el('circle', { cx, cy, r, fill: '#080C18', stroke: rimColor, 'stroke-width': 4 }, g);
+    if (!backView) {
+      drawStickmanEyes(g, cx, cy, r, emotion, t, accent, flipX);
+    }
+  }
+
+  // ── 16 Interactive Scene Action Rigs (Character + Real Props) ─────────
+  function renderActionScene(sc, pal, t, sceneT, p) {
+    midLayer.innerHTML = '';
+    actorLayer.innerHTML = '';
+    fgLayer.innerHTML = '';
+
+    const action = sc.action || 'walk_corridor';
+    const emotion = sc.emotion || 'curious';
+    const rim = pal.light ? '#0F172A' : pal.rim;
+    const acc = pal.accent;
+    const breath = Math.sin(t * 3.1) * 6;
+
+    // 1. GYM BARBELL LIFT (stickman physically lifting massive bending barbell overhead!)
+    if (action === 'lift_barbell') {
+      const liftCycle = Math.sin(sceneT * 2.8) * 18;
+      const cx = 540, floorY = 1230;
+      // Floor shadow
+      el('ellipse', { cx, cy: floorY + 8, rx: 195, ry: 24, fill: 'rgba(0,0,0,0.65)' }, midLayer);
+      // Legs in athletic wide squat stance
+      drawLimb(actorLayer, cx - 22, 955 + breath, cx - 105, 1085, cx - 115, floorY, rim, 28);
+      drawLimb(actorLayer, cx + 22, 955 + breath, cx + 105, 1085, cx + 115, floorY, rim, 28);
+      // Torso
+      drawLimb(actorLayer, cx, 715 + breath, cx, 835 + breath, cx, 960 + breath, rim, 34);
+      // Head looking up slightly
+      drawHead(actorLayer, cx, 615 + breath, 84, rim, emotion, t, acc);
+      // Overhead steel barbell (slightly flexing from extreme weight!)
+      const barY = 475 + liftCycle;
+      const flexY = barY + 26;
+      // Arms gripping barbell firmly
+      drawLimb(actorLayer, cx - 20, 745 + breath, cx - 175, 650 + liftCycle * 0.5, cx - 195, barY + 4, rim, 24);
+      drawLimb(actorLayer, cx + 20, 745 + breath, cx + 175, 650 + liftCycle * 0.5, cx + 195, barY + 4, rim, 24);
+      // Barbell shaft
+      el('path', {
+        d: `M 145 ${flexY} Q 540 ${barY - 14} 935 ${flexY}`,
+        stroke: '#E2E8F0', 'stroke-width': 16, fill: 'none', 'stroke-linecap': 'round'
+      }, fgLayer);
+      // Heavy gym plates on left & right ends
+      for (const side of [-1, 1]) {
+        const px = 540 + side * 340;
+        for (let k = 0; k < 3; k++) {
+          const x = px + side * (k * 26);
+          const h = 195 - k * 24;
+          el('rect', {
+            x: x - 11, y: flexY - h / 2 - (k === 0 ? 4 : 0), width: 22, height: h, rx: 7,
+            fill: k === 0 ? '#1E293B' : '#0F172A', stroke: acc, 'stroke-width': 4
+          }, fgLayer);
         }
       }
-      ctx.restore();
-    } else if (env !== 'offwhite_studio') {
-      // Sweeping volumetric spotlight cones on dark/editorial stages
-      const beams = [
-        { ox: 260, oy: -120, angle: 0.25 + Math.sin(t * 0.65) * 0.05, spread: 0.23, len: 1620, alpha: env === 'noir_spotlight' ? 0.18 : 0.13 },
-        { ox: 820, oy: -120, angle: -0.23 + Math.cos(t * 0.55) * 0.045, spread: 0.21, len: 1580, alpha: 0.10 }
+      // Kinetic strain / energy lines around barbell
+      for (const side of [-1, 1]) {
+        el('path', {
+          d: `M ${540 + side * 260} ${barY - 58} L ${540 + side * 290} ${barY - 90}`,
+          stroke: acc, 'stroke-width': 6, 'stroke-linecap': 'round', opacity: 0.85
+        }, fgLayer);
+      }
+      return;
+    }
+
+    // 2. KITCHEN HOT STOVE & SIZZLING PAN (stickman touching glowing red-hot pan!)
+    if (action === 'touch_hot_pan') {
+      // Glowing electric coil burner on right side of counter
+      const burnX = 710, burnY = 1046;
+      const heatPulse = 0.85 + Math.sin(t * 7) * 0.15;
+      // Intense red burner underglow
+      el('ellipse', { cx: burnX, cy: burnY, rx: 165, ry: 34, fill: '#FF3B30', opacity: 0.45 * heatPulse, filter: 'url(#glow-strong)' }, midLayer);
+      el('ellipse', { cx: burnX, cy: burnY, rx: 130, ry: 22, fill: '#FF6B35', stroke: '#FDE047', 'stroke-width': 4 }, midLayer);
+      // Cast-iron sizzling frying pan sitting on burner
+      el('path', {
+        d: `M 575 1030 L 845 1030 L 820 1072 Q 710 1084 600 1072 Z`,
+        fill: '#18181B', stroke: '#FF6B35', 'stroke-width': 4
+      }, midLayer);
+      // Glowing red-hot metal handle extending left toward stickman
+      el('path', {
+        d: `M 580 1036 L 445 1005`,
+        stroke: '#FF4D5A', 'stroke-width': 18, 'stroke-linecap': 'round', filter: 'url(#glow-soft)'
+      }, midLayer);
+      el('path', {
+        d: `M 580 1036 L 445 1005`,
+        stroke: '#FDE047', 'stroke-width': 5, 'stroke-linecap': 'round', opacity: 0.7
+      }, midLayer);
+
+      // Rising animated smoke & heat waves from pan
+      for (let i = 0; i < 4; i++) {
+        const sy = 995 - ((t * 95 + i * 75) % 280);
+        const sx = 635 + i * 52 + Math.sin(t * 3 + i) * 18;
+        const alpha = clamp(1 - (995 - sy) / 280, 0, 0.55);
+        el('circle', { cx: sx, cy: sy, r: 24 + (995 - sy) * 0.14, fill: '#E2E8F0', opacity: alpha, filter: 'url(#glow-soft)' }, fgLayer);
+      }
+
+      // Side-profile stickman standing left of stove, reaching out calmly to grip scorching handle!
+      const sx = 285, sy = 760 + breath;
+      drawLimb(actorLayer, sx - 12, sy + 245, sx - 35, 1130, sx - 50, 1290, rim, 28);
+      drawLimb(actorLayer, sx + 16, sy + 245, sx + 55, 1130, sx + 68, 1290, rim, 28);
+      drawLimb(actorLayer, sx, sy + 15, sx + 18, sy + 130, sx + 4, sy + 250, rim, 34);
+      // Left arm relaxed
+      drawLimb(actorLayer, sx - 12, sy + 42, sx - 85, sy + 145, sx - 55, sy + 230, rim, 24);
+      // Right arm reaching straight onto the red-hot pan handle!
+      drawLimb(actorLayer, sx + 18, sy + 45, sx + 110, sy + 145, 452, 1006, '#FF6B35', 25);
+      // Head in 3/4 profile looking down at pan
+      drawHead(actorLayer, sx + 16, sy - 82, 86, rim, emotion, t, '#FF6B35', 1);
+      // Red heat shimmer glow on stickman's hand contact point
+      el('circle', { cx: 452, cy: 1006, r: 30, fill: '#FF4D5A', opacity: 0.45 * heatPulse, filter: 'url(#glow-strong)' }, fgLayer);
+      return;
+    }
+
+    // 3. MACRO HAND CLOSE-UP (dramatic tight shot of oversized hand + glowing burn / object!)
+    if (action === 'hand_closeup') {
+      const pulse = 0.82 + Math.sin(t * 6.5) * 0.18;
+      // Glowing red-hot stove / object surface at bottom-right
+      el('ellipse', { cx: 610, cy: 1120, rx: 360, ry: 95, fill: '#FF3B30', opacity: 0.55 * pulse, filter: 'url(#glow-strong)' }, midLayer);
+      el('ellipse', { cx: 610, cy: 1120, rx: 280, ry: 62, fill: '#FF6B35', stroke: '#FEF08A', 'stroke-width': 6 }, midLayer);
+      // Concentric electric coil rings
+      for (const r of [110, 175, 235]) {
+        el('ellipse', { cx: 610, cy: 1120, rx: r, ry: r * 0.22, fill: 'none', stroke: '#FEF08A', 'stroke-width': 5, opacity: 0.7 }, midLayer);
+      }
+      // Massive foreground forearm + stylized hand hovering / touching the glowing heat!
+      const hy = 895 + Math.sin(t * 2.5) * 14;
+      const gHand = el('g', { transform: `translate(0, ${hy - 895})` }, actorLayer);
+      // Forearm coming in from upper-left
+      el('path', {
+        d: 'M -40 420 L 340 740 L 420 640 L 40 310 Z',
+        fill: '#080C18', stroke: '#FF6B35', 'stroke-width': 8, filter: 'url(#glow-soft)'
+      }, gHand);
+      // Palm
+      el('path', {
+        d: 'M 325 725 C 390 660 490 650 565 715 L 675 835 C 705 875 685 935 635 955 L 470 960 C 395 955 320 885 305 805 Z',
+        fill: '#080C18', stroke: '#FF6B35', 'stroke-width': 9, filter: 'url(#glow-soft)'
+      }, gHand);
+      // Fingers spread toward glowing pan
+      const fingers = [
+        'M 560 725 L 760 785',
+        'M 615 775 L 825 855',
+        'M 635 835 L 815 925',
+        'M 600 895 L 745 975',
+        'M 415 885 L 470 1030',
       ];
-      ctx.save();
-      ctx.globalCompositeOperation = 'screen';
-      for (const b of beams) {
-        ctx.save();
-        ctx.translate(b.ox, b.oy);
-        ctx.rotate(b.angle);
-        const grad = ctx.createLinearGradient(0, 0, 0, b.len);
-        grad.addColorStop(0, `rgba(${acc.rgb}, ${b.alpha * 1.4})`);
-        grad.addColorStop(0.5, `rgba(${acc.rgb}, ${b.alpha * 0.5})`);
-        grad.addColorStop(1, `rgba(${acc.rgb}, 0)`);
-        ctx.fillStyle = grad;
-        const hw = Math.tan(b.spread) * b.len;
-        ctx.beginPath(); ctx.moveTo(-40, 0); ctx.lineTo(40, 0); ctx.lineTo(hw, b.len); ctx.lineTo(-hw, b.len); ctx.closePath(); ctx.fill();
-        ctx.restore();
+      for (const fd of fingers) {
+        el('path', { d: fd, stroke: '#FF6B35', 'stroke-width': 44, 'stroke-linecap': 'round', fill: 'none' }, gHand);
+        el('path', { d: fd, stroke: '#080C18', 'stroke-width': 32, 'stroke-linecap': 'round', fill: 'none' }, gHand);
       }
-      ctx.restore();
+      // Blistering red glow on palm underside + dense rising smoke plumes!
+      el('ellipse', { cx: 560, cy: 965, rx: 145, ry: 48, fill: '#FF3B30', opacity: 0.65 * pulse, filter: 'url(#glow-strong)' }, fgLayer);
+      for (let i = 0; i < 6; i++) {
+        const age = ((t * 0.6 + i * 0.17) % 1);
+        const sy = 960 - age * 620;
+        const sx = 460 + i * 55 + Math.sin(t * 2.8 + i * 1.4) * 38;
+        el('circle', { cx: sx, cy: sy, r: 34 + age * 72, fill: '#E2E8F0', opacity: (1 - age) * 0.42, filter: 'url(#glow-soft)' }, fgLayer);
+      }
+      return;
     }
 
-    // Parallax drifting dust motes
-    const isLight = (env === 'offwhite_studio');
-    ctx.save();
-    for (const p of particles) {
-      const px = ((p.x + t * p.vx - camPanX * p.depth * 0.45 + Math.sin(t * 1.1 + p.phase) * 18) % W + W) % W;
-      const py = ((p.y + t * p.vy - camPanY * p.depth * 0.35) % H + H) % H;
-      const twinkle = 0.65 + 0.35 * Math.sin(t * 2.5 + p.phase);
-      const a = p.alpha * twinkle;
-      const rad = p.r * (0.85 + p.depth * 0.35);
-      ctx.fillStyle = isLight ? `rgba(${acc.rgb}, ${(a * 0.35).toFixed(3)})` : `rgba(${acc.rgb}, ${(a * 0.25).toFixed(3)})`;
-      ctx.beginPath(); ctx.arc(px, py, rad * 2.3, 0, Math.PI * 2); ctx.fill();
-      if (!isLight) {
-        ctx.fillStyle = `rgba(240, 248, 255, ${(a * 0.85).toFixed(3)})`;
-        ctx.beginPath(); ctx.arc(px, py, rad * 0.7, 0, Math.PI * 2); ctx.fill();
+    // 4. MEDICAL X-RAY ANATOMY ZOOM (full-screen translucent skeleton + glowing red muscle tears!)
+    if (action === 'xray_zoom') {
+      const scanY = 260 + ((t * 240) % 1060);
+      // Translucent human torso + shoulder + arm silhouette
+      const gx = el('g', {}, actorLayer);
+      // Torso & head X-ray outline
+      el('circle', { cx: 540, cy: 430, r: 122, fill: 'rgba(45,212,191,0.10)', stroke: '#2DD4BF', 'stroke-width': 6, filter: 'url(#glow-soft)' }, gx);
+      el('path', {
+        d: 'M 480 555 L 330 615 L 250 960 L 330 985 L 395 725 L 405 1170 L 675 1170 L 685 725 L 750 985 L 830 960 L 750 615 L 600 555 Z',
+        fill: 'rgba(45,212,191,0.09)', stroke: '#2DD4BF', 'stroke-width': 6, 'stroke-linejoin': 'round'
+      }, gx);
+      // Glowing spine vertebrae
+      for (let v = 0; v < 9; v++) {
+        el('rect', { x: 522, y: 585 + v * 58, width: 36, height: 34, rx: 8, fill: 'rgba(94,234,212,0.32)', stroke: '#5EEAD4', 'stroke-width': 3 }, gx);
       }
+      // Glowing ribs
+      for (let r = 0; r < 5; r++) {
+        const ry = 635 + r * 56;
+        const rw = 135 - Math.abs(r - 2) * 14;
+        el('path', { d: `M 522 ${ry} Q ${522 - rw} ${ry + 12} ${522 - rw * 0.72} ${ry + 36}`, stroke: '#5EEAD4', 'stroke-width': 9, fill: 'none', 'stroke-linecap': 'round', opacity: 0.75 }, gx);
+        el('path', { d: `M 558 ${ry} Q ${558 + rw} ${ry + 12} ${558 + rw * 0.72} ${ry + 36}`, stroke: '#5EEAD4', 'stroke-width': 9, fill: 'none', 'stroke-linecap': 'round', opacity: 0.75 }, gx);
+      }
+      // Left & right humerus arm bones
+      el('line', { x1: 355, y1: 645, x2: 292, y2: 940, stroke: '#CCFBF1', 'stroke-width': 22, 'stroke-linecap': 'round', opacity: 0.8 }, gx);
+      el('line', { x1: 725, y1: 645, x2: 788, y2: 940, stroke: '#CCFBF1', 'stroke-width': 22, 'stroke-linecap': 'round', opacity: 0.8 }, gx);
+
+      // Pulsing RED micro-fracture / shredded tendon damage zones + lightning cracks!
+      const dmgPulse = 0.65 + Math.sin(t * 9) * 0.35;
+      const hotspots = [[332, 745], [748, 725], [540, 825]];
+      for (const [hx, hy] of hotspots) {
+        el('circle', { cx: hx, cy: hy, r: 58 * dmgPulse + 22, fill: '#FF3B5C', opacity: 0.35, filter: 'url(#glow-strong)' }, fgLayer);
+        el('circle', { cx: hx, cy: hy, r: 44, fill: 'none', stroke: '#FF4D6D', 'stroke-width': 4, 'stroke-dasharray': '12 8' }, fgLayer);
+        // Jagged red tear bolt
+        el('path', {
+          d: `M ${hx - 24} ${hy - 18} L ${hx - 4} ${hy + 2} L ${hx - 14} ${hy + 12} L ${hx + 24} ${hy + 22}`,
+          stroke: '#FFE4E6', 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round', filter: 'url(#glow-soft)'
+        }, fgLayer);
+      }
+      // Live horizontal MRI scanline beam sweeping down torso
+      el('rect', { x: 180, y: scanY, width: 720, height: 6, fill: '#5EEAD4', opacity: 0.85, filter: 'url(#glow-soft)' }, fgLayer);
+      el('rect', { x: 180, y: scanY - 40, width: 720, height: 42, fill: 'rgba(94,234,212,0.12)' }, fgLayer);
+      return;
     }
-    ctx.restore();
+
+    // 5. BEDROOM NIGHT SLEEP (stickman lying twisted in bed + glowing 03:14 alarm clock!)
+    if (action === 'sleep_bed') {
+      // Bedside nightstand on left with glowing digital alarm clock
+      el('rect', { x: 74, y: 1020, width: 210, height: 225, rx: 12, fill: '#111834', stroke: '#334155', 'stroke-width': 4 }, midLayer);
+      el('rect', { x: 100, y: 950, width: 158, height: 70, rx: 12, fill: '#080C18', stroke: '#FF4D5A', 'stroke-width': 3 }, midLayer);
+      const clkText = el('text', { x: 179, y: 998, 'text-anchor': 'middle', fill: '#FF4D5A', 'font-size': 42, 'font-weight': 900, 'font-family': 'monospace', filter: 'url(#glow-soft)' }, midLayer);
+      clkText.textContent = Math.floor(t * 2) % 2 === 0 ? '03:14' : '03 14';
+
+      // Bed headboard, mattress, pillow
+      el('rect', { x: 310, y: 785, width: 690, height: 340, rx: 24, fill: '#172042', stroke: '#475569', 'stroke-width': 5 }, midLayer);
+      el('rect', { x: 295, y: 1030, width: 725, height: 215, rx: 20, fill: '#1E294E', stroke: '#6366F1', 'stroke-width': 4 }, midLayer);
+      // Soft pillow
+      el('ellipse', { cx: 435, cy: 1008, rx: 110, ry: 44, fill: '#33416B', stroke: '#94A3B8', 'stroke-width': 3 }, midLayer);
+
+      // Stickman lying awkwardly twisted on bed (neck bent, eyes wide open / tense)
+      const headX = 435, headY = 955 + breath * 0.4;
+      drawHead(actorLayer, headX, headY, 72, rim, emotion, t, acc);
+      // Twisted arm dangling off bed edge
+      drawLimb(actorLayer, 505, 1005, 585, 1110, 560, 1215, rim, 22);
+      // Blanket draped over bent knees/body
+      el('path', {
+        d: 'M 495 1010 Q 675 905 845 990 L 990 1055 L 990 1165 L 480 1165 Z',
+        fill: '#1E1B4B', stroke: '#818CF8', 'stroke-width': 5
+      }, fgLayer);
+      // Subtle pulsing red joint-strain indicator ring on bent neck/shoulder
+      const pRing = 0.6 + Math.sin(t * 7) * 0.4;
+      el('circle', { cx: 485, cy: 995, r: 38, fill: 'none', stroke: '#FF4D5A', 'stroke-width': 5, opacity: pRing, filter: 'url(#glow-soft)' }, fgLayer);
+      return;
+    }
+
+    // 6. BATHROOM MIRROR REFLECTION (OTS foreground stickman staring into mirror!)
+    if (action === 'mirror_gaze') {
+      // Beveled bathroom mirror frame
+      el('rect', { x: 318, y: 283, width: 514, height: 734, rx: 34, fill: '#1E293B', stroke: '#5EEAD4', 'stroke-width': 6, filter: 'url(#glow-soft)' }, midLayer);
+      el('rect', { x: 330, y: 295, width: 490, height: 710, rx: 28, fill: '#122E36' }, midLayer);
+
+      // Inside mirror (clipped): Reflected stickman face & shoulders reacting with shock!
+      const gRef = el('g', { 'clip-path': 'url(#mirror-clip)' }, actorLayer);
+      // Diagonal glossy mirror sheen streaks
+      el('path', { d: 'M 330 430 L 580 295 L 660 295 L 330 510 Z', fill: 'rgba(255,255,255,0.07)' }, gRef);
+      el('path', { d: 'M 330 620 L 820 350 L 820 400 L 330 680 Z', fill: 'rgba(255,255,255,0.05)' }, gRef);
+      // Reflected stickman upper body & hands gripping sink edge
+      const rx = 575, ry = 635 + breath * 0.5;
+      drawLimb(gRef, rx, ry + 115, rx, ry + 260, rx, ry + 400, '#5EEAD4', 34);
+      drawLimb(gRef, rx - 18, ry + 145, rx - 130, ry + 240, rx - 145, ry + 390, '#5EEAD4', 24);
+      drawLimb(gRef, rx + 18, ry + 145, rx + 130, ry + 240, rx + 145, ry + 390, '#5EEAD4', 24);
+      drawHead(gRef, rx, ry, 108, '#5EEAD4', emotion, t, '#FF4D5A');
+      // Subtle red bruise / scar / bandage line on reflected cheek/shoulder for storytelling!
+      el('path', { d: `M ${rx + 42} ${ry + 42} L ${rx + 74} ${ry + 54}`, stroke: '#FF4D5A', 'stroke-width': 7, 'stroke-linecap': 'round', filter: 'url(#glow-soft)' }, gRef);
+      // Steam mist hugging bottom corners of mirror
+      el('ellipse', { cx: 400, cy: 985, rx: 145, ry: 60, fill: 'rgba(204,251,241,0.16)', filter: 'url(#glow-soft)' }, gRef);
+      el('ellipse', { cx: 745, cy: 985, rx: 135, ry: 55, fill: 'rgba(204,251,241,0.16)', filter: 'url(#glow-soft)' }, gRef);
+
+      // Foreground Over-the-Shoulder dark silhouette of stickman looking INTO mirror!
+      const fx = 245, fy = 910 + breath * 0.7;
+      drawLimb(fgLayer, fx, fy + 160, fx - 25, fy + 380, fx - 40, fy + 620, '#94A3B8', 58);
+      drawLimb(fgLayer, fx + 45, fy + 210, fx + 150, fy + 340, fx + 190, fy + 480, '#94A3B8', 38);
+      drawHead(fgLayer, fx, fy, 148, '#94A3B8', emotion, t, acc, 1, true);
+      return;
+    }
+
+    // 7. SPLIT-SCREEN DUAL COMPARISON (2 contrasting stickmen side-by-side!)
+    if (action === 'split_dual') {
+      // Glowing vertical central divider beam
+      el('line', { x1: 540, y1: 0, x2: 540, y2: 1920, stroke: '#FFFFFF', 'stroke-width': 6, filter: 'url(#glow-soft)' }, fgLayer);
+
+      // LEFT HALF: Intact warning system / healthy state (Cyan)
+      const lx = 270, ly = 795 + breath;
+      el('ellipse', { cx: lx, cy: 1235, rx: 120, ry: 20, fill: 'rgba(56,189,248,0.22)' }, midLayer);
+      drawLimb(actorLayer, lx - 14, ly + 225, lx - 52, 1120, lx - 58, 1230, '#38BDF8', 24);
+      drawLimb(actorLayer, lx + 14, ly + 225, lx + 52, 1120, lx + 58, 1230, '#38BDF8', 24);
+      drawLimb(actorLayer, lx, ly + 10, lx, ly + 120, lx, ly + 230, '#38BDF8', 28);
+      drawLimb(actorLayer, lx - 14, ly + 40, lx - 105, ly + 105, lx - 85, ly + 175, '#38BDF8', 20);
+      drawLimb(actorLayer, lx + 14, ly + 40, lx + 110, ly - 10, lx + 115, ly - 95, '#38BDF8', 20);
+      drawHead(actorLayer, lx, ly - 75, 76, '#38BDF8', 'confident', t, '#38BDF8');
+      // Glowing cyan shield/alarm ring pulsing above left hand
+      el('circle', { cx: lx + 115, cy: ly - 115, r: 34 + Math.sin(t * 6) * 5, fill: 'rgba(56,189,248,0.2)', stroke: '#38BDF8', 'stroke-width': 5, filter: 'url(#glow-soft)' }, fgLayer);
+
+      // RIGHT HALF: Alarm dead / overwhelmed collapse (Crimson)
+      const rx = 810, ry = 845 + breath;
+      el('ellipse', { cx: rx, cy: 1235, rx: 135, ry: 22, fill: 'rgba(255,77,90,0.26)' }, midLayer);
+      drawLimb(actorLayer, rx - 14, ry + 205, rx - 65, 1135, rx - 82, 1230, '#FF4D5A', 24);
+      drawLimb(actorLayer, rx + 14, ry + 205, rx + 65, 1135, rx + 82, 1230, '#FF4D5A', 24);
+      drawLimb(actorLayer, rx, ry + 15, rx - 14, ry + 115, rx, ry + 210, '#FF4D5A', 28);
+      // Clutching head in overwhelm
+      drawLimb(actorLayer, rx - 16, ry + 35, rx - 115, ry - 15, rx - 72, ry - 75, '#FF4D5A', 20);
+      drawLimb(actorLayer, rx + 16, ry + 35, rx + 115, ry - 15, rx + 72, ry - 75, '#FF4D5A', 20);
+      drawHead(actorLayer, rx, ry - 72, 76, '#FF4D5A', 'shocked', t, '#FF4D5A');
+      // Red cracked X / flatline pulse above right character
+      el('path', { d: `M ${rx - 85} ${ry - 205} L ${rx + 85} ${ry - 205}`, stroke: '#FF4D5A', 'stroke-width': 6, 'stroke-dasharray': '14 10', opacity: 0.85 }, fgLayer);
+      return;
+    }
+
+    // 8. DRAMATIC FACE CLOSE-UP (extreme emotional close-up filling the 9:16 frame!)
+    if (action === 'face_closeup') {
+      const cx = 540, cy = 760 + breath * 0.7;
+      // Dramatic soft radial aura behind head
+      el('circle', { cx, cy, r: 310, fill: `rgba(${pal.rgb},0.28)`, filter: 'url(#glow-aura)' }, midLayer);
+      // Broad shoulders entering from bottom
+      drawLimb(actorLayer, cx, cy + 205, cx, 1380, cx, 1520, rim, 76);
+      drawLimb(actorLayer, cx - 22, cy + 250, cx - 260, cy + 360, cx - 340, 1460, rim, 52);
+      drawLimb(actorLayer, cx + 22, cy + 250, cx + 260, cy + 360, cx + 340, 1460, rim, 52);
+      // Oversized sculptural head (r=210) with ultra-expressive glowing eyes!
+      drawHead(actorLayer, cx, cy, 210, rim, emotion, t, acc);
+      // Dramatic side rim highlight arc
+      el('path', {
+        d: `M ${cx - 170} ${cy - 130} A 212 212 0 0 1 ${cx + 170} ${cy - 130}`,
+        stroke: acc, 'stroke-width': 10, fill: 'none', opacity: 0.85, filter: 'url(#glow-soft)'
+      }, fgLayer);
+      return;
+    }
+
+    // 9. DESK WORK / MONITORING TERMINAL (stickman leaning over glowing dual screens!)
+    if (action === 'desk_work') {
+      const sx = 390, sy = 770 + breath;
+      // Glowing monitor on desk (right side)
+      el('rect', { x: 585, y: 690, width: 340, height: 245, rx: 16, fill: '#060D1C', stroke: acc, 'stroke-width': 6, filter: 'url(#glow-soft)' }, midLayer);
+      el('rect', { x: 730, y: 935, width: 46, height: 145, fill: '#334155' }, midLayer);
+      // Live animated waveform inside monitor
+      let waveD = 'M 615 820';
+      for (let i = 0; i <= 14; i++) {
+        const wx = 615 + i * 20;
+        const wy = 820 + Math.sin(t * 7 + i * 0.7) * 45;
+        waveD += ` L ${wx} ${wy}`;
+      }
+      el('path', { d: waveD, stroke: acc, 'stroke-width': 6, fill: 'none', filter: 'url(#glow-soft)' }, midLayer);
+      // Stickman seated & leaning forward hands on keyboard
+      drawLimb(actorLayer, sx, sy + 20, sx + 28, sy + 145, sx + 10, sy + 290, rim, 34);
+      drawLimb(actorLayer, sx + 22, sy + 70, sx + 125, sy + 180, sx + 215, 1070, rim, 24);
+      drawLimb(actorLayer, sx - 10, sy + 70, sx + 95, sy + 205, sx + 175, 1070, rim, 24);
+      drawHead(actorLayer, sx + 30, sy - 76, 86, rim, emotion, t, acc);
+      return;
+    }
+
+    // 10. BANK VAULT / HOLDING CASH STACKS
+    if (action === 'hold_cash_vault') {
+      const cx = 540, sy = 770 + breath;
+      el('ellipse', { cx, cy: 1240, rx: 190, ry: 26, fill: 'rgba(0,0,0,0.6)' }, midLayer);
+      // Stacks of glowing cash / gold bars piled beside stickman
+      for (let i = 0; i < 4; i++) {
+        el('rect', { x: 165, y: 1165 - i * 38, width: 170, height: 32, rx: 6, fill: '#065F46', stroke: '#34D399', 'stroke-width': 3 }, midLayer);
+        el('rect', { x: 745, y: 1165 - i * 38, width: 170, height: 32, rx: 6, fill: '#92400E', stroke: '#FBBF24', 'stroke-width': 3 }, midLayer);
+      }
+      drawLimb(actorLayer, cx - 18, sy + 235, cx - 64, 1125, cx - 72, 1235, rim, 28);
+      drawLimb(actorLayer, cx + 18, sy + 235, cx + 64, 1125, cx + 72, 1235, rim, 28);
+      drawLimb(actorLayer, cx, sy + 12, cx, sy + 125, cx, sy + 240, rim, 34);
+      // Holding glowing gold bar / cash brick in both raised hands!
+      drawLimb(actorLayer, cx - 20, sy + 48, cx - 130, sy + 105, cx - 80, sy + 145, rim, 24);
+      drawLimb(actorLayer, cx + 20, sy + 48, cx + 130, sy + 105, cx + 80, sy + 145, rim, 24);
+      el('rect', { x: cx - 95, y: sy + 108, width: 190, height: 68, rx: 12, fill: '#F59E0B', stroke: '#FEF3C7', 'stroke-width': 5, filter: 'url(#glow-soft)' }, fgLayer);
+      drawHead(actorLayer, cx, sy - 80, 86, rim, emotion, t, acc);
+      return;
+    }
+
+    // 11. SPRINT ACTION (dynamic side-profile sprinting forward with motion streaks!)
+    if (action === 'sprint_action') {
+      const stride = Math.sin(t * 11);
+      const sx = 470 + Math.sin(t * 2.5) * 20, sy = 775 + Math.abs(stride) * -18;
+      // Speed motion lines streaking behind
+      for (let i = 0; i < 6; i++) {
+        const ly = 540 + i * 115;
+        const lx = 90 + ((t * 520 + i * 140) % 240);
+        el('line', { x1: lx, y1: ly, x2: lx + 160, y2: ly, stroke: acc, 'stroke-width': 4, opacity: 0.45, 'stroke-linecap': 'round' }, midLayer);
+      }
+      // Leaning forward athletic legs
+      drawLimb(actorLayer, sx, sy + 220, sx + stride * 125, sy + 320, sx + stride * 185, 1235, rim, 26);
+      drawLimb(actorLayer, sx, sy + 220, sx - stride * 125, sy + 320, sx - stride * 185, 1235, rim, 26);
+      // Forward leaning torso
+      drawLimb(actorLayer, sx + 55, sy + 10, sx + 28, sy + 115, sx, sy + 225, rim, 32);
+      // Pumping arms
+      drawLimb(actorLayer, sx + 48, sy + 40, sx - stride * 110, sy + 125, sx - stride * 145, sy + 60, rim, 22);
+      drawLimb(actorLayer, sx + 48, sy + 40, sx + stride * 115, sy + 115, sx + stride * 155, sy + 35, rim, 22);
+      drawHead(actorLayer, sx + 88, sy - 78, 82, rim, emotion, t, acc);
+      return;
+    }
+
+    // 12. PUSH CLOCK GEARS (interacting with giant rotating clockwork gear!)
+    if (action === 'push_clock_gears') {
+      const gx = 740, gy = 790, rot = t * 22;
+      const gGear = el('g', { transform: `translate(${gx}, ${gy}) rotate(${rot})` }, midLayer);
+      el('circle', { cx: 0, cy: 0, r: 225, fill: 'rgba(245,158,11,0.14)', stroke: '#FBBF24', 'stroke-width': 16 }, gGear);
+      el('circle', { cx: 0, cy: 0, r: 90, fill: '#140E08', stroke: '#FBBF24', 'stroke-width': 10 }, gGear);
+      for (let i = 0; i < 12; i++) {
+        const a = (i * 30 * Math.PI) / 180;
+        el('rect', {
+          x: -22, y: -265, width: 44, height: 50, rx: 8,
+          fill: '#FBBF24', transform: `rotate(${i * 30})`
+        }, gGear);
+      }
+      // Stickman bracing both hands against the giant gear!
+      const sx = 360, sy = 795 + breath;
+      drawLimb(actorLayer, sx - 12, sy + 230, sx - 90, 1135, sx - 120, 1245, rim, 26);
+      drawLimb(actorLayer, sx + 12, sy + 230, sx + 45, 1135, sx + 60, 1245, rim, 26);
+      drawLimb(actorLayer, sx + 38, sy + 18, sx + 20, sy + 125, sx, sy + 235, rim, 32);
+      drawLimb(actorLayer, sx + 32, sy + 48, sx + 125, sy + 35, 520, 795, rim, 24);
+      drawLimb(actorLayer, sx + 32, sy + 72, sx + 125, sy + 95, 525, 855, rim, 24);
+      drawHead(actorLayer, sx + 65, sy - 74, 82, rim, emotion, t, acc);
+      return;
+    }
+
+    // 13. FLOAT ZERO-G (stickman floating weightlessly among drifting everyday objects!)
+    if (action === 'float_zero_g') {
+      const floatY = Math.sin(t * 2.4) * 34;
+      const tilt = Math.sin(t * 1.6) * 14 - 16;
+      // Drifting floating objects (coffee cup, chair, glowing clock)
+      for (const [ox, oy, orot, lbl] of [[210, 560 + Math.sin(t * 2) * 28, t * 25, '☕'], [845, 640 + Math.cos(t * 2.2) * 32, -t * 18, '🪑'], [235, 1020 + Math.sin(t * 1.7) * 24, t * 14, '📱']]) {
+        const go = el('g', { transform: `translate(${ox},${oy}) rotate(${orot})` }, midLayer);
+        el('rect', { x: -46, y: -46, width: 92, height: 92, rx: 18, fill: 'rgba(15,23,42,0.75)', stroke: acc, 'stroke-width': 3 }, go);
+        const tx = el('text', { x: 0, y: 16, 'text-anchor': 'middle', 'font-size': 44 }, go);
+        tx.textContent = lbl;
+      }
+      const gF = el('g', { transform: `translate(540, ${790 + floatY}) rotate(${tilt})` }, actorLayer);
+      drawLimb(gF, -14, 160, -85, 290, -110, 390, rim, 26);
+      drawLimb(gF, 14, 160, 75, 260, 125, 360, rim, 26);
+      drawLimb(gF, 0, -40, 0, 60, 0, 165, rim, 32);
+      drawLimb(gF, -14, -10, -125, -55, -165, -125, rim, 22);
+      drawLimb(gF, 14, -10, 130, -35, 175, -105, rim, 22);
+      drawHead(gF, 0, -135, 84, rim, emotion, t, acc);
+      return;
+    }
+
+    // 14. CROWD STANDOUT (animated silhouettes surrounding illuminated hero stickman!)
+    if (action === 'crowd_standout') {
+      const crowdPos = [[150, 860, 0.78], [290, 845, 0.85], [790, 845, 0.85], [930, 860, 0.78]];
+      for (const [cx, cy, scf] of crowdPos) {
+        const sw = Math.sin(t * 2 + cx) * 6;
+        const gc = el('g', { transform: `translate(${cx}, ${cy + sw}) scale(${scf})`, opacity: 0.42 }, midLayer);
+        el('circle', { cx: 0, cy: -80, r: 74, fill: '#080C18', stroke: '#64748B', 'stroke-width': 4 }, gc);
+        el('line', { x1: 0, y1: 0, x2: 0, y2: 240, stroke: '#080C18', 'stroke-width': 32, 'stroke-linecap': 'round' }, gc);
+        el('line', { x1: 0, y1: 235, x2: -55, y2: 420, stroke: '#080C18', 'stroke-width': 24, 'stroke-linecap': 'round' }, gc);
+        el('line', { x1: 0, y1: 235, x2: 55, y2: 420, stroke: '#080C18', 'stroke-width': 24, 'stroke-linecap': 'round' }, gc);
+      }
+      // Illuminated hero standing out sharply in center-foreground
+      const hx = 540, hy = 795 + breath;
+      el('ellipse', { cx: hx, cy: 1245, rx: 175, ry: 24, fill: `rgba(${pal.rgb},0.28)` }, midLayer);
+      drawLimb(actorLayer, hx - 16, hy + 235, hx - 58, 1135, hx - 66, 1240, rim, 28);
+      drawLimb(actorLayer, hx + 16, hy + 235, hx + 58, 1135, hx + 66, 1240, rim, 28);
+      drawLimb(actorLayer, hx, hy + 15, hx, hy + 130, hx, hy + 240, rim, 34);
+      drawLimb(actorLayer, hx - 16, hy + 48, hx - 110, hy + 125, hx - 95, hy + 195, rim, 24);
+      drawLimb(actorLayer, hx + 16, hy + 48, hx + 110, hy + 125, hx + 95, hy + 195, rim, 24);
+      drawHead(actorLayer, hx, hy - 80, 88, rim, emotion, t, acc);
+      return;
+    }
+
+    // 15. COLLAPSE / DRAMATIC KNEEL (emotional twist beat under overhead spotlight!)
+    if (action === 'collapse_kneel') {
+      const cx = 540, sy = 900 + breath * 0.6;
+      el('ellipse', { cx, cy: 1245, rx: 220, ry: 28, fill: `rgba(${pal.rgb},0.24)` }, midLayer);
+      // Kneeling legs
+      drawLimb(actorLayer, cx - 18, sy + 180, cx - 105, sy + 250, cx - 75, 1240, rim, 28);
+      drawLimb(actorLayer, cx + 18, sy + 180, cx + 95, sy + 275, cx + 145, 1240, rim, 28);
+      // Hunched torso
+      drawLimb(actorLayer, cx + 18, sy + 10, cx - 8, sy + 95, cx, sy + 185, rim, 34);
+      // Hands gripping head / reaching down
+      drawLimb(actorLayer, cx + 10, sy + 35, cx - 95, sy - 20, cx - 55, sy - 75, rim, 24);
+      drawLimb(actorLayer, cx + 22, sy + 35, cx + 115, sy - 15, cx + 82, sy - 75, rim, 24);
+      drawHead(actorLayer, cx + 16, sy - 74, 88, rim, emotion, t, acc);
+      return;
+    }
+
+    // 16. WALK CORRIDOR / ROOFTOP / WIDE ESTABLISHING (dynamic off-center striding silhouette!)
+    const walkSway = Math.sin(t * 4.2);
+    const sx = (sc.shot === 'side_profile') ? 385 : 540;
+    const sy = 775 + breath;
+    el('ellipse', { cx: sx, cy: 1235, rx: 170, ry: 24, fill: `rgba(${pal.rgb},0.24)` }, midLayer);
+    drawLimb(actorLayer, sx - 16, sy + 230, sx - 58 - walkSway * 16, 1125, sx - 72 - walkSway * 24, 1230, rim, 28);
+    drawLimb(actorLayer, sx + 16, sy + 230, sx + 58 + walkSway * 16, 1125, sx + 72 + walkSway * 24, 1230, rim, 28);
+    drawLimb(actorLayer, sx, sy + 12, sx, sy + 125, sx, sy + 235, rim, 34);
+    // Expressive reaching / gesturing arm
+    drawLimb(actorLayer, sx - 18, sy + 48, sx - 115, sy + 120, sx - 125, sy + 205, rim, 24);
+    drawLimb(actorLayer, sx + 18, sy + 48, sx + 125, sy + 85, sx + 175, sy + 20 + Math.sin(t * 3.5) * 14, rim, 24);
+    drawHead(actorLayer, sx, sy - 82, 86, rim, emotion, t, acc);
   }
 
-  function renderStickman(parent, opts) {
-    const {
-      x = 540, y = 920, scale = 1.0, pose = 'idle_think', emotion = 'curious',
-      lookAt = 'center', accent = PALETTES.cyan_blue, t = 0, muted = false, isLight = false
-    } = opts;
-
-    const g = svgEl('g', {
-      transform: `translate(${x.toFixed(1)}, ${y.toFixed(1)}) scale(${scale.toFixed(3)})`,
-      opacity: muted ? (isLight ? '0.24' : '0.30') : '1'
-    }, parent);
-
-    const breathe = Math.sin(t * 3.4) * 5.0;
-    const hover = pose === 'levitate' ? Math.sin(t * 3.2) * 18 - 44 : 0;
-    const tremorX = pose === 'overwhelmed' ? Math.sin(t * 36) * 3.5 : 0;
-    const rimColor = muted ? '#64748B' : (isLight ? '#0F172A' : '#F0F8FF');
-    const coreFill = isLight ? '#0F172A' : '#0B1224';
-    const glowColor = muted ? 'rgba(100,116,139,0.25)' : accent.hex;
-
-    if (!muted) {
-      const rxBase = pose === 'levitate' ? 145 + Math.sin(t * 3.5) * 14 : 158;
-      svgEl('ellipse', {
-        cx: 0, cy: 266, rx: rxBase * 1.32, ry: 32,
-        fill: isLight ? 'rgba(15, 23, 42, 0.10)' : `rgba(${accent.rgb}, 0.09)`
-      }, g);
-      svgEl('ellipse', {
-        cx: 0, cy: 266, rx: rxBase, ry: 22,
-        fill: isLight ? `rgba(${accent.rgb}, 0.24)` : `rgba(${accent.rgb}, ${pose === 'levitate' ? 0.30 : 0.22})`
-      }, g);
-
-      if (pose === 'levitate') {
-        for (let i = 0; i < 3; i++) {
-          const phase = (t * 1.1 + i * 0.33) % 1;
-          svgEl('ellipse', {
-            cx: 0, cy: 250 - phase * 72, rx: 95 + phase * 110, ry: 16 + phase * 16,
-            fill: 'none', stroke: accent.hex, 'stroke-width': 2.8, opacity: ((1 - phase) * 0.75).toFixed(2)
-          }, g);
-        }
-      }
-    }
-
-    const bodyGroup = svgEl('g', {
-      transform: `translate(${tremorX.toFixed(1)}, ${hover.toFixed(1)})`,
-      style: muted ? '' : (isLight
-        ? `filter: drop-shadow(0 12px 18px rgba(15, 23, 42, 0.18));`
-        : `filter: drop-shadow(0 0 9px rgba(${accent.rgb}, 0.72));`)
-    }, g);
-
-    const neckY = -48 + breathe * 0.6;
-    const hipY = 108 + breathe * 0.2;
-    const headY = -126 + breathe;
-    const headR = 78;
-
-    let lElbow = [-66, 22], lHand = [-82, 92];
-    let rElbow = [66, 22],  rHand = [82, 92];
-    let lKnee = [-38, 188], lFoot = [-52, 260];
-    let rKnee = [38, 188],  rFoot = [52, 260];
-    let headTilt = Math.sin(t * 2.0) * 3.0;
-    const sway = Math.sin(t * 3.0) * 9;
-
-    switch (pose) {
-      case 'idle_think': lElbow = [-64, 24]; lHand = [-52, 98]; rElbow = [74, 8]; rHand = [24, -44 + breathe]; headTilt = -6 + Math.sin(t * 2.0) * 2.5; break;
-      case 'explain':    lElbow = [-88, 10]; lHand = [-142, -32 + sway]; rElbow = [92, 6]; rHand = [156, -46 - sway]; headTilt = 3; break;
-      case 'point_up':   lElbow = [-64, 26]; lHand = [-54, 102]; rElbow = [78, -28]; rHand = [112, -148 + Math.sin(t * 4.5) * 7]; headTilt = -4; break;
-      case 'shock':      lElbow = [-108, -16]; lHand = [-92, -104 + Math.sin(t * 9) * 4]; rElbow = [108, -16]; rHand = [92, -104 - Math.sin(t * 9) * 4]; lFoot = [-66, 260]; rFoot = [66, 260]; break;
-      case 'levitate':   lElbow = [-98, -6]; lHand = [-156, -42 + Math.sin(t * 3.5) * 9]; rElbow = [98, -6]; rHand = [156, -42 + Math.sin(t * 3.5) * 9]; lKnee = [-30, 178]; lFoot = [-16, 246]; rKnee = [30, 178]; rFoot = [16, 246]; headTilt = 0; break;
-      case 'overwhelmed':lElbow = [-94, -36]; lHand = [-68, -124 + breathe]; rElbow = [94, -36]; rHand = [68, -124 + breathe]; lKnee = [-44, 186]; lFoot = [-56, 260]; rKnee = [44, 186]; rFoot = [56, 260]; headTilt = Math.sin(t * 18) * 3.5; break;
-      case 'confident':  lElbow = [-84, 24]; lHand = [-12, 34]; rElbow = [84, 24]; rHand = [12, 34]; lFoot = [-58, 260]; rFoot = [58, 260]; headTilt = 4; break;
-      case 'hold_prop':  lElbow = [-74, 28]; lHand = [-34, 14 + sway * 0.4]; rElbow = [74, 28]; rHand = [34, 14 + sway * 0.4]; break;
-      case 'walk_forward': {
-        const stride = Math.sin(t * 6.4);
-        lElbow = [-56 + stride * 26, 26]; lHand = [-74 + stride * 44, 86];
-        rElbow = [56 - stride * 26, 26];  rHand = [74 - stride * 44, 86];
-        lKnee = [-22 - stride * 30, 184]; lFoot = [-36 - stride * 54, 260];
-        rKnee = [22 + stride * 30, 184];  rFoot = [36 + stride * 54, 260];
-        break;
-      }
-      case 'closeup_dramatic': lElbow = [-88, 38]; lHand = [-110, 118]; rElbow = [88, 38]; rHand = [110, 118]; break;
-    }
-
-    function drawLimb(p0, p1, p2, width = 18) {
-      const d = `M ${p0[0]} ${p0[1]} Q ${p1[0]} ${p1[1]} ${p2[0]} ${p2[1]}`;
-      if (!muted) {
-        svgEl('path', { d, fill: 'none', stroke: glowColor, 'stroke-width': width + 13, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: isLight ? '0.32' : '0.22' }, bodyGroup);
-      }
-      svgEl('path', { d, fill: 'none', stroke: rimColor, 'stroke-width': width + 5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, bodyGroup);
-      svgEl('path', { d, fill: 'none', stroke: coreFill, 'stroke-width': Math.max(4, width - 4), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, bodyGroup);
-    }
-
-    drawLimb([-14, hipY], lKnee, lFoot, 18);
-    drawLimb([14, hipY], rKnee, rFoot, 18);
-
-    const torsoPath = `M -24 ${neckY + 12} C -28 24, -22 ${hipY - 8}, -14 ${hipY + 6} L 14 ${hipY + 6} C 22 ${hipY - 8}, 28 24, 24 ${neckY + 12} Q 0 ${neckY - 4}, -24 ${neckY + 12} Z`;
-    if (!muted) {
-      svgEl('path', { d: torsoPath, fill: 'none', stroke: glowColor, 'stroke-width': 15, 'stroke-linejoin': 'round', opacity: isLight ? '0.30' : '0.22' }, bodyGroup);
-    }
-    svgEl('path', { d: torsoPath, fill: isLight ? 'url(#head-fill-light)' : 'url(#head-fill-dark)', stroke: rimColor, 'stroke-width': 5, 'stroke-linejoin': 'round' }, bodyGroup);
-
-    drawLimb([-20, neckY + 16], lElbow, lHand, 16);
-    drawLimb([20, neckY + 16], rElbow, rHand, 16);
-    for (const [hx, hy] of [lHand, rHand]) {
-      svgEl('circle', { cx: hx, cy: hy, r: 9.5, fill: coreFill, stroke: rimColor, 'stroke-width': 3.5 }, bodyGroup);
-    }
-
-    const headG = svgEl('g', { transform: `translate(0, ${headY.toFixed(1)}) rotate(${headTilt.toFixed(2)})` }, bodyGroup);
-    if (!muted) {
-      svgEl('circle', { cx: 0, cy: 0, r: headR + 10, fill: 'none', stroke: glowColor, 'stroke-width': 11, opacity: isLight ? '0.28' : '0.18' }, headG);
-      svgEl('circle', { cx: 0, cy: 0, r: headR + 4, fill: 'none', stroke: glowColor, 'stroke-width': 4, opacity: '0.78' }, headG);
-    }
-    svgEl('circle', { cx: 0, cy: 0, r: headR, fill: isLight ? 'url(#head-fill-light)' : 'url(#head-fill-dark)', stroke: rimColor, 'stroke-width': 5.5 }, headG);
-    svgEl('path', { d: 'M -54 -40 A 66 66 0 0 1 34 -56', fill: 'none', stroke: 'rgba(255,255,255,0.28)', 'stroke-width': 3, 'stroke-linecap': 'round' }, headG);
-
-    if (!muted) {
-      let gazeX = 0, gazeY = 0;
-      if (lookAt === 'left') gazeX = -10;
-      else if (lookAt === 'right') gazeX = 10;
-      else if (lookAt === 'up') gazeY = -9;
-      else if (lookAt === 'down') gazeY = 8;
-      else if (lookAt === 'prop') { gazeX = 9; gazeY = -4; }
-
-      const blinkCycle = (t + 0.7) % 3.1;
-      const isBlinking = blinkCycle > 2.95 && emotion !== 'shocked' && emotion !== 'awe';
-      const blinkScaleY = isBlinking ? 0.12 : 1.0;
-
-      let eyeRx = 11.5, eyeRy = 16.5, eyeColor = '#FFFFFF';
-      let lBrow = [-36, -24, -10, -24], rBrow = [10, -24, 36, -24];
-      if (emotion === 'shocked' || emotion === 'awe') { eyeRx = 14.5; eyeRy = 20.5; lBrow = [-38, -32, -10, -38]; rBrow = [10, -38, 38, -32]; }
-      else if (emotion === 'intense' || emotion === 'focused') { eyeRx = 12; eyeRy = 11.5; lBrow = [-38, -28, -8, -17]; rBrow = [8, -17, 38, -28]; }
-      else if (emotion === 'curious' || emotion === 'thinking') { eyeRx = 11.5; eyeRy = 15.5; lBrow = [-38, -24, -10, -24]; rBrow = [10, -30, 38, -35]; }
-      else if (emotion === 'overwhelmed') { eyeRx = 13.5; eyeRy = 18; lBrow = [-38, -18, -10, -32]; rBrow = [10, -32, 38, -18]; }
-      else if (emotion === 'transcend') { eyeRx = 14; eyeRy = 14; eyeColor = accent.bright; lBrow = [-36, -30, -10, -34]; rBrow = [10, -34, 36, -30]; }
-      else if (emotion === 'smirk' || emotion === 'confident') { eyeRx = 12; eyeRy = 12.5; lBrow = [-36, -22, -10, -19]; rBrow = [10, -25, 38, -29]; }
-      else if (emotion === 'twist') { eyeRx = 15; eyeRy = 21; eyeColor = '#FF5A5F'; lBrow = [-38, -34, -10, -24]; rBrow = [10, -24, 38, -34]; }
-
-      const faceG = svgEl('g', { transform: `translate(${gazeX.toFixed(1)}, ${gazeY.toFixed(1)})` }, headG);
-      for (const ex of [-23, 23]) {
-        svgEl('ellipse', { cx: ex, cy: 2, rx: eyeRx + 4, ry: ((eyeRy + 4) * blinkScaleY).toFixed(2), fill: `rgba(${accent.rgb}, 0.30)` }, faceG);
-        svgEl('ellipse', { cx: ex, cy: 2, rx: eyeRx, ry: (eyeRy * blinkScaleY).toFixed(2), fill: eyeColor }, faceG);
-      }
-      svgEl('path', { d: `M ${lBrow[0]} ${lBrow[1]} Q ${(lBrow[0] + lBrow[2]) / 2} ${Math.min(lBrow[1], lBrow[3]) - 5} ${lBrow[2]} ${lBrow[3]}`, fill: 'none', stroke: '#F0F8FF', 'stroke-width': 5, 'stroke-linecap': 'round' }, faceG);
-      svgEl('path', { d: `M ${rBrow[0]} ${rBrow[1]} Q ${(rBrow[0] + rBrow[2]) / 2} ${Math.min(rBrow[1], rBrow[3]) - 5} ${rBrow[2]} ${rBrow[3]}`, fill: 'none', stroke: '#F0F8FF', 'stroke-width': 5, 'stroke-linecap': 'round' }, faceG);
-    }
-  }
-
-  function renderProp(parent, propType, opts) {
-    if (!propType || propType === 'none') return;
-    const { x = 760, y = 820, scale = 1.0, accent = PALETTES.cyan_blue, t = 0, localT = 0, isLight = false } = opts;
-    const enter = easeOutBack(Math.min(1, localT / 0.38));
-    const floatY = Math.sin(t * 2.8) * 13;
-
-    const g = svgEl('g', {
-      transform: `translate(${x.toFixed(1)}, ${(y + floatY).toFixed(1)}) scale(${(scale * enter).toFixed(3)})`,
-      style: isLight
-        ? `filter: drop-shadow(0 10px 18px rgba(15, 23, 42, 0.22));`
-        : `filter: drop-shadow(0 0 11px rgba(${accent.rgb}, 0.72));`
-    }, parent);
-
-    const stroke = accent.hex;
-    const bright = isLight ? '#0F172A' : accent.bright;
-    const darkFill = isLight ? 'rgba(15, 23, 42, 0.90)' : 'rgba(11, 18, 36, 0.88)';
-
-    switch (propType) {
-      case 'brain': {
-        svgEl('circle', { cx: 0, cy: 0, r: 92, fill: `rgba(${accent.rgb}, 0.12)`, stroke, 'stroke-width': 2.5, 'stroke-dasharray': '8 8', transform: `rotate(${(t * 26) % 360})` }, g);
-        svgEl('path', { d: 'M -6 -52 C -46 -56, -70 -26, -60 8 C -72 34, -46 62, -10 56 C -4 56, -4 26, -6 -52 Z', fill: darkFill, stroke: bright, 'stroke-width': 4.5 }, g);
-        svgEl('path', { d: 'M 6 -52 C 46 -56, 70 -26, 60 8 C 72 34, 46 62, 10 56 C 4 56, 4 26, 6 -52 Z', fill: darkFill, stroke: bright, 'stroke-width': 4.5 }, g);
-        const nodes = [[-32,-22],[-40,12],[-22,34],[32,-22],[40,12],[22,34],[0,-10],[0,22]];
-        for (const [a,b] of [[0,1],[1,2],[3,4],[4,5],[0,6],[3,6],[1,7],[4,7],[2,7],[5,7]]) {
-          svgEl('line', { x1: nodes[a][0], y1: nodes[a][1], x2: nodes[b][0], y2: nodes[b][1], stroke, 'stroke-width': 2.4, opacity: '0.8' }, g);
-        }
-        nodes.forEach(([nx, ny], i) => svgEl('circle', { cx: nx, cy: ny, r: (4.5 + Math.sin(t * 6 + i) * 2.2).toFixed(1), fill: i % 2 ? '#FBBF24' : '#F0F8FF' }, g));
-        break;
-      }
-      case 'neural_web': {
-        const pts = [];
-        for (let i = 0; i < 8; i++) {
-          const a = (i / 8) * Math.PI * 2 + t * 0.45;
-          const r = i % 2 === 0 ? 86 : 52;
-          pts.push([Math.cos(a) * r, Math.sin(a) * r]);
-        }
-        for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) if ((i + j) % 2 === 0) {
-          svgEl('line', { x1: pts[i][0], y1: pts[i][1], x2: pts[j][0], y2: pts[j][1], stroke, 'stroke-width': 2.2, opacity: '0.6' }, g);
-        }
-        svgEl('circle', { cx: 0, cy: 0, r: 16 + Math.sin(t * 5) * 3, fill: '#F0F8FF' }, g);
-        pts.forEach(([px, py], i) => svgEl('circle', { cx: px, cy: py, r: 7, fill: i % 3 === 0 ? '#FBBF24' : stroke }, g));
-        break;
-      }
-      case 'equations': {
-        ['∑','∞','Δt','π','∫','E=mc²'].forEach((txt, i) => {
-          const a = (i / 6) * Math.PI * 2 + t * 0.7;
-          const el = svgEl('text', {
-            x: (Math.cos(a) * 86).toFixed(1), y: (Math.sin(a) * 64).toFixed(1),
-            'text-anchor': 'middle', 'dominant-baseline': 'middle',
-            fill: i % 2 === 0 ? bright : stroke, 'font-size': i === 5 ? 24 : 38, 'font-weight': 900
-          }, g);
-          el.textContent = txt;
-        });
-        svgEl('circle', { cx: 0, cy: 0, r: 34, fill: 'none', stroke, 'stroke-width': 3, 'stroke-dasharray': '6 6', transform: `rotate(${(-t * 50) % 360})` }, g);
-        break;
-      }
-      case 'hourglass': {
-        svgEl('line', { x1: -56, y1: -76, x2: 56, y2: -76, stroke: bright, 'stroke-width': 7, 'stroke-linecap': 'round' }, g);
-        svgEl('line', { x1: -56, y1: 76, x2: 56, y2: 76, stroke: bright, 'stroke-width': 7, 'stroke-linecap': 'round' }, g);
-        svgEl('path', { d: 'M -46 -72 L 46 -72 L 8 0 L 46 72 L -46 72 L -8 0 Z', fill: darkFill, stroke, 'stroke-width': 4.5, 'stroke-linejoin': 'round' }, g);
-        const sand = (t * 0.35) % 1;
-        svgEl('polygon', { points: `${-32 * (1 - sand * 0.6)},${-58 + sand * 26} ${32 * (1 - sand * 0.6)},${-58 + sand * 26} 0,-8`, fill: '#FBBF24' }, g);
-        svgEl('polygon', { points: `-36,68 36,68 0,${64 - sand * 44}`, fill: '#FBBF24' }, g);
-        break;
-      }
-      case 'eye_allseeing': {
-        svgEl('circle', { cx: 0, cy: 0, r: 94, fill: 'none', stroke, 'stroke-width': 2.2, opacity: '0.5', 'stroke-dasharray': '10 8', transform: `rotate(${(t * 30) % 360})` }, g);
-        svgEl('path', { d: 'M -86 0 Q 0 -68 86 0 Q 0 68 -86 0 Z', fill: darkFill, stroke: bright, 'stroke-width': 5 }, g);
-        svgEl('circle', { cx: 0, cy: 0, r: 28, fill: `rgba(${accent.rgb}, 0.30)`, stroke, 'stroke-width': 4 }, g);
-        svgEl('circle', { cx: Math.sin(t * 2.2) * 7, cy: 0, r: 12, fill: '#F0F8FF' }, g);
-        break;
-      }
-      case 'warning': {
-        const wg = svgEl('g', { transform: `scale(${(1 + Math.sin(t * 8) * 0.06).toFixed(3)})` }, g);
-        svgEl('polygon', { points: '0,-82 82,66 -82,66', fill: 'rgba(255, 90, 95, 0.22)', stroke: '#FF5A5F', 'stroke-width': 6, 'stroke-linejoin': 'round' }, wg);
-        svgEl('line', { x1: 0, y1: -32, x2: 0, y2: 20, stroke: '#F0F8FF', 'stroke-width': 9, 'stroke-linecap': 'round' }, wg);
-        svgEl('circle', { cx: 0, cy: 42, r: 6.5, fill: '#F0F8FF' }, wg);
-        break;
-      }
-      case 'bar_chart': {
-        const grow = easeOutExpo(Math.min(1, localT / 0.85));
-        svgEl('line', { x1: -84, y1: 68, x2: 88, y2: 68, stroke: bright, 'stroke-width': 3.5 }, g);
-        [0.24, 0.40, 0.60, 0.84, 1.0].forEach((v, i) => {
-          const bh = v * 136 * grow;
-          svgEl('rect', { x: -72 + i * 36, y: 68 - bh, width: 24, height: Math.max(2, bh), rx: 6, fill: i === 4 ? '#FBBF24' : stroke }, g);
-        });
-        break;
-      }
-      case 'galaxy_orb': {
-        for (let i = 0; i < 3; i++) {
-          svgEl('ellipse', { cx: 0, cy: 0, rx: 92, ry: 32, fill: 'none', stroke: i === 0 ? '#FBBF24' : stroke, 'stroke-width': 3.5, transform: `rotate(${(i * 60 + t * (34 + i * 10)) % 360})` }, g);
-        }
-        svgEl('circle', { cx: 0, cy: 0, r: 22 + Math.sin(t * 5) * 3, fill: '#F0F8FF' }, g);
-        break;
-      }
-      case 'clock': {
-        svgEl('circle', { cx: 0, cy: 0, r: 76, fill: darkFill, stroke: bright, 'stroke-width': 5 }, g);
-        for (let i = 0; i < 12; i++) {
-          const a = (i / 12) * Math.PI * 2;
-          svgEl('line', { x1: Math.cos(a) * 58, y1: Math.sin(a) * 58, x2: Math.cos(a) * 66, y2: Math.sin(a) * 66, stroke, 'stroke-width': 3 }, g);
-        }
-        svgEl('line', { x1: 0, y1: 0, x2: Math.cos(t * 6.5) * 52, y2: Math.sin(t * 6.5) * 52, stroke: '#FBBF24', 'stroke-width': 5, 'stroke-linecap': 'round' }, g);
-        svgEl('line', { x1: 0, y1: 0, x2: Math.cos(t * 1.1) * 34, y2: Math.sin(t * 1.1) * 34, stroke: '#F0F8FF', 'stroke-width': 6, 'stroke-linecap': 'round' }, g);
-        svgEl('circle', { cx: 0, cy: 0, r: 6, fill: '#F0F8FF' }, g);
-        break;
-      }
-      case 'chess_king': {
-        svgEl('path', { d: 'M -42 68 L 42 68 L 32 42 L 22 -8 L 34 -26 L -34 -26 L -22 -8 L -32 42 Z', fill: darkFill, stroke: '#FBBF24', 'stroke-width': 5, 'stroke-linejoin': 'round' }, g);
-        svgEl('line', { x1: 0, y1: -76, x2: 0, y2: -26, stroke: '#FBBF24', 'stroke-width': 6, 'stroke-linecap': 'round' }, g);
-        svgEl('line', { x1: -20, y1: -56, x2: 20, y2: -56, stroke: '#FBBF24', 'stroke-width': 6, 'stroke-linecap': 'round' }, g);
-        break;
-      }
-      case 'crown': {
-        svgEl('polygon', { points: '-66,42 -76,-34 -28,6 0,-56 28,6 76,-34 66,42', fill: 'rgba(251, 191, 36, 0.22)', stroke: '#FBBF24', 'stroke-width': 5.5, 'stroke-linejoin': 'round' }, g);
-        for (const [cx, cy] of [[0,-58],[-76,-36],[76,-36]]) svgEl('circle', { cx, cy, r: 7, fill: '#FDE68A' }, g);
-        break;
-      }
-      case 'lock_unlock': {
-        const lift = easeOutBack(Math.min(1, localT / 0.6)) * 18;
-        svgEl('path', { d: `M -30 ${-16 - lift} L -30 ${-44 - lift} A 30 30 0 0 1 30 ${-44 - lift} L 30 ${-26 - lift}`, fill: 'none', stroke: bright, 'stroke-width': 8, 'stroke-linecap': 'round' }, g);
-        svgEl('rect', { x: -52, y: -16, width: 104, height: 82, rx: 16, fill: darkFill, stroke, 'stroke-width': 5 }, g);
-        svgEl('circle', { cx: 0, cy: 18, r: 10, fill: '#FBBF24' }, g);
-        svgEl('rect', { x: -4, y: 24, width: 8, height: 22, rx: 4, fill: '#FBBF24' }, g);
-        break;
-      }
-      case 'maze': {
-        svgEl('rect', { x: -72, y: -72, width: 144, height: 144, rx: 14, fill: darkFill, stroke: '#64748B', 'stroke-width': 3.5 }, g);
-        svgEl('path', { d: 'M -72 -24 H 24 V -72 M -24 72 V 16 H 72 M -24 -24 V 24 H -48', fill: 'none', stroke: '#475569', 'stroke-width': 4 }, g);
-        const prog = easeInOutCubic(Math.min(1, localT / 1.0));
-        svgEl('path', { d: 'M -72 -48 H -48 V 48 H 0 V -48 H 48 V 48 H 72', fill: 'none', stroke, 'stroke-width': 6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-dasharray': '520', 'stroke-dashoffset': (520 * (1 - prog)).toFixed(1) }, g);
-        break;
-      }
-      case 'mirror_split': {
-        svgEl('line', { x1: 0, y1: -92, x2: 0, y2: 92, stroke: '#FF5A5F', 'stroke-width': 4, 'stroke-dasharray': '8 6' }, g);
-        svgEl('path', { d: 'M -12 -64 A 64 64 0 0 0 -12 64 Z', fill: `rgba(${accent.rgb}, 0.25)`, stroke, 'stroke-width': 4.5 }, g);
-        svgEl('path', { d: 'M 12 -64 A 64 64 0 0 1 12 64 Z', fill: 'rgba(255, 90, 95, 0.25)', stroke: '#FF5A5F', 'stroke-width': 4.5 }, g);
-        break;
-      }
-      /* === 10 NEW STORY-MATCHED CUSTOM PROPS === */
-      case 'vault': {
-        svgEl('circle', { cx: 0, cy: 0, r: 80, fill: darkFill, stroke: bright, 'stroke-width': 6 }, g);
-        svgEl('circle', { cx: 0, cy: 0, r: 58, fill: 'none', stroke, 'stroke-width': 3, 'stroke-dasharray': '12 8' }, g);
-        const wg = svgEl('g', { transform: `rotate(${(t * 55) % 360})` }, g);
-        for (let i = 0; i < 4; i++) {
-          const a = (i / 4) * Math.PI * 2;
-          svgEl('line', { x1: 0, y1: 0, x2: Math.cos(a) * 44, y2: Math.sin(a) * 44, stroke: '#FBBF24', 'stroke-width': 7, 'stroke-linecap': 'round' }, wg);
-        }
-        svgEl('circle', { cx: 0, cy: 0, r: 16, fill: darkFill, stroke: '#FBBF24', 'stroke-width': 5 }, wg);
-        break;
-      }
-      case 'calendar': {
-        svgEl('rect', { x: -70, y: -64, width: 140, height: 136, rx: 16, fill: darkFill, stroke: bright, 'stroke-width': 5 }, g);
-        svgEl('rect', { x: -70, y: -64, width: 140, height: 36, rx: 14, fill: stroke }, g);
-        for (const rx of [-36, 36]) svgEl('rect', { x: rx - 6, y: -80, width: 12, height: 28, rx: 5, fill: '#F0F8FF' }, g);
-        const dayNum = String(1 + (Math.floor(t * 8) % 31));
-        const txt = svgEl('text', { x: 0, y: 28, 'text-anchor': 'middle', 'dominant-baseline': 'middle', fill: '#F8FAFC', 'font-size': 56, 'font-weight': 900 }, g);
-        txt.textContent = dayNum;
-        break;
-      }
-      case 'shield': {
-        const pulse = 1 + Math.sin(t * 5) * 0.05;
-        const sg = svgEl('g', { transform: `scale(${pulse.toFixed(3)})` }, g);
-        svgEl('path', { d: 'M 0 -84 L 72 -50 V 10 C 72 54, 34 80, 0 92 C -34 80, -72 54, -72 10 V -50 Z', fill: darkFill, stroke, 'stroke-width': 6, 'stroke-linejoin': 'round' }, sg);
-        svgEl('path', { d: 'M -24 6 L -6 24 L 30 -16', fill: 'none', stroke: '#FBBF24', 'stroke-width': 8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, sg);
-        break;
-      }
-      case 'radar': {
-        for (const r of [84, 56, 28]) svgEl('circle', { cx: 0, cy: 0, r, fill: r === 84 ? darkFill : 'none', stroke, 'stroke-width': r === 84 ? 4 : 2, opacity: r === 84 ? '1' : '0.45' }, g);
-        const ang = (t * 140) % 360;
-        svgEl('line', { x1: 0, y1: 0, x2: 0, y2: -82, stroke: '#FBBF24', 'stroke-width': 5, 'stroke-linecap': 'round', transform: `rotate(${ang})` }, g);
-        svgEl('circle', { cx: 34, cy: -26, r: 6 + Math.sin(t * 9) * 2, fill: '#FF5A5F' }, g);
-        svgEl('circle', { cx: -40, cy: 30, r: 5, fill: '#14F1D9' }, g);
-        break;
-      }
-      case 'heart_pulse': {
-        svgEl('rect', { x: -86, y: -56, width: 172, height: 112, rx: 18, fill: darkFill, stroke, 'stroke-width': 4 }, g);
-        const off = (t * 180) % 240;
-        svgEl('path', {
-          d: 'M -74 6 H -36 L -22 -26 L -4 34 L 14 -38 L 30 16 L 44 6 H 74',
-          fill: 'none', stroke: '#FF5A5F', 'stroke-width': 6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
-          'stroke-dasharray': '240', 'stroke-dashoffset': (240 - off).toFixed(1)
-        }, g);
-        break;
-      }
-      case 'dna_helix': {
-        for (let i = -3; i <= 3; i++) {
-          const y = i * 24;
-          const x1 = Math.sin(t * 3.5 + i * 0.7) * 52;
-          const x2 = -x1;
-          svgEl('line', { x1: x1.toFixed(1), y1: y, x2: x2.toFixed(1), y2: y, stroke: '#94A3B8', 'stroke-width': 3 }, g);
-          svgEl('circle', { cx: x1.toFixed(1), cy: y, r: 8, fill: stroke }, g);
-          svgEl('circle', { cx: x2.toFixed(1), cy: y, r: 8, fill: '#FBBF24' }, g);
-        }
-        break;
-      }
-      case 'mask': {
-        svgEl('path', { d: 'M -64 -58 Q 0 -76 64 -58 V 12 C 64 56, 30 82, 0 88 C -30 82, -64 56, -64 12 Z', fill: darkFill, stroke: bright, 'stroke-width': 5 }, g);
-        svgEl('line', { x1: 0, y1: -66, x2: 0, y2: 86, stroke, 'stroke-width': 3, 'stroke-dasharray': '6 5' }, g);
-        svgEl('ellipse', { cx: -26, cy: -8, rx: 14, ry: 9, fill: stroke }, g);
-        svgEl('ellipse', { cx: 26, cy: -8, rx: 14, ry: 9, fill: '#FF5A5F' }, g);
-        svgEl('path', { d: 'M -28 32 Q 0 52 28 32', fill: 'none', stroke: '#F0F8FF', 'stroke-width': 5, 'stroke-linecap': 'round' }, g);
-        break;
-      }
-      case 'magnet_gravity': {
-        svgEl('circle', { cx: 0, cy: 0, r: 28, fill: stroke }, g);
-        for (let i = 0; i < 3; i++) {
-          const r = 46 + ((t * 38 + i * 26) % 52);
-          svgEl('circle', { cx: 0, cy: 0, r: r.toFixed(1), fill: 'none', stroke, 'stroke-width': 3, opacity: (1 - (r - 46) / 52).toFixed(2) }, g);
-        }
-        const ox = Math.cos(t * 2.8) * 76, oy = Math.sin(t * 2.8) * 76;
-        svgEl('circle', { cx: ox.toFixed(1), cy: oy.toFixed(1), r: 10, fill: '#FBBF24' }, g);
-        break;
-      }
-      case 'coin_stack': {
-        for (let i = 0; i < 4; i++) {
-          const cy = 48 - i * 26;
-          svgEl('ellipse', { cx: 0, cy, rx: 64, ry: 20, fill: darkFill, stroke: '#FBBF24', 'stroke-width': 5 }, g);
-        }
-        const sym = svgEl('text', { x: 0, y: -32, 'text-anchor': 'middle', 'dominant-baseline': 'middle', fill: '#FBBF24', 'font-size': 42, 'font-weight': 900 }, g);
-        sym.textContent = '$';
-        break;
-      }
-      case 'lightning': {
-        const pulse = 1 + Math.sin(t * 10) * 0.07;
-        const lg = svgEl('g', { transform: `scale(${pulse.toFixed(3)})` }, g);
-        svgEl('polygon', { points: '12,-86 -54,8 -6,8 -20,86 56,-12 6,-12', fill: 'rgba(251, 191, 36, 0.25)', stroke: '#FBBF24', 'stroke-width': 6, 'stroke-linejoin': 'round' }, lg);
-        break;
-      }
+  // ── Foreground Atmospheric FX (Chalk, Sparks, Moonlight Motes, Speed Streaks) ──
+  function drawForegroundFX(setting, pal, t, p) {
+    fctx.clearRect(0, 0, W, H);
+    for (const pt of PARTICLES) {
+      const px = (pt.x + pt.vx * t + Math.sin(t + pt.ph) * 18 + W) % W;
+      const py = (pt.y + pt.vy * t + H * 10) % H;
+      const a = pt.alpha * (0.65 + 0.35 * Math.sin(t * 2.5 + pt.ph));
+      fctx.fillStyle = setting === 'gym_floor'
+        ? `rgba(254,243,199,${a * 0.55})`
+        : setting === 'kitchen_stove'
+          ? `rgba(255,140,80,${a * 0.65})`
+          : `rgba(${pal.rgb},${a * 0.52})`;
+      fctx.beginPath();
+      fctx.arc(px, py, pt.r, 0, Math.PI * 2);
+      fctx.fill();
     }
   }
 
-  function formatNumber(val, counter) {
-    const decimals = counter.decimals || 0;
-    const rounded = decimals > 0 ? Number(val.toFixed(decimals)) : Math.round(val);
-    const formatted = rounded.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
-    return `${counter.prefix || ''}${formatted}${counter.suffix || ''}`;
+  // ── Dynamic Camera Framing & Smooth Motion Per Shot Type ──────────────
+  function applyCamera(shot, p, t) {
+    let scale = 1.0, tx = 0, ty = 0, rot = 0;
+    const ep = easeOutCubic(p);
+
+    if (shot === 'wide_env') {
+      scale = 0.96 + ep * 0.06;
+      tx = (ep - 0.5) * -28;
+      ty = 12 - ep * 16;
+    } else if (shot === 'low_angle') {
+      scale = 1.02 + ep * 0.08;
+      ty = 26 - ep * 38;
+      rot = -1.35 + ep * 0.7;
+    } else if (shot === 'side_profile') {
+      scale = 1.04 + ep * 0.06;
+      tx = -22 + ep * 44;
+      rot = 0.75;
+    } else if (shot === 'closeup_object') {
+      scale = 1.00 + ep * 0.11;
+      tx = 16 - ep * 32;
+      ty = -14 + ep * 20;
+      rot = -0.8;
+    } else if (shot === 'closeup_face') {
+      scale = 0.98 + ep * 0.10;
+      ty = 18 - ep * 24;
+    } else if (shot === 'ots_mirror') {
+      scale = 1.01 + ep * 0.07;
+      tx = -16 + ep * 24;
+      rot = 0.6;
+    } else if (shot === 'xray_diagram') {
+      scale = 0.97 + ep * 0.09;
+      ty = 8 - ep * 16;
+    } else if (shot === 'split_screen') {
+      scale = 1.00 + ep * 0.03;
+    }
+
+    // Crisp micro-punch entrance during first 0.16s of cut
+    if (p < 0.08) {
+      const punch = 1 - easeOutCubic(p / 0.08);
+      scale += punch * 0.06;
+    }
+
+    cameraRig.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${scale.toFixed(4)}) rotate(${rot.toFixed(3)}deg)`;
+    return { tx, ty, scale };
   }
 
-  function hideAllHuds() {
-    elHudHolo.style.display = 'none';
-    elHudGauge.style.display = 'none';
-    elHudSplit.style.display = 'none';
-    elHudCallout.style.display = 'none';
-    elHudStatBar.style.display = 'none';
+  // ── Captions (Bold 3-Word Chunk Highlighting) ─────────────────────────
+  function renderCaptions(sc, t, pal) {
+    const words = sc.words || [];
+    if (!words.length) {
+      captionBox.innerHTML = '';
+      return;
+    }
+    let activeIdx = 0;
+    for (let i = 0; i < words.length; i++) {
+      if (t >= words[i].start) activeIdx = i;
+    }
+    const chunkSize = 3;
+    const chunkIdx = Math.floor(activeIdx / chunkSize);
+    const start = chunkIdx * chunkSize;
+    const slice = words.slice(start, start + chunkSize);
+
+    captionBox.innerHTML = '';
+    for (let i = 0; i < slice.length; i++) {
+      const w = slice[i];
+      const isAct = (start + i) === activeIdx;
+      const span = document.createElement('span');
+      span.className = 'cap-word' + (isAct ? ' active' : '');
+      span.textContent = w.word;
+      if (isAct) {
+        span.style.color = pal.accent;
+        span.style.textShadow = `0 5px 0 rgba(4,7,15,0.98), 0 0 28px ${pal.capGlow}`;
+      }
+      captionBox.appendChild(span);
+    }
   }
 
-  window.renderFrame = function (frameIdx, totalFrames, fps) {
+  // ── Smart Fallback Inference (if legacy script lacks v3 scene fields) ──
+  const FALLBACK_SETTINGS = ['city_street', 'gym_floor', 'xray_anatomy', 'kitchen_stove', 'bedroom_night', 'bathroom_mirror', 'split_comparison', 'office_desk', 'spotlight_stage', 'rooftop_edge'];
+  const FALLBACK_PALETTES = ['cool_cyan', 'warm_amber', 'medical_xray', 'crimson_alert', 'midnight_indigo', 'mint_bathroom', 'violet_dream', 'emerald_neon', 'noir_gold', 'sunset_coral'];
+  const FALLBACK_SHOTS = ['wide_env', 'low_angle', 'xray_diagram', 'side_profile', 'closeup_object', 'ots_mirror', 'split_screen', 'closeup_face'];
+  const FALLBACK_ACTIONS = ['walk_corridor', 'lift_barbell', 'xray_zoom', 'touch_hot_pan', 'sleep_bed', 'mirror_gaze', 'split_dual', 'desk_work', 'face_closeup', 'collapse_kneel'];
+
+  window.loadManifest = function(manifest) {
+    MANIFEST = manifest;
+    BG_CACHE.clear();
+    const scenes = MANIFEST.scenes || [];
+    for (let i = 0; i < scenes.length; i++) {
+      const sc = scenes[i];
+      if (!sc.setting) sc.setting = FALLBACK_SETTINGS[i % FALLBACK_SETTINGS.length];
+      if (!sc.palette) sc.palette = FALLBACK_PALETTES[i % FALLBACK_PALETTES.length];
+      if (!sc.shot) sc.shot = FALLBACK_SHOTS[i % FALLBACK_SHOTS.length];
+      if (!sc.action) sc.action = FALLBACK_ACTIONS[i % FALLBACK_ACTIONS.length];
+    }
+  };
+
+  window.renderFrame = function(frameIdx, totalFrames, fps) {
     if (!MANIFEST) return;
     const t = frameIdx / fps;
-    const totalDur = MANIFEST.duration || (totalFrames / fps);
-    const overallProgress = clamp01(t / Math.max(0.001, totalDur));
+    const duration = Math.max(0.1, Number(MANIFEST.duration) || (totalFrames / fps));
+    const scenes = MANIFEST.scenes || [];
 
-    let scIdx = 0;
-    for (let i = 0; i < MANIFEST.scenes.length; i++) {
-      const s = MANIFEST.scenes[i];
-      if (t >= s.start && (t < s.end || i === MANIFEST.scenes.length - 1)) { scIdx = i; break; }
+    let scIdx = scenes.length - 1;
+    for (let i = 0; i < scenes.length; i++) {
+      if (t >= scenes[i].start && t < scenes[i].end) {
+        scIdx = i;
+        break;
+      }
     }
-    const scene = MANIFEST.scenes[scIdx];
-    const sceneDur = Math.max(0.2, scene.end - scene.start);
-    const localT = Math.max(0, t - scene.start);
-    const sceneP = clamp01(localT / sceneDur);
+    const sc = scenes[scIdx] || scenes[0];
+    const scDur = Math.max(0.1, sc.end - sc.start);
+    const sceneT = Math.max(0, t - sc.start);
+    const p = clamp(sceneT / scDur, 0, 1);
+    const pal = getPalette(sc.palette);
 
-    const env = MANIFEST.environment || 'dark_neon_grid';
-    const isLight = (env === 'offwhite_studio');
-    const basePalKey = MANIFEST.palette || 'cyan_blue';
-    // Respect video's primary palette, while letting twist/coral scenes punch crimson if needed
-    const isTwistBeat = (scene.accent === 'coral' && scIdx >= MANIFEST.scenes.length - 2);
-    const palKey = isTwistBeat ? 'crimson_coral' : basePalKey;
-    const acc = PALETTES[palKey] || LEGACY_ACCENT[scene.accent] || PALETTES.cyan_blue;
-    const hudStyle = MANIFEST.hud_style || 'holo_card';
+    // 1. Progress hairline
+    progressFill.style.width = `${clamp((t / duration) * 100, 0, 100).toFixed(2)}%`;
+    progressFill.style.background = `linear-gradient(90deg, ${pal.accent}, ${pal.accent2})`;
 
-    // 5 Dynamic Framing Styles (cycles cleanly if omitted)
-    const FRAMINGS = ['wide_establishing', 'side_ots', 'closeup_reaction', 'topdown_iso', 'dolly_zoom'];
-    const framing = scene.framing || FRAMINGS[scIdx % FRAMINGS.length];
+    // 2. Camera framing + subtle parallax background draw
+    const cam = applyCamera(sc.shot, p, t);
+    const bgOff = getEnvironmentLayer(sc.setting, sc.palette);
+    sctx.clearRect(0, 0, W, H);
+    sctx.save();
+    const bgScale = 1.06 + (cam.scale - 1.0) * 0.4;
+    sctx.translate(W / 2 + cam.tx * 0.35, H / 2 + cam.ty * 0.35);
+    sctx.scale(bgScale, bgScale);
+    sctx.drawImage(bgOff, -W / 2, -H / 2);
+    sctx.restore();
 
-    const cam = scene.camera || {};
-    const camEase = easeInOutCubic(sceneP);
-    const entryPunch = 1 - easeOutExpo(Math.min(1, localT / 0.18));
-    let zoomFrom = cam.zoomFrom ?? 0.96, zoomTo = cam.zoomTo ?? 1.07;
-    let panXFrom = cam.panXFrom ?? 0, panXTo = cam.panXTo ?? 0;
-    let panYFrom = cam.panYFrom ?? 0, panYTo = cam.panYTo ?? 0;
-    let tiltDeg = 0;
+    // 3. Render scene-specific interactive action + props
+    renderActionScene(sc, pal, t, sceneT, p);
 
-    if (framing === 'dolly_zoom') { zoomFrom = 0.90; zoomTo = 1.14; }
-    else if (framing === 'side_ots') { tiltDeg = -1.6; panXFrom = -14; panXTo = 10; }
-    else if (framing === 'wide_establishing') { zoomFrom = 0.94; zoomTo = 1.02; }
-    else if (framing === 'topdown_iso') { panYFrom = -12; panYTo = 10; }
+    // 4. Foreground atmosphere FX
+    drawForegroundFX(sc.setting, pal, t, p);
 
-    const zoom = lerp(zoomFrom, zoomTo, camEase) + entryPunch * 0.055;
-    const panX = lerp(panXFrom, panXTo, camEase) + Math.sin(t * 1.4) * 6;
-    const panY = lerp(panYFrom, panYTo, camEase) + Math.cos(t * 1.2) * 5;
-    elCamera.style.transform = `translate3d(${panX.toFixed(2)}px, ${panY.toFixed(2)}px, 0) scale(${zoom.toFixed(4)}) rotate(${tiltDeg}deg)`;
-
-    // Cut flash
-    const cutFlash = scIdx > 0 && localT < 0.15 ? (1 - localT / 0.15) * 0.45 : 0;
-    elFlash.style.opacity = cutFlash.toFixed(3);
-    elFlash.style.background = `radial-gradient(circle at 50% 48%, rgba(${acc.rgb}, 0.34), rgba(10, 14, 26, 0))`;
-
-    // 1. Background Environment
-    drawBackground(t, env, palKey, acc, panX, panY);
-
-    // 2. Progress bar & Stage Pill
-    elProgress.style.width = `${(overallProgress * 100).toFixed(2)}%`;
-    elProgress.style.background = `linear-gradient(90deg, ${acc.grad[0]}, ${acc.grad[1]})`;
-    elProgress.style.boxShadow = `0 0 16px rgba(${acc.rgb}, 0.85)`;
-    elStageText.textContent = scene.stage || `STAGE 0${scIdx + 1}`;
-    elStagePill.style.borderColor = `rgba(${acc.rgb}, 0.65)`;
-    elStagePill.style.boxShadow = isLight ? '0 8px 24px rgba(15,23,42,0.16)' : `0 0 24px rgba(${acc.rgb}, 0.25)`;
-    elStageDot.style.background = acc.hex;
-    elStageDot.style.boxShadow = `0 0 14px ${acc.hex}`;
-
-    // 3. Rolling Counter
-    const showCounter = Boolean(scene.counter);
-    if (showCounter) {
-      const c = scene.counter;
-      const enterT = easeOutCubic(Math.min(1, localT / 0.22));
-      const rollDur = Math.min(sceneDur * 0.72, c.duration || 1.3);
-      const rollP = easeOutExpo(Math.min(1, Math.max(0, (localT - 0.04) / Math.max(0.20, rollDur))));
-      const val = (c.scale === 'log' && c.from > 0 && c.to > 0)
-        ? Math.exp(lerp(Math.log(c.from), Math.log(c.to), rollP))
-        : lerp(c.from ?? 0, c.to ?? 100, rollP);
-      const peakPulse = rollP > 0.92 ? 1 + Math.sin(((rollP - 0.92) / 0.08) * Math.PI) * 0.06 : 1;
-      elCounterWrap.style.opacity = enterT.toFixed(3);
-      elCounterWrap.style.transform = `translateY(${((1 - enterT) * 16).toFixed(1)}px) scale(${(0.94 + enterT * 0.06) * peakPulse})`;
-      elCounterLabel.textContent = c.label || 'VALUE';
-      elCounterLabel.style.color = isLight ? '#334155' : '#94A3B8';
-      elCounterVal.textContent = formatNumber(val, c);
-      elCounterVal.style.color = isLight ? '#0F172A' : '#F8FAFC';
-      elCounterVal.style.textShadow = isLight
-        ? `0 6px 20px rgba(${acc.rgb}, 0.35)`
-        : `0 0 24px rgba(${acc.rgb}, 0.82), 0 8px 24px rgba(0, 0, 0, 0.7)`;
+    // 5. Optional Minimal HUD (OFF by default on 80%+ of scenes!)
+    if (sc.show_hud && sc.hud_callout) {
+      miniHud.style.display = 'flex';
+      miniHud.style.borderColor = pal.accent;
+      miniHudLabel.textContent = sc.hud_callout.label || '';
+      miniHudVal.textContent = sc.hud_callout.value || '';
+      miniHudVal.style.color = pal.accent;
+      const hudPop = easeOutBack(clamp(sceneT / 0.25, 0, 1));
+      miniHud.style.transform = `translateX(-50%) scale(${hudPop.toFixed(3)})`;
     } else {
-      elCounterWrap.style.opacity = '0';
+      miniHud.style.display = 'none';
     }
 
-    // 4. Modular HUD Overlay (5 distinct modes!)
-    hideAllHuds();
-    elCalloutSvg.innerHTML = '';
-    if (scene.hud) {
-      const h = scene.hud;
-      const hudEnter = easeOutCubic(Math.min(1, Math.max(0, (localT - 0.05) / 0.24)));
-      const topPos = showCounter ? '386px' : '212px';
-      const m1 = (h.metrics && h.metrics[0]) || { label: 'STATUS', value: 'ACTIVE' };
-      const m2 = (h.metrics && h.metrics[1]) || { label: 'IMPACT', value: 'HIGH' };
-      const progVal = lerp(0.08, clamp01(h.progress ?? ((scIdx + 1) / MANIFEST.scenes.length)), easeOutCubic(Math.min(1, localT / 0.65)));
-
-      if (hudStyle === 'progress_gauge') {
-        elHudGauge.style.display = 'block';
-        elHudGauge.style.top = topPos;
-        elHudGauge.style.opacity = hudEnter.toFixed(3);
-        elHudGauge.style.transform = `translateY(${((1 - hudEnter) * 16).toFixed(1)}px)`;
-        elHudGauge.style.borderColor = `rgba(${acc.rgb}, 0.60)`;
-        document.getElementById('gauge-title').textContent = h.title || 'PROGRESS';
-        const pctEl = document.getElementById('gauge-pct');
-        pctEl.textContent = `${Math.round(progVal * 100)}%`;
-        pctEl.style.color = acc.hex;
-        const lit = Math.max(1, Math.round(progVal * 12));
-        gaugeSegEls.forEach((seg, i) => {
-          seg.style.background = i < lit ? `linear-gradient(180deg, ${acc.bright}, ${acc.hex})` : 'rgba(148, 163, 184, 0.18)';
-          seg.style.boxShadow = i < lit ? `0 0 12px rgba(${acc.rgb}, 0.7)` : 'none';
-        });
-        document.getElementById('gauge-sub-l').textContent = `${m1.label}: ${m1.value}`;
-        document.getElementById('gauge-sub-r').textContent = `${m2.label}: ${m2.value}`;
-      } else if (hudStyle === 'split_badge') {
-        elHudSplit.style.display = 'grid';
-        elHudSplit.style.top = topPos;
-        elHudSplit.style.opacity = hudEnter.toFixed(3);
-        elHudSplit.style.transform = `translateY(${((1 - hudEnter) * 16).toFixed(1)}px)`;
-        document.getElementById('split-l-lbl').textContent = m1.label;
-        document.getElementById('split-l-val').textContent = m1.value;
-        document.getElementById('split-r-lbl').textContent = m2.label;
-        document.getElementById('split-r-val').textContent = m2.value;
-        document.getElementById('split-right').style.borderColor = acc.hex;
-        document.getElementById('split-right').style.boxShadow = `0 0 28px rgba(${acc.rgb}, 0.28)`;
-        const vs = document.getElementById('split-vs');
-        vs.style.background = `linear-gradient(135deg, ${acc.grad[0]}, ${acc.grad[1]})`;
-        vs.style.boxShadow = `0 0 22px rgba(${acc.rgb}, 0.8)`;
-      } else if (hudStyle === 'kinetic_callout') {
-        elHudCallout.style.display = 'flex';
-        elHudCallout.style.top = topPos;
-        elHudCallout.style.opacity = hudEnter.toFixed(3);
-        elHudCallout.style.transform = `translateY(${((1 - hudEnter) * 16).toFixed(1)}px)`;
-        elHudCallout.style.borderLeftColor = acc.hex;
-        const kicker = document.getElementById('callout-kicker');
-        kicker.textContent = `${h.badge || 'LIVE'} // ${h.title || 'DATA'}`;
-        kicker.style.color = acc.hex;
-        document.getElementById('callout-main').textContent = `${m1.label}: ${m1.value}`;
-        document.getElementById('callout-stat-lbl').textContent = m2.label;
-        document.getElementById('callout-stat-val').textContent = m2.value;
-        // Animated glowing kinetic arrow from callout card down toward prop
-        const arrowY = showCounter ? 520 : 346;
-        svgEl('path', {
-          d: `M 720 ${arrowY} Q 765 ${arrowY + 75}, 755 ${arrowY + 155}`,
-          fill: 'none', stroke: acc.hex, 'stroke-width': 4.5, 'stroke-linecap': 'round',
-          'stroke-dasharray': '10 8', 'stroke-dashoffset': (-t * 60).toFixed(1)
-        }, elCalloutSvg);
-        svgEl('polygon', {
-          points: `742,${arrowY + 145} 768,${arrowY + 148} 754,${arrowY + 172}`,
-          fill: acc.hex
-        }, elCalloutSvg);
-      } else if (hudStyle === 'stat_counter') {
-        elHudStatBar.style.display = 'flex';
-        elHudStatBar.style.top = showCounter ? '396px' : '220px';
-        elHudStatBar.style.opacity = hudEnter.toFixed(3);
-        const c1 = document.getElementById('chip-1');
-        const c2 = document.getElementById('chip-2');
-        c1.textContent = `${m1.label}: ${m1.value}`;
-        c2.textContent = `${m2.label}: ${m2.value}`;
-        c1.style.borderColor = `rgba(${acc.rgb}, 0.55)`;
-        c2.style.borderColor = `rgba(${acc.rgb}, 0.55)`;
-      } else {
-        // Default: holo_card
-        elHudHolo.style.display = 'block';
-        elHudHolo.style.top = topPos;
-        elHudHolo.style.opacity = hudEnter.toFixed(3);
-        elHudHolo.style.transform = `translateY(${((1 - hudEnter) * 16).toFixed(1)}px)`;
-        elHudHolo.style.borderColor = `rgba(${acc.rgb}, 0.55)`;
-        for (const corner of elHudHolo.querySelectorAll('.hud-corner')) corner.style.borderColor = acc.hex;
-        document.getElementById('hud-title').textContent = h.title || 'TELEMETRY';
-        const badge = document.getElementById('hud-badge');
-        badge.textContent = h.badge || 'LIVE';
-        badge.style.background = `rgba(${acc.rgb}, 0.20)`;
-        badge.style.border = `1px solid rgba(${acc.rgb}, 0.55)`;
-        badge.style.color = acc.bright;
-        document.getElementById('hud-m1-label').textContent = m1.label;
-        document.getElementById('hud-m1-val').textContent = m1.value;
-        document.getElementById('hud-m2-label').textContent = m2.label;
-        document.getElementById('hud-m2-val').textContent = m2.value;
-        const bar = document.getElementById('hud-bar-fill');
-        bar.style.width = `${(progVal * 100).toFixed(1)}%`;
-        bar.style.background = `linear-gradient(90deg, ${acc.grad[0]}, ${acc.grad[1]})`;
-        bar.style.boxShadow = `0 0 18px rgba(${acc.rgb}, 0.75)`;
-      }
-    }
-
-    // 5. SVG Stage Layers (Backdrop Reticle, Crowd, Prop, Hero Stickman)
-    elBackdrop.innerHTML = '';
-    elCrowd.innerHTML = '';
-    elProp.innerHTML = '';
-    elChar.innerHTML = '';
-
-    if (framing === 'topdown_iso') {
-      // Elevated isometric target rings under stage
-      for (const [rx, ry, op] of [[340, 82, 0.22], [240, 56, 0.35], [140, 34, 0.45]]) {
-        svgEl('ellipse', { cx: 540, cy: 1185, rx, ry, fill: 'none', stroke: acc.hex, 'stroke-width': 2.5, opacity: op, 'stroke-dasharray': '12 10' }, elBackdrop);
-      }
+    // 6. Split-screen header badges (only in split_comparison scenes)
+    if (sc.setting === 'split_comparison') {
+      splitHeaders.style.display = 'grid';
+      splitLTitle.textContent = sc.split_left?.label || 'WITH PAIN';
+      splitLSub.textContent = sc.split_left?.sub || 'ALARM ACTIVE';
+      splitHdrL.style.borderColor = '#38BDF8';
+      splitLTitle.style.color = '#38BDF8';
+      splitRTitle.textContent = sc.split_right?.label || 'ZERO PAIN';
+      splitRSub.textContent = sc.split_right?.sub || 'SILENT DAMAGE';
+      splitHdrR.style.borderColor = '#FF4D5A';
+      splitRTitle.style.color = '#FF4D5A';
     } else {
-      svgEl('circle', { cx: 540, cy: 920, r: 280, fill: 'none', stroke: `rgba(${acc.rgb}, ${isLight ? 0.16 : 0.11})`, 'stroke-width': 2, 'stroke-dasharray': '14 14', transform: `rotate(${(t * 9) % 360} 540 920)` }, elBackdrop);
-      svgEl('circle', { cx: 540, cy: 920, r: 360, fill: 'none', stroke: `rgba(${acc.rgb}, ${isLight ? 0.10 : 0.06})`, 'stroke-width': 1.5 }, elBackdrop);
+      splitHeaders.style.display = 'none';
     }
 
-    if (scene.crowd) {
-      for (const p of [{ x: 195, y: 985, s: 0.58 }, { x: 310, y: 1010, s: 0.64 }, { x: 770, y: 1010, s: 0.64 }, { x: 885, y: 985, s: 0.58 }]) {
-        renderStickman(elCrowd, { x: p.x, y: p.y, scale: p.s, pose: 'idle_think', emotion: 'curious', accent: acc, t: t + p.x * 0.01, muted: true, isLight });
-      }
+    // 7. Crisp cut flash transition (0.12s on scene change)
+    if (scIdx > 0 && sceneT < 0.12) {
+      flashCut.style.opacity = ((1 - sceneT / 0.12) * 0.26).toFixed(3);
+      flashCut.style.background = pal.accent;
+    } else {
+      flashCut.style.opacity = '0';
     }
 
-    const hasProp = scene.prop && scene.prop !== 'none';
-    let charX = hasProp ? 395 : 540, charY = 920, charScale = 1.04;
-    let propX = 760, propY = 815, propScale = 1.15;
-
-    if (framing === 'closeup_reaction' || scene.pose === 'closeup_dramatic') {
-      charX = hasProp ? 465 : 540; charY = 955; charScale = 1.32;
-      propX = 795; propY = 765; propScale = 1.00;
-    } else if (framing === 'side_ots') {
-      charX = 355; charY = 945; charScale = 1.20;
-      propX = 785; propY = 825; propScale = 1.18;
-    } else if (framing === 'wide_establishing') {
-      charX = hasProp ? 405 : 540; charY = 945; charScale = 0.90;
-      propX = 740; propY = 835; propScale = 1.05;
-    } else if (framing === 'topdown_iso') {
-      charX = hasProp ? 410 : 540; charY = 935; charScale = 0.98;
-      propX = 745; propY = 810; propScale = 1.10;
-    }
-
-    if (hasProp) {
-      renderProp(elProp, scene.prop, { x: propX, y: propY, scale: propScale, accent: acc, t, localT, isLight });
-    }
-    renderStickman(elChar, {
-      x: charX, y: charY, scale: charScale,
-      pose: scene.pose || 'idle_think', emotion: scene.emotion || 'curious',
-      lookAt: scene.lookAt || (hasProp ? 'prop' : 'center'),
-      accent: acc, t, muted: false, isLight
-    });
-
-    // 6. Bold Word-Highlighted Captions
-    const chunks = scene._chunks || [];
-    let activeChunk = chunks[0];
-    for (const ch of chunks) {
-      const ds = ch.displayStart ?? ch.start, de = ch.displayEnd ?? ch.end;
-      if (t >= ds && t <= de) { activeChunk = ch; break; }
-      if (t > de) activeChunk = ch;
-    }
-    elCaption.innerHTML = '';
-    if (activeChunk) {
-      const words = activeChunk.words;
-      let activeIdx = 0;
-      for (let i = 0; i < words.length; i++) if (t >= words[i].start - 0.03) activeIdx = i;
-      for (let i = 0; i < words.length; i++) {
-        const span = document.createElement('span');
-        const isActive = i === activeIdx;
-        span.className = 'cap-word' + (isActive ? ' active' : (i < activeIdx ? ' spoken' : ''));
-        if (isActive) {
-          span.style.color = acc.hi;
-          span.style.textShadow = `0 0 26px rgba(${acc.hiRgb}, 0.90), 0 0 54px rgba(${acc.hiRgb}, 0.45), 0 8px 24px rgba(0,0,0,0.92)`;
-        }
-        span.textContent = words[i].word;
-        elCaption.appendChild(span);
-      }
-    }
+    // 8. Punchy word-highlighted captions
+    renderCaptions(sc, t, pal);
   };
 })();
 </script>
