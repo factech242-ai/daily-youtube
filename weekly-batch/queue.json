@@ -432,5 +432,70 @@
     "uploaded": false,
     "size_mb": 1.65,
     "duration_sec": 27.93
+  },
+  {
+    "index": 33,
+    "title": "How Apple Went From 90 Days From Bankruptcy To $3 Trillion #shorts",
+    "description": "In 1997, Apple was 90 days away from running out of cash. Here's how Steve Jobs cut 70% of products and built a $3 trillion giant. #shorts #apple #tech #business #facts",
+    "category": "journey",
+    "visual_style": "color_pop",
+    "visual_signature": "color_pop + journey + how_apple_went_from_90_days_from_bankruptcy_to_3_trillio",
+    "filename": "b56_19_How_Apple_Went_From_90_Days_From_Bankruptcy_To_3_Trillio.mp4",
+    "publish_at": "2026-12-23T11:30:00Z",
+    "uploaded": false,
+    "size_mb": 1.69,
+    "duration_sec": 33.97
+  },
+  {
+    "index": 34,
+    "title": "7 Mind-Blowing Engineering Facts #shorts",
+    "description": "From the Eiffel Tower growing 6 inches in summer to jet engines running hotter than their metal melting point \u2014 7 verified engineering facts. #shorts #engineering #science #facts",
+    "category": "quick_facts",
+    "visual_style": "dark_neon",
+    "visual_signature": "dark_neon + quick_facts + 7_mind_blowing_engineering_facts",
+    "filename": "b56_20_7_Mind_Blowing_Engineering_Facts.mp4",
+    "publish_at": "2026-12-24T11:30:00Z",
+    "uploaded": false,
+    "size_mb": 1.53,
+    "duration_sec": 33.7
+  },
+  {
+    "index": 35,
+    "title": "How Touchscreens Know Where Your Finger Is #shorts",
+    "description": "Your phone screen doesn't feel pressure \u2014 it detects tiny drops in an invisible electrical field using your body's charge. #shorts #tech #smartphone #science #facts",
+    "category": "tech_explainer",
+    "visual_style": "editorial_daylight",
+    "visual_signature": "editorial_daylight + tech_explainer + how_touchscreens_know_where_your_finger_is",
+    "filename": "b56_21_How_Touchscreens_Know_Where_Your_Finger_Is.mp4",
+    "publish_at": "2026-12-25T11:30:00Z",
+    "uploaded": false,
+    "size_mb": 1.51,
+    "duration_sec": 29.04
+  },
+  {
+    "index": 36,
+    "title": "How Amazon Quietly Built AWS Into A Cash Machine #shorts",
+    "description": "Amazon started selling books \u2014 then turned its messy internal servers into AWS, powering over a third of the cloud. #shorts #amazon #aws #tech #business #facts",
+    "category": "journey",
+    "visual_style": "blueprint_sketch",
+    "visual_signature": "blueprint_sketch + journey + how_amazon_quietly_built_aws_into_a_cash_machine",
+    "filename": "b56_22_How_Amazon_Quietly_Built_AWS_Into_A_Cash_Machine.mp4",
+    "publish_at": "2026-12-26T11:30:00Z",
+    "uploaded": false,
+    "size_mb": 1.69,
+    "duration_sec": 29.05
+  },
+  {
+    "index": 37,
+    "title": "7 Crazy Science Facts That Sound Fake #shorts",
+    "description": "From bananas being slightly radioactive to Venus having a day longer than its year \u2014 7 real science facts that sound fake. #shorts #science #facts #didyouknow",
+    "category": "quick_facts",
+    "visual_style": "color_pop",
+    "visual_signature": "color_pop + quick_facts + 7_crazy_science_facts_that_sound_fake",
+    "filename": "b56_23_7_Crazy_Science_Facts_That_Sound_Fake.mp4",
+    "publish_at": "2026-12-27T11:30:00Z",
+    "uploaded": false,
+    "size_mb": 1.71,
+    "duration_sec": 32.17
   }
 ]
