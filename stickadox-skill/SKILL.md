@@ -21,7 +21,7 @@ Create snappy, high-retention vertical `1080x1920` `30fps` Shorts strictly dedic
 3. **`blueprint_sketch` (Style 3 — Blueprint / Technical Sketch):** Deep blueprint navy (`#0B2545`) or chalkboard green (`#113327`) with crisp white & chalk-yellow technical grids, dashed callout frames, and schematic illustrations.
 4. **`color_pop` (Style 4 — Bold Split-Color Pop):** Saturated solid-color backdrops (deep teal, crimson, warm amber, cobalt, emerald, plum) that **snap-change color on every single scene cut**.
 
-Log both `"category"` and `"visual_signature"` (including `art_style`) in `weekly-batch/queue.json` and enforce zero back-to-back repeats.
+Log both `"category"` and `"visual_style"` (plus `"visual_signature"`) in `weekly-batch/queue.json` and enforce zero back-to-back repeats.
 
 ---
 
@@ -53,7 +53,10 @@ Log both `"category"` and `"visual_signature"` (including `art_style`) in `weekl
 
 ---
 
-## 5. Gap-Free 8/Day Drip Scheduling (`weekly-batch/upload_drip.py`)
+## 5. Gap-Free 8/Day Drip Scheduling & Future Batch Rule (`weekly-batch/upload_drip.py`)
 
-- `BATCH_SIZE = 8`, `time.sleep(240)` spacing between posts (except after 8th), `timeout-minutes: 45` in `.github/workflows/daily-drip.yml`.
-- Always sort `"uploaded": false` entries chronologically by `publish_at`, enforce **2-hour earliest-unused-future-slot guard** (never jump to end of month), include `"privacy_status": "private"`, and run `validate_schedule` (zero duplicates, zero unintentional gaps) before committing.
+- `BATCH_SIZE = 8`, `time.sleep(240)` spacing between posts (skip sleep after the 8th video), `timeout-minutes: 45` in `.github/workflows/daily-drip.yml`.
+- Always filter `"uploaded": false` entries and sort strictly chronologically by `publish_at` before picking the next 8 videos.
+- Enforce **2-hour earliest-unused-future-slot guard** (`now_utc + 2 hours`, never jumping to the end of the queue) and include `"privacy_status": "private"` in every webhook payload.
+- Run `validate_queue()` both **before uploading** and **before committing** `weekly-batch/queue.json` to confirm: (a) zero duplicate dates, (b) valid ISO-8601 UTC format (`YYYY-MM-DDT11:30:00Z`), and (c) zero unintentional gaps between pending dates.
+- **Future Batch Rule:** Whenever a new batch is generated, read the latest `publish_at` date in `weekly-batch/queue.json` and start on the very next calendar day at `11:30:00Z` (automatically skipping any already-occupied dates) with zero gaps or overlaps.

@@ -831,6 +831,7 @@
       return;
     }
     kineticCallout.style.display = 'flex';
+    kineticCallout.style.left = (sc.fact_number !== undefined && sc.fact_number !== null && sc.fact_number !== '') ? '57%' : '50%';
     const pop = easeOutBack(clamp(sceneT / 0.24, 0, 1));
     kineticCallout.style.transform = `translateX(-50%) scale(${pop.toFixed(3)})`;
 

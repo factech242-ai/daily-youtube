@@ -72,6 +72,7 @@ def main():
         pal_name = v.get("palette")
         hud_name = v.get("hud_style")
         vis_sig = v.get("visual_signature")
+        vis_style = v.get("visual_style") or v.get("art_style")
         cat = v.get("category")
 
         if title in by_title:
@@ -85,6 +86,8 @@ def main():
             item["duration_sec"] = v.get("ffprobe", {}).get("duration_sec")
             if cat:
                 item["category"] = cat
+            if vis_style:
+                item["visual_style"] = vis_style
             if vis_sig:
                 item["environment"] = env_name
                 item["palette"] = pal_name
@@ -102,6 +105,7 @@ def main():
             "title": title,
             "description": v["description"],
             "category": cat or "tech_explainer",
+            "visual_style": vis_style or "editorial_daylight",
             "filename": repo_fname,
             "publish_at": cursor_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
             "uploaded": False,
@@ -118,12 +122,14 @@ def main():
         cursor_dt += timedelta(days=1)
         added += 1
 
-    # Validate category rotation and Visual DNA across pending entries
+    # Validate category & visual_style rotation across pending entries
     valid_categories = {"journey", "quick_facts", "tech_explainer"}
     prev_cat = None
+    prev_style = None
     for item in existing:
         if item.get("uploaded", False):
             prev_cat = None
+            prev_style = None
             continue
         c = item.get("category")
         if c:
@@ -132,9 +138,14 @@ def main():
             if prev_cat and c == prev_cat:
                 raise ValueError(f"Consecutive duplicate category '{c}' detected on {item['title']}")
             prev_cat = c
+        st = item.get("visual_style")
+        if st:
+            if prev_style and st == prev_style:
+                raise ValueError(f"Consecutive duplicate visual_style '{st}' detected on {item['title']}")
+            prev_style = st
 
     queue_path.write_text(json.dumps(existing, indent=2) + "\n", encoding="utf-8")
-    print(f"[queue] Updated {queue_path}: added={added}, replaced_unuploaded={replaced}, total={len(existing)} (category rotation verified)")
+    print(f"[queue] Updated {queue_path}: added={added}, replaced_unuploaded={replaced}, total={len(existing)} (category & visual_style rotation verified)")
 
 
 if __name__ == "__main__":

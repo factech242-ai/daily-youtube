@@ -10,6 +10,7 @@ Automated 8-Per-Day Drip Uploader for GitHub Actions -> Zapier Webhook.
 
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -27,6 +28,7 @@ BATCH_SIZE = int(os.environ.get("DRIP_BATCH_SIZE", "8"))
 MIN_FUTURE_HOURS = 2
 SCHEDULE_HOUR_UTC = 11
 SCHEDULE_MINUTE_UTC = 30
+ISO_UTC_SLOT_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T11:30:00Z$")
 # Dates already occupied on YouTube outside pending slots
 RESERVED_DATES = {"2026-12-01", "2026-12-02", "2026-12-03", "2026-12-20"}
 
@@ -57,7 +59,7 @@ def collect_used_dates(all_items: list[dict], exclude_item: dict | None = None) 
 def ensure_future_publish_at(item: dict, all_items: list[dict]) -> bool:
     """Verify item['publish_at'] is at least 2 hours in the future (UTC).
     If missing, invalid, or < now + 2 hours, assign the earliest unused future
-    11:30:00Z date (never jumping to the end of the month).
+    11:30:00Z date (never jumping to the end of the queue).
     Returns True if item['publish_at'] was updated.
     """
     now = datetime.now(timezone.utc)
@@ -89,9 +91,11 @@ def ensure_future_publish_at(item: dict, all_items: list[dict]) -> bool:
     return True
 
 
-def validate_schedule(all_items: list[dict]) -> None:
-    """Validate that remaining pending entries have zero duplicate dates
-    and zero unintentional gaps (only skipping dates already scheduled/reserved).
+def validate_queue(all_items: list[dict]) -> None:
+    """Validate queue.json before uploading and before committing:
+    (a) zero duplicate dates among pending entries,
+    (b) valid ISO-8601 UTC format strictly matching YYYY-MM-DDT11:30:00Z,
+    (c) zero unintentional gaps between pending dates (only skipping dates already scheduled/reserved).
     """
     uploaded_dates = set(RESERVED_DATES)
     for entry in all_items:
@@ -111,12 +115,15 @@ def validate_schedule(all_items: list[dict]) -> None:
     seen_pending_dates = set()
     for entry in pending:
         ts = (entry.get("publish_at") or "").strip()
-        if not ts:
-            raise ValueError(f"Schedule validation failed: missing publish_at for '{entry.get('title')}'")
+        if not ISO_UTC_SLOT_RE.match(ts):
+            raise ValueError(
+                f"validate_queue failed: invalid ISO-8601 UTC slot '{ts}' for '{entry.get('title')}' "
+                f"(expected YYYY-MM-DDT11:30:00Z)"
+            )
         dt = parse_utc(ts)
         d_str = dt.strftime("%Y-%m-%d")
         if d_str in seen_pending_dates:
-            raise ValueError(f"Schedule validation failed: duplicate pending publish date {d_str} ('{entry.get('title')}')")
+            raise ValueError(f"validate_queue failed: duplicate pending publish date {d_str} ('{entry.get('title')}')")
         seen_pending_dates.add(d_str)
         parsed.append((dt, d_str, entry.get("title", "")))
 
@@ -126,19 +133,18 @@ def validate_schedule(all_items: list[dict]) -> None:
         curr_dt = parsed[i][0].date()
         delta_days = (curr_dt - prev_dt).days
         if delta_days < 1:
-            raise ValueError(f"Schedule validation failed: non-increasing dates {prev_dt} -> {curr_dt}")
+            raise ValueError(f"validate_queue failed: non-increasing dates {prev_dt} -> {curr_dt}")
         if delta_days > 1:
-            # Verify every intermediate date is intentionally occupied by an uploaded/reserved slot
             for step in range(1, delta_days):
                 skipped = (prev_dt + timedelta(days=step)).strftime("%Y-%m-%d")
                 if skipped not in uploaded_dates:
                     raise ValueError(
-                        f"Schedule validation failed: unintentional gap on {skipped} "
+                        f"validate_queue failed: unintentional gap on {skipped} "
                         f"between {prev_dt} and {curr_dt}"
                     )
     print(
-        f"[drip] Schedule validation PASSED: {len(parsed)} pending entries "
-        f"({parsed[0][1]} -> {parsed[-1][1]}), zero duplicates, zero unintentional gaps.",
+        f"[drip] validate_queue PASSED: {len(parsed)} pending entries "
+        f"({parsed[0][1]} -> {parsed[-1][1]}), valid YYYY-MM-DDT11:30:00Z, zero duplicates, zero unintentional gaps.",
         flush=True,
     )
 
@@ -219,6 +225,9 @@ def main():
         print("[drip] All videos in queue.json have already been uploaded. Nothing to do.")
         return
 
+    # Validate queue integrity before uploading
+    validate_queue(items)
+
     # Always sort pending entries strictly chronologically by publish_at before picking BATCH_SIZE
     def sort_key(entry: dict) -> datetime:
         ts = (entry.get("publish_at") or "").strip()
@@ -277,8 +286,8 @@ def main():
         print("[drip] No videos were uploaded.")
         return
 
-    # Validate schedule integrity (zero duplicates, zero unintentional gaps) before committing
-    validate_schedule(items)
+    # Validate queue integrity again before committing
+    validate_queue(items)
 
     QUEUE_PATH.write_text(json.dumps(queue, indent=2) + "\n", encoding="utf-8")
     for vp in files_to_delete:
