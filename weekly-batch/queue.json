@@ -366,6 +366,32 @@
     "duration_sec": 36.77
   },
   {
+    "index": 29,
+    "title": "How Wi-Fi Sends Movies Through Invisible Air #shorts",
+    "description": "How does a 4K movie fly invisibly through solid walls right into your phone? Here's how Wi-Fi radio waves actually work. #shorts #tech #wifi #science #facts",
+    "category": "tech_explainer",
+    "visual_style": "color_pop",
+    "visual_signature": "color_pop + tech_explainer + how_wi_fi_sends_movies_through_invisible_air",
+    "filename": "b56_15_How_Wi_Fi_Sends_Movies_Through_Invisible_Air.mp4",
+    "publish_at": "2026-12-18T11:30:00Z",
+    "uploaded": false,
+    "size_mb": 1.84,
+    "duration_sec": 31.9
+  },
+  {
+    "index": 30,
+    "title": "How Nintendo Went From Playing Cards To Switch #shorts",
+    "description": "Nintendo was founded in 1889 making Japanese Hanafuda cards \u2014 nearly a century before Super Mario. #shorts #nintendo #gaming #business #facts",
+    "category": "journey",
+    "visual_style": "dark_neon",
+    "visual_signature": "dark_neon + journey + how_nintendo_went_from_playing_cards_to_switch",
+    "filename": "b56_16_How_Nintendo_Went_From_Playing_Cards_To_Switch.mp4",
+    "publish_at": "2026-12-19T11:30:00Z",
+    "uploaded": false,
+    "size_mb": 1.53,
+    "duration_sec": 35.97
+  },
+  {
     "index": 11,
     "title": "What If You Were The Last Human On Earth #shorts",
     "description": "Eight billion people vanish overnight \u2014 here is what happens to Earth and your mind from day one to year ten. #shorts #psychology #whatif",
@@ -380,5 +406,31 @@
     "visual_signature": "blueprint_lab + violet_magenta + progress_gauge",
     "uploaded_at": "2026-11-29T21:08:15Z",
     "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/01405b9f6a575f02f860f1ac735fe35a7740e7aa/weekly-batch/videos/11_What_If_You_Were_The_Last_Human_On_Earth.mp4"
+  },
+  {
+    "index": 31,
+    "title": "7 Mind-Blowing Money & Tech Facts #shorts",
+    "description": "From Apple's 1997 rescue by Microsoft to Bitcoin's 21 million hard cap \u2014 7 verified money and tech facts. #shorts #money #tech #business #facts",
+    "category": "quick_facts",
+    "visual_style": "editorial_daylight",
+    "visual_signature": "editorial_daylight + quick_facts + 7_mind_blowing_money_tech_facts",
+    "filename": "b56_17_7_Mind_Blowing_Money_Tech_Facts.mp4",
+    "publish_at": "2026-12-21T11:30:00Z",
+    "uploaded": false,
+    "size_mb": 1.68,
+    "duration_sec": 34.55
+  },
+  {
+    "index": 32,
+    "title": "How Lithium Batteries Actually Store Power #shorts",
+    "description": "Every phone and EV runs on lithium ions shuttling back and forth between two electrodes. Here's how they work \u2014 and why they wear out. #shorts #tech #battery #science #facts",
+    "category": "tech_explainer",
+    "visual_style": "blueprint_sketch",
+    "visual_signature": "blueprint_sketch + tech_explainer + how_lithium_batteries_actually_store_power",
+    "filename": "b56_18_How_Lithium_Batteries_Actually_Store_Power.mp4",
+    "publish_at": "2026-12-22T11:30:00Z",
+    "uploaded": false,
+    "size_mb": 1.65,
+    "duration_sec": 27.93
   }
 ]
