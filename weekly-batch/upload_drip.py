@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """
 Automated 4-Per-Day Drip Uploader for GitHub Actions -> Zapier Webhook.
-Reads weekly-batch/queue.json, sends the next 4 videos with uploaded=false
-to ZAPIER_WEBHOOK_URL, marks them uploaded=true, removes the uploaded .mp4 files
-from weekly-batch/videos/ to keep the repo lightweight, and saves queue.json.
+- Sorts pending (uploaded=false) entries chronologically by publish_at before picking BATCH_SIZE=4.
+- Safety guard: verifies publish_at >= now + 2 hours (UTC). If in the past or < 2h away,
+  assigns the earliest unused future 11:30:00Z slot (never jumping past empty dates).
+- Includes explicit "privacy_status": "private" in the Zapier JSON payload.
+- Validates zero duplicate dates and zero unintentional schedule gaps before committing.
 """
 
 import json
@@ -22,9 +24,11 @@ BATCH_DIR = REPO_ROOT / "weekly-batch"
 VIDEOS_DIR = BATCH_DIR / "videos"
 QUEUE_PATH = BATCH_DIR / "queue.json"
 BATCH_SIZE = int(os.environ.get("DRIP_BATCH_SIZE", "4"))
-MIN_FUTURE_HOURS = 24
+MIN_FUTURE_HOURS = 2
 SCHEDULE_HOUR_UTC = 11
 SCHEDULE_MINUTE_UTC = 30
+# Dates already occupied on YouTube outside pending slots
+RESERVED_DATES = {"2026-12-01", "2026-12-02", "2026-12-03", "2026-12-20"}
 
 
 def parse_utc(ts: str) -> datetime:
@@ -35,10 +39,25 @@ def format_utc(dt: datetime) -> str:
     return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def collect_used_dates(all_items: list[dict], exclude_item: dict | None = None) -> set[str]:
+    used = set(RESERVED_DATES)
+    for entry in all_items:
+        if entry is exclude_item:
+            continue
+        ts = (entry.get("publish_at") or "").strip()
+        if not ts:
+            continue
+        try:
+            used.add(parse_utc(ts).strftime("%Y-%m-%d"))
+        except ValueError:
+            continue
+    return used
+
+
 def ensure_future_publish_at(item: dict, all_items: list[dict]) -> bool:
-    """Verify item['publish_at'] is at least 24 hours in the future (UTC).
-    If not, bump it to the next available daily 11:30:00Z slot strictly after
-    the latest publish_at in queue.json (and >= now + 24h).
+    """Verify item['publish_at'] is at least 2 hours in the future (UTC).
+    If missing, invalid, or < now + 2 hours, assign the earliest unused future
+    11:30:00Z date (never jumping to the end of the month).
     Returns True if item['publish_at'] was updated.
     """
     now = datetime.now(timezone.utc)
@@ -55,45 +74,79 @@ def ensure_future_publish_at(item: dict, all_items: list[dict]) -> bool:
     if current_dt is not None and current_dt >= min_allowed:
         return False
 
-    latest_dt = None
-    for entry in all_items:
-        ts = (entry.get("publish_at") or "").strip()
-        if not ts:
-            continue
-        try:
-            dt = parse_utc(ts)
-            if latest_dt is None or dt > latest_dt:
-                latest_dt = dt
-        except ValueError:
-            continue
-
-    if latest_dt is not None:
-        candidate = (latest_dt + timedelta(days=1)).replace(
-            hour=SCHEDULE_HOUR_UTC, minute=SCHEDULE_MINUTE_UTC, second=0, microsecond=0
-        )
-    else:
-        candidate = min_allowed.replace(
-            hour=SCHEDULE_HOUR_UTC, minute=SCHEDULE_MINUTE_UTC, second=0, microsecond=0
-        )
-
-    while candidate < min_allowed:
+    used_dates = collect_used_dates(all_items, exclude_item=item)
+    candidate = now.replace(hour=SCHEDULE_HOUR_UTC, minute=SCHEDULE_MINUTE_UTC, second=0, microsecond=0)
+    while candidate < min_allowed or candidate.strftime("%Y-%m-%d") in used_dates:
         candidate += timedelta(days=1)
 
     old_ts = item.get("publish_at")
     item["publish_at"] = format_utc(candidate)
     print(
-        f"[drip] SAFEGUARD: Bumped publish_at for '{item['title']}' "
-        f"from {old_ts} -> {item['publish_at']} (>= {MIN_FUTURE_HOURS}h in future)",
+        f"[drip] SAFEGUARD: Reassigned publish_at for '{item['title']}' "
+        f"from {old_ts} -> {item['publish_at']} (earliest unused >= +{MIN_FUTURE_HOURS}h slot)",
         flush=True,
     )
     return True
+
+
+def validate_schedule(all_items: list[dict]) -> None:
+    """Validate that remaining pending entries have zero duplicate dates
+    and zero unintentional gaps (only skipping dates already scheduled/reserved).
+    """
+    uploaded_dates = set(RESERVED_DATES)
+    for entry in all_items:
+        if entry.get("uploaded", False):
+            ts = (entry.get("publish_at") or "").strip()
+            if ts:
+                try:
+                    uploaded_dates.add(parse_utc(ts).strftime("%Y-%m-%d"))
+                except ValueError:
+                    pass
+
+    pending = [entry for entry in all_items if not entry.get("uploaded", False)]
+    if not pending:
+        return
+
+    parsed = []
+    seen_pending_dates = set()
+    for entry in pending:
+        ts = (entry.get("publish_at") or "").strip()
+        if not ts:
+            raise ValueError(f"Schedule validation failed: missing publish_at for '{entry.get('title')}'")
+        dt = parse_utc(ts)
+        d_str = dt.strftime("%Y-%m-%d")
+        if d_str in seen_pending_dates:
+            raise ValueError(f"Schedule validation failed: duplicate pending publish date {d_str} ('{entry.get('title')}')")
+        seen_pending_dates.add(d_str)
+        parsed.append((dt, d_str, entry.get("title", "")))
+
+    parsed.sort(key=lambda x: x[0])
+    for i in range(1, len(parsed)):
+        prev_dt = parsed[i - 1][0].date()
+        curr_dt = parsed[i][0].date()
+        delta_days = (curr_dt - prev_dt).days
+        if delta_days < 1:
+            raise ValueError(f"Schedule validation failed: non-increasing dates {prev_dt} -> {curr_dt}")
+        if delta_days > 1:
+            # Verify every intermediate date is intentionally occupied by an uploaded/reserved slot
+            for step in range(1, delta_days):
+                skipped = (prev_dt + timedelta(days=step)).strftime("%Y-%m-%d")
+                if skipped not in uploaded_dates:
+                    raise ValueError(
+                        f"Schedule validation failed: unintentional gap on {skipped} "
+                        f"between {prev_dt} and {curr_dt}"
+                    )
+    print(
+        f"[drip] Schedule validation PASSED: {len(parsed)} pending entries "
+        f"({parsed[0][1]} -> {parsed[-1][1]}), zero duplicates, zero unintentional gaps.",
+        flush=True,
+    )
 
 
 def detect_repo_slug() -> str:
     slug = os.environ.get("GITHUB_REPOSITORY", "").strip()
     if slug:
         return slug
-    # Fallback: parse git remote origin
     out = subprocess.check_output(["git", "config", "--get", "remote.origin.url"], cwd=REPO_ROOT, text=True).strip()
     out = out.removesuffix(".git")
     if "github.com/" in out:
@@ -166,12 +219,20 @@ def main():
         print("[drip] All videos in queue.json have already been uploaded. Nothing to do.")
         return
 
+    # Always sort pending entries strictly chronologically by publish_at before picking BATCH_SIZE
+    def sort_key(entry: dict) -> datetime:
+        ts = (entry.get("publish_at") or "").strip()
+        try:
+            return parse_utc(ts)
+        except ValueError:
+            return datetime.max.replace(tzinfo=timezone.utc)
+
+    pending.sort(key=sort_key)
     batch = pending[:BATCH_SIZE]
     repo_slug = detect_repo_slug()
-    # Pin to current commit SHA if available so raw URL remains downloadable even after main deletes the MP4
     git_ref = os.environ.get("GITHUB_SHA", "").strip() or "main"
 
-    print(f"[drip] Found {len(pending)} pending videos; sending next {len(batch)} via {repo_slug}@{git_ref[:12]}...")
+    print(f"[drip] Found {len(pending)} pending videos (sorted chronologically); sending next {len(batch)} via {repo_slug}@{git_ref[:12]}...")
 
     uploaded_titles = []
     files_to_delete = []
@@ -184,7 +245,6 @@ def main():
             continue
 
         if ensure_future_publish_at(item, items):
-            # Persist bumped future publish_at before posting to Zapier
             QUEUE_PATH.write_text(json.dumps(queue, indent=2) + "\n", encoding="utf-8")
 
         video_url = build_raw_url(repo_slug, git_ref, filename)
@@ -217,7 +277,9 @@ def main():
         print("[drip] No videos were uploaded.")
         return
 
-    # Save updated queue.json and remove uploaded MP4s from main branch
+    # Validate schedule integrity (zero duplicates, zero unintentional gaps) before committing
+    validate_schedule(items)
+
     QUEUE_PATH.write_text(json.dumps(queue, indent=2) + "\n", encoding="utf-8")
     for vp in files_to_delete:
         if vp.exists():
