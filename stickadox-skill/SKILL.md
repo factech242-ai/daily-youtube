@@ -55,16 +55,17 @@ Every video **MUST** belong to one of these 3 real-world formats and log `"categ
 2. **80%+ HUD-Free Full-Screen Canvas:** Keep `scene.show_hud: false` on at least **80% of scenes**. Only enable the compact floating stat badge (`hud_callout: { value, label }`) on **1–2 key numeric scenes** (or `fact_number` stamps on `quick_facts`).
 3. **Real Interactive Props — ZERO Generic Floating Icons:** Every scene uses an integrated character + prop action rig (`scene.action`) inside a 3-layer parallax world.
 4. **Dynamic Non-Repeating Camera Framing:** Never hold the same `scene.shot` or center-standing pose for two consecutive scenes.
-5. **Lightweight Encoding (`scripts/render.mjs`):** `1080x1920`, `30fps`, `libx264 -preset fast -crf 23 -pix_fmt yuv420p -movflags +faststart`, `aac -b:a 128k` (`~4–7 MB`).
+5. **Strict `< 3.8 MB` Compression Cap (`scripts/render.mjs` & `scripts/verify.py`):** Every `1080x1920`, `30fps` H.264/AAC `.mp4` MUST stay **strictly under `3.8 MB`** (`libx264 -preset fast -crf 26 -maxrate 680k -bufsize 1360k -pix_fmt yuv420p -movflags +faststart`, `aac -b:a 96k`, plus automatic `< 3.70 MB` clamp) so Make.com never rejects a file and 56 videos stay well inside the 512 MB/month free transfer cap.
 
 ---
 
-## 4. Strict Consecutive Scheduling & Drip Upload Rules (`weekly-batch/upload_drip.py`)
+## 4. Strict Consecutive 8-Per-Day Scheduling & Drip Upload Rules (`weekly-batch/upload_drip.py`)
 
-- **Chronological Selection:** Always sort `"uploaded": false` entries chronologically by `publish_at` before picking `BATCH_SIZE = 4`.
+- **8 Videos/Day + Zero Throttling:** `BATCH_SIZE = 8` with `time.sleep(240)` (4 minutes) between webhook POSTs (except after the 8th video) and `timeout-minutes: 45` in `.github/workflows/daily-drip.yml`.
+- **Chronological Selection:** Always sort `"uploaded": false` entries chronologically by `publish_at` before picking `BATCH_SIZE = 8`.
 - **2-Hour Future Safety Guard (Earliest Unused Slot):** Verify `publish_at >= now + 2 hours` (UTC). If a date is ever in the past or `< 2h` away, assign the **earliest unused future `11:30:00Z` date** (NEVER jump it to the end of the month).
-- **Explicit Private Scheduling:** Always include `"privacy_status": "private"` in the Zapier webhook JSON payload and keep `time.sleep(240)` spacing between posts.
-- **Pre-Commit Validation:** Validate zero duplicate pending dates, zero unintentional gaps between consecutive pending dates, and zero consecutive duplicate `category` values before committing `weekly-batch/queue.json`.
+- **Explicit Private Scheduling:** Always include `"privacy_status": "private"` in the Zapier/Make.com webhook JSON payload.
+- **Pre-Commit Validation:** Validate zero duplicate pending dates, zero unintentional gaps between consecutive pending dates, zero consecutive duplicate `category` values, and unique `visual_signature` across consecutive videos before committing `weekly-batch/queue.json`.
 
 ---
 

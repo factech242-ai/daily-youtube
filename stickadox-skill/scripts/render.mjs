@@ -181,11 +181,13 @@ async function main() {
     '-map', '1:a:0',
     '-c:v', 'libx264',
     '-preset', 'fast',
-    '-crf', '23',
+    '-crf', '26',
+    '-maxrate', '680k',
+    '-bufsize', '1360k',
     '-r', String(opts.fps),
     '-pix_fmt', 'yuv420p',
     '-c:a', 'aac',
-    '-b:a', '128k',
+    '-b:a', '96k',
     '-ar', '48000',
     '-metadata', `title=${metaTitle}`,
     '-metadata', `description=${metaDesc}`,
@@ -221,7 +223,7 @@ async function main() {
   const captureOpts =
     opts.format === 'png'
       ? { format: 'png' }
-      : { format: 'jpeg', quality: 93, optimizeForSpeed: true };
+      : { format: 'jpeg', quality: 92, optimizeForSpeed: true };
 
   try {
     const tRender = Date.now();
@@ -273,6 +275,30 @@ async function main() {
     }
   } finally {
     await Promise.all(workers.map((w) => w.browser.close().catch(() => {})));
+  }
+
+  // Strict <3.8 MB Make.com transfer safety clamp (target <= 3.55 MB if over 3.70 MB)
+  const MAX_SAFE_BYTES = Math.floor(3.70 * 1024 * 1024);
+  if (fs.statSync(outputPath).size > MAX_SAFE_BYTES) {
+    const tmpSmall = path.join(workDir, 'clamped.mp4');
+    const targetBits = 3.45 * 1024 * 1024 * 8;
+    const audioBps = 96_000;
+    const videoKbps = Math.max(260, Math.floor((targetBits / Math.max(10, renderDuration) - audioBps) / 1000));
+    console.log(`[render] Clamping output below 3.8 MB (target video=${videoKbps}k)...`);
+    execFileSync(
+      'ffmpeg',
+      [
+        '-y', '-i', outputPath,
+        '-c:v', 'libx264', '-preset', 'medium',
+        '-b:v', `${videoKbps}k`, '-maxrate', `${Math.round(videoKbps * 1.15)}k`, '-bufsize', `${videoKbps * 2}k`,
+        '-pix_fmt', 'yuv420p',
+        '-c:a', 'aac', '-b:a', '96k', '-ar', '48000',
+        '-movflags', '+faststart',
+        tmpSmall,
+      ],
+      { stdio: 'pipe' }
+    );
+    fs.renameSync(tmpSmall, outputPath);
   }
 
   if (!opts.keepWork) {

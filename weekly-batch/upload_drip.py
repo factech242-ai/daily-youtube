@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Automated 4-Per-Day Drip Uploader for GitHub Actions -> Zapier Webhook.
-- Sorts pending (uploaded=false) entries chronologically by publish_at before picking BATCH_SIZE=4.
+Automated 8-Per-Day Drip Uploader for GitHub Actions -> Zapier Webhook.
+- Sorts pending (uploaded=false) entries chronologically by publish_at before picking BATCH_SIZE=8.
 - Safety guard: verifies publish_at >= now + 2 hours (UTC). If in the past or < 2h away,
   assigns the earliest unused future 11:30:00Z slot (never jumping past empty dates).
 - Includes explicit "privacy_status": "private" in the Zapier JSON payload.
@@ -23,7 +23,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 BATCH_DIR = REPO_ROOT / "weekly-batch"
 VIDEOS_DIR = BATCH_DIR / "videos"
 QUEUE_PATH = BATCH_DIR / "queue.json"
-BATCH_SIZE = int(os.environ.get("DRIP_BATCH_SIZE", "4"))
+BATCH_SIZE = int(os.environ.get("DRIP_BATCH_SIZE", "8"))
 MIN_FUTURE_HOURS = 2
 SCHEDULE_HOUR_UTC = 11
 SCHEDULE_MINUTE_UTC = 30

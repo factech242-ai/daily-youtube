@@ -6,7 +6,7 @@ High-retention vertical (`1080x1920`, `30fps`) motion-graphics visual system whe
 
 ## 1. Core Visual Architecture (3-Layer Depth Per Scene)
 
-Every scene renders on **HTML5 Canvas + inline SVG** in **Headless Chromium (Puppeteer)** piped directly into **FFmpeg** (`libx264 -preset fast -crf 23 -pix_fmt yuv420p`, `aac -b:a 128k`, `-movflags +faststart`):
+Every scene renders on **HTML5 Canvas + inline SVG** in **Headless Chromium (Puppeteer)** piped directly into **FFmpeg** (`libx264 -preset fast -crf 26 -maxrate 680k -bufsize 1360k -pix_fmt yuv420p`, `aac -b:a 96k`, `-movflags +faststart`, **strictly `< 3.8 MB`** per Short for Make.com's 512 MB/month free transfer limit):
 
 1. **Far Parallax Environment Layer (`scene.setting` + `scene.palette`):** Full-bleed illustrated room, street, vault, kitchen, gym, X-ray scanner, bedroom, bathroom, rooftop, or split-screen moving at `0.35x` camera parallax.
 2. **Midground Interactive Actor + Prop Layer (`scene.action`):** Our signature sculptural dark-obsidian FACTECK stickman with luminous rim lighting and blinking expressive eyes **physically engaging with the environment** (lifting a bending steel barbell, touching a glowing red stove pan, gazing into a beveled mirror with independent reflection, lying twisted in bed beside a `03:14` clock, sprinting down a neon avenue, etc.).

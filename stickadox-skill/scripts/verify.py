@@ -22,7 +22,12 @@ def parse_fps(rate_str: str) -> float:
     return float(rate_str)
 
 
-def verify_video(mp4_path: Path, min_bytes: int = 1_048_576, min_duration: float = 10.0) -> dict:
+def verify_video(
+    mp4_path: Path,
+    min_bytes: int = 300_000,
+    max_bytes: int = 3_984_588,
+    min_duration: float = 10.0,
+) -> dict:
     if not mp4_path.exists():
         raise FileNotFoundError(f"MP4 file not found: {mp4_path}")
 
@@ -73,6 +78,8 @@ def verify_video(mp4_path: Path, min_bytes: int = 1_048_576, min_duration: float
 
     if size_bytes < min_bytes:
         errors.append(f"File size {size_bytes:,} bytes is below minimum {min_bytes:,} bytes")
+    if max_bytes and size_bytes >= max_bytes:
+        errors.append(f"File size {size_bytes / (1024*1024):.2f} MB exceeds strict {max_bytes / (1024*1024):.2f} MB cap")
 
     report = {
         "file": str(mp4_path),
@@ -100,14 +107,15 @@ def verify_video(mp4_path: Path, min_bytes: int = 1_048_576, min_duration: float
 def main():
     parser = argparse.ArgumentParser(description="Verify Stickadox MP4 with ffprobe.")
     parser.add_argument("files", nargs="+", help="MP4 file(s) to verify")
-    parser.add_argument("--min-bytes", type=int, default=1_048_576, help="Minimum file size in bytes (default: 1 MB)")
+    parser.add_argument("--min-bytes", type=int, default=300_000, help="Minimum file size in bytes")
+    parser.add_argument("--max-bytes", type=int, default=3_984_588, help="Strict max file size in bytes (default: 3.80 MB)")
     parser.add_argument("--min-duration", type=float, default=10.0, help="Minimum duration in seconds")
     args = parser.parse_args()
 
     all_ok = True
     reports = []
     for f in args.files:
-        rep = verify_video(Path(f), min_bytes=args.min_bytes, min_duration=args.min_duration)
+        rep = verify_video(Path(f), min_bytes=args.min_bytes, max_bytes=args.max_bytes, min_duration=args.min_duration)
         reports.append(rep)
         status = "PASS" if rep["valid"] else "FAIL"
         print(
