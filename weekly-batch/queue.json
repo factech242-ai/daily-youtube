@@ -497,5 +497,70 @@
     "uploaded": false,
     "size_mb": 1.71,
     "duration_sec": 32.17
+  },
+  {
+    "index": 38,
+    "title": "How Fiber Optics Move Data At Light Speed #shorts",
+    "description": "How does glass carry terabits of data without light leaking out around bends? Here's total internal reflection explained in 30 seconds. #shorts #tech #fiber #physics #facts",
+    "category": "tech_explainer",
+    "visual_style": "dark_neon",
+    "visual_signature": "dark_neon + tech_explainer + how_fiber_optics_move_data_at_light_speed",
+    "filename": "b56_24_How_Fiber_Optics_Move_Data_At_Light_Speed.mp4",
+    "publish_at": "2026-12-28T11:30:00Z",
+    "uploaded": false,
+    "size_mb": 1.45,
+    "duration_sec": 28.06
+  },
+  {
+    "index": 39,
+    "title": "How Pixar Went From Failed Hardware To Animation King #shorts",
+    "description": "Pixar didn't start making movies \u2014 it sold $135,000 computers nobody bought, until Steve Jobs backed Toy Story. #shorts #pixar #tech #business #facts",
+    "category": "journey",
+    "visual_style": "editorial_daylight",
+    "visual_signature": "editorial_daylight + journey + how_pixar_went_from_failed_hardware_to_animation_king",
+    "filename": "b56_25_How_Pixar_Went_From_Failed_Hardware_To_Animation_King.mp4",
+    "publish_at": "2026-12-29T11:30:00Z",
+    "uploaded": false,
+    "size_mb": 1.59,
+    "duration_sec": 33.22
+  },
+  {
+    "index": 40,
+    "title": "7 Surprising Smartphone Facts #shorts",
+    "description": "From the first smartphone built by IBM in 1994 to how many times we check our phones daily \u2014 7 verified smartphone facts. #shorts #smartphone #tech #facts",
+    "category": "quick_facts",
+    "visual_style": "blueprint_sketch",
+    "visual_signature": "blueprint_sketch + quick_facts + 7_surprising_smartphone_facts",
+    "filename": "b56_26_7_Surprising_Smartphone_Facts.mp4",
+    "publish_at": "2026-12-30T11:30:00Z",
+    "uploaded": false,
+    "size_mb": 1.75,
+    "duration_sec": 31.93
+  },
+  {
+    "index": 41,
+    "title": "How QR Codes Work Even When Damaged #shorts",
+    "description": "Ever noticed how a QR code still scans even if 30% of it is ripped or covered by a logo? Here's the genius math inside. #shorts #tech #qrcode #engineering #facts",
+    "category": "tech_explainer",
+    "visual_style": "color_pop",
+    "visual_signature": "color_pop + tech_explainer + how_qr_codes_work_even_when_damaged",
+    "filename": "b56_27_How_QR_Codes_Work_Even_When_Damaged.mp4",
+    "publish_at": "2026-12-31T11:30:00Z",
+    "uploaded": false,
+    "size_mb": 1.52,
+    "duration_sec": 30.68
+  },
+  {
+    "index": 42,
+    "title": "How Spotify Beat Piracy And Saved Music #shorts",
+    "description": "In 2006, music piracy was crushing record labels \u2014 until Daniel Ek built streaming faster than stealing. #shorts #spotify #tech #business #facts",
+    "category": "journey",
+    "visual_style": "dark_neon",
+    "visual_signature": "dark_neon + journey + how_spotify_beat_piracy_and_saved_music",
+    "filename": "b56_28_How_Spotify_Beat_Piracy_And_Saved_Music.mp4",
+    "publish_at": "2027-01-01T11:30:00Z",
+    "uploaded": false,
+    "size_mb": 1.61,
+    "duration_sec": 31.25
   }
 ]
