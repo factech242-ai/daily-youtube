@@ -11,7 +11,7 @@ import os
 import subprocess
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import quote
 
@@ -22,6 +22,71 @@ BATCH_DIR = REPO_ROOT / "weekly-batch"
 VIDEOS_DIR = BATCH_DIR / "videos"
 QUEUE_PATH = BATCH_DIR / "queue.json"
 BATCH_SIZE = int(os.environ.get("DRIP_BATCH_SIZE", "4"))
+MIN_FUTURE_HOURS = 24
+SCHEDULE_HOUR_UTC = 11
+SCHEDULE_MINUTE_UTC = 30
+
+
+def parse_utc(ts: str) -> datetime:
+    return datetime.fromisoformat(ts.replace("Z", "+00:00")).astimezone(timezone.utc)
+
+
+def format_utc(dt: datetime) -> str:
+    return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def ensure_future_publish_at(item: dict, all_items: list[dict]) -> bool:
+    """Verify item['publish_at'] is at least 24 hours in the future (UTC).
+    If not, bump it to the next available daily 11:30:00Z slot strictly after
+    the latest publish_at in queue.json (and >= now + 24h).
+    Returns True if item['publish_at'] was updated.
+    """
+    now = datetime.now(timezone.utc)
+    min_allowed = now + timedelta(hours=MIN_FUTURE_HOURS)
+
+    current_dt = None
+    raw_ts = (item.get("publish_at") or "").strip()
+    if raw_ts:
+        try:
+            current_dt = parse_utc(raw_ts)
+        except ValueError:
+            current_dt = None
+
+    if current_dt is not None and current_dt >= min_allowed:
+        return False
+
+    latest_dt = None
+    for entry in all_items:
+        ts = (entry.get("publish_at") or "").strip()
+        if not ts:
+            continue
+        try:
+            dt = parse_utc(ts)
+            if latest_dt is None or dt > latest_dt:
+                latest_dt = dt
+        except ValueError:
+            continue
+
+    if latest_dt is not None:
+        candidate = (latest_dt + timedelta(days=1)).replace(
+            hour=SCHEDULE_HOUR_UTC, minute=SCHEDULE_MINUTE_UTC, second=0, microsecond=0
+        )
+    else:
+        candidate = min_allowed.replace(
+            hour=SCHEDULE_HOUR_UTC, minute=SCHEDULE_MINUTE_UTC, second=0, microsecond=0
+        )
+
+    while candidate < min_allowed:
+        candidate += timedelta(days=1)
+
+    old_ts = item.get("publish_at")
+    item["publish_at"] = format_utc(candidate)
+    print(
+        f"[drip] SAFEGUARD: Bumped publish_at for '{item['title']}' "
+        f"from {old_ts} -> {item['publish_at']} (>= {MIN_FUTURE_HOURS}h in future)",
+        flush=True,
+    )
+    return True
 
 
 def detect_repo_slug() -> str:
@@ -118,15 +183,24 @@ def main():
             print(f"[drip] WARNING: Local file missing for {filename}; skipping.", file=sys.stderr)
             continue
 
+        if ensure_future_publish_at(item, items):
+            # Persist bumped future publish_at before posting to Zapier
+            QUEUE_PATH.write_text(json.dumps(queue, indent=2) + "\n", encoding="utf-8")
+
         video_url = build_raw_url(repo_slug, git_ref, filename)
         payload = {
             "title": item["title"],
             "description": item["description"],
             "video_url": video_url,
             "publish_at": item["publish_at"],
+            "privacy_status": "private",
         }
 
-        print(f"[drip] Sending ({idx + 1}/{len(batch)}): {item['title']} | publish_at={item['publish_at']} | url={video_url}")
+        print(
+            f"[drip] Sending ({idx + 1}/{len(batch)}): {item['title']} | "
+            f"publish_at={item['publish_at']} | privacy_status=private | url={video_url}",
+            flush=True,
+        )
         post_to_zapier(webhook_url, payload)
 
         item["uploaded"] = True
