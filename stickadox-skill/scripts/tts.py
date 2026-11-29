@@ -293,6 +293,7 @@ async def build_narration(script_path: Path, work_dir: Path, voice: str, rate: s
     manifest = {
         "title": script.get("title", "Untitled Short"),
         "description": script.get("description", ""),
+        "category": script.get("category", "tech_explainer"),
         "tags": script.get("tags", []),
         "handle": script.get("handle", "FACTECK"),
         "environment": env_name,

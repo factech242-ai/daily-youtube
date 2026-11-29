@@ -36,8 +36,13 @@ Never hold the same environment on two consecutive scenes:
 | `cosmic_void` | Deep space nebula with glowing curved planetary horizon below for zero-gravity / cosmic beats |
 | `clockwork_chamber` | Surreal bronze mechanical clock interior with giant dial ring, sweeping tick marks, and warm gear glow |
 | `mind_labyrinth` | Receding Escher-style geometric perspective corridors for psychology, memory, and consciousness beats |
-| `courtroom_spotlight` | Stark interrogation / truth room with harsh overhead lamp cone and dark metal table |
+| `courtroom_spotlight` | Stark interrogation / boardroom spotlight with harsh overhead lamp cone and dark metal table |
 | `split_comparison` | High-contrast 50/50 split-screen (Cool Cyan left vs Crimson Alert right) with central glowing divider beam & dual headers |
+| `diner_booth` | Warm 1990s neon retro diner booth with red vinyl seats, glowing window neon strip, and tabletop (startup origin stories!) |
+| `chip_cleanroom` | Futuristic semiconductor silicon fab cleanroom with glowing PCB traces and giant translucent silicon wafer disc |
+| `server_datacenter` | Towering perspective AI GPU server racks with blinking status LEDs and glowing fiber-optic data aisle |
+| `stock_skyrocket` | Dramatic market chart grid with colossal glowing exponential green growth curve surging across the backdrop |
+| `subsea_ocean` | Deep ocean floor pierced by top sunlight shafts with glowing armored transoceanic fiber-optic cable snaking across seabed |
 
 ---
 
@@ -48,24 +53,28 @@ Never repeat the same color grade on consecutive scenes:
 
 ---
 
-## 4. 16 Interactive Character + Prop Action Rigs (`scene.action`)
+## 4. 20 Interactive Character + Prop Action Rigs (`scene.action`)
 
-Zero generic floating icons — the stickman directly interacts with physical objects:
+Zero generic floating icons — the stickman directly interacts with physical objects (plus optional big animated `fact_number` badge `#1`..`#10` for `quick_facts` countdowns):
+- `diner_sketch` — Two co-founders seated across a retro diner booth leaning over steaming coffee & a glowing sketched napkin blueprint
+- `chip_hold` — Hero cradling a gleaming, pulsing GPU/microchip package with gold IC pins & custom `prop_label` (`GPU`, `3nm`, `AI`)
+- `chart_climb` — Confident hero pointing up alongside a colossal animated glowing exponential growth arrow
+- `server_inspect` — Hero standing inside a glowing AI datacenter aisle with live fiber data packets streaking past
 - `lift_barbell` — Athletic wide stance pressing a heavy flexing steel barbell with stacked weight plates overhead
 - `touch_hot_pan` — Side-profile reaching over kitchen counter to grip a glowing cherry-red sizzling skillet with rising smoke
 - `hand_closeup` — Macro close-up of oversized forearm & hand hovering/touching glowing red coils with dense rising smoke plumes
-- `xray_zoom` — Full-screen translucent skeletal torso/ribs/arms with live sweeping MRI scanline and pulsing crimson muscle-tear hotspots
-- `sleep_bed` — Stickman twisted awkwardly under blanket on bed beside glowing `03:14` digital nightstand clock
+- `xray_zoom` — Full-screen translucent skeletal/internal diagram with live sweeping scanline and pulsing hotspots
+- `sleep_bed` — Stickman in bed beside glowing `03:14` digital nightstand clock
 - `mirror_gaze` — Over-the-shoulder foreground silhouette staring into steamy beveled mirror while independent reflection reacts inside
-- `split_dual` — Two contrasting stickmen side-by-side across the 50/50 split screen (e.g., healthy cyan state vs damaged crimson state)
-- `face_closeup` — Extreme cinematic close-up (`r=210` head + broad shoulders) spotlighting dramatic eyes, brows, and side rim light
+- `split_dual` — Two contrasting stickmen side-by-side across the 50/50 split screen (e.g., `CPU` vs `GPU` or `1996` vs `2024`)
+- `face_closeup` — Extreme cinematic close-up (`r=210` head + soft radial backlight aura) spotlighting intense eyes & brows
 - `desk_work` — Seated leaning over glowing dual monitor terminal displaying live animated waveforms
 - `hold_cash_vault` — Holding glowing gold/cash bar flanked by towering stacks of cash and gold inside vault
 - `sprint_action` — Leaning side-profile high-speed sprint with pumping limbs and horizontal speed streaks
 - `push_clock_gears` — Bracing both hands against a giant rotating bronze clockwork gear
-- `float_zero_g` — Tilted weightless zero-gravity float surrounded by drifting everyday objects
+- `float_zero_g` — Tilted weightless zero-gravity float surrounded by drifting objects
 - `crowd_standout` — Illuminated hero isolated amidst animated silhouette commuters
-- `collapse_kneel` — Dramatic low-angle kneeling/overwhelmed emotional twist beat
+- `collapse_kneel` — Dramatic low-angle kneeling/crisis beat (e.g., near-bankruptcy turning point)
 - `walk_corridor` — Dynamic striding silhouette advancing through an environmental corridor, street, or rooftop
 
 ---

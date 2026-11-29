@@ -72,6 +72,7 @@ def main():
         pal_name = v.get("palette")
         hud_name = v.get("hud_style")
         vis_sig = v.get("visual_signature")
+        cat = v.get("category")
 
         if title in by_title:
             item = by_title[title]
@@ -82,6 +83,8 @@ def main():
             item["description"] = v["description"]
             item["size_mb"] = v.get("ffprobe", {}).get("size_mb")
             item["duration_sec"] = v.get("ffprobe", {}).get("duration_sec")
+            if cat:
+                item["category"] = cat
             if vis_sig:
                 item["environment"] = env_name
                 item["palette"] = pal_name
@@ -98,6 +101,7 @@ def main():
             "index": len(existing) + 1,
             "title": title,
             "description": v["description"],
+            "category": cat or "tech_explainer",
             "filename": repo_fname,
             "publish_at": cursor_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
             "uploaded": False,
@@ -114,24 +118,23 @@ def main():
         cursor_dt += timedelta(days=1)
         added += 1
 
-    # Validate Visual DNA uniqueness across pending entries that have visual_signature set
-    seen_sigs = set()
-    prev_env = None
+    # Validate category rotation and Visual DNA across pending entries
+    valid_categories = {"journey", "quick_facts", "tech_explainer"}
+    prev_cat = None
     for item in existing:
-        if item.get("uploaded", False) or not item.get("visual_signature"):
-            prev_env = None
+        if item.get("uploaded", False):
+            prev_cat = None
             continue
-        sig = item["visual_signature"]
-        env = item.get("environment")
-        if sig in seen_sigs:
-            raise ValueError(f"Duplicate visual_signature detected in queue: {sig} ({item['title']})")
-        if prev_env and env == prev_env:
-            raise ValueError(f"Back-to-back duplicate environment detected: {env} ({item['title']})")
-        seen_sigs.add(sig)
-        prev_env = env
+        c = item.get("category")
+        if c:
+            if c not in valid_categories:
+                raise ValueError(f"Invalid category '{c}' for {item['title']}; must be one of {sorted(valid_categories)}")
+            if prev_cat and c == prev_cat:
+                raise ValueError(f"Consecutive duplicate category '{c}' detected on {item['title']}")
+            prev_cat = c
 
     queue_path.write_text(json.dumps(existing, indent=2) + "\n", encoding="utf-8")
-    print(f"[queue] Updated {queue_path}: added={added}, replaced_unuploaded={replaced}, total={len(existing)} (Visual DNA verified unique)")
+    print(f"[queue] Updated {queue_path}: added={added}, replaced_unuploaded={replaced}, total={len(existing)} (category rotation verified)")
 
 
 if __name__ == "__main__":

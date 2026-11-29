@@ -824,6 +824,141 @@
       c.beginPath(); c.moveTo(0, 1220); c.lineTo(540, 1220); c.stroke();
       c.strokeStyle = 'rgba(255,77,90,0.45)';
       c.beginPath(); c.moveTo(540, 1220); c.lineTo(W, 1220); c.stroke();
+    } else if (setting === 'diner_booth') {
+      // Retro warm 1990s diner booth (startup origin story!)
+      c.fillStyle = '#1E1110';
+      c.fillRect(0, 0, W, 1140);
+      // Warm neon diner window & horizontal blinds glow
+      c.fillStyle = '#2B1822';
+      c.fillRect(80, 210, 920, 480);
+      c.strokeStyle = '#F59E0B';
+      c.lineWidth = 6;
+      c.strokeRect(80, 210, 920, 480);
+      // Warm neon sign glow bar across top of window
+      c.strokeStyle = '#FB7185';
+      c.lineWidth = 10;
+      c.beginPath(); c.moveTo(130, 280); c.lineTo(950, 280); c.stroke();
+      const dGlow = c.createRadialGradient(540, 320, 20, 540, 620, 520);
+      dGlow.addColorStop(0, 'rgba(251,191,36,0.30)');
+      dGlow.addColorStop(0.6, 'rgba(251,113,133,0.10)');
+      dGlow.addColorStop(1, 'rgba(0,0,0,0)');
+      c.fillStyle = dGlow;
+      c.fillRect(0, 180, W, 940);
+      // Vinyl red booth backrests on left & right
+      c.fillStyle = '#5C131C';
+      c.fillRect(40, 660, 220, 460);
+      c.fillRect(820, 660, 220, 460);
+      c.strokeStyle = '#FB7185'; c.lineWidth = 4;
+      c.strokeRect(40, 660, 220, 460);
+      c.strokeRect(820, 660, 220, 460);
+      // Diner tabletop in midground
+      c.fillStyle = '#2B2220';
+      c.fillRect(0, 1080, W, 840);
+      c.fillStyle = '#D97706';
+      c.fillRect(0, 1080, W, 24);
+    } else if (setting === 'chip_cleanroom') {
+      // Bright futuristic semiconductor silicon fab cleanroom
+      const cf = c.createLinearGradient(0, 0, 0, H);
+      cf.addColorStop(0, '#071F1A');
+      cf.addColorStop(0.55, '#0F3D31');
+      cf.addColorStop(1, '#04120E');
+      c.fillStyle = cf;
+      c.fillRect(0, 0, W, H);
+      // Glowing gold & emerald PCB trace lines radiating across backdrop
+      c.strokeStyle = `rgba(${pal.rgb},0.22)`;
+      c.lineWidth = 3;
+      for (let i = 0; i < 12; i++) {
+        const y = 140 + i * 95;
+        c.beginPath();
+        c.moveTo(0, y); c.lineTo(240 + (i % 3) * 80, y);
+        c.lineTo(310 + (i % 3) * 80, y + 40); c.lineTo(W, y + 40);
+        c.stroke();
+        c.fillStyle = pal.accent;
+        c.beginPath(); c.arc(240 + (i % 3) * 80, y, 6, 0, Math.PI * 2); c.fill();
+      }
+      // Giant translucent silicon wafer disc silhouette behind actor
+      c.strokeStyle = `rgba(${pal.rgb},0.30)`;
+      c.lineWidth = 5;
+      c.beginPath(); c.arc(540, 740, 340, 0, Math.PI * 2); c.stroke();
+      for (let gx = 260; gx <= 820; gx += 70) {
+        c.strokeStyle = `rgba(${pal.rgb},0.10)`;
+        c.lineWidth = 2;
+        c.beginPath(); c.moveTo(gx, 410); c.lineTo(gx, 1070); c.stroke();
+      }
+      c.fillStyle = '#051511';
+      c.fillRect(0, 1210, W, H - 1210);
+    } else if (setting === 'server_datacenter') {
+      // Towering perspective AI GPU server aisle
+      c.fillStyle = '#050C14';
+      c.fillRect(0, 0, W, H);
+      // Perspective glowing floor corridor
+      const aisle = c.createLinearGradient(540, 1180, 540, H);
+      aisle.addColorStop(0, `rgba(${pal.rgb},0.32)`);
+      aisle.addColorStop(1, 'rgba(0,0,0,0)');
+      c.fillStyle = aisle;
+      c.beginPath();
+      c.moveTo(390, 1180); c.lineTo(690, 1180); c.lineTo(1060, H); c.lineTo(20, H);
+      c.closePath(); c.fill();
+      // Left & right towering server racks with blinking status LEDs
+      for (const side of [-1, 1]) {
+        for (let r = 0; r < 4; r++) {
+          const rw = 160 - r * 24;
+          const rh = 960 - r * 120;
+          const rx = side < 0 ? (20 + r * 95) : (W - 20 - r * 95 - rw);
+          const ry = 220 + r * 60;
+          c.fillStyle = '#0B1624';
+          c.fillRect(rx, ry, rw, rh);
+          c.strokeStyle = `rgba(${pal.rgb},${0.35 - r * 0.06})`;
+          c.lineWidth = 3;
+          c.strokeRect(rx, ry, rw, rh);
+          for (let ly = ry + 32; ly < ry + rh - 24; ly += 44) {
+            c.fillStyle = (ly % 88 === 0) ? pal.accent : '#38BDF8';
+            c.fillRect(rx + 18, ly, rw - 36, 7);
+          }
+        }
+      }
+    } else if (setting === 'stock_skyrocket') {
+      // Dramatic glowing exponential valuation chart backdrop
+      c.fillStyle = '#061510';
+      c.fillRect(0, 0, W, H);
+      // Fine market chart grid
+      c.strokeStyle = 'rgba(16,185,129,0.12)';
+      c.lineWidth = 2;
+      for (let x = 0; x <= W; x += 90) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, 1260); c.stroke(); }
+      for (let y = 0; y <= 1260; y += 90) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
+      // Colossal glowing exponential green growth curve sweeping bottom-left -> top-right!
+      const area = c.createLinearGradient(0, 260, 0, 1260);
+      area.addColorStop(0, `rgba(${pal.rgb},0.48)`);
+      area.addColorStop(1, 'rgba(0,0,0,0)');
+      c.fillStyle = area;
+      c.beginPath();
+      c.moveTo(0, 1220); c.lineTo(280, 1180); c.lineTo(540, 1080); c.lineTo(740, 820); c.lineTo(940, 320); c.lineTo(1080, 180);
+      c.lineTo(1080, 1260); c.lineTo(0, 1260); c.closePath(); c.fill();
+      c.strokeStyle = pal.accent;
+      c.lineWidth = 10;
+      c.beginPath();
+      c.moveTo(0, 1220); c.lineTo(280, 1180); c.lineTo(540, 1080); c.lineTo(740, 820); c.lineTo(940, 320); c.lineTo(1080, 180);
+      c.stroke();
+      c.fillStyle = '#040D0A';
+      c.fillRect(0, 1240, W, H - 1240);
+    } else if (setting === 'subsea_ocean') {
+      // Deep ocean floor with glowing transoceanic fiber-optic cables
+      const oc = c.createLinearGradient(0, 0, 0, H);
+      oc.addColorStop(0, '#042F4B'); oc.addColorStop(0.5, '#03192B'); oc.addColorStop(1, '#01080F');
+      c.fillStyle = oc; c.fillRect(0, 0, W, H);
+      // Sunlight rays piercing water from top
+      c.fillStyle = 'rgba(56,189,248,0.09)';
+      for (const rx of [220, 520, 820]) {
+        c.beginPath(); c.moveTo(rx - 40, 0); c.lineTo(rx + 40, 0); c.lineTo(rx + 180, 1150); c.lineTo(rx - 140, 1150); c.closePath(); c.fill();
+      }
+      // Sandy ocean floor + glowing armored fiber optic cable snaking across seabed
+      c.fillStyle = '#05111C';
+      c.fillRect(0, 1160, W, H - 1160);
+      c.strokeStyle = '#38BDF8';
+      c.lineWidth = 14;
+      c.beginPath();
+      c.moveTo(-20, 1210); c.bezierCurveTo(280, 1120, 620, 1300, 1100, 1185);
+      c.stroke();
     } else {
       // Clean editorial studio fallback
       const sg = c.createRadialGradient(540, 740, 80, 540, 820, 780);
@@ -1358,7 +1493,99 @@
       return;
     }
 
-    // 16. WALK CORRIDOR / ROOFTOP / WIDE ESTABLISHING (dynamic off-center striding silhouette!)
+    // 16. DINER BOOTH ORIGIN SKETCH (founders hunched over coffee & glowing napkin blueprint!)
+    if (action === 'diner_sketch') {
+      // Steaming coffee mug & glowing sketched napkin on diner table
+      el('rect', { x: 420, y: 1020, width: 240, height: 64, rx: 8, fill: '#FEF3C7', stroke: '#F59E0B', 'stroke-width': 4, filter: 'url(#glow-soft)' }, midLayer);
+      el('path', { d: 'M 455 1044 L 515 1034 L 565 1058 L 625 1036', stroke: '#0F172A', 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round' }, midLayer);
+      // Coffee mug with rising steam
+      el('rect', { x: 705, y: 1010, width: 64, height: 70, rx: 10, fill: '#F8FAFC', stroke: '#94A3B8', 'stroke-width': 4 }, midLayer);
+      el('path', { d: `M 735 ${995 - ((t * 45) % 55)} Q 748 ${970 - ((t * 45) % 55)} 732 ${945 - ((t * 45) % 55)}`, stroke: '#FDE68A', 'stroke-width': 4, fill: 'none', opacity: 0.55 }, fgLayer);
+      // Two co-founders seated across diner booth leaning over the napkin!
+      const ly = 790 + breath * 0.6;
+      drawLimb(actorLayer, 265, ly + 15, 295, ly + 150, 275, 1080, rim, 34);
+      drawLimb(actorLayer, 290, ly + 65, 365, ly + 175, 455, 1042, acc, 24);
+      drawHead(actorLayer, 295, ly - 75, 84, rim, emotion, t, acc, 1);
+
+      const ry = 805 + Math.sin(t * 2.8 + 1) * 5;
+      drawLimb(actorLayer, 815, ry + 15, 785, ry + 150, 805, 1080, '#94A3B8', 32);
+      drawLimb(actorLayer, 790, ry + 65, 710, ry + 175, 625, 1042, '#94A3B8', 22);
+      drawHead(actorLayer, 785, ry - 75, 80, '#94A3B8', 'curious', t, '#F59E0B', -1);
+      return;
+    }
+
+    // 17. HOLD GLOWING GPU / SILICON MICROCHIP (hero lifting/inspecting pulsing glowing GPU die!)
+    if (action === 'chip_hold') {
+      const cx = 540, sy = 825 + breath;
+      const chipY = sy - 295 + Math.sin(t * 3.5) * 10;
+      el('ellipse', { cx, cy: 1245, rx: 180, ry: 24, fill: `rgba(${pal.rgb},0.26)` }, midLayer);
+      drawLimb(actorLayer, cx - 18, sy + 205, cx - 64, 1135, cx - 72, 1240, rim, 28);
+      drawLimb(actorLayer, cx + 18, sy + 205, cx + 64, 1135, cx + 72, 1240, rim, 28);
+      drawLimb(actorLayer, cx, sy + 12, cx, sy + 115, cx, sy + 210, rim, 34);
+      // Both hands raised high cradling the gleaming glowing GPU chip cleanly above head!
+      drawLimb(actorLayer, cx - 18, sy + 36, cx - 175, sy - 95, cx - 128, chipY + 88, rim, 24);
+      drawLimb(actorLayer, cx + 18, sy + 36, cx + 175, sy - 95, cx + 128, chipY + 88, rim, 24);
+      drawHead(actorLayer, cx, sy - 74, 80, rim, emotion, t, acc);
+
+      // Detailed glowing microchip / GPU processor package with gold pins & pulsing core
+      const cg = el('g', { transform: `translate(${cx}, ${chipY})` }, fgLayer);
+      el('rect', { x: -135, y: -90, width: 270, height: 180, rx: 18, fill: '#061A14', stroke: acc, 'stroke-width': 7, filter: 'url(#glow-soft)' }, cg);
+      el('rect', { x: -72, y: -50, width: 144, height: 100, rx: 10, fill: `rgba(${pal.rgb},0.32)`, stroke: '#FFFFFF', 'stroke-width': 4 }, cg);
+      // Gold IC pins around perimeter
+      for (let pIdx = -4; pIdx <= 4; pIdx++) {
+        el('line', { x1: pIdx * 24, y1: -90, x2: pIdx * 24, y2: -110, stroke: '#FBBF24', 'stroke-width': 6, 'stroke-linecap': 'round' }, cg);
+        el('line', { x1: pIdx * 24, y1: 90, x2: pIdx * 24, y2: 110, stroke: '#FBBF24', 'stroke-width': 6, 'stroke-linecap': 'round' }, cg);
+      }
+      const lbl = el('text', { x: 0, y: 12, 'text-anchor': 'middle', fill: '#FFFFFF', 'font-size': 36, 'font-weight': 900, 'letter-spacing': 3 }, cg);
+      lbl.textContent = sc.prop_label || 'GPU';
+      return;
+    }
+
+    // 18. CHART SKYROCKET CLIMB (stickman standing victoriously beside colossal glowing growth arrow!)
+    if (action === 'chart_climb') {
+      const sx = 350, sy = 795 + breath;
+      // Giant glowing upward rocket arrow surging up the right side
+      const tipY = 390 - easeOutCubic(p) * 95;
+      el('path', {
+        d: `M 470 1120 Q 670 960 835 ${tipY}`,
+        stroke: acc, 'stroke-width': 20, fill: 'none', 'stroke-linecap': 'round', filter: 'url(#glow-strong)'
+      }, fgLayer);
+      el('polygon', {
+        points: `835,${tipY - 34} 785,${tipY + 46} 875,${tipY + 54}`,
+        fill: '#FFFFFF', stroke: acc, 'stroke-width': 6, filter: 'url(#glow-soft)'
+      }, fgLayer);
+      // Confident stickman pointing straight up at the surging trajectory
+      el('ellipse', { cx: sx, cy: 1245, rx: 165, ry: 22, fill: `rgba(${pal.rgb},0.28)` }, midLayer);
+      drawLimb(actorLayer, sx - 16, sy + 230, sx - 62, 1135, sx - 72, 1240, rim, 28);
+      drawLimb(actorLayer, sx + 16, sy + 230, sx + 62, 1135, sx + 72, 1240, rim, 28);
+      drawLimb(actorLayer, sx, sy + 12, sx, sy + 125, sx, sy + 235, rim, 34);
+      drawLimb(actorLayer, sx - 16, sy + 48, sx - 105, sy + 135, sx - 75, sy + 205, rim, 24);
+      drawLimb(actorLayer, sx + 16, sy + 42, sx + 130, sy - 45, sx + 225, sy - 145, acc, 24);
+      drawHead(actorLayer, sx, sy - 80, 86, rim, emotion, t, acc);
+      return;
+    }
+
+    // 19. SERVER DATACENTER AISLE INSPECT (hero striding through glowing AI server racks with live data pulses!)
+    if (action === 'server_inspect') {
+      // Glowing fiber data packets streaking down the server aisle
+      for (let i = 0; i < 6; i++) {
+        const y = 320 + ((t * 280 + i * 165) % 860);
+        el('circle', { cx: 345, cy: y, r: 9, fill: acc, filter: 'url(#glow-soft)' }, fgLayer);
+        el('circle', { cx: 735, cy: 1180 - (y - 320), r: 9, fill: '#38BDF8', filter: 'url(#glow-soft)' }, fgLayer);
+      }
+      const cx = 540, sy = 800 + breath;
+      el('ellipse', { cx, cy: 1245, rx: 180, ry: 24, fill: `rgba(${pal.rgb},0.32)` }, midLayer);
+      drawLimb(actorLayer, cx - 16, sy + 225, cx - 58, 1135, cx - 68, 1240, rim, 28);
+      drawLimb(actorLayer, cx + 16, sy + 225, cx + 58, 1135, cx + 68, 1240, rim, 28);
+      drawLimb(actorLayer, cx, sy + 12, cx, sy + 125, cx, sy + 230, rim, 34);
+      // Right hand touching glowing holographic server panel
+      drawLimb(actorLayer, cx - 16, sy + 48, cx - 105, sy + 125, cx - 95, sy + 195, rim, 24);
+      drawLimb(actorLayer, cx + 16, sy + 42, cx + 115, sy + 55, cx + 195, sy + 10, acc, 24);
+      drawHead(actorLayer, cx, sy - 80, 86, rim, emotion, t, acc);
+      return;
+    }
+
+    // 20. WALK CORRIDOR / ROOFTOP / WIDE ESTABLISHING (dynamic off-center striding silhouette!)
     const walkSway = Math.sin(t * 4.2);
     const sx = (sc.shot === 'side_profile') ? 385 : 540;
     const sy = 775 + breath;
@@ -1539,15 +1766,24 @@
       miniHud.style.display = 'none';
     }
 
+    // 5b. Big animated countdown number stamp for Rapid-Fire Quick Facts (Pillar B)
+    if (sc.fact_number !== undefined && sc.fact_number !== null && sc.fact_number !== '') {
+      const popN = easeOutBack(clamp(sceneT / 0.22, 0, 1));
+      const gNum = el('g', { transform: `translate(132, 168) scale(${popN.toFixed(3)})` }, fgLayer);
+      el('rect', { x: -78, y: -66, width: 156, height: 118, rx: 24, fill: 'rgba(6,10,20,0.82)', stroke: pal.accent, 'stroke-width': 5, filter: 'url(#glow-soft)' }, gNum);
+      const tNum = el('text', { x: 0, y: 20, 'text-anchor': 'middle', fill: pal.accent, 'font-size': 74, 'font-weight': 900, 'font-family': 'Inter, DejaVu Sans, sans-serif' }, gNum);
+      tNum.textContent = String(sc.fact_number).startsWith('#') ? String(sc.fact_number) : `#${sc.fact_number}`;
+    }
+
     // 6. Split-screen header badges (only in split_comparison scenes)
     if (sc.setting === 'split_comparison') {
       splitHeaders.style.display = 'grid';
-      splitLTitle.textContent = sc.split_left?.label || 'WITH PAIN';
-      splitLSub.textContent = sc.split_left?.sub || 'ALARM ACTIVE';
+      splitLTitle.textContent = sc.split_left?.label || 'BEFORE';
+      splitLSub.textContent = sc.split_left?.sub || 'OLD WAY';
       splitHdrL.style.borderColor = '#38BDF8';
       splitLTitle.style.color = '#38BDF8';
-      splitRTitle.textContent = sc.split_right?.label || 'ZERO PAIN';
-      splitRSub.textContent = sc.split_right?.sub || 'SILENT DAMAGE';
+      splitRTitle.textContent = sc.split_right?.label || 'AFTER';
+      splitRSub.textContent = sc.split_right?.sub || 'NEW ERA';
       splitHdrR.style.borderColor = '#FF4D5A';
       splitRTitle.style.color = '#FF4D5A';
     } else {
