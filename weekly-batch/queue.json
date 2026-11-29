@@ -262,6 +262,58 @@
     "duration_sec": 33.7
   },
   {
+    "index": 21,
+    "title": "How YouTube Started As A Failed Dating Site #shorts",
+    "description": "YouTube launched on Valentine's Day 2005 as a dating site called Tune In Hook Up \u2014 and nobody uploaded a single video. #shorts #youtube #tech #business #facts",
+    "category": "journey",
+    "visual_style": "color_pop",
+    "visual_signature": "color_pop + journey + how_youtube_started_as_a_failed_dating_site",
+    "filename": "b56_07_How_YouTube_Started_As_A_Failed_Dating_Site.mp4",
+    "publish_at": "2026-12-10T11:30:00Z",
+    "uploaded": false,
+    "size_mb": 1.6,
+    "duration_sec": 34.01
+  },
+  {
+    "index": 22,
+    "title": "7 Crazy AI Facts You Didn't Know #shorts",
+    "description": "From the 1956 Dartmouth workshop where AI got its name to how many GPUs train frontier models \u2014 7 real AI facts. #shorts #ai #tech #facts",
+    "category": "quick_facts",
+    "visual_style": "dark_neon",
+    "visual_signature": "dark_neon + quick_facts + 7_crazy_ai_facts_you_didn_t_know",
+    "filename": "b56_08_7_Crazy_AI_Facts_You_Didn_t_Know.mp4",
+    "publish_at": "2026-12-11T11:30:00Z",
+    "uploaded": false,
+    "size_mb": 1.64,
+    "duration_sec": 37.58
+  },
+  {
+    "index": 23,
+    "title": "Why Microchips Are Made From Ordinary Sand #shorts",
+    "description": "Every smartphone and AI chip starts as plain beach quartz sand. Here's how engineers turn sand into billions of transistors. #shorts #tech #chips #engineering #facts",
+    "category": "tech_explainer",
+    "visual_style": "editorial_daylight",
+    "visual_signature": "editorial_daylight + tech_explainer + why_microchips_are_made_from_ordinary_sand",
+    "filename": "b56_09_Why_Microchips_Are_Made_From_Ordinary_Sand.mp4",
+    "publish_at": "2026-12-12T11:30:00Z",
+    "uploaded": false,
+    "size_mb": 1.6,
+    "duration_sec": 36.17
+  },
+  {
+    "index": 24,
+    "title": "How TSMC Controls 90% Of Advanced Chips #shorts",
+    "description": "You've probably never bought a TSMC product \u2014 yet they manufacture about 90% of the world's most advanced chips for Apple and NVIDIA. #shorts #tech #tsmc #chips #facts",
+    "category": "journey",
+    "visual_style": "blueprint_sketch",
+    "visual_signature": "blueprint_sketch + journey + how_tsmc_controls_90_of_advanced_chips",
+    "filename": "b56_10_How_TSMC_Controls_90_Of_Advanced_Chips.mp4",
+    "publish_at": "2026-12-13T11:30:00Z",
+    "uploaded": false,
+    "size_mb": 2.03,
+    "duration_sec": 38.94
+  },
+  {
     "index": 11,
     "title": "What If You Were The Last Human On Earth #shorts",
     "description": "Eight billion people vanish overnight \u2014 here is what happens to Earth and your mind from day one to year ten. #shorts #psychology #whatif",
