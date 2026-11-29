@@ -17,11 +17,11 @@ Monetization-ready vertical (`1080x1920`, `30fps`, **strictly `< 3.8 MB`**) visu
 
 ---
 
-## 2. Continuous Kinetic Motion (Zero Frozen Slideshow Frames)
+## 2. Rock-Solid Static Frame & Smooth Element-Only Animation
 
-- **Camera Rig (`scene.shot`):** Smooth Ken Burns zoom (`0.94 → 1.09`), pan sweep (`±42px`), gentle roll, plus a rhythmic `+0.022` micro punch-in whenever a new caption chunk hits! Shots alternate every cut (`wide_env`, `punch_in`, `low_angle`, `side_profile`, `split_screen`).
-- **Active Character Rig (`scene.gesture`):** Continuous dual-harmonic arm gestures (`explain`, `point_prop`, `walk`, `celebrate`, `shock`, `hold_prop`, `kneel`), expressive talking head nods (`±5.5°`), blinking eyes, and torso weight sway on every single frame.
-- **Live Animated Props & Counters:** Flying envelopes, slamming `"REJECTED"` stamp, live drawing crash/rocket charts (`p: 0→1`), pulsing Play buttons, ticking clocks, streaking laser light packets, and animated ticking number counters (`callout.count_to`).
+- **100% Static Frame (ZERO Camera Wobble, Zoom, Pan, or `zoompan`):** The full frame, background canvas (`drawImage(bg, 0, 0)`), top progress bar, callout headers, badges, and caption box stay **100% locked at 1:1 pixel coordinates** (`camera-rig: transform: none`). Active caption words highlight by color only (zero scale/margin layout shift).
+- **Grounded Character Rig (`scene.gesture`):** Character feet and torso anchor rock-solid on the floor line after a clean `0.28s` `easeOutCubic` entrance slide-in (zero horizontal sway or bounce jitter), while smooth anti-aliased arm gestures (`explain`, `point_prop`, `walk`, `celebrate`, `shock`, `hold_prop`, `kneel`), subtle head nods, and natural blinking eyes keep every scene alive.
+- **Smooth Element-Only Prop Animations:** Props enter with a clean `0.28s` `easeOutCubic` slide/pop-in and lock rock-solid (zero sine-wave wobble/tilt), while purposeful internal animations run smoothly (slamming `"REJECTED"` stamp, live-drawing crash/rocket charts, pulsing Play buttons, ticking clocks, streaking laser light packets, and ticking `callout.count_to` counters).
 
 ---
 

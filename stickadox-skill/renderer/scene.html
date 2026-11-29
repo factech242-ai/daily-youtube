@@ -179,8 +179,7 @@
     text-transform: uppercase;
   }
   .cap-word.active {
-    transform: scale(1.10) translateY(-3px);
-    margin: 0 6px;
+    /* Color highlight only — zero scale/margin jitter so caption box stays 100% locked */
   }
 
   #watermark {
@@ -432,17 +431,18 @@
     return off;
   }
 
-  // ── Expressive Continuously Animated Character Rig ────────────────────
-  // Adapted cleanly across ALL 4 Art Styles (matte ink in daylight, chalk-white in blueprint, bold dark/white in color-pop, neon-rimmed in dark_neon)
-  function drawCharacter(g, opts, th, artStyle, t) {
+  // ── Expressive Anti-Aliased Character Rig (Rock-Solid Grounding + Clean Gestures) ──
+  function drawCharacter(g, opts, th, artStyle, t, sceneT = 1.0) {
     const { cx = 310, floorY = 1260, scale = 1.0, gesture = 'explain', emotion = 'confident', flip = 1 } = opts;
 
-    // Continuous lively animation — NEVER frozen!
-    const talkCycle = Math.sin(t * 5.6);
-    const sway = Math.sin(t * 2.8) * 9;
-    const bounce = Math.abs(Math.sin(t * 4.4)) * -8;
-    const nodDeg = Math.sin(t * 4.1) * 5.5;
-    const stride = gesture === 'walk' ? Math.sin(t * 7.5) * 44 : Math.sin(t * 2.4) * 8;
+    // Smooth one-time ease-out entrance slide (0.0s -> 0.28s), then rock-solid grounded on floor!
+    const enter = easeOutCubic(clamp(sceneT / 0.28, 0, 1));
+    const slideOffset = (1 - enter) * (flip > 0 ? -42 : 42);
+
+    // Smooth, deliberate gestures on arms/head only — ZERO body sway or floor bounce wobble
+    const talkCycle = Math.sin(sceneT * 3.4);
+    const nodDeg = Math.sin(sceneT * 2.6) * 2.8;
+    const stride = gesture === 'walk' ? Math.sin(sceneT * 5.2) * 28 : 0;
 
     const isEditorial = artStyle === 'editorial_daylight';
     const isBlueprint = artStyle === 'blueprint_sketch';
@@ -453,7 +453,10 @@
     const headFill = isEditorial ? '#111827' : isBlueprint ? '#0B2545' : isNeon ? '#070D1A' : '#111827';
     const headStroke = isEditorial ? '#111827' : isBlueprint ? '#FFFFFF' : isNeon ? th.accent : '#FFFDF7';
 
-    const root = el('g', { transform: `translate(${cx + sway * 0.5}, ${floorY}) scale(${scale * flip}, ${scale})` }, g);
+    const root = el('g', {
+      transform: `translate(${(cx + slideOffset).toFixed(2)}, ${floorY}) scale(${scale * flip}, ${scale})`,
+      opacity: clamp(enter * 1.4, 0, 1).toFixed(3),
+    }, g);
 
     // Ground shadow
     el('ellipse', { cx: 0, cy: 4, rx: 108, ry: 18, fill: th.shadow }, root);
@@ -469,10 +472,10 @@
       el('path', { d, stroke: bodyStroke, 'stroke-width': w, fill: 'none', 'stroke-linecap': 'round' }, root);
     }
 
-    const hipY = -230 + bounce;
-    const shoulderY = -435 + bounce;
+    const hipY = -230;
+    const shoulderY = -435;
 
-    // Animated legs
+    // Grounded legs (smooth stride only if gesture === 'walk')
     if (gesture === 'kneel') {
       limb(-12, hipY + 70, -85, -110, -55, -6, 26);
       limb(12, hipY + 70, 82, -95, 118, -6, 26);
@@ -481,8 +484,8 @@
       limb(14, hipY, 46 + stride * 0.4, -115, 58 + stride, -6, 26);
     }
 
-    // Torso (subtle active lean)
-    const leanX = gesture === 'point_prop' ? 18 : gesture === 'kneel' ? 24 : sway * 0.4;
+    // Rock-solid torso
+    const leanX = gesture === 'point_prop' ? 16 : gesture === 'kneel' ? 22 : 0;
     const torsoTopY = gesture === 'kneel' ? shoulderY + 85 : shoulderY;
     const torsoBotY = gesture === 'kneel' ? hipY + 75 : hipY;
     limb(leanX, torsoTopY, leanX * 0.5, (torsoTopY + torsoBotY) / 2, 0, torsoBotY, 34);
@@ -537,12 +540,15 @@
     }
   }
 
-  // ── 18 Literal Story-Matched Vector Props (Continuously Animated!) ────
-  function drawLiteralProp(g, propName, cx, cy, scale, th, artStyle, t, p, sc) {
-    const bob = Math.sin(t * 3.4) * 12;
-    const tilt = Math.sin(t * 2.1) * 3.2;
-    const enter = easeOutBack(clamp(p / 0.16, 0, 1));
-    const root = el('g', { transform: `translate(${cx}, ${cy + bob}) scale(${(scale * enter).toFixed(3)}) rotate(${tilt.toFixed(2)})` }, g);
+  // ── 18 Literal Story-Matched Vector Props (Clean Ease-Out Entrance, Zero Wobble!) ──
+  function drawLiteralProp(g, propName, cx, cy, scale, th, artStyle, t, p, sc, sceneT = 1.0) {
+    const enter = easeOutCubic(clamp(sceneT / 0.28, 0, 1));
+    const slideY = (1 - enter) * 34;
+    const enterScale = scale * (0.92 + enter * 0.08);
+    const root = el('g', {
+      transform: `translate(${cx.toFixed(2)}, ${(cy + slideY).toFixed(2)}) scale(${enterScale.toFixed(4)})`,
+      opacity: clamp(enter * 1.4, 0, 1).toFixed(3),
+    }, g);
 
     const strokeInk = artStyle === 'editorial_daylight' ? '#111827' : artStyle === 'blueprint_sketch' ? '#FFFFFF' : '#FFFFFF';
     const fillCard = artStyle === 'editorial_daylight' ? '#FFFFFF' : artStyle === 'blueprint_sketch' ? '#0B2545' : '#111827';
@@ -832,8 +838,10 @@
     }
     kineticCallout.style.display = 'flex';
     kineticCallout.style.left = (sc.fact_number !== undefined && sc.fact_number !== null && sc.fact_number !== '') ? '57%' : '50%';
-    const pop = easeOutBack(clamp(sceneT / 0.24, 0, 1));
-    kineticCallout.style.transform = `translateX(-50%) scale(${pop.toFixed(3)})`;
+    // Crisp ease-out entrance only — then 100% locked static (zero wobble)
+    const enter = easeOutCubic(clamp(sceneT / 0.22, 0, 1));
+    kineticCallout.style.opacity = clamp(enter * 1.4, 0, 1).toFixed(3);
+    kineticCallout.style.transform = `translateX(-50%) translateY(${((1 - enter) * -14).toFixed(2)}px)`;
 
     const accent = co.color || th.accent;
     if (artStyle === 'editorial_daylight') {
@@ -869,61 +877,22 @@
     kcSub.textContent = co.sub || co.label || '';
   }
 
-  // ── Continuous Camera Motion (Ken Burns + Pan + Word Beat Punch) ──────
-  function applyCamera(shot, p, t, wordPunch) {
-    const ep = easeOutCubic(p);
-    let scale = 0.96 + ep * 0.10;
-    let tx = (ep - 0.5) * 56;
-    let ty = (0.5 - ep) * 26;
-    let rot = Math.sin(t * 1.4) * 0.65;
-
-    if (shot === 'wide_env') {
-      scale = 0.94 + ep * 0.09;
-      tx = -34 + ep * 68;
-      ty = 16 - ep * 24;
-    } else if (shot === 'punch_in' || shot === 'closeup_object') {
-      scale = 0.98 + ep * 0.14;
-      tx = 28 - ep * 56;
-      ty = -14 + ep * 22;
-      rot = -1.1 + ep * 1.4;
-    } else if (shot === 'low_angle') {
-      scale = 1.00 + ep * 0.11;
-      ty = 32 - ep * 48;
-      rot = -1.4 + ep * 1.1;
-    } else if (shot === 'side_profile') {
-      scale = 1.01 + ep * 0.09;
-      tx = -42 + ep * 84;
-      rot = 0.9 - ep * 0.8;
-    } else if (shot === 'split_screen') {
-      scale = 0.99 + ep * 0.04;
-      tx = 0; ty = 0; rot = 0;
-    }
-
-    // Subtle rhythmic punch-in on emphasis word transitions
-    scale += wordPunch * 0.022;
-    cameraRig.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${scale.toFixed(4)}) rotate(${rot.toFixed(3)}deg)`;
-    return { tx, ty, scale };
-  }
-
-  // ── Bold High-Contrast Captions Adapted to Art Style ──────────────────
+  // ── Bold High-Contrast Captions (100% Locked Position, Zero Jitter) ───
   function renderCaptions(sc, t, th, artStyle) {
     const words = sc.words || [];
     if (!words.length) {
       captionBox.innerHTML = '';
-      return 0;
+      return;
     }
     let activeIdx = 0;
     for (let i = 0; i < words.length; i++) {
       if (t >= words[i].start) activeIdx = i;
     }
-    const wordElapsed = Math.max(0, t - words[activeIdx].start);
-    const wordPunch = wordElapsed < 0.12 ? (1 - wordElapsed / 0.12) : 0;
 
     const chunkSize = 3;
     const start = Math.floor(activeIdx / chunkSize) * chunkSize;
     const slice = words.slice(start, start + chunkSize);
 
-    // Style caption pill cleanly for both daylight & dark art styles!
     if (artStyle === 'editorial_daylight') {
       captionBox.style.background = '#111827';
       captionBox.style.boxShadow = `0 14px 34px rgba(17,24,39,0.28)`;
@@ -950,7 +919,6 @@
         : '#FFFFFF';
       captionBox.appendChild(span);
     }
-    return wordPunch;
   }
 
   window.loadManifest = function(manifest) {
@@ -975,27 +943,22 @@
     const p = clamp(sceneT / scDur, 0, 1);
     const th = getTheme(artStyle, scIdx, sc);
 
-    // 1. Progress bar & watermark contrast
+    // 1. Locked 1:1 Progress bar & watermark
     progressTrack.style.background = th.isLight ? 'rgba(17,24,39,0.14)' : 'rgba(255,255,255,0.18)';
     progressFill.style.width = `${clamp((t / duration) * 100, 0, 100).toFixed(2)}%`;
     progressFill.style.background = th.accent;
     watermark.style.color = th.isLight ? 'rgba(17,24,39,0.42)' : 'rgba(255,255,255,0.45)';
 
-    // 2. Captions + rhythmic word beat punch
-    const wordPunch = renderCaptions(sc, t, th, artStyle);
+    // 2. Rock-solid captions (zero jitter)
+    renderCaptions(sc, t, th, artStyle);
 
-    // 3. Camera continuous motion + parallax background
-    const cam = applyCamera(sc.shot || 'wide_env', p, t, wordPunch);
+    // 3. 100% Rock-Solid Static Frame & Background Canvas (ZERO zoom, ZERO pan, ZERO wobble)
+    cameraRig.style.transform = 'none';
     const bgOff = getBgCanvas(artStyle, scIdx, sc, th);
     bctx.clearRect(0, 0, W, H);
-    bctx.save();
-    const bgScale = 1.07 + (cam.scale - 1.0) * 0.45;
-    bctx.translate(W / 2 + cam.tx * 0.35, H / 2 + cam.ty * 0.35);
-    bctx.scale(bgScale, bgScale);
-    bctx.drawImage(bgOff, -W / 2, -H / 2);
-    bctx.restore();
+    bctx.drawImage(bgOff, 0, 0);
 
-    // 4. Clear SVG stage & draw literal scene composition
+    // 4. Clear SVG stage & draw crisp anti-aliased scene elements
     backLayer.innerHTML = '';
     propLayer.innerHTML = '';
     actorLayer.innerHTML = '';
@@ -1005,11 +968,10 @@
     const layout = sc.layout || (scIdx % 2 === 0 ? 'actor_left' : 'actor_right');
 
     if (propName === 'split_vs_visual') {
-      // True 50/50 split-screen comparing TWO literal props + 2 lively stickmen!
-      drawLiteralProp(propLayer, sc.left_prop || 'couch_tv_play', 270, 620, 0.72, th, artStyle, t, p, sc);
-      drawCharacter(actorLayer, { cx: 270, floorY: 1265, scale: 0.78, gesture: 'celebrate', emotion: 'confident', flip: 1 }, th, artStyle, t);
-      drawLiteralProp(propLayer, sc.right_prop || 'blockbuster_store', 810, 620, 0.72, th, artStyle, t, p, sc);
-      drawCharacter(actorLayer, { cx: 810, floorY: 1265, scale: 0.78, gesture: 'shock', emotion: 'overwhelmed', flip: -1 }, th, artStyle, t);
+      drawLiteralProp(propLayer, sc.left_prop || 'couch_tv_play', 270, 620, 0.72, th, artStyle, t, p, sc, sceneT);
+      drawCharacter(actorLayer, { cx: 270, floorY: 1265, scale: 0.78, gesture: 'celebrate', emotion: 'confident', flip: 1 }, th, artStyle, t, sceneT);
+      drawLiteralProp(propLayer, sc.right_prop || 'blockbuster_store', 810, 620, 0.72, th, artStyle, t, p, sc, sceneT);
+      drawCharacter(actorLayer, { cx: 810, floorY: 1265, scale: 0.78, gesture: 'shock', emotion: 'overwhelmed', flip: -1 }, th, artStyle, t, sceneT);
 
       splitHeaders.style.display = 'grid';
       splitLTitle.textContent = sc.split_left?.label || 'NEW ERA';
@@ -1026,36 +988,35 @@
     } else {
       splitHeaders.style.display = 'none';
       if (layout === 'prop_hero') {
-        // Big hero literal prop cleanly framed right-of-center + expressive character reacting on left!
-        drawLiteralProp(propLayer, propName, 685, 745, 1.02, th, artStyle, t, p, sc);
-        drawCharacter(actorLayer, { cx: 215, floorY: 1265, scale: 0.88, gesture: sc.gesture || 'point_prop', emotion: sc.emotion || 'confident', flip: 1 }, th, artStyle, t);
+        drawLiteralProp(propLayer, propName, 685, 745, 1.02, th, artStyle, t, p, sc, sceneT);
+        drawCharacter(actorLayer, { cx: 215, floorY: 1265, scale: 0.88, gesture: sc.gesture || 'point_prop', emotion: sc.emotion || 'confident', flip: 1 }, th, artStyle, t, sceneT);
       } else if (layout === 'actor_right') {
-        drawLiteralProp(propLayer, propName, 345, 760, 0.98, th, artStyle, t, p, sc);
-        drawCharacter(actorLayer, { cx: 805, floorY: 1265, scale: 0.96, gesture: sc.gesture || 'point_prop', emotion: sc.emotion || 'curious', flip: -1 }, th, artStyle, t);
+        drawLiteralProp(propLayer, propName, 345, 760, 0.98, th, artStyle, t, p, sc, sceneT);
+        drawCharacter(actorLayer, { cx: 805, floorY: 1265, scale: 0.96, gesture: sc.gesture || 'point_prop', emotion: sc.emotion || 'curious', flip: -1 }, th, artStyle, t, sceneT);
       } else {
-        // actor_left
-        drawCharacter(actorLayer, { cx: 275, floorY: 1265, scale: 0.96, gesture: sc.gesture || 'point_prop', emotion: sc.emotion || 'confident', flip: 1 }, th, artStyle, t);
-        drawLiteralProp(propLayer, propName, 735, 760, 0.98, th, artStyle, t, p, sc);
+        drawCharacter(actorLayer, { cx: 275, floorY: 1265, scale: 0.96, gesture: sc.gesture || 'point_prop', emotion: sc.emotion || 'confident', flip: 1 }, th, artStyle, t, sceneT);
+        drawLiteralProp(propLayer, propName, 735, 760, 0.98, th, artStyle, t, p, sc, sceneT);
       }
       renderCallout(sc, th, artStyle, sceneT, p);
     }
 
-    // 5. Optional big Fact Number stamp for quick_facts
+    // 5. Optional Fact Number stamp (clean one-time ease-out entrance, then 100% locked)
     if (sc.fact_number !== undefined && sc.fact_number !== null && sc.fact_number !== '') {
       factBadge.style.display = 'flex';
       factBadge.textContent = `#${sc.fact_number}`;
       factBadge.style.background = th.accent;
       factBadge.style.color = th.isLight ? '#FFFFFF' : '#111827';
       factBadge.style.border = `5px solid ${th.isLight ? '#111827' : '#FFFFFF'}`;
-      const fPop = easeOutBack(clamp(sceneT / 0.22, 0, 1));
-      factBadge.style.transform = `scale(${fPop.toFixed(3)})`;
+      const fEnter = easeOutCubic(clamp(sceneT / 0.22, 0, 1));
+      factBadge.style.opacity = clamp(fEnter * 1.4, 0, 1).toFixed(3);
+      factBadge.style.transform = `translateY(${((1 - fEnter) * -12).toFixed(2)}px)`;
     } else {
       factBadge.style.display = 'none';
     }
 
-    // 6. Crisp energetic scene-cut snap transition
-    if (scIdx > 0 && sceneT < 0.10) {
-      transitionWipe.style.opacity = ((1 - sceneT / 0.10) * 0.24).toFixed(3);
+    // 6. Clean subtle cut transition (no screen shake or zoom)
+    if (scIdx > 0 && sceneT < 0.08) {
+      transitionWipe.style.opacity = ((1 - sceneT / 0.08) * 0.16).toFixed(3);
       transitionWipe.style.background = th.accent;
     } else {
       transitionWipe.style.opacity = '0';
