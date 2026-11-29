@@ -180,10 +180,71 @@ def generate_bass_drop(path: Path, duration: float = 0.52):
     write_stereo_wav(path, sig, sig, target_peak=0.92)
 
 
+def generate_editorial_beat_bgm(path: Path, duration: float = 32.0):
+    """Clean, subtle modern explainer beat (105 BPM muted kick + soft Rhodes chords + gentle shaker)."""
+    rng = np.random.default_rng(20261129)
+    n = int(SR * duration)
+    t = np.linspace(0.0, duration, n, endpoint=False)
+
+    # 4-bar chord progression (Am7 -> Fmaj7 -> Cmaj7 -> G6) every 2 seconds = 8s cycle
+    beat_len = 60.0 / 105.0
+    chords = [
+        [220.00, 261.63, 329.63, 392.00],  # Am7
+        [174.61, 220.00, 261.63, 329.63],  # Fmaj7
+        [130.81, 196.00, 246.94, 329.63],  # Cmaj7
+        [196.00, 246.94, 293.66, 329.63],  # G6
+    ]
+    bar_len = beat_len * 4.0
+    pad_l = np.zeros(n, dtype=np.float64)
+    pad_r = np.zeros(n, dtype=np.float64)
+    for bi in range(int(duration / bar_len) + 1):
+        i0 = int(bi * bar_len * SR)
+        i1 = min(n, int((bi + 1) * bar_len * SR))
+        if i0 >= n:
+            break
+        seg_t = t[i0:i1] - bi * bar_len
+        env = np.minimum(1.0, seg_t / 0.08) * np.exp(-seg_t * 0.55)
+        freqs = chords[bi % len(chords)]
+        sig_l = sum(np.sin(2 * np.pi * (f * 1.001) * seg_t) for f in freqs) * 0.14 * env
+        sig_r = sum(np.sin(2 * np.pi * (f * 0.999) * seg_t) for f in freqs) * 0.14 * env
+        pad_l[i0:i1] += sig_l
+        pad_r[i0:i1] += sig_r
+
+    pad_l = lowpass(pad_l, 820.0, order=2)
+    pad_r = lowpass(pad_r, 820.0, order=2)
+
+    # Soft muted lo-fi kick on beats 1 and 3, light pluck pulse on every beat
+    b_phase = t % beat_len
+    kick_mask = ((np.floor(t / beat_len) % 2) == 0).astype(np.float64)
+    kick_f = 95.0 * np.exp(-b_phase * 22.0) + 46.0
+    kick_ph = 2 * np.pi * np.cumsum(kick_f) / SR
+    kick = np.sin(kick_ph) * np.exp(-b_phase * 14.0) * kick_mask * 0.34
+    kick = lowpass(kick, 220.0, order=2)
+
+    # Subtle crisp shaker on off-beats
+    half_phase = (t + beat_len * 0.5) % beat_len
+    shaker_env = np.exp(-half_phase * 48.0)
+    shaker_l = bandpass(rng.standard_normal(n), 3200.0, 6800.0, order=2) * shaker_env * 0.045
+    shaker_r = bandpass(rng.standard_normal(n), 3200.0, 6800.0, order=2) * shaker_env * 0.045
+
+    left = pad_l + kick + shaker_l
+    right = pad_r + kick + shaker_r
+
+    fade_n = int(SR * 0.25)
+    ramp = np.linspace(0.0, 1.0, fade_n)
+    left[:fade_n] *= ramp
+    right[:fade_n] *= ramp
+    left[-fade_n:] *= ramp[::-1]
+    right[-fade_n:] *= ramp[::-1]
+
+    write_stereo_wav(path, left, right, target_peak=0.80)
+
+
 def ensure_audio_assets(assets_dir: Path, force: bool = False) -> dict:
     assets_dir.mkdir(parents=True, exist_ok=True)
     specs = {
         "bgm": (assets_dir / "dark_ambient_bgm.wav", generate_dark_ambient_bgm),
+        "bgm_editorial": (assets_dir / "editorial_beat_bgm.wav", generate_editorial_beat_bgm),
         "whoosh": (assets_dir / "whoosh.wav", generate_whoosh),
         "riser": (assets_dir / "riser.wav", generate_riser),
         "pop": (assets_dir / "pop.wav", generate_pop),

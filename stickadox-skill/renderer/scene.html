@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
-<title>FACTECK Stickadox v3.0 — Scene-by-Scene Visual Storytelling Engine</title>
+<title>FACTECK v4.0 — Multi-Style Kinetic Visual Storytelling Engine</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -11,9 +11,8 @@
     width: 1080px;
     height: 1920px;
     overflow: hidden;
-    background: #080B14;
+    background: #F6F3EC;
     font-family: 'Inter', 'DejaVu Sans', system-ui, -apple-system, sans-serif;
-    color: #F8FAFC;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -22,10 +21,9 @@
     width: 1080px;
     height: 1920px;
     overflow: hidden;
-    background: #080B14;
   }
 
-  canvas#scene-canvas {
+  canvas#bg-canvas {
     position: absolute;
     inset: 0;
     width: 1080px;
@@ -39,8 +37,8 @@
     width: 1080px;
     height: 1920px;
     z-index: 2;
-    transform-origin: 540px 880px;
-    will-change: transform, opacity;
+    transform-origin: 540px 920px;
+    will-change: transform;
   }
 
   #world-svg {
@@ -51,124 +49,115 @@
     overflow: visible;
   }
 
-  canvas#fx-canvas {
-    position: absolute;
-    inset: 0;
-    width: 1080px;
-    height: 1920px;
-    z-index: 4;
-    pointer-events: none;
-  }
-
-  /* Subtle unobtrusive top progress hairline */
+  /* Subtle top progress hairline */
   #progress-track {
     position: absolute;
-    top: 26px;
-    left: 56px;
-    right: 56px;
-    height: 5px;
-    background: rgba(255, 255, 255, 0.16);
+    top: 24px;
+    left: 52px;
+    right: 52px;
+    height: 6px;
     border-radius: 999px;
-    z-index: 12;
+    z-index: 14;
     overflow: hidden;
   }
   #progress-fill { height: 100%; width: 0%; border-radius: 999px; }
 
-  /* Optional minimal stat callout — ONLY shown on 1-2 key numeric scenes per video */
-  #mini-hud {
+  /* Bold Kinetic Text / Number Callout — pops on beat with narrator */
+  #kinetic-callout {
     position: absolute;
-    top: 78px;
+    top: 96px;
     left: 50%;
     transform: translateX(-50%);
     display: none;
     flex-direction: column;
     align-items: center;
-    padding: 16px 38px 18px;
-    border-radius: 20px;
-    background: rgba(8, 12, 24, 0.78);
-    border: 2px solid rgba(56, 189, 248, 0.65);
-    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
-    z-index: 11;
-    min-width: 340px;
-    max-width: 780px;
+    text-align: center;
+    z-index: 13;
+    max-width: 940px;
+    padding: 18px 44px 20px;
+    border-radius: 22px;
   }
-  #mini-hud-label {
-    font-size: 21px;
-    font-weight: 800;
-    letter-spacing: 0.2em;
+  #kc-big {
+    font-size: 96px;
+    font-weight: 900;
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
     text-transform: uppercase;
-    color: #CBD5E1;
-    margin-bottom: 4px;
     white-space: nowrap;
   }
-  #mini-hud-val {
-    font-size: 64px;
-    font-weight: 900;
-    line-height: 1.05;
-    letter-spacing: -0.02em;
-    font-variant-numeric: tabular-nums;
-    color: #FFFFFF;
+  #kc-bar {
+    height: 7px;
+    width: 160px;
+    border-radius: 999px;
+    margin: 12px 0 8px;
+  }
+  #kc-sub {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
     white-space: nowrap;
   }
 
-  /* Split-screen top labels (only shown in split_comparison scenes) */
+  /* Big animated Fact Number stamp (for Rapid-Fire Quick Facts) */
+  #fact-badge {
+    position: absolute;
+    top: 86px;
+    left: 64px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    min-width: 148px;
+    height: 112px;
+    padding: 0 26px;
+    border-radius: 22px;
+    font-size: 68px;
+    font-weight: 900;
+    z-index: 13;
+  }
+
+  /* Split-Screen headers */
   #split-headers {
     position: absolute;
-    top: 96px;
+    top: 100px;
     left: 36px;
     right: 36px;
     display: none;
     grid-template-columns: 1fr 1fr;
     gap: 44px;
-    z-index: 11;
+    z-index: 13;
   }
   .split-hdr {
     text-align: center;
-    padding: 14px 18px;
-    border-radius: 16px;
-    background: rgba(8, 12, 24, 0.78);
-    border: 2px solid rgba(255, 255, 255, 0.22);
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    padding: 16px 18px;
+    border-radius: 18px;
   }
   .split-hdr-title {
-    font-size: 30px;
+    font-size: 32px;
     font-weight: 900;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #FFFFFF;
   }
   .split-hdr-sub {
-    font-size: 19px;
-    font-weight: 700;
+    font-size: 20px;
+    font-weight: 800;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #CBD5E1;
     margin-top: 4px;
   }
 
-  /* Crisp bottom readability gradient for captions */
-  #caption-scrim {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 490px;
-    background: linear-gradient(180deg, rgba(6, 9, 18, 0) 0%, rgba(6, 9, 18, 0.72) 48%, rgba(6, 9, 18, 0.94) 100%);
-    z-index: 9;
-    pointer-events: none;
-  }
-
-  /* Punchy FACTECK word-highlighted captions */
+  /* Captions container */
   #caption-wrap {
     position: absolute;
-    left: 52px;
-    right: 52px;
-    top: 1515px;
-    min-height: 170px;
+    left: 48px;
+    right: 48px;
+    top: 1510px;
+    min-height: 175px;
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 12;
+    z-index: 14;
   }
   #caption-box {
     display: flex;
@@ -178,23 +167,16 @@
     gap: 12px 24px;
     text-align: center;
     max-width: 960px;
-    padding: 12px 22px;
-    border-radius: 22px;
+    padding: 18px 30px;
+    border-radius: 24px;
   }
   .cap-word {
     display: inline-block;
-    font-size: 62px;
+    font-size: 60px;
     font-weight: 900;
     line-height: 1.12;
     letter-spacing: 0.01em;
     text-transform: uppercase;
-    color: #FFFFFF;
-    text-shadow:
-      0 5px 0 rgba(4, 7, 15, 0.95),
-      0 0 22px rgba(4, 7, 15, 0.9),
-      0 10px 28px rgba(0, 0, 0, 0.85);
-    -webkit-text-stroke: 2px rgba(4, 7, 15, 0.75);
-    paint-order: stroke fill;
   }
   .cap-word.active {
     transform: scale(1.10) translateY(-3px);
@@ -203,84 +185,62 @@
 
   #watermark {
     position: absolute;
-    bottom: 62px;
+    bottom: 58px;
     left: 0;
     right: 0;
     text-align: center;
-    font-size: 19px;
-    font-weight: 800;
+    font-size: 20px;
+    font-weight: 900;
     letter-spacing: 0.34em;
     text-transform: uppercase;
-    color: rgba(226, 232, 240, 0.42);
-    z-index: 12;
+    z-index: 14;
   }
 
-  #flash-cut {
+  #transition-wipe {
     position: absolute;
     inset: 0;
-    z-index: 15;
+    z-index: 16;
     pointer-events: none;
     opacity: 0;
-    background: #FFFFFF;
   }
 </style>
 </head>
 <body>
 <div id="stage">
-  <canvas id="scene-canvas" width="1080" height="1920"></canvas>
+  <canvas id="bg-canvas" width="1080" height="1920"></canvas>
   <div id="camera-rig">
     <svg id="world-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <filter id="glow-soft" x="-40%" y="-40%" width="180%" height="180%">
-          <feGaussianBlur stdDeviation="8" result="b" />
-          <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
-        </filter>
-        <filter id="glow-strong" x="-60%" y="-60%" width="220%" height="220%">
-          <feGaussianBlur stdDeviation="16" result="b" />
-          <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
-        </filter>
-        <filter id="glow-aura" x="-80%" y="-80%" width="260%" height="260%">
-          <feGaussianBlur stdDeviation="48" />
-        </filter>
-        <clipPath id="mirror-clip">
-          <rect x="330" y="295" width="490" height="710" rx="28" />
-        </clipPath>
-        <clipPath id="split-left-clip">
-          <rect x="0" y="0" width="540" height="1920" />
-        </clipPath>
-        <clipPath id="split-right-clip">
-          <rect x="540" y="0" width="540" height="1920" />
-        </clipPath>
-      </defs>
-      <g id="world-midground"></g>
-      <g id="world-actors"></g>
-      <g id="world-foreground"></g>
+      <g id="layer-backdrop"></g>
+      <g id="layer-props"></g>
+      <g id="layer-actor"></g>
+      <g id="layer-fg"></g>
     </svg>
   </div>
-  <canvas id="fx-canvas" width="1080" height="1920"></canvas>
 
   <div id="progress-track"><div id="progress-fill"></div></div>
 
-  <div id="mini-hud">
-    <div id="mini-hud-label">STAT</div>
-    <div id="mini-hud-val">0</div>
+  <div id="kinetic-callout">
+    <div id="kc-big">9,000</div>
+    <div id="kc-bar"></div>
+    <div id="kc-sub">STORES</div>
   </div>
+
+  <div id="fact-badge">#1</div>
 
   <div id="split-headers">
     <div class="split-hdr" id="split-hdr-l">
       <div class="split-hdr-title" id="split-l-title">BEFORE</div>
-      <div class="split-hdr-sub" id="split-l-sub">NORMAL</div>
+      <div class="split-hdr-sub" id="split-l-sub">OLD WAY</div>
     </div>
     <div class="split-hdr" id="split-hdr-r">
       <div class="split-hdr-title" id="split-r-title">AFTER</div>
-      <div class="split-hdr-sub" id="split-r-sub">CHANGED</div>
+      <div class="split-hdr-sub" id="split-r-sub">NEW ERA</div>
     </div>
   </div>
 
-  <div id="caption-scrim"></div>
   <div id="caption-wrap"><div id="caption-box"></div></div>
   <div id="watermark">FACTECK</div>
-  <div id="flash-cut"></div>
+  <div id="transition-wipe"></div>
 </div>
 
 <script>
@@ -288,20 +248,21 @@
   const W = 1080, H = 1920;
   const SVG_NS = 'http://www.w3.org/2000/svg';
 
-  const sceneCanvas = document.getElementById('scene-canvas');
-  const sctx = sceneCanvas.getContext('2d');
-  const fxCanvas = document.getElementById('fx-canvas');
-  const fctx = fxCanvas.getContext('2d');
-
+  const bgCanvas = document.getElementById('bg-canvas');
+  const bctx = bgCanvas.getContext('2d');
   const cameraRig = document.getElementById('camera-rig');
-  const midLayer = document.getElementById('world-midground');
-  const actorLayer = document.getElementById('world-actors');
-  const fgLayer = document.getElementById('world-foreground');
+  const backLayer = document.getElementById('layer-backdrop');
+  const propLayer = document.getElementById('layer-props');
+  const actorLayer = document.getElementById('layer-actor');
+  const fgLayer = document.getElementById('layer-fg');
 
+  const progressTrack = document.getElementById('progress-track');
   const progressFill = document.getElementById('progress-fill');
-  const miniHud = document.getElementById('mini-hud');
-  const miniHudLabel = document.getElementById('mini-hud-label');
-  const miniHudVal = document.getElementById('mini-hud-val');
+  const kineticCallout = document.getElementById('kinetic-callout');
+  const kcBig = document.getElementById('kc-big');
+  const kcBar = document.getElementById('kc-bar');
+  const kcSub = document.getElementById('kc-sub');
+  const factBadge = document.getElementById('fact-badge');
   const splitHeaders = document.getElementById('split-headers');
   const splitHdrL = document.getElementById('split-hdr-l');
   const splitHdrR = document.getElementById('split-hdr-r');
@@ -310,58 +271,52 @@
   const splitRTitle = document.getElementById('split-r-title');
   const splitRSub = document.getElementById('split-r-sub');
   const captionBox = document.getElementById('caption-box');
-  const flashCut = document.getElementById('flash-cut');
+  const watermark = document.getElementById('watermark');
+  const transitionWipe = document.getElementById('transition-wipe');
 
-  // ── 9 Rich Scene-Level Color Grades & Lighting Palettes ───────────────
-  const PALETTES = {
-    warm_amber:     { accent: '#FBBF24', accent2: '#F97316', rgb: '251,191,36', bg0: '#1D130A', bg1: '#311E0E', bg2: '#0B0704', floor: '#17110C', rim: '#FDE68A', capGlow: 'rgba(251,191,36,0.7)', light: false },
-    crimson_alert:  { accent: '#FF4D5A', accent2: '#FB923C', rgb: '255,77,90',  bg0: '#24090D', bg1: '#3D0F16', bg2: '#0D0305', floor: '#1A080B', rim: '#FCA5A5', capGlow: 'rgba(255,77,90,0.75)', light: false },
-    cool_cyan:      { accent: '#38BDF8', accent2: '#22D3EE', rgb: '56,189,248', bg0: '#091529', bg1: '#122A4A', bg2: '#040914', floor: '#0B1628', rim: '#BAE6FD', capGlow: 'rgba(56,189,248,0.72)', light: false },
-    medical_xray:   { accent: '#2DD4BF', accent2: '#FF4D6D', rgb: '45,212,191', bg0: '#041A21', bg1: '#093440', bg2: '#020B0F', floor: '#05171D', rim: '#5EEAD4', capGlow: 'rgba(45,212,191,0.72)', light: false },
-    emerald_neon:   { accent: '#10B981', accent2: '#34D399', rgb: '16,185,129', bg0: '#061B15', bg1: '#0D3327', bg2: '#030C09', floor: '#071813', rim: '#A7F3D0', capGlow: 'rgba(16,185,129,0.72)', light: false },
-    sunset_coral:   { accent: '#FB7185', accent2: '#FBBF24', rgb: '251,113,133',bg0: '#2A142D', bg1: '#5E2438', bg2: '#120816', floor: '#180B1C', rim: '#FDE68A', capGlow: 'rgba(251,113,133,0.72)', light: false },
-    violet_dream:   { accent: '#C084FC', accent2: '#F472B6', rgb: '192,132,252',bg0: '#160B2E', bg1: '#2A1454', bg2: '#090414', floor: '#110922', rim: '#E9D5FF', capGlow: 'rgba(192,132,252,0.72)', light: false },
-    noir_gold:      { accent: '#F59E0B', accent2: '#FDE68A', rgb: '245,158,11', bg0: '#17120C', bg1: '#292014', bg2: '#060504', floor: '#120E0A', rim: '#FEF3C7', capGlow: 'rgba(245,158,11,0.72)', light: false },
-    mint_bathroom:  { accent: '#5EEAD4', accent2: '#38BDF8', rgb: '94,234,212', bg0: '#0E2429', bg1: '#193C44', bg2: '#071317', floor: '#0D1E23', rim: '#CCFBF1', capGlow: 'rgba(94,234,212,0.7)', light: false },
-    midnight_indigo:{ accent: '#818CF8', accent2: '#38BDF8', rgb: '129,140,248',bg0: '#090D24', bg1: '#161F4D', bg2: '#040612', floor: '#0B1029', rim: '#C7D2FE', capGlow: 'rgba(129,140,248,0.72)', light: false },
-    clean_daylight: { accent: '#F43F5E', accent2: '#0284C7', rgb: '244,63,94',  bg0: '#EEF2F7', bg1: '#CBD5E1', bg2: '#94A3B8', floor: '#CBD5E1', rim: '#0F172A', capGlow: 'rgba(244,63,94,0.7)', light: true },
-  };
+  // ── 4 Completely Distinct Visual Art Styles ───────────────────────────
+  const EDITORIAL_THEMES = [
+    { bg: '#F7F4EC', band: '#FDE8E8', floor: '#E8E2D5', ink: '#111827', accent: '#E11D48', accent2: '#1D4ED8', muted: '#475569', card: '#FFFFFF', shadow: 'rgba(17,24,39,0.14)', isLight: true },
+    { bg: '#F3F6FA', band: '#DBEAFE', floor: '#DCE4F0', ink: '#0F172A', accent: '#1D4ED8', accent2: '#F59E0B', muted: '#475569', card: '#FFFFFF', shadow: 'rgba(15,23,42,0.14)', isLight: true },
+    { bg: '#FAF5EB', band: '#FEF3C7', floor: '#EBE2CE', ink: '#1C1917', accent: '#D97706', accent2: '#059669', muted: '#57534E', card: '#FFFFFF', shadow: 'rgba(28,25,23,0.14)', isLight: true },
+    { bg: '#F2F8F5', band: '#D1FAE5', floor: '#D9EAE2', ink: '#0F172A', accent: '#059669', accent2: '#E11D48', muted: '#475569', card: '#FFFFFF', shadow: 'rgba(15,23,42,0.14)', isLight: true },
+    { bg: '#F7F3FA', band: '#EDE9FE', floor: '#E4DDF0', ink: '#1E1B4B', accent: '#7C3AED', accent2: '#E11D48', muted: '#4C1D95', card: '#FFFFFF', shadow: 'rgba(30,27,75,0.14)', isLight: true },
+  ];
 
-  // Fallback mapping for legacy v2 palettes
-  const PALETTE_ALIAS = {
-    cyan_blue: 'cool_cyan',
-    crimson_coral: 'crimson_alert',
-    emerald_mint: 'emerald_neon',
-    amber_gold: 'warm_amber',
-    violet_magenta: 'violet_dream',
-    monochrome: 'noir_gold',
-  };
+  const BLUEPRINT_THEMES = [
+    { bg: '#0B2545', band: '#133C6D', floor: '#071B33', ink: '#F8FAFC', accent: '#FDE047', accent2: '#38BDF8', muted: '#CBD5E1', card: '#081C36', shadow: 'rgba(0,0,0,0.45)', isLight: false, grid: 'rgba(186,230,253,0.16)' },
+    { bg: '#113327', band: '#194A39', floor: '#0B241B', ink: '#F8FAFC', accent: '#FDE047', accent2: '#6EE7B7', muted: '#D1FAE5', card: '#0D291F', shadow: 'rgba(0,0,0,0.45)', isLight: false, grid: 'rgba(167,243,208,0.14)' },
+    { bg: '#1B2A4A', band: '#253B66', floor: '#111C33', ink: '#F8FAFC', accent: '#FB923C', accent2: '#7DD3FC', muted: '#CBD5E1', card: '#142038', shadow: 'rgba(0,0,0,0.45)', isLight: false, grid: 'rgba(147,197,253,0.16)' },
+  ];
 
-  function getPalette(name) {
-    const key = PALETTE_ALIAS[name] || name || 'cool_cyan';
-    return PALETTES[key] || PALETTES.cool_cyan;
+  const COLOR_POP_THEMES = [
+    { bg: '#0D5C63', band: '#137A82', floor: '#083E43', ink: '#FFFDF7', accent: '#FDE047', accent2: '#FB7185', muted: '#CCFBF1', card: '#07353A', shadow: 'rgba(0,0,0,0.34)', isLight: false },
+    { bg: '#9F1239', band: '#BE123C', floor: '#6F0C27', ink: '#FFFDF7', accent: '#FDE047', accent2: '#38BDF8', muted: '#FFE4E6', card: '#640A23', shadow: 'rgba(0,0,0,0.34)', isLight: false },
+    { bg: '#B45309', band: '#D97706', floor: '#78350F', ink: '#FFFDF7', accent: '#FEF08A', accent2: '#111827', muted: '#FEF3C7', card: '#692D0B', shadow: 'rgba(0,0,0,0.34)', isLight: false },
+    { bg: '#1E3A8A', band: '#2563EB', floor: '#14265E', ink: '#FFFDF7', accent: '#FACC15', accent2: '#34D399', muted: '#DBEAFE', card: '#101F4D', shadow: 'rgba(0,0,0,0.34)', isLight: false },
+    { bg: '#065F46', band: '#047857', floor: '#043E2E', ink: '#FFFDF7', accent: '#FDE047', accent2: '#F472B6', muted: '#D1FAE5', card: '#033628', shadow: 'rgba(0,0,0,0.34)', isLight: false },
+    { bg: '#581C87', band: '#7E22CE', floor: '#3B0F5C', ink: '#FFFDF7', accent: '#FDE047', accent2: '#38BDF8', muted: '#F3E8FF', card: '#340D52', shadow: 'rgba(0,0,0,0.34)', isLight: false },
+  ];
+
+  const DARK_NEON_THEMES = [
+    { bg: '#091122', band: '#122140', floor: '#050A14', ink: '#F8FAFC', accent: '#38BDF8', accent2: '#FB7185', muted: '#94A3B8', card: '#0D172E', shadow: 'rgba(0,0,0,0.65)', isLight: false },
+    { bg: '#12091E', band: '#23113A', floor: '#090410', ink: '#F8FAFC', accent: '#C084FC', accent2: '#34D399', muted: '#CBD5E1', card: '#170B29', shadow: 'rgba(0,0,0,0.65)', isLight: false },
+    { bg: '#081814', band: '#0E2E26', floor: '#040E0B', ink: '#F8FAFC', accent: '#10B981', accent2: '#FBBF24', muted: '#A7F3D0', card: '#0B221C', shadow: 'rgba(0,0,0,0.65)', isLight: false },
+    { bg: '#1C090D', band: '#330F17', floor: '#0D0406', ink: '#F8FAFC', accent: '#FF4D5A', accent2: '#FBBF24', muted: '#FECDD3', card: '#240A10', shadow: 'rgba(0,0,0,0.65)', isLight: false },
+  ];
+
+  function getTheme(artStyle, scIdx, sc) {
+    let base;
+    if (artStyle === 'blueprint_sketch') base = BLUEPRINT_THEMES[scIdx % BLUEPRINT_THEMES.length];
+    else if (artStyle === 'color_pop') base = COLOR_POP_THEMES[scIdx % COLOR_POP_THEMES.length];
+    else if (artStyle === 'dark_neon') base = DARK_NEON_THEMES[scIdx % DARK_NEON_THEMES.length];
+    else base = EDITORIAL_THEMES[scIdx % EDITORIAL_THEMES.length];
+
+    if (sc && sc.accent_color) {
+      return { ...base, accent: sc.accent_color };
+    }
+    return base;
   }
-
-  // Deterministic PRNG for particles/stars/chalk/smoke
-  function mulberry32(seed) {
-    let a = seed >>> 0;
-    return function() {
-      a |= 0; a = (a + 0x6D2B79F5) | 0;
-      let t = Math.imul(a ^ (a >>> 15), 1 | a);
-      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
-  }
-  const rng = mulberry32(20261129);
-  const PARTICLES = Array.from({ length: 65 }, () => ({
-    x: rng() * W,
-    y: rng() * H,
-    r: 1.5 + rng() * 4.5,
-    vx: (rng() - 0.5) * 30,
-    vy: -18 - rng() * 55,
-    ph: rng() * Math.PI * 2,
-    alpha: 0.2 + rng() * 0.55,
-  }));
 
   let MANIFEST = null;
   const BG_CACHE = new Map();
@@ -379,1305 +334,608 @@
     return n;
   }
 
-  // ── Cached Static Layered Environment Backdrops (16 Distinct Worlds) ──
-  function getEnvironmentLayer(setting, palKey) {
-    const key = `${setting}__${palKey}`;
+  // ── Cached Per-Scene Art-Style Canvas Backdrop ────────────────────────
+  function getBgCanvas(artStyle, scIdx, sc, th) {
+    const key = `${artStyle}_${scIdx}_${sc.prop || ''}_${th.bg}_${th.accent}`;
     if (BG_CACHE.has(key)) return BG_CACHE.get(key);
 
-    const pal = getPalette(palKey);
     const off = document.createElement('canvas');
     off.width = W;
     off.height = H;
     const c = off.getContext('2d');
 
-    // Base atmospheric gradient
-    const g = c.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, pal.bg0);
-    g.addColorStop(0.55, pal.bg1);
-    g.addColorStop(1, pal.bg2);
-    c.fillStyle = g;
-    c.fillRect(0, 0, W, H);
-
-    if (setting === 'gym_floor') {
-      // Industrial gym wall bricks/panels
-      c.fillStyle = 'rgba(0,0,0,0.28)';
-      for (let y = 80; y < 1160; y += 110) {
-        c.fillRect(0, y, W, 3);
-      }
-      // Overhead industrial light fixtures + warm tungsten cones
-      for (const lx of [220, 540, 860]) {
-        const cone = c.createRadialGradient(lx, 120, 10, lx, 620, 440);
-        cone.addColorStop(0, `rgba(${pal.rgb},0.34)`);
-        cone.addColorStop(0.6, `rgba(${pal.rgb},0.08)`);
-        cone.addColorStop(1, 'rgba(0,0,0,0)');
-        c.fillStyle = cone;
-        c.fillRect(lx - 450, 80, 900, 1080);
-        c.fillStyle = '#2B221B';
-        c.fillRect(lx - 65, 65, 130, 26);
-        c.fillStyle = '#FEF3C7';
-        c.fillRect(lx - 48, 91, 96, 10);
-      }
-      // Background squat rack & weight plate silhouettes
-      c.strokeStyle = 'rgba(255,255,255,0.12)';
-      c.lineWidth = 14;
-      c.strokeRect(110, 410, 280, 740);
-      c.strokeRect(700, 460, 260, 690);
-      c.lineWidth = 6;
-      for (let y = 520; y <= 980; y += 90) {
-        c.beginPath(); c.moveTo(110, y); c.lineTo(390, y); c.stroke();
-      }
-      // Wall mirror strip behind rack
-      c.fillStyle = 'rgba(255,255,255,0.05)';
-      c.fillRect(60, 360, 960, 520);
-      // Weight plate rack on right
-      for (let i = 0; i < 4; i++) {
-        c.fillStyle = 'rgba(15,12,10,0.75)';
-        c.strokeStyle = `rgba(${pal.rgb},0.35)`;
-        c.lineWidth = 4;
-        c.beginPath();
-        c.arc(885 - i * 28, 1065, 58 - i * 8, 0, Math.PI * 2);
-        c.fill(); c.stroke();
-      }
-      // Rubber mat gym floor with perspective tiles
-      const fg = c.createLinearGradient(0, 1140, 0, H);
-      fg.addColorStop(0, '#1B140E');
-      fg.addColorStop(1, '#090705');
-      c.fillStyle = fg;
-      c.fillRect(0, 1140, W, H - 1140);
-      c.strokeStyle = `rgba(${pal.rgb},0.22)`;
-      c.lineWidth = 3;
-      c.beginPath(); c.moveTo(0, 1140); c.lineTo(W, 1140); c.stroke();
-      for (let i = -5; i <= 5; i++) {
-        c.strokeStyle = 'rgba(255,255,255,0.06)';
-        c.beginPath(); c.moveTo(540 + i * 95, 1140); c.lineTo(540 + i * 240, H); c.stroke();
-      }
-    } else if (setting === 'kitchen_stove') {
-      // Kitchen subway tile backsplash
-      c.fillStyle = '#1E1412';
-      c.fillRect(0, 0, W, 1080);
-      c.strokeStyle = 'rgba(255,220,190,0.08)';
-      c.lineWidth = 2;
-      for (let row = 0; row < 16; row++) {
-        const y = 180 + row * 56;
-        c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke();
-        const offX = (row % 2) * 60;
-        for (let x = -60; x < W + 60; x += 120) {
-          c.beginPath(); c.moveTo(x + offX, y); c.lineTo(x + offX, y + 56); c.stroke();
-        }
-      }
-      // Range hood overhead
-      c.fillStyle = '#272022';
-      c.beginPath();
-      c.moveTo(390, 0); c.lineTo(690, 0); c.lineTo(840, 260); c.lineTo(240, 260);
-      c.closePath(); c.fill();
-      c.strokeStyle = 'rgba(255,255,255,0.16)';
-      c.lineWidth = 3; c.stroke();
-      // Under-hood warm light wash
-      const hoodGlow = c.createRadialGradient(540, 270, 20, 540, 720, 540);
-      hoodGlow.addColorStop(0, 'rgba(255,180,100,0.28)');
-      hoodGlow.addColorStop(0.55, 'rgba(255,80,40,0.12)');
-      hoodGlow.addColorStop(1, 'rgba(0,0,0,0)');
-      c.fillStyle = hoodGlow;
-      c.fillRect(0, 240, W, 1000);
-      // Hanging kitchen utensils silhouettes on left wall
-      c.strokeStyle = 'rgba(255,255,255,0.2)';
-      c.lineWidth = 5;
-      c.beginPath(); c.moveTo(80, 420); c.lineTo(310, 420); c.stroke();
-      for (const ux of [125, 195, 265]) {
-        c.beginPath(); c.moveTo(ux, 420); c.lineTo(ux, 545); c.stroke();
-        c.fillStyle = 'rgba(255,255,255,0.14)';
-        c.beginPath(); c.arc(ux, 565, 22, 0, Math.PI * 2); c.fill();
-      }
-      // Dark granite countertop & stainless stove front
-      c.fillStyle = '#141012';
-      c.fillRect(0, 1060, W, 860);
-      c.fillStyle = '#2C252A';
-      c.fillRect(0, 1060, W, 42);
-      // Oven door & stove knobs below counter
-      c.fillStyle = '#1E1A1E';
-      c.fillRect(360, 1110, 620, 760);
-      c.strokeStyle = 'rgba(255,255,255,0.14)';
-      c.lineWidth = 4;
-      c.strokeRect(360, 1110, 620, 760);
-      for (let k = 0; k < 4; k++) {
-        c.fillStyle = k === 1 ? '#FF4D5A' : '#475569';
-        c.beginPath(); c.arc(465 + k * 130, 1165, 22, 0, Math.PI * 2); c.fill();
-      }
-    } else if (setting === 'xray_anatomy') {
-      // Deep medical radiograph studio with fine diagnostic grid
-      c.strokeStyle = 'rgba(45,212,191,0.09)';
-      c.lineWidth = 1.5;
-      for (let x = 0; x <= W; x += 60) {
-        c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke();
-      }
-      for (let y = 0; y <= H; y += 60) {
-        c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke();
-      }
-      // Radial MRI ring backlight
-      const rg = c.createRadialGradient(540, 860, 60, 540, 860, 520);
-      rg.addColorStop(0, 'rgba(45,212,191,0.28)');
-      rg.addColorStop(0.6, 'rgba(255,77,109,0.10)');
-      rg.addColorStop(1, 'rgba(0,0,0,0)');
-      c.fillStyle = rg;
-      c.fillRect(0, 260, W, 1200);
-      // Concentric diagnostic scanner rings
-      c.strokeStyle = 'rgba(45,212,191,0.24)';
-      c.lineWidth = 2;
-      for (const r of [240, 360, 470]) {
-        c.beginPath(); c.arc(540, 860, r, 0, Math.PI * 2); c.stroke();
-      }
-      // Corner film registration marks
-      c.strokeStyle = 'rgba(94,234,212,0.45)';
-      c.lineWidth = 3;
-      for (const [cx, cy] of [[70, 110], [W - 70, 110], [70, 1450], [W - 70, 1450]]) {
-        c.beginPath(); c.moveTo(cx - 24, cy); c.lineTo(cx + 24, cy); c.stroke();
-        c.beginPath(); c.moveTo(cx, cy - 24); c.lineTo(cx, cy + 24); c.stroke();
-      }
-    } else if (setting === 'bedroom_night') {
-      // Bedroom wall + tall moonlit window on right
-      c.fillStyle = '#090E24';
-      c.fillRect(0, 0, W, 1260);
-      // Window frame
-      c.fillStyle = '#1E3A8A';
-      c.fillRect(620, 220, 360, 540);
-      // Glowing full moon outside window
-      const moon = c.createRadialGradient(845, 340, 12, 845, 340, 180);
-      moon.addColorStop(0, 'rgba(224,231,255,0.95)');
-      moon.addColorStop(0.25, 'rgba(129,140,248,0.45)');
-      moon.addColorStop(1, 'rgba(30,58,138,0)');
-      c.fillStyle = moon;
-      c.fillRect(620, 220, 360, 540);
-      // Venetian blinds slats
-      c.fillStyle = 'rgba(7,10,28,0.72)';
-      for (let y = 240; y < 750; y += 34) {
-        c.fillRect(620, y, 360, 14);
-      }
-      c.strokeStyle = '#334155';
-      c.lineWidth = 10;
-      c.strokeRect(620, 220, 360, 540);
-      // Angled moonlight shafts projected diagonally across bedroom wall
-      c.save();
-      c.fillStyle = 'rgba(129,140,248,0.11)';
-      for (let i = 0; i < 6; i++) {
-        c.beginPath();
-        c.moveTo(620, 260 + i * 76);
-        c.lineTo(620, 300 + i * 76);
-        c.lineTo(40, 690 + i * 76);
-        c.lineTo(40, 645 + i * 76);
-        c.closePath();
-        c.fill();
-      }
-      c.restore();
-      // Bedroom hardwood floor
-      c.fillStyle = '#070A18';
-      c.fillRect(0, 1240, W, H - 1240);
-      c.strokeStyle = 'rgba(129,140,248,0.22)';
-      c.lineWidth = 3;
-      c.beginPath(); c.moveTo(0, 1240); c.lineTo(W, 1240); c.stroke();
-    } else if (setting === 'bathroom_mirror') {
-      // Cool mint ceramic tile wall
-      c.fillStyle = '#0F252B';
-      c.fillRect(0, 0, W, 1280);
-      c.strokeStyle = 'rgba(153,246,228,0.09)';
-      c.lineWidth = 2;
-      for (let x = 0; x <= W; x += 90) {
-        c.beginPath(); c.moveTo(x, 0); c.lineTo(x, 1280); c.stroke();
-      }
-      for (let y = 0; y <= 1280; y += 90) {
-        c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke();
-      }
-      // Vanity light bar & glowing bulbs above mirror
-      c.fillStyle = '#1E293B';
-      c.fillRect(340, 195, 470, 28);
-      for (const bx of [395, 515, 635, 755]) {
-        const bg = c.createRadialGradient(bx, 220, 6, bx, 260, 130);
-        bg.addColorStop(0, 'rgba(240,253,250,0.95)');
-        bg.addColorStop(0.35, 'rgba(94,234,212,0.35)');
-        bg.addColorStop(1, 'rgba(0,0,0,0)');
-        c.fillStyle = bg;
-        c.fillRect(bx - 130, 130, 260, 260);
-        c.fillStyle = '#F0FDFA';
-        c.beginPath(); c.arc(bx, 225, 16, 0, Math.PI * 2); c.fill();
-      }
-      // Marble sink vanity counter at bottom
-      c.fillStyle = '#142930';
-      c.fillRect(0, 1180, W, 740);
-      c.fillStyle = '#274954';
-      c.fillRect(0, 1180, W, 34);
-    } else if (setting === 'city_street' || setting === 'crowd_street') {
-      // Twilight / neon metropolis skyline
-      const buildings = [
-        [20, 420, 145, 760], [150, 280, 165, 900], [305, 500, 130, 680],
-        [430, 220, 190, 960], [610, 380, 155, 800], [755, 260, 170, 920], [915, 440, 155, 740]
-      ];
-      for (const [bx, by, bw, bh] of buildings) {
-        c.fillStyle = 'rgba(6,10,22,0.82)';
-        c.fillRect(bx, by, bw, bh);
-        c.strokeStyle = `rgba(${pal.rgb},0.16)`;
-        c.lineWidth = 2;
-        c.strokeRect(bx, by, bw, bh);
-        // Lit windows
-        for (let wy = by + 26; wy < 1120; wy += 42) {
-          for (let wx = bx + 18; wx < bx + bw - 26; wx += 34) {
-            if (((wx * 13 + wy * 7) % 11) > 4) {
-              c.fillStyle = ((wx + wy) % 3 === 0) ? `rgba(${pal.rgb},0.35)` : 'rgba(254,243,199,0.22)';
-              c.fillRect(wx, wy, 18, 22);
-            }
-          }
-        }
-      }
-      // Streetlamps with soft bokeh halos
-      for (const lx of [165, 915]) {
-        c.strokeStyle = '#334155';
-        c.lineWidth = 8;
-        c.beginPath(); c.moveTo(lx, 560); c.lineTo(lx, 1180); c.stroke();
-        const lg = c.createRadialGradient(lx, 560, 8, lx, 620, 220);
-        lg.addColorStop(0, `rgba(${pal.rgb},0.75)`);
-        lg.addColorStop(0.45, `rgba(${pal.rgb},0.18)`);
-        lg.addColorStop(1, 'rgba(0,0,0,0)');
-        c.fillStyle = lg;
-        c.fillRect(lx - 220, 380, 440, 480);
-      }
-      // Wet reflective asphalt street
-      const st = c.createLinearGradient(0, 1170, 0, H);
-      st.addColorStop(0, '#0C1222');
-      st.addColorStop(1, '#04060D');
-      c.fillStyle = st;
-      c.fillRect(0, 1170, W, H - 1170);
-      // Crosswalk / road center dashes
-      c.fillStyle = `rgba(${pal.rgb},0.22)`;
-      for (let i = 0; i < 6; i++) {
-        const y = 1210 + i * 95;
-        const w = 12 + i * 8;
-        c.fillRect(540 - w / 2, y, w, 46);
-      }
-    } else if (setting === 'bank_vault') {
-      // Reinforced steel walls & massive circular vault door in background
-      c.fillStyle = '#0D131C';
-      c.fillRect(0, 0, W, 1220);
-      const vg = c.createRadialGradient(540, 620, 50, 540, 620, 480);
-      vg.addColorStop(0, `rgba(${pal.rgb},0.25)`);
-      vg.addColorStop(1, 'rgba(0,0,0,0)');
-      c.fillStyle = vg;
-      c.fillRect(0, 120, W, 1080);
-      // Circular steel vault door
-      c.strokeStyle = 'rgba(203,213,225,0.22)';
-      c.lineWidth = 22;
-      c.beginPath(); c.arc(540, 620, 320, 0, Math.PI * 2); c.stroke();
-      c.lineWidth = 8;
-      c.beginPath(); c.arc(540, 620, 240, 0, Math.PI * 2); c.stroke();
-      for (let a = 0; a < 8; a++) {
-        const rad = (a * Math.PI) / 4;
-        c.beginPath();
-        c.moveTo(540 + Math.cos(rad) * 70, 620 + Math.sin(rad) * 70);
-        c.lineTo(540 + Math.cos(rad) * 240, 620 + Math.sin(rad) * 240);
-        c.stroke();
-      }
-      // Vault marble floor
-      c.fillStyle = '#0A0E14';
-      c.fillRect(0, 1200, W, H - 1200);
-      c.strokeStyle = `rgba(${pal.rgb},0.28)`;
-      c.lineWidth = 3;
-      c.beginPath(); c.moveTo(0, 1200); c.lineTo(W, 1200); c.stroke();
-    } else if (setting === 'office_desk') {
-      // Corner glass office with twilight blinds
-      c.fillStyle = '#0C1426';
-      c.fillRect(0, 0, W, 1140);
-      c.fillStyle = 'rgba(56,189,248,0.08)';
-      c.fillRect(90, 180, 900, 640);
-      c.strokeStyle = 'rgba(148,163,184,0.16)';
-      c.lineWidth = 6;
-      c.strokeRect(90, 180, 900, 640);
-      for (let x = 270; x < 990; x += 180) {
-        c.beginPath(); c.moveTo(x, 180); c.lineTo(x, 820); c.stroke();
-      }
-      // Sleek office desk surface
-      c.fillStyle = '#182236';
-      c.fillRect(0, 1080, W, 840);
-      c.fillStyle = '#293752';
-      c.fillRect(0, 1080, W, 32);
-    } else if (setting === 'spotlight_stage') {
-      // Theatrical noir spotlight cone from overhead
-      c.fillStyle = '#090706';
-      c.fillRect(0, 0, W, H);
-      const cone = c.createLinearGradient(540, 0, 540, 1340);
-      cone.addColorStop(0, `rgba(${pal.rgb},0.46)`);
-      cone.addColorStop(0.65, `rgba(${pal.rgb},0.14)`);
-      cone.addColorStop(1, 'rgba(0,0,0,0)');
-      c.fillStyle = cone;
-      c.beginPath();
-      c.moveTo(410, 0); c.lineTo(670, 0); c.lineTo(960, 1340); c.lineTo(120, 1340);
-      c.closePath(); c.fill();
-      // Glossy stage floor + glowing spotlight pool
-      c.fillStyle = '#110E0B';
-      c.fillRect(0, 1210, W, H - 1210);
-      const pool = c.createRadialGradient(540, 1290, 20, 540, 1290, 380);
-      pool.addColorStop(0, `rgba(${pal.rgb},0.34)`);
-      pool.addColorStop(1, 'rgba(0,0,0,0)');
-      c.fillStyle = pool;
-      c.fillRect(100, 1180, 880, 280);
-    } else if (setting === 'rooftop_edge') {
-      // Dramatic glowing coral-violet twilight horizon
-      const sky = c.createLinearGradient(0, 0, 0, 1260);
-      sky.addColorStop(0, '#130A26');
-      sky.addColorStop(0.48, '#3B1842');
-      sky.addColorStop(0.82, '#9A3448');
-      sky.addColorStop(1, '#F59E0B');
-      c.fillStyle = sky;
-      c.fillRect(0, 0, W, 1260);
-      // Glowing sun/horizon halo
-      const sun = c.createRadialGradient(540, 1100, 30, 540, 1100, 460);
-      sun.addColorStop(0, 'rgba(254,243,199,0.85)');
-      sun.addColorStop(0.35, 'rgba(251,146,60,0.45)');
-      sun.addColorStop(1, 'rgba(0,0,0,0)');
-      c.fillStyle = sun;
-      c.fillRect(0, 620, W, 640);
-      // Distant city skyline silhouettes
-      const skyline = [[0, 960, 110], [105, 870, 95], [195, 920, 120], [310, 810, 85], [685, 830, 110], [790, 910, 100], [885, 845, 195]];
-      c.fillStyle = 'rgba(18,8,24,0.86)';
-      for (const [sx, sy, sw] of skyline) c.fillRect(sx, sy, sw, 1260 - sy);
-      // Rooftop concrete parapet ledge
-      c.fillStyle = '#120C1A';
-      c.fillRect(0, 1180, W, H - 1180);
-      c.fillStyle = '#2A1D38';
-      c.fillRect(0, 1180, W, 38);
-    } else if (setting === 'cosmic_void') {
-      // Deep space nebula & glowing Earth horizon curve
-      const sp = c.createRadialGradient(540, 540, 50, 540, 700, 920);
-      sp.addColorStop(0, `rgba(${pal.rgb},0.22)`);
-      sp.addColorStop(0.5, '#090F26');
-      sp.addColorStop(1, '#02040A');
-      c.fillStyle = sp;
-      c.fillRect(0, 0, W, H);
-      // Planet curvature glow at bottom
-      const curve = c.createRadialGradient(540, 2120, 740, 540, 2120, 1120);
-      curve.addColorStop(0, '#091529');
-      curve.addColorStop(0.84, '#0EA5E9');
-      curve.addColorStop(0.92, 'rgba(56,189,248,0.35)');
-      curve.addColorStop(1, 'rgba(0,0,0,0)');
-      c.fillStyle = curve;
-      c.fillRect(0, 900, W, 1020);
-    } else if (setting === 'clockwork_chamber') {
-      // Surreal bronze mechanical clockwork interior
-      c.fillStyle = '#140E08';
-      c.fillRect(0, 0, W, H);
-      const cg = c.createRadialGradient(540, 740, 40, 540, 740, 620);
-      cg.addColorStop(0, 'rgba(251,191,36,0.28)');
-      cg.addColorStop(1, 'rgba(0,0,0,0)');
-      c.fillStyle = cg;
-      c.fillRect(0, 0, W, H);
-      // Giant subtle clock dial numerals ring
-      c.strokeStyle = 'rgba(251,191,36,0.20)';
-      c.lineWidth = 6;
-      c.beginPath(); c.arc(540, 740, 420, 0, Math.PI * 2); c.stroke();
-      for (let i = 0; i < 12; i++) {
-        const a = (i * Math.PI) / 6;
-        c.beginPath();
-        c.moveTo(540 + Math.cos(a) * 380, 740 + Math.sin(a) * 380);
-        c.lineTo(540 + Math.cos(a) * 420, 740 + Math.sin(a) * 420);
-        c.stroke();
-      }
-      c.fillStyle = '#0B0805';
-      c.fillRect(0, 1240, W, H - 1240);
-    } else if (setting === 'mind_labyrinth') {
-      // Perspective receding geometric archways
-      for (let i = 0; i < 7; i++) {
-        const s = 1 - i * 0.115;
-        const bw = W * s, bh = 1180 * s;
-        const bx = (W - bw) / 2, by = 140 + (1180 - bh) * 0.42;
-        c.strokeStyle = `rgba(${pal.rgb},${0.32 - i * 0.035})`;
-        c.lineWidth = 4;
-        c.strokeRect(bx, by, bw, bh);
-      }
-      c.fillStyle = '#080514';
-      c.fillRect(0, 1240, W, H - 1240);
-    } else if (setting === 'courtroom_spotlight') {
-      // Stark interrogation room concrete + swinging lamp cone
-      c.fillStyle = '#0D1017';
-      c.fillRect(0, 0, W, 1180);
-      const ig = c.createRadialGradient(540, 320, 20, 540, 880, 660);
-      ig.addColorStop(0, 'rgba(248,250,252,0.34)');
-      ig.addColorStop(0.5, `rgba(${pal.rgb},0.10)`);
-      ig.addColorStop(1, 'rgba(0,0,0,0)');
-      c.fillStyle = ig;
-      c.fillRect(0, 160, W, 1240);
-      // Metal interrogation table
-      c.fillStyle = '#1E293B';
-      c.fillRect(140, 1120, 800, 42);
-      c.fillStyle = '#0F172A';
-      c.fillRect(220, 1162, 34, 480);
-      c.fillRect(826, 1162, 34, 480);
-    } else if (setting === 'split_comparison') {
-      // High-contrast 50/50 split screen: Left Cool Cyan vs Right Crimson Alert
-      const gl = c.createLinearGradient(0, 0, 0, H);
-      gl.addColorStop(0, '#072236'); gl.addColorStop(0.6, '#0E3A54'); gl.addColorStop(1, '#04101A');
-      c.fillStyle = gl; c.fillRect(0, 0, 540, H);
-
-      const gr = c.createLinearGradient(0, 0, 0, H);
-      gr.addColorStop(0, '#330A12'); gr.addColorStop(0.6, '#57111F'); gr.addColorStop(1, '#140407');
-      c.fillStyle = gr; c.fillRect(540, 0, 540, H);
-
-      // Subtle distinct floor planes
-      c.fillStyle = 'rgba(0,0,0,0.38)';
-      c.fillRect(0, 1220, W, H - 1220);
-      c.strokeStyle = 'rgba(56,189,248,0.4)'; c.lineWidth = 3;
-      c.beginPath(); c.moveTo(0, 1220); c.lineTo(540, 1220); c.stroke();
-      c.strokeStyle = 'rgba(255,77,90,0.45)';
-      c.beginPath(); c.moveTo(540, 1220); c.lineTo(W, 1220); c.stroke();
-    } else if (setting === 'diner_booth') {
-      // Retro warm 1990s diner booth (startup origin story!)
-      c.fillStyle = '#1E1110';
-      c.fillRect(0, 0, W, 1140);
-      // Warm neon diner window & horizontal blinds glow
-      c.fillStyle = '#2B1822';
-      c.fillRect(80, 210, 920, 480);
-      c.strokeStyle = '#F59E0B';
-      c.lineWidth = 6;
-      c.strokeRect(80, 210, 920, 480);
-      // Warm neon sign glow bar across top of window
-      c.strokeStyle = '#FB7185';
-      c.lineWidth = 10;
-      c.beginPath(); c.moveTo(130, 280); c.lineTo(950, 280); c.stroke();
-      const dGlow = c.createRadialGradient(540, 320, 20, 540, 620, 520);
-      dGlow.addColorStop(0, 'rgba(251,191,36,0.30)');
-      dGlow.addColorStop(0.6, 'rgba(251,113,133,0.10)');
-      dGlow.addColorStop(1, 'rgba(0,0,0,0)');
-      c.fillStyle = dGlow;
-      c.fillRect(0, 180, W, 940);
-      // Vinyl red booth backrests on left & right
-      c.fillStyle = '#5C131C';
-      c.fillRect(40, 660, 220, 460);
-      c.fillRect(820, 660, 220, 460);
-      c.strokeStyle = '#FB7185'; c.lineWidth = 4;
-      c.strokeRect(40, 660, 220, 460);
-      c.strokeRect(820, 660, 220, 460);
-      // Diner tabletop in midground
-      c.fillStyle = '#2B2220';
-      c.fillRect(0, 1080, W, 840);
-      c.fillStyle = '#D97706';
-      c.fillRect(0, 1080, W, 24);
-    } else if (setting === 'chip_cleanroom') {
-      // Bright futuristic semiconductor silicon fab cleanroom
-      const cf = c.createLinearGradient(0, 0, 0, H);
-      cf.addColorStop(0, '#071F1A');
-      cf.addColorStop(0.55, '#0F3D31');
-      cf.addColorStop(1, '#04120E');
-      c.fillStyle = cf;
-      c.fillRect(0, 0, W, H);
-      // Glowing gold & emerald PCB trace lines radiating across backdrop
-      c.strokeStyle = `rgba(${pal.rgb},0.22)`;
-      c.lineWidth = 3;
-      for (let i = 0; i < 12; i++) {
-        const y = 140 + i * 95;
-        c.beginPath();
-        c.moveTo(0, y); c.lineTo(240 + (i % 3) * 80, y);
-        c.lineTo(310 + (i % 3) * 80, y + 40); c.lineTo(W, y + 40);
-        c.stroke();
-        c.fillStyle = pal.accent;
-        c.beginPath(); c.arc(240 + (i % 3) * 80, y, 6, 0, Math.PI * 2); c.fill();
-      }
-      // Giant translucent silicon wafer disc silhouette behind actor
-      c.strokeStyle = `rgba(${pal.rgb},0.30)`;
-      c.lineWidth = 5;
-      c.beginPath(); c.arc(540, 740, 340, 0, Math.PI * 2); c.stroke();
-      for (let gx = 260; gx <= 820; gx += 70) {
-        c.strokeStyle = `rgba(${pal.rgb},0.10)`;
-        c.lineWidth = 2;
-        c.beginPath(); c.moveTo(gx, 410); c.lineTo(gx, 1070); c.stroke();
-      }
-      c.fillStyle = '#051511';
-      c.fillRect(0, 1210, W, H - 1210);
-    } else if (setting === 'server_datacenter') {
-      // Towering perspective AI GPU server aisle
-      c.fillStyle = '#050C14';
-      c.fillRect(0, 0, W, H);
-      // Perspective glowing floor corridor
-      const aisle = c.createLinearGradient(540, 1180, 540, H);
-      aisle.addColorStop(0, `rgba(${pal.rgb},0.32)`);
-      aisle.addColorStop(1, 'rgba(0,0,0,0)');
-      c.fillStyle = aisle;
-      c.beginPath();
-      c.moveTo(390, 1180); c.lineTo(690, 1180); c.lineTo(1060, H); c.lineTo(20, H);
-      c.closePath(); c.fill();
-      // Left & right towering server racks with blinking status LEDs
-      for (const side of [-1, 1]) {
-        for (let r = 0; r < 4; r++) {
-          const rw = 160 - r * 24;
-          const rh = 960 - r * 120;
-          const rx = side < 0 ? (20 + r * 95) : (W - 20 - r * 95 - rw);
-          const ry = 220 + r * 60;
-          c.fillStyle = '#0B1624';
-          c.fillRect(rx, ry, rw, rh);
-          c.strokeStyle = `rgba(${pal.rgb},${0.35 - r * 0.06})`;
-          c.lineWidth = 3;
-          c.strokeRect(rx, ry, rw, rh);
-          for (let ly = ry + 32; ly < ry + rh - 24; ly += 44) {
-            c.fillStyle = (ly % 88 === 0) ? pal.accent : '#38BDF8';
-            c.fillRect(rx + 18, ly, rw - 36, 7);
-          }
-        }
-      }
-    } else if (setting === 'stock_skyrocket') {
-      // Dramatic glowing exponential valuation chart backdrop
-      c.fillStyle = '#061510';
-      c.fillRect(0, 0, W, H);
-      // Fine market chart grid
-      c.strokeStyle = 'rgba(16,185,129,0.12)';
-      c.lineWidth = 2;
-      for (let x = 0; x <= W; x += 90) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, 1260); c.stroke(); }
-      for (let y = 0; y <= 1260; y += 90) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
-      // Colossal glowing exponential green growth curve sweeping bottom-left -> top-right!
-      const area = c.createLinearGradient(0, 260, 0, 1260);
-      area.addColorStop(0, `rgba(${pal.rgb},0.48)`);
-      area.addColorStop(1, 'rgba(0,0,0,0)');
-      c.fillStyle = area;
-      c.beginPath();
-      c.moveTo(0, 1220); c.lineTo(280, 1180); c.lineTo(540, 1080); c.lineTo(740, 820); c.lineTo(940, 320); c.lineTo(1080, 180);
-      c.lineTo(1080, 1260); c.lineTo(0, 1260); c.closePath(); c.fill();
-      c.strokeStyle = pal.accent;
-      c.lineWidth = 10;
-      c.beginPath();
-      c.moveTo(0, 1220); c.lineTo(280, 1180); c.lineTo(540, 1080); c.lineTo(740, 820); c.lineTo(940, 320); c.lineTo(1080, 180);
-      c.stroke();
-      c.fillStyle = '#040D0A';
-      c.fillRect(0, 1240, W, H - 1240);
-    } else if (setting === 'subsea_ocean') {
-      // Deep ocean floor with glowing transoceanic fiber-optic cables
-      const oc = c.createLinearGradient(0, 0, 0, H);
-      oc.addColorStop(0, '#042F4B'); oc.addColorStop(0.5, '#03192B'); oc.addColorStop(1, '#01080F');
-      c.fillStyle = oc; c.fillRect(0, 0, W, H);
-      // Sunlight rays piercing water from top
-      c.fillStyle = 'rgba(56,189,248,0.09)';
-      for (const rx of [220, 520, 820]) {
-        c.beginPath(); c.moveTo(rx - 40, 0); c.lineTo(rx + 40, 0); c.lineTo(rx + 180, 1150); c.lineTo(rx - 140, 1150); c.closePath(); c.fill();
-      }
-      // Sandy ocean floor + glowing armored fiber optic cable snaking across seabed
-      c.fillStyle = '#05111C';
-      c.fillRect(0, 1160, W, H - 1160);
-      c.strokeStyle = '#38BDF8';
-      c.lineWidth = 14;
-      c.beginPath();
-      c.moveTo(-20, 1210); c.bezierCurveTo(280, 1120, 620, 1300, 1100, 1185);
-      c.stroke();
-    } else {
-      // Clean editorial studio fallback
-      const sg = c.createRadialGradient(540, 740, 80, 540, 820, 780);
-      sg.addColorStop(0, pal.bg1);
-      sg.addColorStop(1, pal.bg2);
-      c.fillStyle = sg;
-      c.fillRect(0, 0, W, H);
-      c.fillStyle = pal.floor;
-      c.fillRect(0, 1220, W, H - 1220);
+    if (sc.prop === 'split_vs_visual') {
+      // Crisp 50/50 split backdrop adapted to art style
+      c.fillStyle = th.isLight ? '#E0F2FE' : '#0C2D48';
+      c.fillRect(0, 0, 540, H);
+      c.fillStyle = th.isLight ? '#FFE4E6' : '#4C0D19';
+      c.fillRect(540, 0, 540, H);
+      c.fillStyle = th.isLight ? 'rgba(15,23,42,0.06)' : 'rgba(0,0,0,0.28)';
+      c.fillRect(0, 1270, W, H - 1270);
+      c.fillStyle = th.isLight ? '#111827' : '#FFFFFF';
+      c.fillRect(536, 0, 8, H);
+      BG_CACHE.set(key, off);
+      return off;
     }
 
-    // Subtle cinematic edge vignette
-    const vig = c.createRadialGradient(W / 2, H * 0.48, 300, W / 2, H * 0.5, 1180);
-    vig.addColorStop(0, 'rgba(0,0,0,0)');
-    vig.addColorStop(1, 'rgba(0,0,0,0.52)');
-    c.fillStyle = vig;
+    // Solid / subtle editorial paper or style base
+    c.fillStyle = th.bg;
     c.fillRect(0, 0, W, H);
+
+    if (artStyle === 'editorial_daylight') {
+      // Clean Vox / Kurzgesagt-lite editorial graphic backdrop
+      // Large bold pastel geometric accent shape shifting position every scene
+      c.fillStyle = th.band;
+      if (scIdx % 3 === 0) {
+        c.beginPath(); c.arc(780, 620, 420, 0, Math.PI * 2); c.fill();
+      } else if (scIdx % 3 === 1) {
+        c.beginPath(); c.moveTo(0, 320); c.lineTo(W, 180); c.lineTo(W, 920); c.lineTo(0, 1040); c.closePath(); c.fill();
+      } else {
+        c.fillRect(90, 260, 900, 760);
+      }
+      // Subtle editorial paper dot grid
+      c.fillStyle = 'rgba(17,24,39,0.055)';
+      for (let x = 40; x < W; x += 44) {
+        for (let y = 40; y < 1300; y += 44) {
+          c.beginPath(); c.arc(x, y, 2.2, 0, Math.PI * 2); c.fill();
+        }
+      }
+      // Clean matte ground band
+      c.fillStyle = th.floor;
+      c.fillRect(0, 1260, W, H - 1260);
+      c.fillStyle = th.ink;
+      c.fillRect(0, 1258, W, 5);
+    } else if (artStyle === 'blueprint_sketch') {
+      // Engineering blueprint / chalkboard grid + registration corners
+      c.strokeStyle = th.grid || 'rgba(255,255,255,0.14)';
+      c.lineWidth = 1.5;
+      for (let x = 0; x <= W; x += 48) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke(); }
+      for (let y = 0; y <= H; y += 48) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
+      c.strokeStyle = 'rgba(255,255,255,0.28)';
+      c.lineWidth = 3;
+      c.strokeRect(42, 56, W - 84, 1380);
+      // Floor draft line
+      c.fillStyle = th.floor;
+      c.fillRect(0, 1260, W, H - 1260);
+      c.strokeStyle = th.accent;
+      c.lineWidth = 4;
+      c.beginPath(); c.moveTo(42, 1260); c.lineTo(W - 42, 1260); c.stroke();
+    } else if (artStyle === 'color_pop') {
+      // Bold Split-Color Pop: high-contrast diagonal geometric color block
+      c.fillStyle = th.band;
+      c.beginPath();
+      if (scIdx % 2 === 0) {
+        c.moveTo(0, 0); c.lineTo(W, 0); c.lineTo(W, 740); c.lineTo(0, 960);
+      } else {
+        c.moveTo(0, 380); c.lineTo(W, 200); c.lineTo(W, 1260); c.lineTo(0, 1260);
+      }
+      c.closePath(); c.fill();
+      c.fillStyle = th.floor;
+      c.fillRect(0, 1260, W, H - 1260);
+      c.fillStyle = 'rgba(255,255,255,0.22)';
+      c.fillRect(0, 1258, W, 5);
+    } else {
+      // Style 2: Dark Neon Tech
+      const g = c.createRadialGradient(540, 680, 60, 540, 740, 820);
+      g.addColorStop(0, th.band);
+      g.addColorStop(1, th.bg);
+      c.fillStyle = g;
+      c.fillRect(0, 0, W, H);
+      c.fillStyle = th.floor;
+      c.fillRect(0, 1260, W, H - 1260);
+      c.strokeStyle = th.accent;
+      c.lineWidth = 3;
+      c.beginPath(); c.moveTo(0, 1260); c.lineTo(W, 1260); c.stroke();
+    }
 
     BG_CACHE.set(key, off);
     return off;
   }
 
-  // ── Expressive FACTECK Stickman Building Blocks ───────────────────────
-  function drawStickmanEyes(g, cx, cy, r, emotion, t, accent, flipX = 1) {
-    const blinkCycle = (t * 0.92 + 0.3) % 3.6;
-    const blink = blinkCycle > 3.46 ? 0.14 : 1.0;
-    const eyeSpread = r * 0.34;
-    const eyeY = cy - r * 0.04;
-    const eyeRx = r * 0.145;
-    const eyeRy = (emotion === 'shocked' || emotion === 'awe' ? r * 0.21 : r * 0.165) * blink;
+  // ── Expressive Continuously Animated Character Rig ────────────────────
+  // Adapted cleanly across ALL 4 Art Styles (matte ink in daylight, chalk-white in blueprint, bold dark/white in color-pop, neon-rimmed in dark_neon)
+  function drawCharacter(g, opts, th, artStyle, t) {
+    const { cx = 310, floorY = 1260, scale = 1.0, gesture = 'explain', emotion = 'confident', flip = 1 } = opts;
 
-    const eyeColor = emotion === 'twist' || emotion === 'intense' ? '#FF4D5A' : '#FFFFFF';
-    const pupilShift = (emotion === 'curious' ? 4 : emotion === 'smirk' ? 5 : 0) * flipX;
+    // Continuous lively animation — NEVER frozen!
+    const talkCycle = Math.sin(t * 5.6);
+    const sway = Math.sin(t * 2.8) * 9;
+    const bounce = Math.abs(Math.sin(t * 4.4)) * -8;
+    const nodDeg = Math.sin(t * 4.1) * 5.5;
+    const stride = gesture === 'walk' ? Math.sin(t * 7.5) * 44 : Math.sin(t * 2.4) * 8;
 
-    for (const side of [-1, 1]) {
-      const ex = cx + side * eyeSpread;
-      el('ellipse', { cx: ex, cy: eyeY, rx: eyeRx, ry: eyeRy, fill: eyeColor }, g);
+    const isEditorial = artStyle === 'editorial_daylight';
+    const isBlueprint = artStyle === 'blueprint_sketch';
+    const isNeon = artStyle === 'dark_neon';
+
+    const bodyStroke = isEditorial ? '#111827' : isBlueprint ? '#FFFFFF' : isNeon ? '#091122' : '#111827';
+    const outlineColor = isEditorial ? 'none' : isBlueprint ? th.accent : isNeon ? th.accent : '#FFFDF7';
+    const headFill = isEditorial ? '#111827' : isBlueprint ? '#0B2545' : isNeon ? '#070D1A' : '#111827';
+    const headStroke = isEditorial ? '#111827' : isBlueprint ? '#FFFFFF' : isNeon ? th.accent : '#FFFDF7';
+
+    const root = el('g', { transform: `translate(${cx + sway * 0.5}, ${floorY}) scale(${scale * flip}, ${scale})` }, g);
+
+    // Ground shadow
+    el('ellipse', { cx: 0, cy: 4, rx: 108, ry: 18, fill: th.shadow }, root);
+
+    function limb(x1, y1, mx, my, x2, y2, w) {
+      const d = `M ${x1} ${y1} Q ${mx} ${my} ${x2} ${y2}`;
+      if (isNeon) {
+        el('path', { d, stroke: th.accent, 'stroke-width': w + 18, opacity: 0.22, fill: 'none', 'stroke-linecap': 'round' }, root);
+        el('path', { d, stroke: th.accent, 'stroke-width': w + 7, fill: 'none', 'stroke-linecap': 'round' }, root);
+      } else if (outlineColor !== 'none') {
+        el('path', { d, stroke: outlineColor, 'stroke-width': w + 8, fill: 'none', 'stroke-linecap': 'round' }, root);
+      }
+      el('path', { d, stroke: bodyStroke, 'stroke-width': w, fill: 'none', 'stroke-linecap': 'round' }, root);
+    }
+
+    const hipY = -230 + bounce;
+    const shoulderY = -435 + bounce;
+
+    // Animated legs
+    if (gesture === 'kneel') {
+      limb(-12, hipY + 70, -85, -110, -55, -6, 26);
+      limb(12, hipY + 70, 82, -95, 118, -6, 26);
+    } else {
+      limb(-14, hipY, -46 - stride * 0.4, -115, -58 - stride, -6, 26);
+      limb(14, hipY, 46 + stride * 0.4, -115, 58 + stride, -6, 26);
+    }
+
+    // Torso (subtle active lean)
+    const leanX = gesture === 'point_prop' ? 18 : gesture === 'kneel' ? 24 : sway * 0.4;
+    const torsoTopY = gesture === 'kneel' ? shoulderY + 85 : shoulderY;
+    const torsoBotY = gesture === 'kneel' ? hipY + 75 : hipY;
+    limb(leanX, torsoTopY, leanX * 0.5, (torsoTopY + torsoBotY) / 2, 0, torsoBotY, 34);
+
+    // Expressive continuously moving arms!
+    if (gesture === 'point_prop') {
+      limb(leanX - 12, torsoTopY + 26, -72, torsoTopY + 115, -45 + talkCycle * 10, torsoTopY + 175, 22);
+      limb(leanX + 14, torsoTopY + 24, 115, torsoTopY + 10 + talkCycle * 14, 198, torsoTopY - 38 + talkCycle * 22, 22);
+    } else if (gesture === 'celebrate') {
+      limb(leanX - 14, torsoTopY + 24, -115, torsoTopY - 45 + talkCycle * 16, -135, torsoTopY - 128 + talkCycle * 24, 22);
+      limb(leanX + 14, torsoTopY + 24, 115, torsoTopY - 45 - talkCycle * 16, 135, torsoTopY - 128 - talkCycle * 24, 22);
+    } else if (gesture === 'shock' || gesture === 'kneel') {
+      limb(leanX - 14, torsoTopY + 26, -115, torsoTopY - 30 + talkCycle * 8, -72, torsoTopY - 95, 22);
+      limb(leanX + 14, torsoTopY + 26, 115, torsoTopY - 30 - talkCycle * 8, 72, torsoTopY - 95, 22);
+    } else if (gesture === 'hold_prop') {
+      limb(leanX - 14, torsoTopY + 28, -90, torsoTopY + 95, -20, torsoTopY + 115 + talkCycle * 8, 22);
+      limb(leanX + 14, torsoTopY + 28, 105, torsoTopY + 85, 165, torsoTopY + 45 + talkCycle * 12, 22);
+    } else {
+      // 'explain' or 'walk' — lively presenter gestures!
+      limb(leanX - 14, torsoTopY + 26, -96, torsoTopY + 95 + talkCycle * 18, -118, torsoTopY + 42 + talkCycle * 26, 22);
+      limb(leanX + 14, torsoTopY + 26, 106, torsoTopY + 85 - talkCycle * 18, 148, torsoTopY + 18 - talkCycle * 28, 22);
+    }
+
+    // Expressive nodding head
+    const headY = torsoTopY - 82;
+    const hGroup = el('g', { transform: `translate(${leanX}, ${headY}) rotate(${nodDeg.toFixed(2)})` }, root);
+    if (isNeon) {
+      el('circle', { cx: 0, cy: 0, r: 84, fill: 'none', stroke: th.accent, 'stroke-width': 16, opacity: 0.22 }, hGroup);
+    }
+    el('circle', { cx: 0, cy: 0, r: 78, fill: headFill, stroke: headStroke, 'stroke-width': isEditorial ? 0 : 6 }, hGroup);
+
+    // Animated blinking eyes & expressive eyebrows
+    const blink = ((t * 0.9 + 0.4) % 3.4) > 3.26 ? 0.16 : 1.0;
+    const eyeRy = (emotion === 'shocked' ? 17 : 14) * blink;
+    for (const s of [-1, 1]) {
+      const ex = s * 25;
+      el('ellipse', { cx: ex, cy: -4, rx: 12, ry: eyeRy, fill: '#FFFFFF' }, hGroup);
       if (blink > 0.4) {
-        const pr = emotion === 'shocked' ? r * 0.048 : r * 0.065;
-        el('circle', { cx: ex + pupilShift, cy: eyeY + 2, r: pr, fill: '#060A14' }, g);
-        el('circle', { cx: ex + pupilShift + pr * 0.45, cy: eyeY - pr * 0.35, r: pr * 0.34, fill: '#FFFFFF' }, g);
+        el('circle', { cx: ex + 4, cy: -3, r: 5.5, fill: '#0F172A' }, hGroup);
       }
     }
-
-    // Expressive eyebrows
-    const bStroke = emotion === 'twist' || emotion === 'intense' ? '#FF4D5A' : accent;
-    const by = eyeY - r * 0.29;
-    const bw = r * 0.28;
-    const sw = Math.max(5, r * 0.085);
-    if (emotion === 'focused' || emotion === 'intense' || emotion === 'twist') {
-      el('line', { x1: cx - eyeSpread - bw * 0.5, y1: by - 6, x2: cx - eyeSpread + bw * 0.5, y2: by + 10, stroke: bStroke, 'stroke-width': sw, 'stroke-linecap': 'round' }, g);
-      el('line', { x1: cx + eyeSpread - bw * 0.5, y1: by + 10, x2: cx + eyeSpread + bw * 0.5, y2: by - 6, stroke: bStroke, 'stroke-width': sw, 'stroke-linecap': 'round' }, g);
+    const browCol = th.accent;
+    if (emotion === 'intense' || emotion === 'focused') {
+      el('line', { x1: -40, y1: -28, x2: -12, y2: -18, stroke: browCol, 'stroke-width': 7, 'stroke-linecap': 'round' }, hGroup);
+      el('line', { x1: 12, y1: -18, x2: 40, y2: -28, stroke: browCol, 'stroke-width': 7, 'stroke-linecap': 'round' }, hGroup);
     } else if (emotion === 'shocked' || emotion === 'overwhelmed') {
-      el('path', { d: `M ${cx - eyeSpread - bw * 0.5} ${by + 4} Q ${cx - eyeSpread} ${by - 14} ${cx - eyeSpread + bw * 0.5} ${by + 2}`, stroke: bStroke, 'stroke-width': sw, fill: 'none', 'stroke-linecap': 'round' }, g);
-      el('path', { d: `M ${cx + eyeSpread - bw * 0.5} ${by + 2} Q ${cx + eyeSpread} ${by - 14} ${cx + eyeSpread + bw * 0.5} ${by + 4}`, stroke: bStroke, 'stroke-width': sw, fill: 'none', 'stroke-linecap': 'round' }, g);
-    } else if (emotion === 'curious' || emotion === 'thinking') {
-      el('line', { x1: cx - eyeSpread - bw * 0.5, y1: by + 2, x2: cx - eyeSpread + bw * 0.5, y2: by + 2, stroke: bStroke, 'stroke-width': sw, 'stroke-linecap': 'round' }, g);
-      el('path', { d: `M ${cx + eyeSpread - bw * 0.5} ${by + 2} Q ${cx + eyeSpread} ${by - 12} ${cx + eyeSpread + bw * 0.5} ${by - 4}`, stroke: bStroke, 'stroke-width': sw, fill: 'none', 'stroke-linecap': 'round' }, g);
-    } else if (emotion === 'confident' || emotion === 'smirk') {
-      el('path', { d: `M ${cx - eyeSpread - bw * 0.5} ${by + 4} Q ${cx - eyeSpread} ${by - 6} ${cx - eyeSpread + bw * 0.5} ${by + 4}`, stroke: bStroke, 'stroke-width': sw, fill: 'none', 'stroke-linecap': 'round' }, g);
-      el('path', { d: `M ${cx + eyeSpread - bw * 0.5} ${by + 2} Q ${cx + eyeSpread} ${by - 10} ${cx + eyeSpread + bw * 0.5} ${by}`, stroke: bStroke, 'stroke-width': sw, fill: 'none', 'stroke-linecap': 'round' }, g);
+      el('path', { d: 'M -40 -24 Q -25 -38 -12 -24', stroke: browCol, 'stroke-width': 7, fill: 'none', 'stroke-linecap': 'round' }, hGroup);
+      el('path', { d: 'M 12 -24 Q 25 -38 40 -24', stroke: browCol, 'stroke-width': 7, fill: 'none', 'stroke-linecap': 'round' }, hGroup);
+    } else {
+      el('path', { d: 'M -40 -24 Q -25 -32 -12 -24', stroke: browCol, 'stroke-width': 7, fill: 'none', 'stroke-linecap': 'round' }, hGroup);
+      el('path', { d: 'M 12 -26 Q 26 -35 40 -24', stroke: browCol, 'stroke-width': 7, fill: 'none', 'stroke-linecap': 'round' }, hGroup);
     }
   }
 
-  function drawLimb(g, x1, y1, mx, my, x2, y2, rimColor, thickness = 24) {
-    // Outer neon rim stroke + dark obsidian inner core = signature FACTECK sculptural stickman
-    const d = `M ${x1} ${y1} Q ${mx} ${my} ${x2} ${y2}`;
-    el('path', { d, stroke: rimColor, 'stroke-width': thickness + 8, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', filter: 'url(#glow-soft)' }, g);
-    el('path', { d, stroke: '#080C18', 'stroke-width': thickness, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
-  }
+  // ── 18 Literal Story-Matched Vector Props (Continuously Animated!) ────
+  function drawLiteralProp(g, propName, cx, cy, scale, th, artStyle, t, p, sc) {
+    const bob = Math.sin(t * 3.4) * 12;
+    const tilt = Math.sin(t * 2.1) * 3.2;
+    const enter = easeOutBack(clamp(p / 0.16, 0, 1));
+    const root = el('g', { transform: `translate(${cx}, ${cy + bob}) scale(${(scale * enter).toFixed(3)}) rotate(${tilt.toFixed(2)})` }, g);
 
-  function drawHead(g, cx, cy, r, rimColor, emotion, t, accent, flipX = 1, backView = false) {
-    el('circle', { cx, cy, r: r + 4, fill: 'none', stroke: rimColor, 'stroke-width': 7, filter: 'url(#glow-soft)' }, g);
-    el('circle', { cx, cy, r, fill: '#080C18', stroke: rimColor, 'stroke-width': 4 }, g);
-    if (!backView) {
-      drawStickmanEyes(g, cx, cy, r, emotion, t, accent, flipX);
+    const strokeInk = artStyle === 'editorial_daylight' ? '#111827' : artStyle === 'blueprint_sketch' ? '#FFFFFF' : '#FFFFFF';
+    const fillCard = artStyle === 'editorial_daylight' ? '#FFFFFF' : artStyle === 'blueprint_sketch' ? '#0B2545' : '#111827';
+
+    // 1. REJECTED $50M CHECK (actual bank check + animated slamming REJECTED stamp!)
+    if (propName === 'rejected_check') {
+      el('rect', { x: -245, y: -135, width: 490, height: 270, rx: 18, fill: th.shadow, transform: 'translate(12, 14)' }, root);
+      el('rect', { x: -245, y: -135, width: 490, height: 270, rx: 18, fill: '#FFFDF7', stroke: '#111827', 'stroke-width': 7 }, root);
+      el('rect', { x: -245, y: -135, width: 490, height: 54, rx: 14, fill: '#1E3A8A' }, root);
+      const h = el('text', { x: -215, y: -98, fill: '#FFFFFF', 'font-size': 26, 'font-weight': 900, 'letter-spacing': 3 }, root);
+      h.textContent = 'ACQUISITION OFFER · 2000';
+      const amt = el('text', { x: 0, y: -6, 'text-anchor': 'middle', fill: '#0F172A', 'font-size': 56, 'font-weight': 900 }, root);
+      amt.textContent = sc.prop_label || '$50,000,000';
+      const to = el('text', { x: -215, y: 98, fill: '#475569', 'font-size': 25, 'font-weight': 800 }, root);
+      to.textContent = 'PAY TO: NETFLIX INC.';
+      // Animated slamming red REJECTED stamp!
+      const stampP = easeOutBack(clamp((p - 0.22) / 0.16, 0, 1));
+      if (stampP > 0.01) {
+        const sg = el('g', { transform: `translate(36, 36) rotate(-11) scale(${(1.5 - stampP * 0.5).toFixed(3)})`, opacity: clamp(stampP * 1.4, 0, 1) }, root);
+        el('rect', { x: -158, y: -42, width: 316, height: 84, rx: 12, fill: 'rgba(255,253,247,0.88)', stroke: '#E11D48', 'stroke-width': 9 }, sg);
+        const st = el('text', { x: 0, y: 16, 'text-anchor': 'middle', fill: '#E11D48', 'font-size': 48, 'font-weight': 900, 'letter-spacing': 5 }, sg);
+        st.textContent = 'REJECTED';
+      }
+      return;
     }
-  }
 
-  // ── 16 Interactive Scene Action Rigs (Character + Real Props) ─────────
-  function renderActionScene(sc, pal, t, sceneT, p) {
-    midLayer.innerHTML = '';
-    actorLayer.innerHTML = '';
-    fgLayer.innerHTML = '';
-
-    const action = sc.action || 'walk_corridor';
-    const emotion = sc.emotion || 'curious';
-    const rim = pal.light ? '#0F172A' : pal.rim;
-    const acc = pal.accent;
-    const breath = Math.sin(t * 3.1) * 6;
-
-    // 1. GYM BARBELL LIFT (stickman physically lifting massive bending barbell overhead!)
-    if (action === 'lift_barbell') {
-      const liftCycle = Math.sin(sceneT * 2.8) * 18;
-      const cx = 540, floorY = 1230;
-      // Floor shadow
-      el('ellipse', { cx, cy: floorY + 8, rx: 195, ry: 24, fill: 'rgba(0,0,0,0.65)' }, midLayer);
-      // Legs in athletic wide squat stance
-      drawLimb(actorLayer, cx - 22, 955 + breath, cx - 105, 1085, cx - 115, floorY, rim, 28);
-      drawLimb(actorLayer, cx + 22, 955 + breath, cx + 105, 1085, cx + 115, floorY, rim, 28);
-      // Torso
-      drawLimb(actorLayer, cx, 715 + breath, cx, 835 + breath, cx, 960 + breath, rim, 34);
-      // Head looking up slightly
-      drawHead(actorLayer, cx, 615 + breath, 84, rim, emotion, t, acc);
-      // Overhead steel barbell (slightly flexing from extreme weight!)
-      const barY = 475 + liftCycle;
-      const flexY = barY + 26;
-      // Arms gripping barbell firmly
-      drawLimb(actorLayer, cx - 20, 745 + breath, cx - 175, 650 + liftCycle * 0.5, cx - 195, barY + 4, rim, 24);
-      drawLimb(actorLayer, cx + 20, 745 + breath, cx + 175, 650 + liftCycle * 0.5, cx + 195, barY + 4, rim, 24);
-      // Barbell shaft
+    // 2. BLOCKBUSTER STOREFRONT SIGN (iconic blue & yellow torn-ticket sign + brick shop!)
+    if (propName === 'blockbuster_store') {
+      // Storefront building body
+      el('rect', { x: -210, y: -30, width: 420, height: 245, rx: 14, fill: '#1E293B', stroke: strokeInk, 'stroke-width': 6 }, root);
+      // Blue & gold iconic ticket awning sign
       el('path', {
-        d: `M 145 ${flexY} Q 540 ${barY - 14} 935 ${flexY}`,
-        stroke: '#E2E8F0', 'stroke-width': 16, fill: 'none', 'stroke-linecap': 'round'
-      }, fgLayer);
-      // Heavy gym plates on left & right ends
-      for (const side of [-1, 1]) {
-        const px = 540 + side * 340;
-        for (let k = 0; k < 3; k++) {
-          const x = px + side * (k * 26);
-          const h = 195 - k * 24;
-          el('rect', {
-            x: x - 11, y: flexY - h / 2 - (k === 0 ? 4 : 0), width: 22, height: h, rx: 7,
-            fill: k === 0 ? '#1E293B' : '#0F172A', stroke: acc, 'stroke-width': 4
-          }, fgLayer);
+        d: 'M -235 -175 L 235 -175 L 235 -105 Q 210 -95 235 -85 L 235 -35 L -235 -35 L -235 -85 Q -210 -95 -235 -105 Z',
+        fill: '#1D4ED8', stroke: '#FACC15', 'stroke-width': 9
+      }, root);
+      const bTxt = el('text', { x: 0, y: -92, 'text-anchor': 'middle', fill: '#FACC15', 'font-size': 52, 'font-weight': 900, 'letter-spacing': 2 }, root);
+      bTxt.textContent = sc.prop_label || 'BLOCKBUSTER';
+      // Illuminated storefront windows & double doors
+      el('rect', { x: -180, y: 8, width: 120, height: 125, rx: 8, fill: '#93C5FD', stroke: '#FACC15', 'stroke-width': 5 }, root);
+      el('rect', { x: 60, y: 8, width: 120, height: 125, rx: 8, fill: '#93C5FD', stroke: '#FACC15', 'stroke-width': 5 }, root);
+      el('rect', { x: -42, y: 36, width: 84, height: 175, rx: 6, fill: '#334155', stroke: '#FFFFFF', 'stroke-width': 4 }, root);
+      // VHS shelf bars visible in windows
+      for (let r = 0; r < 3; r++) {
+        el('line', { x1: -165, y1: 42 + r * 34, x2: -75, y2: 42 + r * 34, stroke: '#1E3A8A', 'stroke-width': 7 }, root);
+        el('line', { x1: 75, y1: 42 + r * 34, x2: 165, y2: 42 + r * 34, stroke: '#1E3A8A', 'stroke-width': 7 }, root);
+      }
+      return;
+    }
+
+    // 3. RED NETFLIX DVD ENVELOPES (flying animated red mailers with $0 LATE FEES!)
+    if (propName === 'red_dvd_envelope') {
+      // Flying motion streaks behind envelope
+      for (let i = 0; i < 4; i++) {
+        const lx = -290 - ((t * 220 + i * 70) % 90);
+        el('line', { x1: lx, y1: -85 + i * 58, x2: lx + 85, y2: -85 + i * 58, stroke: '#E11D48', 'stroke-width': 7, 'stroke-linecap': 'round', opacity: 0.7 }, root);
+      }
+      // Shadow + iconic red DVD mailer envelope
+      el('rect', { x: -200, y: -130, width: 400, height: 260, rx: 16, fill: th.shadow, transform: 'translate(14, 16)' }, root);
+      el('rect', { x: -200, y: -130, width: 400, height: 260, rx: 16, fill: '#E11D48', stroke: '#111827', 'stroke-width': 7 }, root);
+      // White address window + disc circle peek
+      el('rect', { x: -165, y: -88, width: 220, height: 74, rx: 8, fill: '#FFFFFF', stroke: '#111827', 'stroke-width': 4 }, root);
+      const nTxt = el('text', { x: -55, y: -38, 'text-anchor': 'middle', fill: '#E11D48', 'font-size': 42, 'font-weight': 900, 'letter-spacing': 3 }, root);
+      nTxt.textContent = 'DVD MAIL';
+      // Shiny silver DVD peeking out right edge
+      el('circle', { cx: 145, cy: 10, r: 78, fill: '#E2E8F0', stroke: '#111827', 'stroke-width': 6 }, root);
+      el('circle', { cx: 145, cy: 10, r: 22, fill: '#E11D48', stroke: '#111827', 'stroke-width': 4 }, root);
+      // "$0 LATE FEES" green badge
+      el('rect', { x: -165, y: 26, width: 245, height: 64, rx: 14, fill: '#10B981', stroke: '#111827', 'stroke-width': 5 }, root);
+      const zTxt = el('text', { x: -42, y: 69, 'text-anchor': 'middle', fill: '#FFFFFF', 'font-size': 30, 'font-weight': 900 }, root);
+      zTxt.textContent = '$0 LATE FEES';
+      return;
+    }
+
+    // 4. CASH LATE FEES (towering green cash stacks + ticking clock!)
+    if (propName === 'cash_late_fees') {
+      // Towering stacks of green cash bills
+      for (let col = -1; col <= 1; col++) {
+        const stacks = col === 0 ? 7 : 5;
+        for (let s = 0; s < stacks; s++) {
+          const bx = col * 145 - 64;
+          const by = 140 - s * 32;
+          el('rect', { x: bx, y: by, width: 128, height: 28, rx: 6, fill: '#10B981', stroke: '#064E3B', 'stroke-width': 4 }, root);
+          el('rect', { x: bx + 46, y: by, width: 36, height: 28, fill: '#FEF08A', stroke: '#064E3B', 'stroke-width': 3 }, root);
         }
       }
-      // Kinetic strain / energy lines around barbell
-      for (const side of [-1, 1]) {
-        el('path', {
-          d: `M ${540 + side * 260} ${barY - 58} L ${540 + side * 290} ${barY - 90}`,
-          stroke: acc, 'stroke-width': 6, 'stroke-linecap': 'round', opacity: 0.85
-        }, fgLayer);
+      // Oversized red warning clock ticking rapidly above cash
+      el('circle', { cx: 0, cy: -135, r: 84, fill: '#FFFFFF', stroke: '#E11D48', 'stroke-width': 11 }, root);
+      const ang = t * 140;
+      el('line', { x1: 0, y1: -135, x2: Math.cos(ang * 0.0174) * 52, y2: -135 + Math.sin(ang * 0.0174) * 52, stroke: '#E11D48', 'stroke-width': 8, 'stroke-linecap': 'round' }, root);
+      el('line', { x1: 0, y1: -135, x2: 0, y2: -182, stroke: '#111827', 'stroke-width': 8, 'stroke-linecap': 'round' }, root);
+      return;
+    }
+
+    // 5. COUCH + STREAMING TV WITH PULSING PLAY BUTTON
+    if (propName === 'couch_tv_play') {
+      // Widescreen modern TV on top
+      el('rect', { x: -220, y: -215, width: 440, height: 255, rx: 18, fill: '#0F172A', stroke: strokeInk, 'stroke-width': 8 }, root);
+      el('rect', { x: -200, y: -195, width: 400, height: 215, rx: 10, fill: '#1E293B' }, root);
+      // Giant pulsing crimson Play button inside TV
+      const pScale = 1 + Math.sin(t * 6) * 0.08;
+      const pg = el('g', { transform: `translate(0, -88) scale(${pScale.toFixed(3)})` }, root);
+      el('circle', { cx: 0, cy: 0, r: 62, fill: '#E11D48', stroke: '#FFFFFF', 'stroke-width': 6 }, pg);
+      el('polygon', { points: '-18,-28 34,0 -18,28', fill: '#FFFFFF' }, pg);
+      // Animated streaming Wi-Fi arcs radiating from TV
+      for (let r = 1; r <= 3; r++) {
+        const op = 0.35 + 0.55 * Math.sin(t * 5 - r);
+        el('path', { d: `M ${-40 - r * 18} ${-240 - r * 12} Q 0 ${-275 - r * 22} ${40 + r * 18} ${-240 - r * 12}`, stroke: '#E11D48', 'stroke-width': 6, fill: 'none', 'stroke-linecap': 'round', opacity: clamp(op, 0.15, 0.95) }, root);
+      }
+      // Cozy red/navy living room couch below TV
+      el('rect', { x: -185, y: 85, width: 370, height: 95, rx: 22, fill: '#2563EB', stroke: '#111827', 'stroke-width': 6 }, root);
+      el('rect', { x: -215, y: 115, width: 52, height: 90, rx: 16, fill: '#1D4ED8', stroke: '#111827', 'stroke-width': 6 }, root);
+      el('rect', { x: 163, y: 115, width: 52, height: 90, rx: 16, fill: '#1D4ED8', stroke: '#111827', 'stroke-width': 6 }, root);
+      el('rect', { x: -165, y: 140, width: 330, height: 65, rx: 12, fill: '#3B82F6', stroke: '#111827', 'stroke-width': 6 }, root);
+      return;
+    }
+
+    // 6. FALLING CRASH CHART (live animated downward plunge + BANKRUPT impact!)
+    if (propName === 'falling_chart') {
+      // Chart frame card
+      el('rect', { x: -235, y: -185, width: 470, height: 370, rx: 20, fill: fillCard, stroke: strokeInk, 'stroke-width': 7 }, root);
+      // Subtle horizontal chart lines
+      for (let y = -115; y <= 115; y += 58) {
+        el('line', { x1: -205, y1: y, x2: 205, y2: y, stroke: 'rgba(100,116,139,0.28)', 'stroke-width': 3 }, root);
+      }
+      // Live animated jagged red crash line drawing from left to right!
+      const pts = [[-195, -110], [-95, -135], [-15, -45], [55, -70], [135, 65], [185, 138]];
+      const prog = easeOutCubic(clamp(p / 0.65, 0.08, 1));
+      const maxSeg = prog * (pts.length - 1);
+      let d = `M ${pts[0][0]} ${pts[0][1]}`;
+      let lastX = pts[0][0], lastY = pts[0][1];
+      for (let i = 1; i < pts.length; i++) {
+        if (i <= maxSeg) {
+          d += ` L ${pts[i][0]} ${pts[i][1]}`;
+          lastX = pts[i][0]; lastY = pts[i][1];
+        } else if (i - 1 < maxSeg) {
+          const f = maxSeg - (i - 1);
+          lastX = pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * f;
+          lastY = pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * f;
+          d += ` L ${lastX.toFixed(1)} ${lastY.toFixed(1)}`;
+        }
+      }
+      el('path', { d, stroke: '#E11D48', 'stroke-width': 16, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, root);
+      el('circle', { cx: lastX, cy: lastY, r: 16, fill: '#E11D48', stroke: '#FFFFFF', 'stroke-width': 4 }, root);
+      // BANKRUPT badge
+      if (prog > 0.72) {
+        el('rect', { x: -165, y: 55, width: 255, height: 68, rx: 12, fill: '#E11D48', stroke: '#111827', 'stroke-width': 5 }, root);
+        const bt = el('text', { x: -38, y: 102, 'text-anchor': 'middle', fill: '#FFFFFF', 'font-size': 36, 'font-weight': 900, 'letter-spacing': 3 }, root);
+        bt.textContent = sc.prop_label || 'BANKRUPT';
       }
       return;
     }
 
-    // 2. KITCHEN HOT STOVE & SIZZLING PAN (stickman touching glowing red-hot pan!)
-    if (action === 'touch_hot_pan') {
-      // Glowing electric coil burner on right side of counter
-      const burnX = 710, burnY = 1046;
-      const heatPulse = 0.85 + Math.sin(t * 7) * 0.15;
-      // Intense red burner underglow
-      el('ellipse', { cx: burnX, cy: burnY, rx: 165, ry: 34, fill: '#FF3B30', opacity: 0.45 * heatPulse, filter: 'url(#glow-strong)' }, midLayer);
-      el('ellipse', { cx: burnX, cy: burnY, rx: 130, ry: 22, fill: '#FF6B35', stroke: '#FDE047', 'stroke-width': 4 }, midLayer);
-      // Cast-iron sizzling frying pan sitting on burner
-      el('path', {
-        d: `M 575 1030 L 845 1030 L 820 1072 Q 710 1084 600 1072 Z`,
-        fill: '#18181B', stroke: '#FF6B35', 'stroke-width': 4
-      }, midLayer);
-      // Glowing red-hot metal handle extending left toward stickman
-      el('path', {
-        d: `M 580 1036 L 445 1005`,
-        stroke: '#FF4D5A', 'stroke-width': 18, 'stroke-linecap': 'round', filter: 'url(#glow-soft)'
-      }, midLayer);
-      el('path', {
-        d: `M 580 1036 L 445 1005`,
-        stroke: '#FDE047', 'stroke-width': 5, 'stroke-linecap': 'round', opacity: 0.7
-      }, midLayer);
-
-      // Rising animated smoke & heat waves from pan
-      for (let i = 0; i < 4; i++) {
-        const sy = 995 - ((t * 95 + i * 75) % 280);
-        const sx = 635 + i * 52 + Math.sin(t * 3 + i) * 18;
-        const alpha = clamp(1 - (995 - sy) / 280, 0, 0.55);
-        el('circle', { cx: sx, cy: sy, r: 24 + (995 - sy) * 0.14, fill: '#E2E8F0', opacity: alpha, filter: 'url(#glow-soft)' }, fgLayer);
+    // 7. RISING ROCKET CHART (live animated surging green exponential curve!)
+    if (propName === 'rising_rocket_chart') {
+      el('rect', { x: -235, y: -185, width: 470, height: 370, rx: 20, fill: fillCard, stroke: strokeInk, 'stroke-width': 7 }, root);
+      for (let y = -115; y <= 115; y += 58) {
+        el('line', { x1: -205, y1: y, x2: 205, y2: y, stroke: 'rgba(100,116,139,0.28)', 'stroke-width': 3 }, root);
       }
-
-      // Side-profile stickman standing left of stove, reaching out calmly to grip scorching handle!
-      const sx = 285, sy = 760 + breath;
-      drawLimb(actorLayer, sx - 12, sy + 245, sx - 35, 1130, sx - 50, 1290, rim, 28);
-      drawLimb(actorLayer, sx + 16, sy + 245, sx + 55, 1130, sx + 68, 1290, rim, 28);
-      drawLimb(actorLayer, sx, sy + 15, sx + 18, sy + 130, sx + 4, sy + 250, rim, 34);
-      // Left arm relaxed
-      drawLimb(actorLayer, sx - 12, sy + 42, sx - 85, sy + 145, sx - 55, sy + 230, rim, 24);
-      // Right arm reaching straight onto the red-hot pan handle!
-      drawLimb(actorLayer, sx + 18, sy + 45, sx + 110, sy + 145, 452, 1006, '#FF6B35', 25);
-      // Head in 3/4 profile looking down at pan
-      drawHead(actorLayer, sx + 16, sy - 82, 86, rim, emotion, t, '#FF6B35', 1);
-      // Red heat shimmer glow on stickman's hand contact point
-      el('circle', { cx: 452, cy: 1006, r: 30, fill: '#FF4D5A', opacity: 0.45 * heatPulse, filter: 'url(#glow-strong)' }, fgLayer);
+      const pts = [[-195, 130], [-95, 118], [5, 82], [85, 12], [148, -82], [190, -148]];
+      const prog = easeOutCubic(clamp(p / 0.65, 0.08, 1));
+      const maxSeg = prog * (pts.length - 1);
+      let d = `M ${pts[0][0]} ${pts[0][1]}`;
+      let lastX = pts[0][0], lastY = pts[0][1];
+      for (let i = 1; i < pts.length; i++) {
+        if (i <= maxSeg) {
+          d += ` L ${pts[i][0]} ${pts[i][1]}`;
+          lastX = pts[i][0]; lastY = pts[i][1];
+        } else if (i - 1 < maxSeg) {
+          const f = maxSeg - (i - 1);
+          lastX = pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * f;
+          lastY = pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * f;
+          d += ` L ${lastX.toFixed(1)} ${lastY.toFixed(1)}`;
+        }
+      }
+      el('path', { d, stroke: '#059669', 'stroke-width': 16, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, root);
+      el('polygon', { points: `${lastX},${lastY - 26} ${lastX - 24},${lastY + 18} ${lastX + 24},${lastY + 18}`, fill: '#059669', stroke: '#111827', 'stroke-width': 4 }, root);
       return;
     }
 
-    // 3. MACRO HAND CLOSE-UP (dramatic tight shot of oversized hand + glowing burn / object!)
-    if (action === 'hand_closeup') {
-      const pulse = 0.82 + Math.sin(t * 6.5) * 0.18;
-      // Glowing red-hot stove / object surface at bottom-right
-      el('ellipse', { cx: 610, cy: 1120, rx: 360, ry: 95, fill: '#FF3B30', opacity: 0.55 * pulse, filter: 'url(#glow-strong)' }, midLayer);
-      el('ellipse', { cx: 610, cy: 1120, rx: 280, ry: 62, fill: '#FF6B35', stroke: '#FEF08A', 'stroke-width': 6 }, midLayer);
-      // Concentric electric coil rings
-      for (const r of [110, 175, 235]) {
-        el('ellipse', { cx: 610, cy: 1120, rx: r, ry: r * 0.22, fill: 'none', stroke: '#FEF08A', 'stroke-width': 5, opacity: 0.7 }, midLayer);
+    // 8. GPU MICROCHIP / SILICON DIE
+    if (propName === 'gpu_chip') {
+      el('rect', { x: -160, y: -160, width: 320, height: 320, rx: 28, fill: '#064E3B', stroke: strokeInk, 'stroke-width': 8 }, root);
+      el('rect', { x: -92, y: -92, width: 184, height: 184, rx: 16, fill: '#10B981', stroke: '#FFFFFF', 'stroke-width': 5 }, root);
+      for (let i = -4; i <= 4; i++) {
+        el('line', { x1: i * 30, y1: -160, x2: i * 30, y2: -195, stroke: '#F59E0B', 'stroke-width': 9, 'stroke-linecap': 'round' }, root);
+        el('line', { x1: i * 30, y1: 160, x2: i * 30, y2: 195, stroke: '#F59E0B', 'stroke-width': 9, 'stroke-linecap': 'round' }, root);
+        el('line', { x1: -160, y1: i * 30, x2: -195, y2: i * 30, stroke: '#F59E0B', 'stroke-width': 9, 'stroke-linecap': 'round' }, root);
+        el('line', { x1: 160, y1: i * 30, x2: 195, y2: i * 30, stroke: '#F59E0B', 'stroke-width': 9, 'stroke-linecap': 'round' }, root);
       }
-      // Massive foreground forearm + stylized hand hovering / touching the glowing heat!
-      const hy = 895 + Math.sin(t * 2.5) * 14;
-      const gHand = el('g', { transform: `translate(0, ${hy - 895})` }, actorLayer);
-      // Forearm coming in from upper-left
-      el('path', {
-        d: 'M -40 420 L 340 740 L 420 640 L 40 310 Z',
-        fill: '#080C18', stroke: '#FF6B35', 'stroke-width': 8, filter: 'url(#glow-soft)'
-      }, gHand);
-      // Palm
-      el('path', {
-        d: 'M 325 725 C 390 660 490 650 565 715 L 675 835 C 705 875 685 935 635 955 L 470 960 C 395 955 320 885 305 805 Z',
-        fill: '#080C18', stroke: '#FF6B35', 'stroke-width': 9, filter: 'url(#glow-soft)'
-      }, gHand);
-      // Fingers spread toward glowing pan
-      const fingers = [
-        'M 560 725 L 760 785',
-        'M 615 775 L 825 855',
-        'M 635 835 L 815 925',
-        'M 600 895 L 745 975',
-        'M 415 885 L 470 1030',
-      ];
-      for (const fd of fingers) {
-        el('path', { d: fd, stroke: '#FF6B35', 'stroke-width': 44, 'stroke-linecap': 'round', fill: 'none' }, gHand);
-        el('path', { d: fd, stroke: '#080C18', 'stroke-width': 32, 'stroke-linecap': 'round', fill: 'none' }, gHand);
+      const txt = el('text', { x: 0, y: 18, 'text-anchor': 'middle', fill: '#FFFFFF', 'font-size': 56, 'font-weight': 900 }, root);
+      txt.textContent = sc.prop_label || 'GPU';
+      return;
+    }
+
+    // 9. UNDERSEA FIBER-OPTIC CABLE CUTAWAY
+    if (propName === 'undersea_cable') {
+      el('rect', { x: -240, y: -62, width: 480, height: 124, rx: 62, fill: '#1E293B', stroke: strokeInk, 'stroke-width': 8 }, root);
+      el('ellipse', { cx: 185, cy: 0, rx: 38, ry: 58, fill: '#F59E0B', stroke: '#111827', 'stroke-width': 6 }, root);
+      // Glowing glass laser fiber cores shooting light pulses!
+      for (const fy of [-26, 0, 26]) {
+        el('line', { x1: -190, y1: fy, x2: 175, y2: fy, stroke: '#38BDF8', 'stroke-width': 8, 'stroke-linecap': 'round' }, root);
+        const px = -180 + ((t * 340 + (fy + 40) * 3) % 340);
+        el('circle', { cx: px, cy: fy, r: 10, fill: '#FFFFFF' }, root);
       }
-      // Blistering red glow on palm underside + dense rising smoke plumes!
-      el('ellipse', { cx: 560, cy: 965, rx: 145, ry: 48, fill: '#FF3B30', opacity: 0.65 * pulse, filter: 'url(#glow-strong)' }, fgLayer);
+      return;
+    }
+
+    // 10. ORBITAL GPS SATELLITE
+    if (propName === 'satellite_orbit') {
+      el('rect', { x: -245, y: -42, width: 155, height: 84, rx: 8, fill: '#1D4ED8', stroke: strokeInk, 'stroke-width': 6 }, root);
+      el('rect', { x: 90, y: -42, width: 155, height: 84, rx: 8, fill: '#1D4ED8', stroke: strokeInk, 'stroke-width': 6 }, root);
+      el('rect', { x: -64, y: -74, width: 128, height: 148, rx: 18, fill: '#F59E0B', stroke: strokeInk, 'stroke-width': 7 }, root);
+      // Signal waves downward
+      for (let r = 1; r <= 3; r++) {
+        el('path', { d: `M ${-35 * r} ${95 + r * 24} Q 0 ${125 + r * 30} ${35 * r} ${95 + r * 24}`, stroke: th.accent, 'stroke-width': 7, fill: 'none', 'stroke-linecap': 'round', opacity: 0.4 + 0.5 * Math.sin(t * 6 - r) }, root);
+      }
+      return;
+    }
+
+    // 11. NOISE-CANCELING SOUND WAVES
+    if (propName === 'sound_waves_cancel') {
+      let w1 = 'M -220 -65', w2 = 'M -220 65';
+      for (let i = 0; i <= 22; i++) {
+        const x = -220 + i * 20;
+        const y = Math.sin(t * 8 + i * 0.65) * 44;
+        w1 += ` L ${x} ${(-65 + y).toFixed(1)}`;
+        w2 += ` L ${x} ${(65 - y).toFixed(1)}`;
+      }
+      el('path', { d: w1, stroke: '#E11D48', 'stroke-width': 9, fill: 'none', 'stroke-linecap': 'round' }, root);
+      el('path', { d: w2, stroke: '#1D4ED8', 'stroke-width': 9, fill: 'none', 'stroke-linecap': 'round' }, root);
+      el('line', { x1: -220, y1: 0, x2: 220, y2: 0, stroke: '#059669', 'stroke-width': 8, 'stroke-dasharray': '14 10' }, root);
+      return;
+    }
+
+    // 12. DINER BOOTH NAPKIN SKETCH
+    if (propName === 'dennys_booth') {
+      el('rect', { x: -210, y: -120, width: 420, height: 240, rx: 16, fill: '#FEF3C7', stroke: '#111827', 'stroke-width': 7 }, root);
+      el('path', { d: 'M -150 40 L -60 -35 L 25 25 L 135 -60', stroke: '#E11D48', 'stroke-width': 10, fill: 'none', 'stroke-linecap': 'round' }, root);
+      const dt = el('text', { x: 0, y: 95, 'text-anchor': 'middle', fill: '#111827', 'font-size': 34, 'font-weight': 900 }, root);
+      dt.textContent = sc.prop_label || "DENNY'S · 1993";
+      return;
+    }
+
+    // 13. SERVER RACK / AI DATACENTER
+    if (propName === 'server_rack') {
+      el('rect', { x: -135, y: -210, width: 270, height: 420, rx: 18, fill: '#0F172A', stroke: strokeInk, 'stroke-width': 8 }, root);
       for (let i = 0; i < 6; i++) {
-        const age = ((t * 0.6 + i * 0.17) % 1);
-        const sy = 960 - age * 620;
-        const sx = 460 + i * 55 + Math.sin(t * 2.8 + i * 1.4) * 38;
-        el('circle', { cx: sx, cy: sy, r: 34 + age * 72, fill: '#E2E8F0', opacity: (1 - age) * 0.42, filter: 'url(#glow-soft)' }, fgLayer);
+        const y = -170 + i * 62;
+        el('rect', { x: -108, y, width: 216, height: 42, rx: 8, fill: '#1E293B', stroke: '#475569', 'stroke-width': 3 }, root);
+        const blink = Math.sin(t * 7 + i * 1.4) > 0;
+        el('circle', { cx: -80, cy: y + 21, r: 8, fill: blink ? '#10B981' : '#38BDF8' }, root);
+        el('rect', { x: -55, y: y + 15, width: 135, height: 12, rx: 6, fill: blink ? th.accent : '#334155' }, root);
       }
       return;
     }
 
-    // 4. MEDICAL X-RAY ANATOMY ZOOM (full-screen translucent skeleton + glowing red muscle tears!)
-    if (action === 'xray_zoom') {
-      const scanY = 260 + ((t * 240) % 1060);
-      // Translucent human torso + shoulder + arm silhouette
-      const gx = el('g', {}, actorLayer);
-      // Torso & head X-ray outline
-      el('circle', { cx: 540, cy: 430, r: 122, fill: 'rgba(45,212,191,0.10)', stroke: '#2DD4BF', 'stroke-width': 6, filter: 'url(#glow-soft)' }, gx);
-      el('path', {
-        d: 'M 480 555 L 330 615 L 250 960 L 330 985 L 395 725 L 405 1170 L 675 1170 L 685 725 L 750 985 L 830 960 L 750 615 L 600 555 Z',
-        fill: 'rgba(45,212,191,0.09)', stroke: '#2DD4BF', 'stroke-width': 6, 'stroke-linejoin': 'round'
-      }, gx);
-      // Glowing spine vertebrae
-      for (let v = 0; v < 9; v++) {
-        el('rect', { x: 522, y: 585 + v * 58, width: 36, height: 34, rx: 8, fill: 'rgba(94,234,212,0.32)', stroke: '#5EEAD4', 'stroke-width': 3 }, gx);
-      }
-      // Glowing ribs
-      for (let r = 0; r < 5; r++) {
-        const ry = 635 + r * 56;
-        const rw = 135 - Math.abs(r - 2) * 14;
-        el('path', { d: `M 522 ${ry} Q ${522 - rw} ${ry + 12} ${522 - rw * 0.72} ${ry + 36}`, stroke: '#5EEAD4', 'stroke-width': 9, fill: 'none', 'stroke-linecap': 'round', opacity: 0.75 }, gx);
-        el('path', { d: `M 558 ${ry} Q ${558 + rw} ${ry + 12} ${558 + rw * 0.72} ${ry + 36}`, stroke: '#5EEAD4', 'stroke-width': 9, fill: 'none', 'stroke-linecap': 'round', opacity: 0.75 }, gx);
-      }
-      // Left & right humerus arm bones
-      el('line', { x1: 355, y1: 645, x2: 292, y2: 940, stroke: '#CCFBF1', 'stroke-width': 22, 'stroke-linecap': 'round', opacity: 0.8 }, gx);
-      el('line', { x1: 725, y1: 645, x2: 788, y2: 940, stroke: '#CCFBF1', 'stroke-width': 22, 'stroke-linecap': 'round', opacity: 0.8 }, gx);
-
-      // Pulsing RED micro-fracture / shredded tendon damage zones + lightning cracks!
-      const dmgPulse = 0.65 + Math.sin(t * 9) * 0.35;
-      const hotspots = [[332, 745], [748, 725], [540, 825]];
-      for (const [hx, hy] of hotspots) {
-        el('circle', { cx: hx, cy: hy, r: 58 * dmgPulse + 22, fill: '#FF3B5C', opacity: 0.35, filter: 'url(#glow-strong)' }, fgLayer);
-        el('circle', { cx: hx, cy: hy, r: 44, fill: 'none', stroke: '#FF4D6D', 'stroke-width': 4, 'stroke-dasharray': '12 8' }, fgLayer);
-        // Jagged red tear bolt
-        el('path', {
-          d: `M ${hx - 24} ${hy - 18} L ${hx - 4} ${hy + 2} L ${hx - 14} ${hy + 12} L ${hx + 24} ${hy + 22}`,
-          stroke: '#FFE4E6', 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round', filter: 'url(#glow-soft)'
-        }, fgLayer);
-      }
-      // Live horizontal MRI scanline beam sweeping down torso
-      el('rect', { x: 180, y: scanY, width: 720, height: 6, fill: '#5EEAD4', opacity: 0.85, filter: 'url(#glow-soft)' }, fgLayer);
-      el('rect', { x: 180, y: scanY - 40, width: 720, height: 42, fill: 'rgba(94,234,212,0.12)' }, fgLayer);
+    // 14. MORPHING ORIGIN PROP (sand->silicon, heart->youtube, noodle->phone, card->console)
+    if (['sand_to_silicon', 'youtube_heart_video', 'noodle_to_phone', 'playing_card_console'].includes(propName)) {
+      const pairs = {
+        sand_to_silicon: ['SAND', '#F59E0B', 'CHIP', '#059669'],
+        youtube_heart_video: ['DATING', '#EC4899', '▶ VIDEO', '#E11D48'],
+        noodle_to_phone: ['NOODLES', '#D97706', 'PHONE', '#1D4ED8'],
+        playing_card_console: ['CARDS', '#9F1239', 'SWITCH', '#059669'],
+      }[propName];
+      el('rect', { x: -235, y: -95, width: 195, height: 190, rx: 22, fill: pairs[1], stroke: '#111827', 'stroke-width': 7 }, root);
+      const t1 = el('text', { x: -138, y: 14, 'text-anchor': 'middle', fill: '#FFFFFF', 'font-size': 34, 'font-weight': 900 }, root);
+      t1.textContent = pairs[0];
+      el('path', { d: 'M -25 0 L 28 0 M 8 -22 L 32 0 L 8 22', stroke: strokeInk, 'stroke-width': 11, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, root);
+      el('rect', { x: 42, y: -95, width: 195, height: 190, rx: 22, fill: pairs[3], stroke: '#111827', 'stroke-width': 7 }, root);
+      const t2 = el('text', { x: 140, y: 14, 'text-anchor': 'middle', fill: '#FFFFFF', 'font-size': 34, 'font-weight': 900 }, root);
+      t2.textContent = pairs[2];
       return;
     }
 
-    // 5. BEDROOM NIGHT SLEEP (stickman lying twisted in bed + glowing 03:14 alarm clock!)
-    if (action === 'sleep_bed') {
-      // Bedside nightstand on left with glowing digital alarm clock
-      el('rect', { x: 74, y: 1020, width: 210, height: 225, rx: 12, fill: '#111834', stroke: '#334155', 'stroke-width': 4 }, midLayer);
-      el('rect', { x: 100, y: 950, width: 158, height: 70, rx: 12, fill: '#080C18', stroke: '#FF4D5A', 'stroke-width': 3 }, midLayer);
-      const clkText = el('text', { x: 179, y: 998, 'text-anchor': 'middle', fill: '#FF4D5A', 'font-size': 42, 'font-weight': 900, 'font-family': 'monospace', filter: 'url(#glow-soft)' }, midLayer);
-      clkText.textContent = Math.floor(t * 2) % 2 === 0 ? '03:14' : '03 14';
-
-      // Bed headboard, mattress, pillow
-      el('rect', { x: 310, y: 785, width: 690, height: 340, rx: 24, fill: '#172042', stroke: '#475569', 'stroke-width': 5 }, midLayer);
-      el('rect', { x: 295, y: 1030, width: 725, height: 215, rx: 20, fill: '#1E294E', stroke: '#6366F1', 'stroke-width': 4 }, midLayer);
-      // Soft pillow
-      el('ellipse', { cx: 435, cy: 1008, rx: 110, ry: 44, fill: '#33416B', stroke: '#94A3B8', 'stroke-width': 3 }, midLayer);
-
-      // Stickman lying awkwardly twisted on bed (neck bent, eyes wide open / tense)
-      const headX = 435, headY = 955 + breath * 0.4;
-      drawHead(actorLayer, headX, headY, 72, rim, emotion, t, acc);
-      // Twisted arm dangling off bed edge
-      drawLimb(actorLayer, 505, 1005, 585, 1110, 560, 1215, rim, 22);
-      // Blanket draped over bent knees/body
-      el('path', {
-        d: 'M 495 1010 Q 675 905 845 990 L 990 1055 L 990 1165 L 480 1165 Z',
-        fill: '#1E1B4B', stroke: '#818CF8', 'stroke-width': 5
-      }, fgLayer);
-      // Subtle pulsing red joint-strain indicator ring on bent neck/shoulder
-      const pRing = 0.6 + Math.sin(t * 7) * 0.4;
-      el('circle', { cx: 485, cy: 995, r: 38, fill: 'none', stroke: '#FF4D5A', 'stroke-width': 5, opacity: pRing, filter: 'url(#glow-soft)' }, fgLayer);
-      return;
-    }
-
-    // 6. BATHROOM MIRROR REFLECTION (OTS foreground stickman staring into mirror!)
-    if (action === 'mirror_gaze') {
-      // Beveled bathroom mirror frame
-      el('rect', { x: 318, y: 283, width: 514, height: 734, rx: 34, fill: '#1E293B', stroke: '#5EEAD4', 'stroke-width': 6, filter: 'url(#glow-soft)' }, midLayer);
-      el('rect', { x: 330, y: 295, width: 490, height: 710, rx: 28, fill: '#122E36' }, midLayer);
-
-      // Inside mirror (clipped): Reflected stickman face & shoulders reacting with shock!
-      const gRef = el('g', { 'clip-path': 'url(#mirror-clip)' }, actorLayer);
-      // Diagonal glossy mirror sheen streaks
-      el('path', { d: 'M 330 430 L 580 295 L 660 295 L 330 510 Z', fill: 'rgba(255,255,255,0.07)' }, gRef);
-      el('path', { d: 'M 330 620 L 820 350 L 820 400 L 330 680 Z', fill: 'rgba(255,255,255,0.05)' }, gRef);
-      // Reflected stickman upper body & hands gripping sink edge
-      const rx = 575, ry = 635 + breath * 0.5;
-      drawLimb(gRef, rx, ry + 115, rx, ry + 260, rx, ry + 400, '#5EEAD4', 34);
-      drawLimb(gRef, rx - 18, ry + 145, rx - 130, ry + 240, rx - 145, ry + 390, '#5EEAD4', 24);
-      drawLimb(gRef, rx + 18, ry + 145, rx + 130, ry + 240, rx + 145, ry + 390, '#5EEAD4', 24);
-      drawHead(gRef, rx, ry, 108, '#5EEAD4', emotion, t, '#FF4D5A');
-      // Subtle red bruise / scar / bandage line on reflected cheek/shoulder for storytelling!
-      el('path', { d: `M ${rx + 42} ${ry + 42} L ${rx + 74} ${ry + 54}`, stroke: '#FF4D5A', 'stroke-width': 7, 'stroke-linecap': 'round', filter: 'url(#glow-soft)' }, gRef);
-      // Steam mist hugging bottom corners of mirror
-      el('ellipse', { cx: 400, cy: 985, rx: 145, ry: 60, fill: 'rgba(204,251,241,0.16)', filter: 'url(#glow-soft)' }, gRef);
-      el('ellipse', { cx: 745, cy: 985, rx: 135, ry: 55, fill: 'rgba(204,251,241,0.16)', filter: 'url(#glow-soft)' }, gRef);
-
-      // Foreground Over-the-Shoulder dark silhouette of stickman looking INTO mirror!
-      const fx = 245, fy = 910 + breath * 0.7;
-      drawLimb(fgLayer, fx, fy + 160, fx - 25, fy + 380, fx - 40, fy + 620, '#94A3B8', 58);
-      drawLimb(fgLayer, fx + 45, fy + 210, fx + 150, fy + 340, fx + 190, fy + 480, '#94A3B8', 38);
-      drawHead(fgLayer, fx, fy, 148, '#94A3B8', emotion, t, acc, 1, true);
-      return;
-    }
-
-    // 7. SPLIT-SCREEN DUAL COMPARISON (2 contrasting stickmen side-by-side!)
-    if (action === 'split_dual') {
-      // Glowing vertical central divider beam
-      el('line', { x1: 540, y1: 0, x2: 540, y2: 1920, stroke: '#FFFFFF', 'stroke-width': 6, filter: 'url(#glow-soft)' }, fgLayer);
-
-      // LEFT HALF: Intact warning system / healthy state (Cyan)
-      const lx = 270, ly = 795 + breath;
-      el('ellipse', { cx: lx, cy: 1235, rx: 120, ry: 20, fill: 'rgba(56,189,248,0.22)' }, midLayer);
-      drawLimb(actorLayer, lx - 14, ly + 225, lx - 52, 1120, lx - 58, 1230, '#38BDF8', 24);
-      drawLimb(actorLayer, lx + 14, ly + 225, lx + 52, 1120, lx + 58, 1230, '#38BDF8', 24);
-      drawLimb(actorLayer, lx, ly + 10, lx, ly + 120, lx, ly + 230, '#38BDF8', 28);
-      drawLimb(actorLayer, lx - 14, ly + 40, lx - 105, ly + 105, lx - 85, ly + 175, '#38BDF8', 20);
-      drawLimb(actorLayer, lx + 14, ly + 40, lx + 110, ly - 10, lx + 115, ly - 95, '#38BDF8', 20);
-      drawHead(actorLayer, lx, ly - 75, 76, '#38BDF8', 'confident', t, '#38BDF8');
-      // Glowing cyan shield/alarm ring pulsing above left hand
-      el('circle', { cx: lx + 115, cy: ly - 115, r: 34 + Math.sin(t * 6) * 5, fill: 'rgba(56,189,248,0.2)', stroke: '#38BDF8', 'stroke-width': 5, filter: 'url(#glow-soft)' }, fgLayer);
-
-      // RIGHT HALF: Alarm dead / overwhelmed collapse (Crimson)
-      const rx = 810, ry = 845 + breath;
-      el('ellipse', { cx: rx, cy: 1235, rx: 135, ry: 22, fill: 'rgba(255,77,90,0.26)' }, midLayer);
-      drawLimb(actorLayer, rx - 14, ry + 205, rx - 65, 1135, rx - 82, 1230, '#FF4D5A', 24);
-      drawLimb(actorLayer, rx + 14, ry + 205, rx + 65, 1135, rx + 82, 1230, '#FF4D5A', 24);
-      drawLimb(actorLayer, rx, ry + 15, rx - 14, ry + 115, rx, ry + 210, '#FF4D5A', 28);
-      // Clutching head in overwhelm
-      drawLimb(actorLayer, rx - 16, ry + 35, rx - 115, ry - 15, rx - 72, ry - 75, '#FF4D5A', 20);
-      drawLimb(actorLayer, rx + 16, ry + 35, rx + 115, ry - 15, rx + 72, ry - 75, '#FF4D5A', 20);
-      drawHead(actorLayer, rx, ry - 72, 76, '#FF4D5A', 'shocked', t, '#FF4D5A');
-      // Red cracked X / flatline pulse above right character
-      el('path', { d: `M ${rx - 85} ${ry - 205} L ${rx + 85} ${ry - 205}`, stroke: '#FF4D5A', 'stroke-width': 6, 'stroke-dasharray': '14 10', opacity: 0.85 }, fgLayer);
-      return;
-    }
-
-    // 8. DRAMATIC FACE CLOSE-UP (extreme emotional close-up filling the 9:16 frame!)
-    if (action === 'face_closeup') {
-      const cx = 540, cy = 760 + breath * 0.7;
-      // Dramatic soft radial aura behind head
-      el('circle', { cx, cy, r: 310, fill: `rgba(${pal.rgb},0.28)`, filter: 'url(#glow-aura)' }, midLayer);
-      // Broad shoulders entering from bottom
-      drawLimb(actorLayer, cx, cy + 205, cx, 1380, cx, 1520, rim, 76);
-      drawLimb(actorLayer, cx - 22, cy + 250, cx - 260, cy + 360, cx - 340, 1460, rim, 52);
-      drawLimb(actorLayer, cx + 22, cy + 250, cx + 260, cy + 360, cx + 340, 1460, rim, 52);
-      // Oversized sculptural head (r=210) with ultra-expressive glowing eyes!
-      drawHead(actorLayer, cx, cy, 210, rim, emotion, t, acc);
-      // Dramatic side rim highlight arc
-      el('path', {
-        d: `M ${cx - 170} ${cy - 130} A 212 212 0 0 1 ${cx + 170} ${cy - 130}`,
-        stroke: acc, 'stroke-width': 10, fill: 'none', opacity: 0.85, filter: 'url(#glow-soft)'
-      }, fgLayer);
-      return;
-    }
-
-    // 9. DESK WORK / MONITORING TERMINAL (stickman leaning over glowing dual screens!)
-    if (action === 'desk_work') {
-      const sx = 390, sy = 770 + breath;
-      // Glowing monitor on desk (right side)
-      el('rect', { x: 585, y: 690, width: 340, height: 245, rx: 16, fill: '#060D1C', stroke: acc, 'stroke-width': 6, filter: 'url(#glow-soft)' }, midLayer);
-      el('rect', { x: 730, y: 935, width: 46, height: 145, fill: '#334155' }, midLayer);
-      // Live animated waveform inside monitor
-      let waveD = 'M 615 820';
-      for (let i = 0; i <= 14; i++) {
-        const wx = 615 + i * 20;
-        const wy = 820 + Math.sin(t * 7 + i * 0.7) * 45;
-        waveD += ` L ${wx} ${wy}`;
-      }
-      el('path', { d: waveD, stroke: acc, 'stroke-width': 6, fill: 'none', filter: 'url(#glow-soft)' }, midLayer);
-      // Stickman seated & leaning forward hands on keyboard
-      drawLimb(actorLayer, sx, sy + 20, sx + 28, sy + 145, sx + 10, sy + 290, rim, 34);
-      drawLimb(actorLayer, sx + 22, sy + 70, sx + 125, sy + 180, sx + 215, 1070, rim, 24);
-      drawLimb(actorLayer, sx - 10, sy + 70, sx + 95, sy + 205, sx + 175, 1070, rim, 24);
-      drawHead(actorLayer, sx + 30, sy - 76, 86, rim, emotion, t, acc);
-      return;
-    }
-
-    // 10. BANK VAULT / HOLDING CASH STACKS
-    if (action === 'hold_cash_vault') {
-      const cx = 540, sy = 770 + breath;
-      el('ellipse', { cx, cy: 1240, rx: 190, ry: 26, fill: 'rgba(0,0,0,0.6)' }, midLayer);
-      // Stacks of glowing cash / gold bars piled beside stickman
-      for (let i = 0; i < 4; i++) {
-        el('rect', { x: 165, y: 1165 - i * 38, width: 170, height: 32, rx: 6, fill: '#065F46', stroke: '#34D399', 'stroke-width': 3 }, midLayer);
-        el('rect', { x: 745, y: 1165 - i * 38, width: 170, height: 32, rx: 6, fill: '#92400E', stroke: '#FBBF24', 'stroke-width': 3 }, midLayer);
-      }
-      drawLimb(actorLayer, cx - 18, sy + 235, cx - 64, 1125, cx - 72, 1235, rim, 28);
-      drawLimb(actorLayer, cx + 18, sy + 235, cx + 64, 1125, cx + 72, 1235, rim, 28);
-      drawLimb(actorLayer, cx, sy + 12, cx, sy + 125, cx, sy + 240, rim, 34);
-      // Holding glowing gold bar / cash brick in both raised hands!
-      drawLimb(actorLayer, cx - 20, sy + 48, cx - 130, sy + 105, cx - 80, sy + 145, rim, 24);
-      drawLimb(actorLayer, cx + 20, sy + 48, cx + 130, sy + 105, cx + 80, sy + 145, rim, 24);
-      el('rect', { x: cx - 95, y: sy + 108, width: 190, height: 68, rx: 12, fill: '#F59E0B', stroke: '#FEF3C7', 'stroke-width': 5, filter: 'url(#glow-soft)' }, fgLayer);
-      drawHead(actorLayer, cx, sy - 80, 86, rim, emotion, t, acc);
-      return;
-    }
-
-    // 11. SPRINT ACTION (dynamic side-profile sprinting forward with motion streaks!)
-    if (action === 'sprint_action') {
-      const stride = Math.sin(t * 11);
-      const sx = 470 + Math.sin(t * 2.5) * 20, sy = 775 + Math.abs(stride) * -18;
-      // Speed motion lines streaking behind
-      for (let i = 0; i < 6; i++) {
-        const ly = 540 + i * 115;
-        const lx = 90 + ((t * 520 + i * 140) % 240);
-        el('line', { x1: lx, y1: ly, x2: lx + 160, y2: ly, stroke: acc, 'stroke-width': 4, opacity: 0.45, 'stroke-linecap': 'round' }, midLayer);
-      }
-      // Leaning forward athletic legs
-      drawLimb(actorLayer, sx, sy + 220, sx + stride * 125, sy + 320, sx + stride * 185, 1235, rim, 26);
-      drawLimb(actorLayer, sx, sy + 220, sx - stride * 125, sy + 320, sx - stride * 185, 1235, rim, 26);
-      // Forward leaning torso
-      drawLimb(actorLayer, sx + 55, sy + 10, sx + 28, sy + 115, sx, sy + 225, rim, 32);
-      // Pumping arms
-      drawLimb(actorLayer, sx + 48, sy + 40, sx - stride * 110, sy + 125, sx - stride * 145, sy + 60, rim, 22);
-      drawLimb(actorLayer, sx + 48, sy + 40, sx + stride * 115, sy + 115, sx + stride * 155, sy + 35, rim, 22);
-      drawHead(actorLayer, sx + 88, sy - 78, 82, rim, emotion, t, acc);
-      return;
-    }
-
-    // 12. PUSH CLOCK GEARS (interacting with giant rotating clockwork gear!)
-    if (action === 'push_clock_gears') {
-      const gx = 740, gy = 790, rot = t * 22;
-      const gGear = el('g', { transform: `translate(${gx}, ${gy}) rotate(${rot})` }, midLayer);
-      el('circle', { cx: 0, cy: 0, r: 225, fill: 'rgba(245,158,11,0.14)', stroke: '#FBBF24', 'stroke-width': 16 }, gGear);
-      el('circle', { cx: 0, cy: 0, r: 90, fill: '#140E08', stroke: '#FBBF24', 'stroke-width': 10 }, gGear);
-      for (let i = 0; i < 12; i++) {
-        const a = (i * 30 * Math.PI) / 180;
-        el('rect', {
-          x: -22, y: -265, width: 44, height: 50, rx: 8,
-          fill: '#FBBF24', transform: `rotate(${i * 30})`
-        }, gGear);
-      }
-      // Stickman bracing both hands against the giant gear!
-      const sx = 360, sy = 795 + breath;
-      drawLimb(actorLayer, sx - 12, sy + 230, sx - 90, 1135, sx - 120, 1245, rim, 26);
-      drawLimb(actorLayer, sx + 12, sy + 230, sx + 45, 1135, sx + 60, 1245, rim, 26);
-      drawLimb(actorLayer, sx + 38, sy + 18, sx + 20, sy + 125, sx, sy + 235, rim, 32);
-      drawLimb(actorLayer, sx + 32, sy + 48, sx + 125, sy + 35, 520, 795, rim, 24);
-      drawLimb(actorLayer, sx + 32, sy + 72, sx + 125, sy + 95, 525, 855, rim, 24);
-      drawHead(actorLayer, sx + 65, sy - 74, 82, rim, emotion, t, acc);
-      return;
-    }
-
-    // 13. FLOAT ZERO-G (stickman floating weightlessly among drifting everyday objects!)
-    if (action === 'float_zero_g') {
-      const floatY = Math.sin(t * 2.4) * 34;
-      const tilt = Math.sin(t * 1.6) * 14 - 16;
-      // Drifting floating objects (coffee cup, chair, glowing clock)
-      for (const [ox, oy, orot, lbl] of [[210, 560 + Math.sin(t * 2) * 28, t * 25, '☕'], [845, 640 + Math.cos(t * 2.2) * 32, -t * 18, '🪑'], [235, 1020 + Math.sin(t * 1.7) * 24, t * 14, '📱']]) {
-        const go = el('g', { transform: `translate(${ox},${oy}) rotate(${orot})` }, midLayer);
-        el('rect', { x: -46, y: -46, width: 92, height: 92, rx: 18, fill: 'rgba(15,23,42,0.75)', stroke: acc, 'stroke-width': 3 }, go);
-        const tx = el('text', { x: 0, y: 16, 'text-anchor': 'middle', 'font-size': 44 }, go);
-        tx.textContent = lbl;
-      }
-      const gF = el('g', { transform: `translate(540, ${790 + floatY}) rotate(${tilt})` }, actorLayer);
-      drawLimb(gF, -14, 160, -85, 290, -110, 390, rim, 26);
-      drawLimb(gF, 14, 160, 75, 260, 125, 360, rim, 26);
-      drawLimb(gF, 0, -40, 0, 60, 0, 165, rim, 32);
-      drawLimb(gF, -14, -10, -125, -55, -165, -125, rim, 22);
-      drawLimb(gF, 14, -10, 130, -35, 175, -105, rim, 22);
-      drawHead(gF, 0, -135, 84, rim, emotion, t, acc);
-      return;
-    }
-
-    // 14. CROWD STANDOUT (animated silhouettes surrounding illuminated hero stickman!)
-    if (action === 'crowd_standout') {
-      const crowdPos = [[150, 860, 0.78], [290, 845, 0.85], [790, 845, 0.85], [930, 860, 0.78]];
-      for (const [cx, cy, scf] of crowdPos) {
-        const sw = Math.sin(t * 2 + cx) * 6;
-        const gc = el('g', { transform: `translate(${cx}, ${cy + sw}) scale(${scf})`, opacity: 0.42 }, midLayer);
-        el('circle', { cx: 0, cy: -80, r: 74, fill: '#080C18', stroke: '#64748B', 'stroke-width': 4 }, gc);
-        el('line', { x1: 0, y1: 0, x2: 0, y2: 240, stroke: '#080C18', 'stroke-width': 32, 'stroke-linecap': 'round' }, gc);
-        el('line', { x1: 0, y1: 235, x2: -55, y2: 420, stroke: '#080C18', 'stroke-width': 24, 'stroke-linecap': 'round' }, gc);
-        el('line', { x1: 0, y1: 235, x2: 55, y2: 420, stroke: '#080C18', 'stroke-width': 24, 'stroke-linecap': 'round' }, gc);
-      }
-      // Illuminated hero standing out sharply in center-foreground
-      const hx = 540, hy = 795 + breath;
-      el('ellipse', { cx: hx, cy: 1245, rx: 175, ry: 24, fill: `rgba(${pal.rgb},0.28)` }, midLayer);
-      drawLimb(actorLayer, hx - 16, hy + 235, hx - 58, 1135, hx - 66, 1240, rim, 28);
-      drawLimb(actorLayer, hx + 16, hy + 235, hx + 58, 1135, hx + 66, 1240, rim, 28);
-      drawLimb(actorLayer, hx, hy + 15, hx, hy + 130, hx, hy + 240, rim, 34);
-      drawLimb(actorLayer, hx - 16, hy + 48, hx - 110, hy + 125, hx - 95, hy + 195, rim, 24);
-      drawLimb(actorLayer, hx + 16, hy + 48, hx + 110, hy + 125, hx + 95, hy + 195, rim, 24);
-      drawHead(actorLayer, hx, hy - 80, 88, rim, emotion, t, acc);
-      return;
-    }
-
-    // 15. COLLAPSE / DRAMATIC KNEEL (emotional twist beat under overhead spotlight!)
-    if (action === 'collapse_kneel') {
-      const cx = 540, sy = 900 + breath * 0.6;
-      el('ellipse', { cx, cy: 1245, rx: 220, ry: 28, fill: `rgba(${pal.rgb},0.24)` }, midLayer);
-      // Kneeling legs
-      drawLimb(actorLayer, cx - 18, sy + 180, cx - 105, sy + 250, cx - 75, 1240, rim, 28);
-      drawLimb(actorLayer, cx + 18, sy + 180, cx + 95, sy + 275, cx + 145, 1240, rim, 28);
-      // Hunched torso
-      drawLimb(actorLayer, cx + 18, sy + 10, cx - 8, sy + 95, cx, sy + 185, rim, 34);
-      // Hands gripping head / reaching down
-      drawLimb(actorLayer, cx + 10, sy + 35, cx - 95, sy - 20, cx - 55, sy - 75, rim, 24);
-      drawLimb(actorLayer, cx + 22, sy + 35, cx + 115, sy - 15, cx + 82, sy - 75, rim, 24);
-      drawHead(actorLayer, cx + 16, sy - 74, 88, rim, emotion, t, acc);
-      return;
-    }
-
-    // 16. DINER BOOTH ORIGIN SKETCH (founders hunched over coffee & glowing napkin blueprint!)
-    if (action === 'diner_sketch') {
-      // Steaming coffee mug & glowing sketched napkin on diner table
-      el('rect', { x: 420, y: 1020, width: 240, height: 64, rx: 8, fill: '#FEF3C7', stroke: '#F59E0B', 'stroke-width': 4, filter: 'url(#glow-soft)' }, midLayer);
-      el('path', { d: 'M 455 1044 L 515 1034 L 565 1058 L 625 1036', stroke: '#0F172A', 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round' }, midLayer);
-      // Coffee mug with rising steam
-      el('rect', { x: 705, y: 1010, width: 64, height: 70, rx: 10, fill: '#F8FAFC', stroke: '#94A3B8', 'stroke-width': 4 }, midLayer);
-      el('path', { d: `M 735 ${995 - ((t * 45) % 55)} Q 748 ${970 - ((t * 45) % 55)} 732 ${945 - ((t * 45) % 55)}`, stroke: '#FDE68A', 'stroke-width': 4, fill: 'none', opacity: 0.55 }, fgLayer);
-      // Two co-founders seated across diner booth leaning over the napkin!
-      const ly = 790 + breath * 0.6;
-      drawLimb(actorLayer, 265, ly + 15, 295, ly + 150, 275, 1080, rim, 34);
-      drawLimb(actorLayer, 290, ly + 65, 365, ly + 175, 455, 1042, acc, 24);
-      drawHead(actorLayer, 295, ly - 75, 84, rim, emotion, t, acc, 1);
-
-      const ry = 805 + Math.sin(t * 2.8 + 1) * 5;
-      drawLimb(actorLayer, 815, ry + 15, 785, ry + 150, 805, 1080, '#94A3B8', 32);
-      drawLimb(actorLayer, 790, ry + 65, 710, ry + 175, 625, 1042, '#94A3B8', 22);
-      drawHead(actorLayer, 785, ry - 75, 80, '#94A3B8', 'curious', t, '#F59E0B', -1);
-      return;
-    }
-
-    // 17. HOLD GLOWING GPU / SILICON MICROCHIP (hero lifting/inspecting pulsing glowing GPU die!)
-    if (action === 'chip_hold') {
-      const cx = 540, sy = 825 + breath;
-      const chipY = sy - 295 + Math.sin(t * 3.5) * 10;
-      el('ellipse', { cx, cy: 1245, rx: 180, ry: 24, fill: `rgba(${pal.rgb},0.26)` }, midLayer);
-      drawLimb(actorLayer, cx - 18, sy + 205, cx - 64, 1135, cx - 72, 1240, rim, 28);
-      drawLimb(actorLayer, cx + 18, sy + 205, cx + 64, 1135, cx + 72, 1240, rim, 28);
-      drawLimb(actorLayer, cx, sy + 12, cx, sy + 115, cx, sy + 210, rim, 34);
-      // Both hands raised high cradling the gleaming glowing GPU chip cleanly above head!
-      drawLimb(actorLayer, cx - 18, sy + 36, cx - 175, sy - 95, cx - 128, chipY + 88, rim, 24);
-      drawLimb(actorLayer, cx + 18, sy + 36, cx + 175, sy - 95, cx + 128, chipY + 88, rim, 24);
-      drawHead(actorLayer, cx, sy - 74, 80, rim, emotion, t, acc);
-
-      // Detailed glowing microchip / GPU processor package with gold pins & pulsing core
-      const cg = el('g', { transform: `translate(${cx}, ${chipY})` }, fgLayer);
-      el('rect', { x: -135, y: -90, width: 270, height: 180, rx: 18, fill: '#061A14', stroke: acc, 'stroke-width': 7, filter: 'url(#glow-soft)' }, cg);
-      el('rect', { x: -72, y: -50, width: 144, height: 100, rx: 10, fill: `rgba(${pal.rgb},0.32)`, stroke: '#FFFFFF', 'stroke-width': 4 }, cg);
-      // Gold IC pins around perimeter
-      for (let pIdx = -4; pIdx <= 4; pIdx++) {
-        el('line', { x1: pIdx * 24, y1: -90, x2: pIdx * 24, y2: -110, stroke: '#FBBF24', 'stroke-width': 6, 'stroke-linecap': 'round' }, cg);
-        el('line', { x1: pIdx * 24, y1: 90, x2: pIdx * 24, y2: 110, stroke: '#FBBF24', 'stroke-width': 6, 'stroke-linecap': 'round' }, cg);
-      }
-      const lbl = el('text', { x: 0, y: 12, 'text-anchor': 'middle', fill: '#FFFFFF', 'font-size': 36, 'font-weight': 900, 'letter-spacing': 3 }, cg);
-      lbl.textContent = sc.prop_label || 'GPU';
-      return;
-    }
-
-    // 18. CHART SKYROCKET CLIMB (stickman standing victoriously beside colossal glowing growth arrow!)
-    if (action === 'chart_climb') {
-      const sx = 350, sy = 795 + breath;
-      // Giant glowing upward rocket arrow surging up the right side
-      const tipY = 390 - easeOutCubic(p) * 95;
-      el('path', {
-        d: `M 470 1120 Q 670 960 835 ${tipY}`,
-        stroke: acc, 'stroke-width': 20, fill: 'none', 'stroke-linecap': 'round', filter: 'url(#glow-strong)'
-      }, fgLayer);
-      el('polygon', {
-        points: `835,${tipY - 34} 785,${tipY + 46} 875,${tipY + 54}`,
-        fill: '#FFFFFF', stroke: acc, 'stroke-width': 6, filter: 'url(#glow-soft)'
-      }, fgLayer);
-      // Confident stickman pointing straight up at the surging trajectory
-      el('ellipse', { cx: sx, cy: 1245, rx: 165, ry: 22, fill: `rgba(${pal.rgb},0.28)` }, midLayer);
-      drawLimb(actorLayer, sx - 16, sy + 230, sx - 62, 1135, sx - 72, 1240, rim, 28);
-      drawLimb(actorLayer, sx + 16, sy + 230, sx + 62, 1135, sx + 72, 1240, rim, 28);
-      drawLimb(actorLayer, sx, sy + 12, sx, sy + 125, sx, sy + 235, rim, 34);
-      drawLimb(actorLayer, sx - 16, sy + 48, sx - 105, sy + 135, sx - 75, sy + 205, rim, 24);
-      drawLimb(actorLayer, sx + 16, sy + 42, sx + 130, sy - 45, sx + 225, sy - 145, acc, 24);
-      drawHead(actorLayer, sx, sy - 80, 86, rim, emotion, t, acc);
-      return;
-    }
-
-    // 19. SERVER DATACENTER AISLE INSPECT (hero striding through glowing AI server racks with live data pulses!)
-    if (action === 'server_inspect') {
-      // Glowing fiber data packets streaking down the server aisle
-      for (let i = 0; i < 6; i++) {
-        const y = 320 + ((t * 280 + i * 165) % 860);
-        el('circle', { cx: 345, cy: y, r: 9, fill: acc, filter: 'url(#glow-soft)' }, fgLayer);
-        el('circle', { cx: 735, cy: 1180 - (y - 320), r: 9, fill: '#38BDF8', filter: 'url(#glow-soft)' }, fgLayer);
-      }
-      const cx = 540, sy = 800 + breath;
-      el('ellipse', { cx, cy: 1245, rx: 180, ry: 24, fill: `rgba(${pal.rgb},0.32)` }, midLayer);
-      drawLimb(actorLayer, cx - 16, sy + 225, cx - 58, 1135, cx - 68, 1240, rim, 28);
-      drawLimb(actorLayer, cx + 16, sy + 225, cx + 58, 1135, cx + 68, 1240, rim, 28);
-      drawLimb(actorLayer, cx, sy + 12, cx, sy + 125, cx, sy + 230, rim, 34);
-      // Right hand touching glowing holographic server panel
-      drawLimb(actorLayer, cx - 16, sy + 48, cx - 105, sy + 125, cx - 95, sy + 195, rim, 24);
-      drawLimb(actorLayer, cx + 16, sy + 42, cx + 115, sy + 55, cx + 195, sy + 10, acc, 24);
-      drawHead(actorLayer, cx, sy - 80, 86, rim, emotion, t, acc);
-      return;
-    }
-
-    // 20. WALK CORRIDOR / ROOFTOP / WIDE ESTABLISHING (dynamic off-center striding silhouette!)
-    const walkSway = Math.sin(t * 4.2);
-    const sx = (sc.shot === 'side_profile') ? 385 : 540;
-    const sy = 775 + breath;
-    el('ellipse', { cx: sx, cy: 1235, rx: 170, ry: 24, fill: `rgba(${pal.rgb},0.24)` }, midLayer);
-    drawLimb(actorLayer, sx - 16, sy + 230, sx - 58 - walkSway * 16, 1125, sx - 72 - walkSway * 24, 1230, rim, 28);
-    drawLimb(actorLayer, sx + 16, sy + 230, sx + 58 + walkSway * 16, 1125, sx + 72 + walkSway * 24, 1230, rim, 28);
-    drawLimb(actorLayer, sx, sy + 12, sx, sy + 125, sx, sy + 235, rim, 34);
-    // Expressive reaching / gesturing arm
-    drawLimb(actorLayer, sx - 18, sy + 48, sx - 115, sy + 120, sx - 125, sy + 205, rim, 24);
-    drawLimb(actorLayer, sx + 18, sy + 48, sx + 125, sy + 85, sx + 175, sy + 20 + Math.sin(t * 3.5) * 14, rim, 24);
-    drawHead(actorLayer, sx, sy - 82, 86, rim, emotion, t, acc);
+    // Fallback: crisp editorial badge prop
+    el('rect', { x: -185, y: -115, width: 370, height: 230, rx: 24, fill: th.accent, stroke: '#111827', 'stroke-width': 7 }, root);
+    const ft = el('text', { x: 0, y: 18, 'text-anchor': 'middle', fill: '#FFFFFF', 'font-size': 48, 'font-weight': 900 }, root);
+    ft.textContent = sc.prop_label || 'FACT';
   }
 
-  // ── Foreground Atmospheric FX (Chalk, Sparks, Moonlight Motes, Speed Streaks) ──
-  function drawForegroundFX(setting, pal, t, p) {
-    fctx.clearRect(0, 0, W, H);
-    for (const pt of PARTICLES) {
-      const px = (pt.x + pt.vx * t + Math.sin(t + pt.ph) * 18 + W) % W;
-      const py = (pt.y + pt.vy * t + H * 10) % H;
-      const a = pt.alpha * (0.65 + 0.35 * Math.sin(t * 2.5 + pt.ph));
-      fctx.fillStyle = setting === 'gym_floor'
-        ? `rgba(254,243,199,${a * 0.55})`
-        : setting === 'kitchen_stove'
-          ? `rgba(255,140,80,${a * 0.65})`
-          : `rgba(${pal.rgb},${a * 0.52})`;
-      fctx.beginPath();
-      fctx.arc(px, py, pt.r, 0, Math.PI * 2);
-      fctx.fill();
+  // ── Kinetic Callout (with optional live ticking counter!) ─────────────
+  function renderCallout(sc, th, artStyle, sceneT, p) {
+    const co = sc.callout || sc.hud_callout;
+    if (!co) {
+      kineticCallout.style.display = 'none';
+      return;
     }
+    kineticCallout.style.display = 'flex';
+    const pop = easeOutBack(clamp(sceneT / 0.24, 0, 1));
+    kineticCallout.style.transform = `translateX(-50%) scale(${pop.toFixed(3)})`;
+
+    const accent = co.color || th.accent;
+    if (artStyle === 'editorial_daylight') {
+      kineticCallout.style.background = '#FFFFFF';
+      kineticCallout.style.border = `5px solid #111827`;
+      kineticCallout.style.boxShadow = `10px 10px 0px ${accent}`;
+      kcBig.style.color = accent;
+      kcBar.style.background = '#111827';
+      kcSub.style.color = '#111827';
+    } else if (artStyle === 'blueprint_sketch') {
+      kineticCallout.style.background = 'rgba(7,27,51,0.92)';
+      kineticCallout.style.border = `3px dashed ${accent}`;
+      kineticCallout.style.boxShadow = '0 14px 30px rgba(0,0,0,0.4)';
+      kcBig.style.color = accent;
+      kcBar.style.background = '#FFFFFF';
+      kcSub.style.color = '#FFFFFF';
+    } else {
+      kineticCallout.style.background = 'rgba(10,14,26,0.86)';
+      kineticCallout.style.border = `4px solid ${accent}`;
+      kineticCallout.style.boxShadow = `0 16px 36px rgba(0,0,0,0.45)`;
+      kcBig.style.color = accent;
+      kcBar.style.background = '#FFFFFF';
+      kcSub.style.color = '#F8FAFC';
+    }
+
+    // Animated ticking number if count_to is provided!
+    if (typeof co.count_to === 'number') {
+      const val = Math.round(easeOutCubic(clamp(p / 0.55, 0, 1)) * co.count_to);
+      kcBig.textContent = `${co.prefix || ''}${val.toLocaleString()}${co.suffix || ''}`;
+    } else {
+      kcBig.textContent = co.big || co.value || '';
+    }
+    kcSub.textContent = co.sub || co.label || '';
   }
 
-  // ── Dynamic Camera Framing & Smooth Motion Per Shot Type ──────────────
-  function applyCamera(shot, p, t) {
-    let scale = 1.0, tx = 0, ty = 0, rot = 0;
+  // ── Continuous Camera Motion (Ken Burns + Pan + Word Beat Punch) ──────
+  function applyCamera(shot, p, t, wordPunch) {
     const ep = easeOutCubic(p);
+    let scale = 0.96 + ep * 0.10;
+    let tx = (ep - 0.5) * 56;
+    let ty = (0.5 - ep) * 26;
+    let rot = Math.sin(t * 1.4) * 0.65;
 
     if (shot === 'wide_env') {
-      scale = 0.96 + ep * 0.06;
-      tx = (ep - 0.5) * -28;
-      ty = 12 - ep * 16;
+      scale = 0.94 + ep * 0.09;
+      tx = -34 + ep * 68;
+      ty = 16 - ep * 24;
+    } else if (shot === 'punch_in' || shot === 'closeup_object') {
+      scale = 0.98 + ep * 0.14;
+      tx = 28 - ep * 56;
+      ty = -14 + ep * 22;
+      rot = -1.1 + ep * 1.4;
     } else if (shot === 'low_angle') {
-      scale = 1.02 + ep * 0.08;
-      ty = 26 - ep * 38;
-      rot = -1.35 + ep * 0.7;
-    } else if (shot === 'side_profile') {
-      scale = 1.04 + ep * 0.06;
-      tx = -22 + ep * 44;
-      rot = 0.75;
-    } else if (shot === 'closeup_object') {
       scale = 1.00 + ep * 0.11;
-      tx = 16 - ep * 32;
-      ty = -14 + ep * 20;
-      rot = -0.8;
-    } else if (shot === 'closeup_face') {
-      scale = 0.98 + ep * 0.10;
-      ty = 18 - ep * 24;
-    } else if (shot === 'ots_mirror') {
-      scale = 1.01 + ep * 0.07;
-      tx = -16 + ep * 24;
-      rot = 0.6;
-    } else if (shot === 'xray_diagram') {
-      scale = 0.97 + ep * 0.09;
-      ty = 8 - ep * 16;
+      ty = 32 - ep * 48;
+      rot = -1.4 + ep * 1.1;
+    } else if (shot === 'side_profile') {
+      scale = 1.01 + ep * 0.09;
+      tx = -42 + ep * 84;
+      rot = 0.9 - ep * 0.8;
     } else if (shot === 'split_screen') {
-      scale = 1.00 + ep * 0.03;
+      scale = 0.99 + ep * 0.04;
+      tx = 0; ty = 0; rot = 0;
     }
 
-    // Crisp micro-punch entrance during first 0.16s of cut
-    if (p < 0.08) {
-      const punch = 1 - easeOutCubic(p / 0.08);
-      scale += punch * 0.06;
-    }
-
+    // Subtle rhythmic punch-in on emphasis word transitions
+    scale += wordPunch * 0.022;
     cameraRig.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${scale.toFixed(4)}) rotate(${rot.toFixed(3)}deg)`;
     return { tx, ty, scale };
   }
 
-  // ── Captions (Bold 3-Word Chunk Highlighting) ─────────────────────────
-  function renderCaptions(sc, t, pal) {
+  // ── Bold High-Contrast Captions Adapted to Art Style ──────────────────
+  function renderCaptions(sc, t, th, artStyle) {
     const words = sc.words || [];
     if (!words.length) {
       captionBox.innerHTML = '';
-      return;
+      return 0;
     }
     let activeIdx = 0;
     for (let i = 0; i < words.length; i++) {
       if (t >= words[i].start) activeIdx = i;
     }
+    const wordElapsed = Math.max(0, t - words[activeIdx].start);
+    const wordPunch = wordElapsed < 0.12 ? (1 - wordElapsed / 0.12) : 0;
+
     const chunkSize = 3;
-    const chunkIdx = Math.floor(activeIdx / chunkSize);
-    const start = chunkIdx * chunkSize;
+    const start = Math.floor(activeIdx / chunkSize) * chunkSize;
     const slice = words.slice(start, start + chunkSize);
+
+    // Style caption pill cleanly for both daylight & dark art styles!
+    if (artStyle === 'editorial_daylight') {
+      captionBox.style.background = '#111827';
+      captionBox.style.boxShadow = `0 14px 34px rgba(17,24,39,0.28)`;
+      captionBox.style.border = `4px solid #111827`;
+    } else if (artStyle === 'color_pop') {
+      captionBox.style.background = 'rgba(10,14,24,0.88)';
+      captionBox.style.boxShadow = '0 14px 32px rgba(0,0,0,0.42)';
+      captionBox.style.border = `3px solid rgba(255,255,255,0.22)`;
+    } else {
+      captionBox.style.background = 'rgba(6,10,20,0.82)';
+      captionBox.style.boxShadow = '0 14px 34px rgba(0,0,0,0.55)';
+      captionBox.style.border = 'none';
+    }
 
     captionBox.innerHTML = '';
     for (let i = 0; i < slice.length; i++) {
@@ -1686,31 +944,17 @@
       const span = document.createElement('span');
       span.className = 'cap-word' + (isAct ? ' active' : '');
       span.textContent = w.word;
-      if (isAct) {
-        span.style.color = pal.accent;
-        span.style.textShadow = `0 5px 0 rgba(4,7,15,0.98), 0 0 28px ${pal.capGlow}`;
-      }
+      span.style.color = isAct
+        ? (artStyle === 'editorial_daylight' ? '#FDE047' : th.accent)
+        : '#FFFFFF';
       captionBox.appendChild(span);
     }
+    return wordPunch;
   }
-
-  // ── Smart Fallback Inference (if legacy script lacks v3 scene fields) ──
-  const FALLBACK_SETTINGS = ['city_street', 'gym_floor', 'xray_anatomy', 'kitchen_stove', 'bedroom_night', 'bathroom_mirror', 'split_comparison', 'office_desk', 'spotlight_stage', 'rooftop_edge'];
-  const FALLBACK_PALETTES = ['cool_cyan', 'warm_amber', 'medical_xray', 'crimson_alert', 'midnight_indigo', 'mint_bathroom', 'violet_dream', 'emerald_neon', 'noir_gold', 'sunset_coral'];
-  const FALLBACK_SHOTS = ['wide_env', 'low_angle', 'xray_diagram', 'side_profile', 'closeup_object', 'ots_mirror', 'split_screen', 'closeup_face'];
-  const FALLBACK_ACTIONS = ['walk_corridor', 'lift_barbell', 'xray_zoom', 'touch_hot_pan', 'sleep_bed', 'mirror_gaze', 'split_dual', 'desk_work', 'face_closeup', 'collapse_kneel'];
 
   window.loadManifest = function(manifest) {
     MANIFEST = manifest;
     BG_CACHE.clear();
-    const scenes = MANIFEST.scenes || [];
-    for (let i = 0; i < scenes.length; i++) {
-      const sc = scenes[i];
-      if (!sc.setting) sc.setting = FALLBACK_SETTINGS[i % FALLBACK_SETTINGS.length];
-      if (!sc.palette) sc.palette = FALLBACK_PALETTES[i % FALLBACK_PALETTES.length];
-      if (!sc.shot) sc.shot = FALLBACK_SHOTS[i % FALLBACK_SHOTS.length];
-      if (!sc.action) sc.action = FALLBACK_ACTIONS[i % FALLBACK_ACTIONS.length];
-    }
   };
 
   window.renderFrame = function(frameIdx, totalFrames, fps) {
@@ -1718,88 +962,103 @@
     const t = frameIdx / fps;
     const duration = Math.max(0.1, Number(MANIFEST.duration) || (totalFrames / fps));
     const scenes = MANIFEST.scenes || [];
+    const artStyle = MANIFEST.art_style || 'editorial_daylight';
 
     let scIdx = scenes.length - 1;
     for (let i = 0; i < scenes.length; i++) {
-      if (t >= scenes[i].start && t < scenes[i].end) {
-        scIdx = i;
-        break;
-      }
+      if (t >= scenes[i].start && t < scenes[i].end) { scIdx = i; break; }
     }
     const sc = scenes[scIdx] || scenes[0];
     const scDur = Math.max(0.1, sc.end - sc.start);
     const sceneT = Math.max(0, t - sc.start);
     const p = clamp(sceneT / scDur, 0, 1);
-    const pal = getPalette(sc.palette);
+    const th = getTheme(artStyle, scIdx, sc);
 
-    // 1. Progress hairline
+    // 1. Progress bar & watermark contrast
+    progressTrack.style.background = th.isLight ? 'rgba(17,24,39,0.14)' : 'rgba(255,255,255,0.18)';
     progressFill.style.width = `${clamp((t / duration) * 100, 0, 100).toFixed(2)}%`;
-    progressFill.style.background = `linear-gradient(90deg, ${pal.accent}, ${pal.accent2})`;
+    progressFill.style.background = th.accent;
+    watermark.style.color = th.isLight ? 'rgba(17,24,39,0.42)' : 'rgba(255,255,255,0.45)';
 
-    // 2. Camera framing + subtle parallax background draw
-    const cam = applyCamera(sc.shot, p, t);
-    const bgOff = getEnvironmentLayer(sc.setting, sc.palette);
-    sctx.clearRect(0, 0, W, H);
-    sctx.save();
-    const bgScale = 1.06 + (cam.scale - 1.0) * 0.4;
-    sctx.translate(W / 2 + cam.tx * 0.35, H / 2 + cam.ty * 0.35);
-    sctx.scale(bgScale, bgScale);
-    sctx.drawImage(bgOff, -W / 2, -H / 2);
-    sctx.restore();
+    // 2. Captions + rhythmic word beat punch
+    const wordPunch = renderCaptions(sc, t, th, artStyle);
 
-    // 3. Render scene-specific interactive action + props
-    renderActionScene(sc, pal, t, sceneT, p);
+    // 3. Camera continuous motion + parallax background
+    const cam = applyCamera(sc.shot || 'wide_env', p, t, wordPunch);
+    const bgOff = getBgCanvas(artStyle, scIdx, sc, th);
+    bctx.clearRect(0, 0, W, H);
+    bctx.save();
+    const bgScale = 1.07 + (cam.scale - 1.0) * 0.45;
+    bctx.translate(W / 2 + cam.tx * 0.35, H / 2 + cam.ty * 0.35);
+    bctx.scale(bgScale, bgScale);
+    bctx.drawImage(bgOff, -W / 2, -H / 2);
+    bctx.restore();
 
-    // 4. Foreground atmosphere FX
-    drawForegroundFX(sc.setting, pal, t, p);
+    // 4. Clear SVG stage & draw literal scene composition
+    backLayer.innerHTML = '';
+    propLayer.innerHTML = '';
+    actorLayer.innerHTML = '';
+    fgLayer.innerHTML = '';
 
-    // 5. Optional Minimal HUD (OFF by default on 80%+ of scenes!)
-    if (sc.show_hud && sc.hud_callout) {
-      miniHud.style.display = 'flex';
-      miniHud.style.borderColor = pal.accent;
-      miniHudLabel.textContent = sc.hud_callout.label || '';
-      miniHudVal.textContent = sc.hud_callout.value || '';
-      miniHudVal.style.color = pal.accent;
-      const hudPop = easeOutBack(clamp(sceneT / 0.25, 0, 1));
-      miniHud.style.transform = `translateX(-50%) scale(${hudPop.toFixed(3)})`;
-    } else {
-      miniHud.style.display = 'none';
-    }
+    const propName = sc.prop || 'gpu_chip';
+    const layout = sc.layout || (scIdx % 2 === 0 ? 'actor_left' : 'actor_right');
 
-    // 5b. Big animated countdown number stamp for Rapid-Fire Quick Facts (Pillar B)
-    if (sc.fact_number !== undefined && sc.fact_number !== null && sc.fact_number !== '') {
-      const popN = easeOutBack(clamp(sceneT / 0.22, 0, 1));
-      const gNum = el('g', { transform: `translate(132, 168) scale(${popN.toFixed(3)})` }, fgLayer);
-      el('rect', { x: -78, y: -66, width: 156, height: 118, rx: 24, fill: 'rgba(6,10,20,0.82)', stroke: pal.accent, 'stroke-width': 5, filter: 'url(#glow-soft)' }, gNum);
-      const tNum = el('text', { x: 0, y: 20, 'text-anchor': 'middle', fill: pal.accent, 'font-size': 74, 'font-weight': 900, 'font-family': 'Inter, DejaVu Sans, sans-serif' }, gNum);
-      tNum.textContent = String(sc.fact_number).startsWith('#') ? String(sc.fact_number) : `#${sc.fact_number}`;
-    }
+    if (propName === 'split_vs_visual') {
+      // True 50/50 split-screen comparing TWO literal props + 2 lively stickmen!
+      drawLiteralProp(propLayer, sc.left_prop || 'couch_tv_play', 270, 620, 0.72, th, artStyle, t, p, sc);
+      drawCharacter(actorLayer, { cx: 270, floorY: 1265, scale: 0.78, gesture: 'celebrate', emotion: 'confident', flip: 1 }, th, artStyle, t);
+      drawLiteralProp(propLayer, sc.right_prop || 'blockbuster_store', 810, 620, 0.72, th, artStyle, t, p, sc);
+      drawCharacter(actorLayer, { cx: 810, floorY: 1265, scale: 0.78, gesture: 'shock', emotion: 'overwhelmed', flip: -1 }, th, artStyle, t);
 
-    // 6. Split-screen header badges (only in split_comparison scenes)
-    if (sc.setting === 'split_comparison') {
       splitHeaders.style.display = 'grid';
-      splitLTitle.textContent = sc.split_left?.label || 'BEFORE';
-      splitLSub.textContent = sc.split_left?.sub || 'OLD WAY';
-      splitHdrL.style.borderColor = '#38BDF8';
-      splitLTitle.style.color = '#38BDF8';
-      splitRTitle.textContent = sc.split_right?.label || 'AFTER';
-      splitRSub.textContent = sc.split_right?.sub || 'NEW ERA';
-      splitHdrR.style.borderColor = '#FF4D5A';
-      splitRTitle.style.color = '#FF4D5A';
+      splitLTitle.textContent = sc.split_left?.label || 'NEW ERA';
+      splitLSub.textContent = sc.split_left?.sub || 'WINNER';
+      splitRTitle.textContent = sc.split_right?.label || 'OLD WAY';
+      splitRSub.textContent = sc.split_right?.sub || 'OBSOLETE';
+      for (const [hdr, col] of [[splitHdrL, '#1D4ED8'], [splitHdrR, '#E11D48']]) {
+        hdr.style.background = th.isLight ? '#FFFFFF' : 'rgba(10,14,24,0.88)';
+        hdr.style.border = `4px solid ${col}`;
+        hdr.querySelector('.split-hdr-title').style.color = col;
+        hdr.querySelector('.split-hdr-sub').style.color = th.isLight ? '#111827' : '#E2E8F0';
+      }
+      kineticCallout.style.display = 'none';
     } else {
       splitHeaders.style.display = 'none';
+      if (layout === 'prop_hero') {
+        // Big hero literal prop cleanly framed right-of-center + expressive character reacting on left!
+        drawLiteralProp(propLayer, propName, 685, 745, 1.02, th, artStyle, t, p, sc);
+        drawCharacter(actorLayer, { cx: 215, floorY: 1265, scale: 0.88, gesture: sc.gesture || 'point_prop', emotion: sc.emotion || 'confident', flip: 1 }, th, artStyle, t);
+      } else if (layout === 'actor_right') {
+        drawLiteralProp(propLayer, propName, 345, 760, 0.98, th, artStyle, t, p, sc);
+        drawCharacter(actorLayer, { cx: 805, floorY: 1265, scale: 0.96, gesture: sc.gesture || 'point_prop', emotion: sc.emotion || 'curious', flip: -1 }, th, artStyle, t);
+      } else {
+        // actor_left
+        drawCharacter(actorLayer, { cx: 275, floorY: 1265, scale: 0.96, gesture: sc.gesture || 'point_prop', emotion: sc.emotion || 'confident', flip: 1 }, th, artStyle, t);
+        drawLiteralProp(propLayer, propName, 735, 760, 0.98, th, artStyle, t, p, sc);
+      }
+      renderCallout(sc, th, artStyle, sceneT, p);
     }
 
-    // 7. Crisp cut flash transition (0.12s on scene change)
-    if (scIdx > 0 && sceneT < 0.12) {
-      flashCut.style.opacity = ((1 - sceneT / 0.12) * 0.26).toFixed(3);
-      flashCut.style.background = pal.accent;
+    // 5. Optional big Fact Number stamp for quick_facts
+    if (sc.fact_number !== undefined && sc.fact_number !== null && sc.fact_number !== '') {
+      factBadge.style.display = 'flex';
+      factBadge.textContent = `#${sc.fact_number}`;
+      factBadge.style.background = th.accent;
+      factBadge.style.color = th.isLight ? '#FFFFFF' : '#111827';
+      factBadge.style.border = `5px solid ${th.isLight ? '#111827' : '#FFFFFF'}`;
+      const fPop = easeOutBack(clamp(sceneT / 0.22, 0, 1));
+      factBadge.style.transform = `scale(${fPop.toFixed(3)})`;
     } else {
-      flashCut.style.opacity = '0';
+      factBadge.style.display = 'none';
     }
 
-    // 8. Punchy word-highlighted captions
-    renderCaptions(sc, t, pal);
+    // 6. Crisp energetic scene-cut snap transition
+    if (scIdx > 0 && sceneT < 0.10) {
+      transitionWipe.style.opacity = ((1 - sceneT / 0.10) * 0.24).toFixed(3);
+      transitionWipe.style.background = th.accent;
+    } else {
+      transitionWipe.style.opacity = '0';
+    }
   };
 })();
 </script>

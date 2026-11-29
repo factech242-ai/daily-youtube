@@ -91,13 +91,13 @@ def build_audio_mix(work_dir: Path, assets_dir: Path | None = None):
         else:
             overlay_stereo(sfx_bus, whoosh, max(0.0, start - 0.08), gain=0.90)
 
-        # 2. Crisp HUD card / rolling number counter UI pop
-        if sc.get("counter"):
-            overlay_stereo(sfx_bus, pop, start + 0.06, gain=0.82)
+        # 2. Crisp UI pop on kinetic text/number callouts, fact numbers, or explicit pop cue
+        if sc.get("callout") or sc.get("hud_callout") or sc.get("fact_number") or sc.get("counter") or sfx_tag == "pop":
+            overlay_stereo(sfx_bus, pop, start + 0.05, gain=0.88)
         elif sc.get("hud"):
             overlay_stereo(sfx_bus, pop, start + 0.08, gain=0.75)
 
-        # 3. Suspense riser + tight bass drop on twist/coral scenes or peak gold stages
+        # 3. Suspense riser + tight bass drop on twist/impact beats
         if sfx_tag == "riser":
             overlay_stereo(sfx_bus, riser, max(0.0, start - 0.85), gain=0.90)
             overlay_stereo(sfx_bus, bass_drop, start, gain=0.95)
@@ -108,22 +108,23 @@ def build_audio_mix(work_dir: Path, assets_dir: Path | None = None):
     write_stereo_wav(sfx_wav, sfx_bus)
 
     narration_wav = work_dir / "narration.wav"
-    bgm_path = assets["bgm"]
+    art_style = timeline.get("art_style", "editorial_daylight")
+    bgm_path = assets["bgm"] if art_style == "dark_neon" else assets.get("bgm_editorial", assets["bgm"])
     mix_wav = work_dir / "mix.wav"
 
     fade_out_start = max(0.0, duration - 1.2)
 
-    # Clean 3-layer FFmpeg cinema mix:
-    #   [0:a] Voiceover at 0 dB (already mastered with warmth EQ + loudnorm -16 LUFS)
-    #   [1:a] Looped Dark Ambient BGM at -22 dB, sidechain-ducked by narrator down to ~-25 dB
-    #   [2:a] Transition/UI SFX bus at -13 dB (within -12 dB to -15 dB target)
+    # Clean 3-layer FFmpeg audio mix:
+    #   [0:a] Natural Voiceover at 0 dB (creator-mic compression + clarity EQ + loudnorm -16 LUFS)
+    #   [1:a] Subtle copyright-free BGM beat at -24 dB, sidechain-ducked under narrator to ~-27 dB
+    #   [2:a] Crisp transition/callout SFX bus at -13 dB
     filter_complex = (
         "[0:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,asplit=2[vox_main][vox_sc];"
         f"[1:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,"
         f"atrim=0:{duration:.3f},asetpts=PTS-STARTPTS,"
-        f"afade=t=in:st=0:d=1.0,afade=t=out:st={fade_out_start:.3f}:d=1.1,"
-        f"volume=-22dB[bgm_base];"
-        "[bgm_base][vox_sc]sidechaincompress=threshold=0.025:ratio=4:attack=25:release=380:makeup=1[bgm_ducked];"
+        f"afade=t=in:st=0:d=0.8,afade=t=out:st={fade_out_start:.3f}:d=1.1,"
+        f"volume=-24dB[bgm_base];"
+        "[bgm_base][vox_sc]sidechaincompress=threshold=0.022:ratio=4.5:attack=20:release=340:makeup=1[bgm_ducked];"
         "[2:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,volume=-13dB[sfx_level];"
         "[vox_main][bgm_ducked][sfx_level]amix=inputs=3:duration=first:dropout_transition=0:normalize=0,"
         "alimiter=limit=0.95[out]"
