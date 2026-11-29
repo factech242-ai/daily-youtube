@@ -627,5 +627,70 @@
     "uploaded": false,
     "size_mb": 1.59,
     "duration_sec": 29.84
+  },
+  {
+    "index": 48,
+    "title": "How Shopify Started As A Snowboard Store #shorts",
+    "description": "Tobias Lutke only wanted to sell snowboards online in 2004 \u2014 then realized his custom store software was worth way more than snowboards. #shorts #shopify #tech #business #facts",
+    "category": "journey",
+    "visual_style": "blueprint_sketch",
+    "visual_signature": "blueprint_sketch + journey + how_shopify_started_as_a_snowboard_store",
+    "filename": "b56_34_How_Shopify_Started_As_A_Snowboard_Store.mp4",
+    "publish_at": "2027-01-07T11:30:00Z",
+    "uploaded": false,
+    "size_mb": 1.79,
+    "duration_sec": 32.37
+  },
+  {
+    "index": 49,
+    "title": "7 Mind-Blowing Ocean Facts #shorts",
+    "description": "More than 80% of Earth's ocean remains unmapped in high resolution, and the deepest trench is taller than Mount Everest \u2014 7 real ocean facts. #shorts #ocean #science #facts",
+    "category": "quick_facts",
+    "visual_style": "color_pop",
+    "visual_signature": "color_pop + quick_facts + 7_mind_blowing_ocean_facts",
+    "filename": "b56_35_7_Mind_Blowing_Ocean_Facts.mp4",
+    "publish_at": "2027-01-08T11:30:00Z",
+    "uploaded": false,
+    "size_mb": 1.64,
+    "duration_sec": 30.48
+  },
+  {
+    "index": 50,
+    "title": "How OLED Screens Make True Pitch Black #shorts",
+    "description": "Why do OLED phone and TV screens look so much sharper than old LCDs? Because every single pixel turns completely off. #shorts #tech #oled #display #facts",
+    "category": "tech_explainer",
+    "visual_style": "dark_neon",
+    "visual_signature": "dark_neon + tech_explainer + how_oled_screens_make_true_pitch_black",
+    "filename": "b56_36_How_OLED_Screens_Make_True_Pitch_Black.mp4",
+    "publish_at": "2027-01-09T11:30:00Z",
+    "uploaded": false,
+    "size_mb": 1.42,
+    "duration_sec": 30.17
+  },
+  {
+    "index": 51,
+    "title": "How PayPal Almost Failed Before Becoming A Giant #shorts",
+    "description": "PayPal started as PalmPilot beaming software nobody used \u2014 then pivoted to eBay payments and launched the PayPal Mafia. #shorts #paypal #tech #business #facts",
+    "category": "journey",
+    "visual_style": "editorial_daylight",
+    "visual_signature": "editorial_daylight + journey + how_paypal_almost_failed_before_becoming_a_giant",
+    "filename": "b56_37_How_PayPal_Almost_Failed_Before_Becoming_A_Giant.mp4",
+    "publish_at": "2027-01-10T11:30:00Z",
+    "uploaded": false,
+    "size_mb": 1.51,
+    "duration_sec": 32.56
+  },
+  {
+    "index": 52,
+    "title": "7 Mind-Blowing Car Tech Facts #shorts",
+    "description": "From Volvo giving away the 3-point seatbelt patent for free to modern cars running over 100 million lines of code \u2014 7 verified car tech facts. #shorts #cars #tech #facts",
+    "category": "quick_facts",
+    "visual_style": "blueprint_sketch",
+    "visual_signature": "blueprint_sketch + quick_facts + 7_mind_blowing_car_tech_facts",
+    "filename": "b56_38_7_Mind_Blowing_Car_Tech_Facts.mp4",
+    "publish_at": "2027-01-11T11:30:00Z",
+    "uploaded": false,
+    "size_mb": 1.93,
+    "duration_sec": 33.86
   }
 ]
