@@ -562,5 +562,70 @@
     "uploaded": false,
     "size_mb": 1.61,
     "duration_sec": 31.25
+  },
+  {
+    "index": 43,
+    "title": "7 Mind-Blowing Aviation Tech Facts #shorts",
+    "description": "From commercial jets struck by lightning every year to black boxes actually painted bright orange \u2014 7 verified aviation facts. #shorts #aviation #tech #facts",
+    "category": "quick_facts",
+    "visual_style": "editorial_daylight",
+    "visual_signature": "editorial_daylight + quick_facts + 7_mind_blowing_aviation_tech_facts",
+    "filename": "b56_29_7_Mind_Blowing_Aviation_Tech_Facts.mp4",
+    "publish_at": "2027-01-02T11:30:00Z",
+    "uploaded": false,
+    "size_mb": 1.54,
+    "duration_sec": 31.36
+  },
+  {
+    "index": 44,
+    "title": "How Credit Card Chips Stop Hackers #shorts",
+    "description": "Old magnetic stripes sent the same static card number every time \u2014 here's how tiny EMV microchips generate a one-time cryptographic code. #shorts #tech #security #money #facts",
+    "category": "tech_explainer",
+    "visual_style": "blueprint_sketch",
+    "visual_signature": "blueprint_sketch + tech_explainer + how_credit_card_chips_stop_hackers",
+    "filename": "b56_30_How_Credit_Card_Chips_Stop_Hackers.mp4",
+    "publish_at": "2027-01-03T11:30:00Z",
+    "uploaded": false,
+    "size_mb": 1.78,
+    "duration_sec": 29.04
+  },
+  {
+    "index": 45,
+    "title": "How LEGO Nearly Went Bankrupt Then Built An Empire #shorts",
+    "description": "In 2003, LEGO was $800 million in debt and losing $1 million a day \u2014 until one CEO cut complexity and saved the brick. #shorts #lego #business #facts",
+    "category": "journey",
+    "visual_style": "color_pop",
+    "visual_signature": "color_pop + journey + how_lego_nearly_went_bankrupt_then_built_an_empire",
+    "filename": "b56_31_How_LEGO_Nearly_Went_Bankrupt_Then_Built_An_Empire.mp4",
+    "publish_at": "2027-01-04T11:30:00Z",
+    "uploaded": false,
+    "size_mb": 1.57,
+    "duration_sec": 32.61
+  },
+  {
+    "index": 46,
+    "title": "7 Crazy Cybersecurity Facts #shorts",
+    "description": "From the world's first computer worm in 1988 to how fast hackers crack weak passwords \u2014 7 verified cybersecurity facts. #shorts #cybersecurity #tech #facts",
+    "category": "quick_facts",
+    "visual_style": "dark_neon",
+    "visual_signature": "dark_neon + quick_facts + 7_crazy_cybersecurity_facts",
+    "filename": "b56_32_7_Crazy_Cybersecurity_Facts.mp4",
+    "publish_at": "2027-01-05T11:30:00Z",
+    "uploaded": false,
+    "size_mb": 1.6,
+    "duration_sec": 35.39
+  },
+  {
+    "index": 47,
+    "title": "How Shazam Identifies Any Song In 3 Seconds #shorts",
+    "description": "How does Shazam name a song inside a noisy cafe in just 3 seconds out of 100 million tracks? Here's the audio fingerprint trick. #shorts #tech #shazam #music #facts",
+    "category": "tech_explainer",
+    "visual_style": "editorial_daylight",
+    "visual_signature": "editorial_daylight + tech_explainer + how_shazam_identifies_any_song_in_3_seconds",
+    "filename": "b56_33_How_Shazam_Identifies_Any_Song_In_3_Seconds.mp4",
+    "publish_at": "2027-01-06T11:30:00Z",
+    "uploaded": false,
+    "size_mb": 1.59,
+    "duration_sec": 29.84
   }
 ]
