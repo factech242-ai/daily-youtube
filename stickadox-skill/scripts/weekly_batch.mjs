@@ -170,9 +170,21 @@ function main() {
       ? data.description
       : `${data.description} ${hashtags}`.trim();
 
-    const envName = data.environment || 'dark_neon_grid';
-    const palName = data.palette || 'cyan_blue';
-    const hudName = data.hud_style || 'holo_card';
+    const TPLS = [
+      ['T01', 'T01_editorial_paper'],
+      ['T02', 'T02_chalkboard_academy'],
+      ['T03', 'T03_blueprint_schematic'],
+      ['T04', 'T04_comic_halftone'],
+      ['T05', 'T05_notebook_doodle'],
+      ['T06', 'T06_swiss_split'],
+      ['T07', 'T07_pitch_deck'],
+      ['T08', 'T08_noir_spotlight'],
+      ['T09', 'T09_retro_terminal'],
+      ['T10', 'T10_flat_pop_studio'],
+    ];
+    const [defId, defName] = TPLS[globalZero % 10];
+    const tplId = data.template_id || defId;
+    const tplName = data.template_name || defName;
     existingMap.set(globalNum, {
       index: globalNum,
       day: dayOffset,
@@ -186,10 +198,9 @@ function main() {
       category: data.category || 'tech_explainer',
       tags: data.tags || ['shorts', 'tech', 'facts'],
       category_id: data.category_id || '28',
-      environment: envName,
-      palette: palName,
-      hud_style: hudName,
-      visual_signature: data.visual_signature || `${envName} + ${palName} + ${hudName}`,
+      template_id: tplId,
+      template_name: tplName,
+      visual_signature: data.visual_signature || `${tplName} + ${data.category || 'tech_explainer'}`,
       ffprobe: probeReport,
     });
 

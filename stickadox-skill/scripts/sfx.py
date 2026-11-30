@@ -108,8 +108,9 @@ def build_audio_mix(work_dir: Path, assets_dir: Path | None = None):
     write_stereo_wav(sfx_wav, sfx_bus)
 
     narration_wav = work_dir / "narration.wav"
-    art_style = timeline.get("art_style", "editorial_daylight")
-    bgm_path = assets["bgm"] if art_style == "dark_neon" else assets.get("bgm_editorial", assets["bgm"])
+    tpl_name = timeline.get("template_name") or timeline.get("template_id") or timeline.get("art_style", "T01_editorial_paper")
+    use_moody_bed = tpl_name in {"T08", "T09", "T08_noir_spotlight", "T09_retro_terminal"}
+    bgm_path = assets["bgm"] if use_moody_bed else assets.get("bgm_editorial", assets["bgm"])
     mix_wav = work_dir / "mix.wav"
 
     fade_out_start = max(0.0, duration - 1.2)

@@ -9,7 +9,8 @@
     "size_mb": 12.01,
     "duration_sec": 52.84,
     "uploaded_at": "2026-11-28T13:50:32Z",
-    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/31f889f5b12f7bd5d771fba607092ea6c64895ea/weekly-batch/videos/01_What_If_You_Stopped_Sleeping_Forever.mp4"
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/31f889f5b12f7bd5d771fba607092ea6c64895ea/weekly-batch/videos/01_What_If_You_Stopped_Sleeping_Forever.mp4",
+    "template_id": "T01"
   },
   {
     "index": 2,
@@ -21,7 +22,8 @@
     "size_mb": 13.19,
     "duration_sec": 56.73,
     "uploaded_at": "2026-11-28T13:50:35Z",
-    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/31f889f5b12f7bd5d771fba607092ea6c64895ea/weekly-batch/videos/02_What_If_Everyone_Could_Hear_Your_Inner_Monologue.mp4"
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/31f889f5b12f7bd5d771fba607092ea6c64895ea/weekly-batch/videos/02_What_If_Everyone_Could_Hear_Your_Inner_Monologue.mp4",
+    "template_id": "T02"
   },
   {
     "index": 3,
@@ -33,7 +35,8 @@
     "size_mb": 12.34,
     "duration_sec": 51.86,
     "uploaded_at": "2026-11-28T13:50:37Z",
-    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/31f889f5b12f7bd5d771fba607092ea6c64895ea/weekly-batch/videos/03_What_If_You_Could_See_Everyones_Countdown_Timer.mp4"
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/31f889f5b12f7bd5d771fba607092ea6c64895ea/weekly-batch/videos/03_What_If_You_Could_See_Everyones_Countdown_Timer.mp4",
+    "template_id": "T03"
   },
   {
     "index": 12,
@@ -49,7 +52,8 @@
     "hud_style": "stat_counter",
     "visual_signature": "noir_spotlight + amber_gold + stat_counter",
     "uploaded_at": "2026-11-29T21:12:16Z",
-    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/01405b9f6a575f02f860f1ac735fe35a7740e7aa/weekly-batch/videos/12_What_If_You_Could_See_Ten_Seconds_Into_The_Future.mp4"
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/01405b9f6a575f02f860f1ac735fe35a7740e7aa/weekly-batch/videos/12_What_If_You_Could_See_Ten_Seconds_Into_The_Future.mp4",
+    "template_id": "T04"
   },
   {
     "index": 4,
@@ -61,7 +65,8 @@
     "size_mb": 12.66,
     "duration_sec": 54.14,
     "uploaded_at": "2026-11-28T13:50:39Z",
-    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/31f889f5b12f7bd5d771fba607092ea6c64895ea/weekly-batch/videos/04_What_If_You_Could_Pause_Time_For_Everyone_Except_Yourself.mp4"
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/31f889f5b12f7bd5d771fba607092ea6c64895ea/weekly-batch/videos/04_What_If_You_Could_Pause_Time_For_Everyone_Except_Yourself.mp4",
+    "template_id": "T05"
   },
   {
     "index": 13,
@@ -77,7 +82,8 @@
     "hud_style": "kinetic_callout",
     "visual_signature": "isometric_room + emerald_mint + kinetic_callout",
     "uploaded_at": "2026-11-29T21:16:16Z",
-    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/01405b9f6a575f02f860f1ac735fe35a7740e7aa/weekly-batch/videos/13_What_If_Your_Brain_Ran_At_One_Hundred_Times_Speed.mp4"
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/01405b9f6a575f02f860f1ac735fe35a7740e7aa/weekly-batch/videos/13_What_If_Your_Brain_Ran_At_One_Hundred_Times_Speed.mp4",
+    "template_id": "T06"
   },
   {
     "index": 5,
@@ -89,7 +95,8 @@
     "size_mb": 12.12,
     "duration_sec": 53.68,
     "uploaded_at": "2026-11-28T14:09:35Z",
-    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/bea6aead437b38e9ff7eaa264b3e447adce7f089/weekly-batch/videos/05_What_If_You_Could_Read_Every_Lie_Instantly.mp4"
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/bea6aead437b38e9ff7eaa264b3e447adce7f089/weekly-batch/videos/05_What_If_You_Could_Read_Every_Lie_Instantly.mp4",
+    "template_id": "T07"
   },
   {
     "index": 14,
@@ -105,7 +112,8 @@
     "hud_style": "progress_gauge",
     "visual_signature": "split_vs_arena + cyan_blue + progress_gauge",
     "uploaded_at": "2026-11-29T21:20:17Z",
-    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/01405b9f6a575f02f860f1ac735fe35a7740e7aa/weekly-batch/videos/14_What_If_You_Could_Switch_Bodies_With_Anyone_For_An_Hour.mp4"
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/01405b9f6a575f02f860f1ac735fe35a7740e7aa/weekly-batch/videos/14_What_If_You_Could_Switch_Bodies_With_Anyone_For_An_Hour.mp4",
+    "template_id": "T08"
   },
   {
     "index": 6,
@@ -117,7 +125,8 @@
     "size_mb": 13.6,
     "duration_sec": 59.13,
     "uploaded_at": "2026-11-28T14:09:37Z",
-    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/bea6aead437b38e9ff7eaa264b3e447adce7f089/weekly-batch/videos/06_What_If_You_Lived_The_Same_Day_Ten_Thousand_Times.mp4"
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/bea6aead437b38e9ff7eaa264b3e447adce7f089/weekly-batch/videos/06_What_If_You_Lived_The_Same_Day_Ten_Thousand_Times.mp4",
+    "template_id": "T09"
   },
   {
     "index": 15,
@@ -132,7 +141,8 @@
     "size_mb": 1.66,
     "duration_sec": 34.88,
     "uploaded_at": "2026-11-30T12:33:04Z",
-    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/6d75bbec3e0a288b5107fdda9d913e73ebf6310c/weekly-batch/videos/b56_01_How_Netflix_Destroyed_Blockbuster_In_10_Years.mp4"
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/6d75bbec3e0a288b5107fdda9d913e73ebf6310c/weekly-batch/videos/b56_01_How_Netflix_Destroyed_Blockbuster_In_10_Years.mp4",
+    "template_id": "T10"
   },
   {
     "index": 7,
@@ -148,7 +158,8 @@
     "hud_style": "holo_card",
     "visual_signature": "halftone_editorial + cyan_blue + holo_card",
     "uploaded_at": "2026-11-29T12:18:58Z",
-    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/b918fe713b3917df1553e57ff8b910b016873749/weekly-batch/videos/07_What_If_You_Could_Feel_Zero_Physical_Pain.mp4"
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/b918fe713b3917df1553e57ff8b910b016873749/weekly-batch/videos/07_What_If_You_Could_Feel_Zero_Physical_Pain.mp4",
+    "template_id": "T01"
   },
   {
     "index": 16,
@@ -163,7 +174,8 @@
     "size_mb": 1.94,
     "duration_sec": 35.55,
     "uploaded_at": "2026-11-30T12:37:04Z",
-    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/6d75bbec3e0a288b5107fdda9d913e73ebf6310c/weekly-batch/videos/b56_02_7_Wild_Tech_Facts_In_30_Seconds.mp4"
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/6d75bbec3e0a288b5107fdda9d913e73ebf6310c/weekly-batch/videos/b56_02_7_Wild_Tech_Facts_In_30_Seconds.mp4",
+    "template_id": "T02"
   },
   {
     "index": 8,
@@ -179,7 +191,8 @@
     "hud_style": "kinetic_callout",
     "visual_signature": "dark_neon_grid + monochrome + kinetic_callout",
     "uploaded_at": "2026-11-29T12:22:58Z",
-    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/b918fe713b3917df1553e57ff8b910b016873749/weekly-batch/videos/08_What_If_Money_Disappeared_From_Earth_Tonight.mp4"
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/b918fe713b3917df1553e57ff8b910b016873749/weekly-batch/videos/08_What_If_Money_Disappeared_From_Earth_Tonight.mp4",
+    "template_id": "T03"
   },
   {
     "index": 17,
@@ -194,7 +207,8 @@
     "size_mb": 1.57,
     "duration_sec": 31.95,
     "uploaded_at": "2026-11-30T12:41:05Z",
-    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/6d75bbec3e0a288b5107fdda9d913e73ebf6310c/weekly-batch/videos/b56_03_How_Undersea_Cables_Carry_99_Of_The_Internet.mp4"
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/6d75bbec3e0a288b5107fdda9d913e73ebf6310c/weekly-batch/videos/b56_03_How_Undersea_Cables_Carry_99_Of_The_Internet.mp4",
+    "template_id": "T04"
   },
   {
     "index": 9,
@@ -210,7 +224,8 @@
     "hud_style": "split_badge",
     "visual_signature": "blueprint_lab + cyan_blue + split_badge",
     "uploaded_at": "2026-11-29T12:26:59Z",
-    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/b918fe713b3917df1553e57ff8b910b016873749/weekly-batch/videos/09_What_If_You_Could_Edit_Your_Own_Memories.mp4"
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/b918fe713b3917df1553e57ff8b910b016873749/weekly-batch/videos/09_What_If_You_Could_Edit_Your_Own_Memories.mp4",
+    "template_id": "T05"
   },
   {
     "index": 18,
@@ -225,7 +240,8 @@
     "size_mb": 1.6,
     "duration_sec": 37.05,
     "uploaded_at": "2026-11-30T12:45:05Z",
-    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/6d75bbec3e0a288b5107fdda9d913e73ebf6310c/weekly-batch/videos/b56_04_How_NVIDIA_Went_From_A_Denny_s_Booth_To_3_Trillion.mp4"
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/6d75bbec3e0a288b5107fdda9d913e73ebf6310c/weekly-batch/videos/b56_04_How_NVIDIA_Went_From_A_Denny_s_Booth_To_3_Trillion.mp4",
+    "template_id": "T06"
   },
   {
     "index": 10,
@@ -241,7 +257,8 @@
     "hud_style": "kinetic_callout",
     "visual_signature": "offwhite_studio + crimson_coral + kinetic_callout",
     "uploaded_at": "2026-11-29T12:30:59Z",
-    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/b918fe713b3917df1553e57ff8b910b016873749/weekly-batch/videos/10_What_If_You_Never_Aged_Past_Twenty_Five.mp4"
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/b918fe713b3917df1553e57ff8b910b016873749/weekly-batch/videos/10_What_If_You_Never_Aged_Past_Twenty_Five.mp4",
+    "template_id": "T07"
   },
   {
     "index": 19,
@@ -256,7 +273,8 @@
     "size_mb": 1.75,
     "duration_sec": 36.62,
     "uploaded_at": "2026-11-30T12:49:06Z",
-    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/6d75bbec3e0a288b5107fdda9d913e73ebf6310c/weekly-batch/videos/b56_05_7_Mind_Blowing_Space_Tech_Facts.mp4"
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/6d75bbec3e0a288b5107fdda9d913e73ebf6310c/weekly-batch/videos/b56_05_7_Mind_Blowing_Space_Tech_Facts.mp4",
+    "template_id": "T08"
   },
   {
     "index": 20,
@@ -271,7 +289,8 @@
     "size_mb": 1.93,
     "duration_sec": 33.7,
     "uploaded_at": "2026-11-30T12:53:06Z",
-    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/6d75bbec3e0a288b5107fdda9d913e73ebf6310c/weekly-batch/videos/b56_06_How_GPS_Works_With_Zero_Internet.mp4"
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/6d75bbec3e0a288b5107fdda9d913e73ebf6310c/weekly-batch/videos/b56_06_How_GPS_Works_With_Zero_Internet.mp4",
+    "template_id": "T09"
   },
   {
     "index": 21,
@@ -286,7 +305,8 @@
     "size_mb": 1.6,
     "duration_sec": 34.01,
     "uploaded_at": "2026-11-30T12:57:06Z",
-    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/6d75bbec3e0a288b5107fdda9d913e73ebf6310c/weekly-batch/videos/b56_07_How_YouTube_Started_As_A_Failed_Dating_Site.mp4"
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/6d75bbec3e0a288b5107fdda9d913e73ebf6310c/weekly-batch/videos/b56_07_How_YouTube_Started_As_A_Failed_Dating_Site.mp4",
+    "template_id": "T10"
   },
   {
     "index": 22,
@@ -301,111 +321,128 @@
     "size_mb": 1.64,
     "duration_sec": 37.58,
     "uploaded_at": "2026-11-30T13:01:07Z",
-    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/6d75bbec3e0a288b5107fdda9d913e73ebf6310c/weekly-batch/videos/b56_08_7_Crazy_AI_Facts_You_Didn_t_Know.mp4"
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/6d75bbec3e0a288b5107fdda9d913e73ebf6310c/weekly-batch/videos/b56_08_7_Crazy_AI_Facts_You_Didn_t_Know.mp4",
+    "template_id": "T01"
   },
   {
     "index": 23,
     "title": "Why Microchips Are Made From Ordinary Sand #shorts",
     "description": "Every smartphone and AI chip starts as plain beach quartz sand. Here's how engineers turn sand into billions of transistors. #shorts #tech #chips #engineering #facts",
     "category": "tech_explainer",
-    "visual_style": "editorial_daylight",
+    "visual_style": "T01_editorial_paper",
     "visual_signature": "editorial_daylight + tech_explainer + why_microchips_are_made_from_ordinary_sand",
     "filename": "b56_09_Why_Microchips_Are_Made_From_Ordinary_Sand.mp4",
     "publish_at": "2026-12-12T11:30:00Z",
     "uploaded": false,
     "size_mb": 1.6,
-    "duration_sec": 36.17
+    "duration_sec": 36.17,
+    "template_id": "T01",
+    "template_name": "T01_editorial_paper"
   },
   {
     "index": 24,
     "title": "How TSMC Controls 90% Of Advanced Chips #shorts",
     "description": "You've probably never bought a TSMC product \u2014 yet they manufacture about 90% of the world's most advanced chips for Apple and NVIDIA. #shorts #tech #tsmc #chips #facts",
     "category": "journey",
-    "visual_style": "blueprint_sketch",
+    "visual_style": "T02_chalkboard_academy",
     "visual_signature": "blueprint_sketch + journey + how_tsmc_controls_90_of_advanced_chips",
     "filename": "b56_10_How_TSMC_Controls_90_Of_Advanced_Chips.mp4",
     "publish_at": "2026-12-13T11:30:00Z",
     "uploaded": false,
     "size_mb": 1.82,
-    "duration_sec": 33.84
+    "duration_sec": 33.84,
+    "template_id": "T02",
+    "template_name": "T02_chalkboard_academy"
   },
   {
     "index": 25,
     "title": "7 Insane Human Brain Facts #shorts",
     "description": "Your brain runs on just 20 watts of power while firing billions of electrical signals every second \u2014 7 verified brain facts. #shorts #science #brain #facts",
     "category": "quick_facts",
-    "visual_style": "color_pop",
+    "visual_style": "T03_blueprint_schematic",
     "visual_signature": "color_pop + quick_facts + 7_insane_human_brain_facts",
     "filename": "b56_11_7_Insane_Human_Brain_Facts.mp4",
     "publish_at": "2026-12-14T11:30:00Z",
     "uploaded": false,
     "size_mb": 1.94,
-    "duration_sec": 35.23
+    "duration_sec": 35.23,
+    "template_id": "T03",
+    "template_name": "T03_blueprint_schematic"
   },
   {
     "index": 26,
     "title": "How Noise-Canceling Headphones Erase Sound #shorts",
     "description": "Noise-canceling headphones don't just block sound \u2014 they fight sound with upside-down sound waves. Here's how physics erases airplane roar. #shorts #tech #audio #science #facts",
     "category": "tech_explainer",
-    "visual_style": "dark_neon",
+    "visual_style": "T04_comic_halftone",
     "visual_signature": "dark_neon + tech_explainer + how_noise_canceling_headphones_erase_sound",
     "filename": "b56_12_How_Noise_Canceling_Headphones_Erase_Sound.mp4",
     "publish_at": "2026-12-15T11:30:00Z",
     "uploaded": false,
     "size_mb": 1.73,
-    "duration_sec": 31.25
+    "duration_sec": 31.25,
+    "template_id": "T04",
+    "template_name": "T04_comic_halftone"
   },
   {
     "index": 27,
     "title": "How Samsung Went From Noodles To Smartphones #shorts",
     "description": "Decades before Galaxy phones, Samsung started in 1938 as a small Korean trading store selling dried fish and noodles. #shorts #samsung #tech #business #facts",
     "category": "journey",
-    "visual_style": "editorial_daylight",
+    "visual_style": "T05_notebook_doodle",
     "visual_signature": "editorial_daylight + journey + how_samsung_went_from_noodles_to_smartphones",
     "filename": "b56_13_How_Samsung_Went_From_Noodles_To_Smartphones.mp4",
     "publish_at": "2026-12-16T11:30:00Z",
     "uploaded": false,
     "size_mb": 1.52,
-    "duration_sec": 33.6
+    "duration_sec": 33.6,
+    "template_id": "T05",
+    "template_name": "T05_notebook_doodle"
   },
   {
     "index": 28,
     "title": "7 Surprising Internet History Facts #shorts",
     "description": "From the first email in 1971 to the first webcam invented just to watch a coffee pot \u2014 7 verified internet history facts. #shorts #internet #tech #facts",
     "category": "quick_facts",
-    "visual_style": "blueprint_sketch",
+    "visual_style": "T06_swiss_split",
     "visual_signature": "blueprint_sketch + quick_facts + 7_surprising_internet_history_facts",
     "filename": "b56_14_7_Surprising_Internet_History_Facts.mp4",
     "publish_at": "2026-12-17T11:30:00Z",
     "uploaded": false,
     "size_mb": 1.99,
-    "duration_sec": 36.77
+    "duration_sec": 36.77,
+    "template_id": "T06",
+    "template_name": "T06_swiss_split"
   },
   {
     "index": 29,
     "title": "How Wi-Fi Sends Movies Through Invisible Air #shorts",
     "description": "How does a 4K movie fly invisibly through solid walls right into your phone? Here's how Wi-Fi radio waves actually work. #shorts #tech #wifi #science #facts",
     "category": "tech_explainer",
-    "visual_style": "color_pop",
+    "visual_style": "T07_pitch_deck",
     "visual_signature": "color_pop + tech_explainer + how_wi_fi_sends_movies_through_invisible_air",
     "filename": "b56_15_How_Wi_Fi_Sends_Movies_Through_Invisible_Air.mp4",
     "publish_at": "2026-12-18T11:30:00Z",
     "uploaded": false,
     "size_mb": 1.84,
-    "duration_sec": 31.9
+    "duration_sec": 31.9,
+    "template_id": "T07",
+    "template_name": "T07_pitch_deck"
   },
   {
     "index": 30,
     "title": "How Nintendo Went From Playing Cards To Switch #shorts",
     "description": "Nintendo was founded in 1889 making Japanese Hanafuda cards \u2014 nearly a century before Super Mario. #shorts #nintendo #gaming #business #facts",
     "category": "journey",
-    "visual_style": "dark_neon",
+    "visual_style": "T08_noir_spotlight",
     "visual_signature": "dark_neon + journey + how_nintendo_went_from_playing_cards_to_switch",
     "filename": "b56_16_How_Nintendo_Went_From_Playing_Cards_To_Switch.mp4",
     "publish_at": "2026-12-19T11:30:00Z",
     "uploaded": false,
     "size_mb": 1.53,
-    "duration_sec": 35.97
+    "duration_sec": 35.97,
+    "template_id": "T08",
+    "template_name": "T08_noir_spotlight"
   },
   {
     "index": 11,
@@ -421,526 +458,607 @@
     "hud_style": "progress_gauge",
     "visual_signature": "blueprint_lab + violet_magenta + progress_gauge",
     "uploaded_at": "2026-11-29T21:08:15Z",
-    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/01405b9f6a575f02f860f1ac735fe35a7740e7aa/weekly-batch/videos/11_What_If_You_Were_The_Last_Human_On_Earth.mp4"
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/01405b9f6a575f02f860f1ac735fe35a7740e7aa/weekly-batch/videos/11_What_If_You_Were_The_Last_Human_On_Earth.mp4",
+    "template_id": "T02"
   },
   {
     "index": 31,
     "title": "7 Mind-Blowing Money & Tech Facts #shorts",
     "description": "From Apple's 1997 rescue by Microsoft to Bitcoin's 21 million hard cap \u2014 7 verified money and tech facts. #shorts #money #tech #business #facts",
     "category": "quick_facts",
-    "visual_style": "editorial_daylight",
+    "visual_style": "T09_retro_terminal",
     "visual_signature": "editorial_daylight + quick_facts + 7_mind_blowing_money_tech_facts",
     "filename": "b56_17_7_Mind_Blowing_Money_Tech_Facts.mp4",
     "publish_at": "2026-12-21T11:30:00Z",
     "uploaded": false,
     "size_mb": 1.68,
-    "duration_sec": 34.55
+    "duration_sec": 34.55,
+    "template_id": "T09",
+    "template_name": "T09_retro_terminal"
   },
   {
     "index": 32,
     "title": "How Lithium Batteries Actually Store Power #shorts",
     "description": "Every phone and EV runs on lithium ions shuttling back and forth between two electrodes. Here's how they work \u2014 and why they wear out. #shorts #tech #battery #science #facts",
     "category": "tech_explainer",
-    "visual_style": "blueprint_sketch",
+    "visual_style": "T10_flat_pop_studio",
     "visual_signature": "blueprint_sketch + tech_explainer + how_lithium_batteries_actually_store_power",
     "filename": "b56_18_How_Lithium_Batteries_Actually_Store_Power.mp4",
     "publish_at": "2026-12-22T11:30:00Z",
     "uploaded": false,
     "size_mb": 1.69,
-    "duration_sec": 30.02
+    "duration_sec": 30.02,
+    "template_id": "T10",
+    "template_name": "T10_flat_pop_studio"
   },
   {
     "index": 33,
     "title": "How Apple Went From 90 Days From Bankruptcy To $3 Trillion #shorts",
     "description": "In 1997, Apple was 90 days away from running out of cash. Here's how Steve Jobs cut 70% of products and built a $3 trillion giant. #shorts #apple #tech #business #facts",
     "category": "journey",
-    "visual_style": "color_pop",
+    "visual_style": "T01_editorial_paper",
     "visual_signature": "color_pop + journey + how_apple_went_from_90_days_from_bankruptcy_to_3_trillio",
     "filename": "b56_19_How_Apple_Went_From_90_Days_From_Bankruptcy_To_3_Trillio.mp4",
     "publish_at": "2026-12-23T11:30:00Z",
     "uploaded": false,
     "size_mb": 1.69,
-    "duration_sec": 33.97
+    "duration_sec": 33.97,
+    "template_id": "T01",
+    "template_name": "T01_editorial_paper"
   },
   {
     "index": 34,
     "title": "7 Mind-Blowing Engineering Facts #shorts",
     "description": "From the Eiffel Tower growing 6 inches in summer to jet engines running hotter than their metal melting point \u2014 7 verified engineering facts. #shorts #engineering #science #facts",
     "category": "quick_facts",
-    "visual_style": "dark_neon",
+    "visual_style": "T02_chalkboard_academy",
     "visual_signature": "dark_neon + quick_facts + 7_mind_blowing_engineering_facts",
     "filename": "b56_20_7_Mind_Blowing_Engineering_Facts.mp4",
     "publish_at": "2026-12-24T11:30:00Z",
     "uploaded": false,
     "size_mb": 1.53,
-    "duration_sec": 33.7
+    "duration_sec": 33.7,
+    "template_id": "T02",
+    "template_name": "T02_chalkboard_academy"
   },
   {
     "index": 35,
     "title": "How Touchscreens Know Where Your Finger Is #shorts",
     "description": "Your phone screen doesn't feel pressure \u2014 it detects tiny drops in an invisible electrical field using your body's charge. #shorts #tech #smartphone #science #facts",
     "category": "tech_explainer",
-    "visual_style": "editorial_daylight",
+    "visual_style": "T03_blueprint_schematic",
     "visual_signature": "editorial_daylight + tech_explainer + how_touchscreens_know_where_your_finger_is",
     "filename": "b56_21_How_Touchscreens_Know_Where_Your_Finger_Is.mp4",
     "publish_at": "2026-12-25T11:30:00Z",
     "uploaded": false,
     "size_mb": 1.51,
-    "duration_sec": 29.04
+    "duration_sec": 29.04,
+    "template_id": "T03",
+    "template_name": "T03_blueprint_schematic"
   },
   {
     "index": 36,
     "title": "How Amazon Quietly Built AWS Into A Cash Machine #shorts",
     "description": "Amazon started selling books \u2014 then turned its messy internal servers into AWS, powering over a third of the cloud. #shorts #amazon #aws #tech #business #facts",
     "category": "journey",
-    "visual_style": "blueprint_sketch",
+    "visual_style": "T04_comic_halftone",
     "visual_signature": "blueprint_sketch + journey + how_amazon_quietly_built_aws_into_a_cash_machine",
     "filename": "b56_22_How_Amazon_Quietly_Built_AWS_Into_A_Cash_Machine.mp4",
     "publish_at": "2026-12-26T11:30:00Z",
     "uploaded": false,
     "size_mb": 1.69,
-    "duration_sec": 29.05
+    "duration_sec": 29.05,
+    "template_id": "T04",
+    "template_name": "T04_comic_halftone"
   },
   {
     "index": 37,
     "title": "7 Crazy Science Facts That Sound Fake #shorts",
     "description": "From bananas being slightly radioactive to Venus having a day longer than its year \u2014 7 real science facts that sound fake. #shorts #science #facts #didyouknow",
     "category": "quick_facts",
-    "visual_style": "color_pop",
+    "visual_style": "T05_notebook_doodle",
     "visual_signature": "color_pop + quick_facts + 7_crazy_science_facts_that_sound_fake",
     "filename": "b56_23_7_Crazy_Science_Facts_That_Sound_Fake.mp4",
     "publish_at": "2026-12-27T11:30:00Z",
     "uploaded": false,
     "size_mb": 1.71,
-    "duration_sec": 32.17
+    "duration_sec": 32.17,
+    "template_id": "T05",
+    "template_name": "T05_notebook_doodle"
   },
   {
     "index": 38,
     "title": "How Fiber Optics Move Data At Light Speed #shorts",
     "description": "How does glass carry terabits of data without light leaking out around bends? Here's total internal reflection explained in 30 seconds. #shorts #tech #fiber #physics #facts",
     "category": "tech_explainer",
-    "visual_style": "dark_neon",
+    "visual_style": "T06_swiss_split",
     "visual_signature": "dark_neon + tech_explainer + how_fiber_optics_move_data_at_light_speed",
     "filename": "b56_24_How_Fiber_Optics_Move_Data_At_Light_Speed.mp4",
     "publish_at": "2026-12-28T11:30:00Z",
     "uploaded": false,
     "size_mb": 1.45,
-    "duration_sec": 28.06
+    "duration_sec": 28.06,
+    "template_id": "T06",
+    "template_name": "T06_swiss_split"
   },
   {
     "index": 39,
     "title": "How Pixar Went From Failed Hardware To Animation King #shorts",
     "description": "Pixar didn't start making movies \u2014 it sold $135,000 computers nobody bought, until Steve Jobs backed Toy Story. #shorts #pixar #tech #business #facts",
     "category": "journey",
-    "visual_style": "editorial_daylight",
+    "visual_style": "T07_pitch_deck",
     "visual_signature": "editorial_daylight + journey + how_pixar_went_from_failed_hardware_to_animation_king",
     "filename": "b56_25_How_Pixar_Went_From_Failed_Hardware_To_Animation_King.mp4",
     "publish_at": "2026-12-29T11:30:00Z",
     "uploaded": false,
     "size_mb": 1.59,
-    "duration_sec": 33.22
+    "duration_sec": 33.22,
+    "template_id": "T07",
+    "template_name": "T07_pitch_deck"
   },
   {
     "index": 40,
     "title": "7 Surprising Smartphone Facts #shorts",
     "description": "From the first smartphone built by IBM in 1994 to how many times we check our phones daily \u2014 7 verified smartphone facts. #shorts #smartphone #tech #facts",
     "category": "quick_facts",
-    "visual_style": "blueprint_sketch",
+    "visual_style": "T08_noir_spotlight",
     "visual_signature": "blueprint_sketch + quick_facts + 7_surprising_smartphone_facts",
     "filename": "b56_26_7_Surprising_Smartphone_Facts.mp4",
     "publish_at": "2026-12-30T11:30:00Z",
     "uploaded": false,
     "size_mb": 1.75,
-    "duration_sec": 31.93
+    "duration_sec": 31.93,
+    "template_id": "T08",
+    "template_name": "T08_noir_spotlight"
   },
   {
     "index": 41,
     "title": "How QR Codes Work Even When Damaged #shorts",
     "description": "Ever noticed how a QR code still scans even if 30% of it is ripped or covered by a logo? Here's the genius math inside. #shorts #tech #qrcode #engineering #facts",
     "category": "tech_explainer",
-    "visual_style": "color_pop",
+    "visual_style": "T09_retro_terminal",
     "visual_signature": "color_pop + tech_explainer + how_qr_codes_work_even_when_damaged",
     "filename": "b56_27_How_QR_Codes_Work_Even_When_Damaged.mp4",
     "publish_at": "2026-12-31T11:30:00Z",
     "uploaded": false,
     "size_mb": 1.52,
-    "duration_sec": 30.68
+    "duration_sec": 30.68,
+    "template_id": "T09",
+    "template_name": "T09_retro_terminal"
   },
   {
     "index": 42,
     "title": "How Spotify Beat Piracy And Saved Music #shorts",
     "description": "In 2006, music piracy was crushing record labels \u2014 until Daniel Ek built streaming faster than stealing. #shorts #spotify #tech #business #facts",
     "category": "journey",
-    "visual_style": "dark_neon",
+    "visual_style": "T10_flat_pop_studio",
     "visual_signature": "dark_neon + journey + how_spotify_beat_piracy_and_saved_music",
     "filename": "b56_28_How_Spotify_Beat_Piracy_And_Saved_Music.mp4",
     "publish_at": "2027-01-01T11:30:00Z",
     "uploaded": false,
     "size_mb": 1.61,
-    "duration_sec": 31.25
+    "duration_sec": 31.25,
+    "template_id": "T10",
+    "template_name": "T10_flat_pop_studio"
   },
   {
     "index": 43,
     "title": "7 Mind-Blowing Aviation Tech Facts #shorts",
     "description": "From commercial jets struck by lightning every year to black boxes actually painted bright orange \u2014 7 verified aviation facts. #shorts #aviation #tech #facts",
     "category": "quick_facts",
-    "visual_style": "editorial_daylight",
+    "visual_style": "T01_editorial_paper",
     "visual_signature": "editorial_daylight + quick_facts + 7_mind_blowing_aviation_tech_facts",
     "filename": "b56_29_7_Mind_Blowing_Aviation_Tech_Facts.mp4",
     "publish_at": "2027-01-02T11:30:00Z",
     "uploaded": false,
     "size_mb": 1.54,
-    "duration_sec": 31.36
+    "duration_sec": 31.36,
+    "template_id": "T01",
+    "template_name": "T01_editorial_paper"
   },
   {
     "index": 44,
     "title": "How Credit Card Chips Stop Hackers #shorts",
     "description": "Old magnetic stripes sent the same static card number every time \u2014 here's how tiny EMV microchips generate a one-time cryptographic code. #shorts #tech #security #money #facts",
     "category": "tech_explainer",
-    "visual_style": "blueprint_sketch",
+    "visual_style": "T02_chalkboard_academy",
     "visual_signature": "blueprint_sketch + tech_explainer + how_credit_card_chips_stop_hackers",
     "filename": "b56_30_How_Credit_Card_Chips_Stop_Hackers.mp4",
     "publish_at": "2027-01-03T11:30:00Z",
     "uploaded": false,
     "size_mb": 1.78,
-    "duration_sec": 29.04
+    "duration_sec": 29.04,
+    "template_id": "T02",
+    "template_name": "T02_chalkboard_academy"
   },
   {
     "index": 45,
     "title": "How LEGO Nearly Went Bankrupt Then Built An Empire #shorts",
     "description": "In 2003, LEGO was $800 million in debt and losing $1 million a day \u2014 until one CEO cut complexity and saved the brick. #shorts #lego #business #facts",
     "category": "journey",
-    "visual_style": "color_pop",
+    "visual_style": "T03_blueprint_schematic",
     "visual_signature": "color_pop + journey + how_lego_nearly_went_bankrupt_then_built_an_empire",
     "filename": "b56_31_How_LEGO_Nearly_Went_Bankrupt_Then_Built_An_Empire.mp4",
     "publish_at": "2027-01-04T11:30:00Z",
     "uploaded": false,
     "size_mb": 1.57,
-    "duration_sec": 32.61
+    "duration_sec": 32.61,
+    "template_id": "T03",
+    "template_name": "T03_blueprint_schematic"
   },
   {
     "index": 46,
     "title": "7 Crazy Cybersecurity Facts #shorts",
     "description": "From the world's first computer worm in 1988 to how fast hackers crack weak passwords \u2014 7 verified cybersecurity facts. #shorts #cybersecurity #tech #facts",
     "category": "quick_facts",
-    "visual_style": "dark_neon",
+    "visual_style": "T04_comic_halftone",
     "visual_signature": "dark_neon + quick_facts + 7_crazy_cybersecurity_facts",
     "filename": "b56_32_7_Crazy_Cybersecurity_Facts.mp4",
     "publish_at": "2027-01-05T11:30:00Z",
     "uploaded": false,
     "size_mb": 1.6,
-    "duration_sec": 35.39
+    "duration_sec": 35.39,
+    "template_id": "T04",
+    "template_name": "T04_comic_halftone"
   },
   {
     "index": 47,
     "title": "How Shazam Identifies Any Song In 3 Seconds #shorts",
     "description": "How does Shazam name a song inside a noisy cafe in just 3 seconds out of 100 million tracks? Here's the audio fingerprint trick. #shorts #tech #shazam #music #facts",
     "category": "tech_explainer",
-    "visual_style": "editorial_daylight",
+    "visual_style": "T05_notebook_doodle",
     "visual_signature": "editorial_daylight + tech_explainer + how_shazam_identifies_any_song_in_3_seconds",
     "filename": "b56_33_How_Shazam_Identifies_Any_Song_In_3_Seconds.mp4",
     "publish_at": "2027-01-06T11:30:00Z",
     "uploaded": false,
     "size_mb": 1.59,
-    "duration_sec": 29.84
+    "duration_sec": 29.84,
+    "template_id": "T05",
+    "template_name": "T05_notebook_doodle"
   },
   {
     "index": 48,
     "title": "How Shopify Started As A Snowboard Store #shorts",
     "description": "Tobias Lutke only wanted to sell snowboards online in 2004 \u2014 then realized his custom store software was worth way more than snowboards. #shorts #shopify #tech #business #facts",
     "category": "journey",
-    "visual_style": "blueprint_sketch",
+    "visual_style": "T06_swiss_split",
     "visual_signature": "blueprint_sketch + journey + how_shopify_started_as_a_snowboard_store",
     "filename": "b56_34_How_Shopify_Started_As_A_Snowboard_Store.mp4",
     "publish_at": "2027-01-07T11:30:00Z",
     "uploaded": false,
     "size_mb": 1.79,
-    "duration_sec": 32.37
+    "duration_sec": 32.37,
+    "template_id": "T06",
+    "template_name": "T06_swiss_split"
   },
   {
     "index": 49,
     "title": "7 Mind-Blowing Ocean Facts #shorts",
     "description": "More than 80% of Earth's ocean remains unmapped in high resolution, and the deepest trench is taller than Mount Everest \u2014 7 real ocean facts. #shorts #ocean #science #facts",
     "category": "quick_facts",
-    "visual_style": "color_pop",
+    "visual_style": "T07_pitch_deck",
     "visual_signature": "color_pop + quick_facts + 7_mind_blowing_ocean_facts",
     "filename": "b56_35_7_Mind_Blowing_Ocean_Facts.mp4",
     "publish_at": "2027-01-08T11:30:00Z",
     "uploaded": false,
     "size_mb": 1.64,
-    "duration_sec": 30.48
+    "duration_sec": 30.48,
+    "template_id": "T07",
+    "template_name": "T07_pitch_deck"
   },
   {
     "index": 50,
     "title": "How OLED Screens Make True Pitch Black #shorts",
     "description": "Why do OLED phone and TV screens look so much sharper than old LCDs? Because every single pixel turns completely off. #shorts #tech #oled #display #facts",
     "category": "tech_explainer",
-    "visual_style": "dark_neon",
+    "visual_style": "T08_noir_spotlight",
     "visual_signature": "dark_neon + tech_explainer + how_oled_screens_make_true_pitch_black",
     "filename": "b56_36_How_OLED_Screens_Make_True_Pitch_Black.mp4",
     "publish_at": "2027-01-09T11:30:00Z",
     "uploaded": false,
     "size_mb": 1.42,
-    "duration_sec": 30.17
+    "duration_sec": 30.17,
+    "template_id": "T08",
+    "template_name": "T08_noir_spotlight"
   },
   {
     "index": 51,
     "title": "How PayPal Almost Failed Before Becoming A Giant #shorts",
     "description": "PayPal started as PalmPilot beaming software nobody used \u2014 then pivoted to eBay payments and launched the PayPal Mafia. #shorts #paypal #tech #business #facts",
     "category": "journey",
-    "visual_style": "editorial_daylight",
+    "visual_style": "T09_retro_terminal",
     "visual_signature": "editorial_daylight + journey + how_paypal_almost_failed_before_becoming_a_giant",
     "filename": "b56_37_How_PayPal_Almost_Failed_Before_Becoming_A_Giant.mp4",
     "publish_at": "2027-01-10T11:30:00Z",
     "uploaded": false,
     "size_mb": 1.51,
-    "duration_sec": 32.56
+    "duration_sec": 32.56,
+    "template_id": "T09",
+    "template_name": "T09_retro_terminal"
   },
   {
     "index": 52,
     "title": "7 Mind-Blowing Car Tech Facts #shorts",
     "description": "From Volvo giving away the 3-point seatbelt patent for free to modern cars running over 100 million lines of code \u2014 7 verified car tech facts. #shorts #cars #tech #facts",
     "category": "quick_facts",
-    "visual_style": "blueprint_sketch",
+    "visual_style": "T10_flat_pop_studio",
     "visual_signature": "blueprint_sketch + quick_facts + 7_mind_blowing_car_tech_facts",
     "filename": "b56_38_7_Mind_Blowing_Car_Tech_Facts.mp4",
     "publish_at": "2027-01-11T11:30:00Z",
     "uploaded": false,
     "size_mb": 1.93,
-    "duration_sec": 33.86
+    "duration_sec": 33.86,
+    "template_id": "T10",
+    "template_name": "T10_flat_pop_studio"
   },
   {
     "index": 53,
     "title": "How Bluetooth Connects Without Getting Confused #shorts",
     "description": "How do 50 people wear Bluetooth earbuds in the same gym without hearing each other's music? Frequency hopping explained in 30s. #shorts #tech #bluetooth #science #facts",
     "category": "tech_explainer",
-    "visual_style": "color_pop",
+    "visual_style": "T01_editorial_paper",
     "visual_signature": "color_pop + tech_explainer + how_bluetooth_connects_without_getting_confused",
     "filename": "b56_39_How_Bluetooth_Connects_Without_Getting_Confused.mp4",
     "publish_at": "2027-01-12T11:30:00Z",
     "uploaded": false,
     "size_mb": 1.76,
-    "duration_sec": 29.04
+    "duration_sec": 29.04,
+    "template_id": "T01",
+    "template_name": "T01_editorial_paper"
   },
   {
     "index": 54,
     "title": "How Sony Crushed Sega With One Sentence #shorts",
     "description": "At E3 1995, Sega announced its Saturn console at $399. Sony walked on stage, said just '$299', and walked off \u2014 changing gaming forever. #shorts #sony #playstation #gaming #facts",
     "category": "journey",
-    "visual_style": "dark_neon",
+    "visual_style": "T02_chalkboard_academy",
     "visual_signature": "dark_neon + journey + how_sony_crushed_sega_with_one_sentence",
     "filename": "b56_40_How_Sony_Crushed_Sega_With_One_Sentence.mp4",
     "publish_at": "2027-01-13T11:30:00Z",
     "uploaded": false,
     "size_mb": 1.51,
-    "duration_sec": 32.12
+    "duration_sec": 32.12,
+    "template_id": "T02",
+    "template_name": "T02_chalkboard_academy"
   },
   {
     "index": 55,
     "title": "7 Mind-Blowing Psychology Facts #shorts",
     "description": "From the Zeigarnik Effect keeping unfinished tasks stuck in your head to the Spotlight Effect \u2014 7 verified psychology facts. #shorts #psychology #science #facts",
     "category": "quick_facts",
-    "visual_style": "editorial_daylight",
+    "visual_style": "T03_blueprint_schematic",
     "visual_signature": "editorial_daylight + quick_facts + 7_mind_blowing_psychology_facts",
     "filename": "b56_41_7_Mind_Blowing_Psychology_Facts.mp4",
     "publish_at": "2027-01-14T11:30:00Z",
     "uploaded": false,
     "size_mb": 1.56,
-    "duration_sec": 33.14
+    "duration_sec": 33.14,
+    "template_id": "T03",
+    "template_name": "T03_blueprint_schematic"
   },
   {
     "index": 56,
     "title": "How Airplanes Actually Stay In The Air #shorts",
     "description": "How does a 400-ton metal tube float smoothly through thin air? Wing angle and pressure differences explained in 30 seconds. #shorts #aviation #physics #science #facts",
     "category": "tech_explainer",
-    "visual_style": "blueprint_sketch",
+    "visual_style": "T04_comic_halftone",
     "visual_signature": "blueprint_sketch + tech_explainer + how_airplanes_actually_stay_in_the_air",
     "filename": "b56_42_How_Airplanes_Actually_Stay_In_The_Air.mp4",
     "publish_at": "2027-01-15T11:30:00Z",
     "uploaded": false,
     "size_mb": 1.73,
-    "duration_sec": 29.05
+    "duration_sec": 29.05,
+    "template_id": "T04",
+    "template_name": "T04_comic_halftone"
   },
   {
     "index": 57,
     "title": "How Instagram Sold For $1 Billion With 13 People #shorts",
     "description": "Instagram started as a cluttered check-in app called Burbn \u2014 then stripped everything except photos and hit 1M users in 2 months. #shorts #instagram #tech #business #facts",
     "category": "journey",
-    "visual_style": "color_pop",
+    "visual_style": "T05_notebook_doodle",
     "visual_signature": "color_pop + journey + how_instagram_sold_for_1_billion_with_13_people",
     "filename": "b56_43_How_Instagram_Sold_For_1_Billion_With_13_People.mp4",
     "publish_at": "2027-01-16T11:30:00Z",
     "uploaded": false,
     "size_mb": 1.56,
-    "duration_sec": 31.32
+    "duration_sec": 31.32,
+    "template_id": "T05",
+    "template_name": "T05_notebook_doodle"
   },
   {
     "index": 58,
     "title": "7 Crazy Video Game Facts #shorts",
     "description": "From Space Invaders getting faster by accident to Minecraft written in 6 days \u2014 7 verified video game history facts. #shorts #gaming #tech #facts",
     "category": "quick_facts",
-    "visual_style": "dark_neon",
+    "visual_style": "T06_swiss_split",
     "visual_signature": "dark_neon + quick_facts + 7_crazy_video_game_facts",
     "filename": "b56_44_7_Crazy_Video_Game_Facts.mp4",
     "publish_at": "2027-01-17T11:30:00Z",
     "uploaded": false,
     "size_mb": 1.56,
-    "duration_sec": 35.55
+    "duration_sec": 35.55,
+    "template_id": "T06",
+    "template_name": "T06_swiss_split"
   },
   {
     "index": 59,
     "title": "How Face ID Recognizes You In Pitch Darkness #shorts",
     "description": "Face ID isn't taking a regular photo \u2014 it projects 30,000 invisible infrared dots onto your face to build a 3D depth map. #shorts #tech #faceid #security #facts",
     "category": "tech_explainer",
-    "visual_style": "editorial_daylight",
+    "visual_style": "T07_pitch_deck",
     "visual_signature": "editorial_daylight + tech_explainer + how_face_id_recognizes_you_in_pitch_darkness",
     "filename": "b56_45_How_Face_ID_Recognizes_You_In_Pitch_Darkness.mp4",
     "publish_at": "2027-01-18T11:30:00Z",
     "uploaded": false,
     "size_mb": 1.56,
-    "duration_sec": 30.46
+    "duration_sec": 30.46,
+    "template_id": "T07",
+    "template_name": "T07_pitch_deck"
   },
   {
     "index": 60,
     "title": "How SpaceX Landed Rockets Everyone Said Were Impossible #shorts",
     "description": "Before 2015, every orbital rocket booster burned up in the ocean after one flight. Here's how SpaceX cracked reusable rockets. #shorts #spacex #space #engineering #facts",
     "category": "journey",
-    "visual_style": "blueprint_sketch",
+    "visual_style": "T08_noir_spotlight",
     "visual_signature": "blueprint_sketch + journey + how_spacex_landed_rockets_everyone_said_were_impossible",
     "filename": "b56_46_How_SpaceX_Landed_Rockets_Everyone_Said_Were_Impossible.mp4",
     "publish_at": "2027-01-19T11:30:00Z",
     "uploaded": false,
     "size_mb": 1.9,
-    "duration_sec": 35.48
+    "duration_sec": 35.48,
+    "template_id": "T08",
+    "template_name": "T08_noir_spotlight"
   },
   {
     "index": 61,
     "title": "7 Mind-Blowing History Facts About Everyday Tech #shorts",
     "description": "From the fax machine invented in 1843 before the telephone to bubble wrap invented as wallpaper \u2014 7 verified everyday tech facts. #shorts #history #tech #facts",
     "category": "quick_facts",
-    "visual_style": "color_pop",
+    "visual_style": "T09_retro_terminal",
     "visual_signature": "color_pop + quick_facts + 7_mind_blowing_history_facts_about_everyday_tech",
     "filename": "b56_47_7_Mind_Blowing_History_Facts_About_Everyday_Tech.mp4",
     "publish_at": "2027-01-20T11:30:00Z",
     "uploaded": false,
     "size_mb": 1.89,
-    "duration_sec": 35.43
+    "duration_sec": 35.43,
+    "template_id": "T09",
+    "template_name": "T09_retro_terminal"
   },
   {
     "index": 62,
     "title": "How Solid-State Drives Store Data With Zero Moving Parts #shorts",
     "description": "Old hard drives spun metal platters like tiny record players \u2014 here's how modern SSDs trap electrons inside microscopic cages. #shorts #tech #ssd #computers #facts",
     "category": "tech_explainer",
-    "visual_style": "dark_neon",
+    "visual_style": "T10_flat_pop_studio",
     "visual_signature": "dark_neon + tech_explainer + how_solid_state_drives_store_data_with_zero_moving_parts",
     "filename": "b56_48_How_Solid_State_Drives_Store_Data_With_Zero_Moving_Parts.mp4",
     "publish_at": "2027-01-21T11:30:00Z",
     "uploaded": false,
     "size_mb": 1.47,
-    "duration_sec": 31.72
+    "duration_sec": 31.72,
+    "template_id": "T10",
+    "template_name": "T10_flat_pop_studio"
   },
   {
     "index": 63,
     "title": "How WhatsApp Built A $19 Billion App With 55 People #shorts",
     "description": "Jan Koum was rejected by Facebook in 2009 \u2014 five years later, Facebook paid $19 billion for his 55-person app WhatsApp. #shorts #whatsapp #tech #business #facts",
     "category": "journey",
-    "visual_style": "editorial_daylight",
+    "visual_style": "T01_editorial_paper",
     "visual_signature": "editorial_daylight + journey + how_whatsapp_built_a_19_billion_app_with_55_people",
     "filename": "b56_49_How_WhatsApp_Built_A_19_Billion_App_With_55_People.mp4",
     "publish_at": "2027-01-22T11:30:00Z",
     "uploaded": false,
     "size_mb": 1.51,
-    "duration_sec": 32.97
+    "duration_sec": 32.97,
+    "template_id": "T01",
+    "template_name": "T01_editorial_paper"
   },
   {
     "index": 64,
     "title": "7 Mind-Blowing Energy & Electricity Facts #shorts",
     "description": "From one lightning bolt heating air 5x hotter than the Sun's surface to one hour of sunlight powering Earth for a year \u2014 7 verified energy facts. #shorts #energy #science #facts",
     "category": "quick_facts",
-    "visual_style": "blueprint_sketch",
+    "visual_style": "T02_chalkboard_academy",
     "visual_signature": "blueprint_sketch + quick_facts + 7_mind_blowing_energy_electricity_facts",
     "filename": "b56_50_7_Mind_Blowing_Energy_Electricity_Facts.mp4",
     "publish_at": "2027-01-23T11:30:00Z",
     "uploaded": false,
     "size_mb": 1.91,
-    "duration_sec": 32.72
+    "duration_sec": 32.72,
+    "template_id": "T02",
+    "template_name": "T02_chalkboard_academy"
   },
   {
     "index": 65,
     "title": "How Encryption Keeps Your Messages Private #shorts",
     "description": "How can two phones agree on a secret lock over public Wi-Fi where anyone can eavesdrop? Public-key encryption explained simply. #shorts #tech #encryption #privacy #facts",
     "category": "tech_explainer",
-    "visual_style": "color_pop",
+    "visual_style": "T03_blueprint_schematic",
     "visual_signature": "color_pop + tech_explainer + how_encryption_keeps_your_messages_private",
     "filename": "b56_51_How_Encryption_Keeps_Your_Messages_Private.mp4",
     "publish_at": "2027-01-24T11:30:00Z",
     "uploaded": false,
     "size_mb": 1.53,
-    "duration_sec": 29.87
+    "duration_sec": 29.87,
+    "template_id": "T03",
+    "template_name": "T03_blueprint_schematic"
   },
   {
     "index": 66,
     "title": "How Slack Started As A Failed Video Game #shorts",
     "description": "Stewart Butterfield's team spent millions building a quirky game called Glitch \u2014 it flopped, so they sold their internal chat tool for $27.7B. #shorts #slack #tech #business #facts",
     "category": "journey",
-    "visual_style": "dark_neon",
+    "visual_style": "T04_comic_halftone",
     "visual_signature": "dark_neon + journey + how_slack_started_as_a_failed_video_game",
     "filename": "b56_52_How_Slack_Started_As_A_Failed_Video_Game.mp4",
     "publish_at": "2027-01-25T11:30:00Z",
     "uploaded": false,
     "size_mb": 1.5,
-    "duration_sec": 32.55
+    "duration_sec": 32.55,
+    "template_id": "T04",
+    "template_name": "T04_comic_halftone"
   },
   {
     "index": 67,
     "title": "7 Mind-Blowing Camera & Photography Facts #shorts",
     "description": "From the world's first photo taking 8 hours to expose to Kodak inventing the digital camera in 1975 \u2014 7 verified camera facts. #shorts #camera #tech #history #facts",
     "category": "quick_facts",
-    "visual_style": "editorial_daylight",
+    "visual_style": "T05_notebook_doodle",
     "visual_signature": "editorial_daylight + quick_facts + 7_mind_blowing_camera_photography_facts",
     "filename": "b56_53_7_Mind_Blowing_Camera_Photography_Facts.mp4",
     "publish_at": "2027-01-26T11:30:00Z",
     "uploaded": false,
     "size_mb": 1.57,
-    "duration_sec": 35.29
+    "duration_sec": 35.29,
+    "template_id": "T05",
+    "template_name": "T05_notebook_doodle"
   },
   {
     "index": 68,
     "title": "How Wireless Charging Sends Power Without Wires #shorts",
     "description": "How does setting your phone on a plastic pad fill its battery with zero metal contact? Electromagnetic induction explained in 30s. #shorts #tech #charging #physics #facts",
     "category": "tech_explainer",
-    "visual_style": "blueprint_sketch",
+    "visual_style": "T06_swiss_split",
     "visual_signature": "blueprint_sketch + tech_explainer + how_wireless_charging_sends_power_without_wires",
     "filename": "b56_54_How_Wireless_Charging_Sends_Power_Without_Wires.mp4",
     "publish_at": "2027-01-27T11:30:00Z",
     "uploaded": false,
     "size_mb": 1.78,
-    "duration_sec": 28.94
+    "duration_sec": 28.94,
+    "template_id": "T06",
+    "template_name": "T06_swiss_split"
   },
   {
     "index": 69,
     "title": "How ASML Built A $350M Machine Nobody Can Copy #shorts",
     "description": "Every advanced Apple and NVIDIA chip depends on one Dutch company: ASML, the only maker of EUV lithography machines on Earth. #shorts #asml #tech #chips #facts",
     "category": "journey",
-    "visual_style": "color_pop",
+    "visual_style": "T07_pitch_deck",
     "visual_signature": "color_pop + journey + how_asml_built_a_350m_machine_nobody_can_copy",
     "filename": "b56_55_How_ASML_Built_A_350M_Machine_Nobody_Can_Copy.mp4",
     "publish_at": "2027-01-28T11:30:00Z",
     "uploaded": false,
     "size_mb": 1.61,
-    "duration_sec": 34.05
+    "duration_sec": 34.05,
+    "template_id": "T07",
+    "template_name": "T07_pitch_deck"
   },
   {
     "index": 70,
     "title": "7 Mind-Blowing Future Tech Facts Happening Right Now #shorts",
     "description": "From DNA storing exabytes of digital data to solid-state batteries and bionic limbs \u2014 7 verified breakthroughs happening today. #shorts #futuretech #science #tech #facts",
     "category": "quick_facts",
-    "visual_style": "dark_neon",
+    "visual_style": "T08_noir_spotlight",
     "visual_signature": "dark_neon + quick_facts + 7_mind_blowing_future_tech_facts_happening_right_now",
     "filename": "b56_56_7_Mind_Blowing_Future_Tech_Facts_Happening_Right_Now.mp4",
     "publish_at": "2027-01-29T11:30:00Z",
     "uploaded": false,
     "size_mb": 1.63,
-    "duration_sec": 34.26
+    "duration_sec": 34.26,
+    "template_id": "T08",
+    "template_name": "T08_noir_spotlight"
   }
 ]

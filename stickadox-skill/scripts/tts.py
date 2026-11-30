@@ -289,20 +289,40 @@ async def build_narration(script_path: Path, work_dir: Path, voice: str, rate: s
     if timeline_scenes:
         timeline_scenes[-1]["end"] = round(actual_dur, 4)
 
-    env_name = script.get("environment", "dark_neon_grid")
-    pal_name = script.get("palette", "cyan_blue")
-    hud_name = script.get("hud_style", "holo_card")
+    TEMPLATE_MAP = {
+        "T01": "T01_editorial_paper",
+        "T02": "T02_chalkboard_academy",
+        "T03": "T03_blueprint_schematic",
+        "T04": "T04_comic_halftone",
+        "T05": "T05_notebook_doodle",
+        "T06": "T06_swiss_split",
+        "T07": "T07_pitch_deck",
+        "T08": "T08_noir_spotlight",
+        "T09": "T09_retro_terminal",
+        "T10": "T10_flat_pop_studio",
+    }
+    raw_tpl = script.get("template_id") or script.get("template_name") or script.get("art_style") or ""
+    if raw_tpl in TEMPLATE_MAP:
+        tpl_id, tpl_name = raw_tpl, TEMPLATE_MAP[raw_tpl]
+    elif raw_tpl in TEMPLATE_MAP.values():
+        tpl_name = raw_tpl
+        tpl_id = raw_tpl.split("_", 1)[0]
+    else:
+        raise ValueError(
+            f"[tts] Legacy or missing template_id '{raw_tpl}' rejected! "
+            f"Must specify one of T01..T10 ({', '.join(TEMPLATE_MAP.values())})."
+        )
+
     manifest = {
         "title": script.get("title", "Untitled Short"),
         "description": script.get("description", ""),
         "category": script.get("category", "tech_explainer"),
-        "art_style": script.get("art_style", "editorial_daylight"),
+        "template_id": tpl_id,
+        "template_name": tpl_name,
+        "art_style": tpl_name,
         "tags": script.get("tags", []),
         "handle": script.get("handle", "FACTECK"),
-        "environment": env_name,
-        "palette": pal_name,
-        "hud_style": hud_name,
-        "visual_signature": script.get("visual_signature", f"{script.get('art_style', 'editorial_daylight')} + {env_name} + {pal_name}"),
+        "visual_signature": script.get("visual_signature", f"{tpl_name} + {script.get('category', 'tech_explainer')}"),
         "voice": used_voice,
         "rate": rate,
         "pitch": pitch,

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
-<title>FACTECK v4.0 — Multi-Style Kinetic Visual Storytelling Engine</title>
+<title>FACTECK v5.0 — 10-Template Point-to-Point Stickman Engine</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -11,8 +11,8 @@
     width: 1080px;
     height: 1920px;
     overflow: hidden;
-    background: #F6F3EC;
-    font-family: 'Inter', 'DejaVu Sans', system-ui, -apple-system, sans-serif;
+    background: #F7F3EA;
+    font-family: 'Inter', 'DejaVu Sans', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -31,14 +31,14 @@
     z-index: 1;
   }
 
+  /* 100% Rock-Solid Static Frame — ZERO zoom, ZERO pan, ZERO camera wobble */
   #camera-rig {
     position: absolute;
     inset: 0;
     width: 1080px;
     height: 1920px;
     z-index: 2;
-    transform-origin: 540px 920px;
-    will-change: transform;
+    transform: none !important;
   }
 
   #world-svg {
@@ -49,23 +49,40 @@
     overflow: visible;
   }
 
-  /* Subtle top progress hairline */
+  /* Locked top progress track */
   #progress-track {
     position: absolute;
-    top: 24px;
+    top: 22px;
     left: 52px;
     right: 52px;
     height: 6px;
     border-radius: 999px;
-    z-index: 14;
+    z-index: 15;
     overflow: hidden;
   }
   #progress-fill { height: 100%; width: 0%; border-radius: 999px; }
 
-  /* Bold Kinetic Text / Number Callout — pops on beat with narrator */
+  /* Optional top studio / slide / terminal header bar (template-specific) */
+  #top-meta {
+    position: absolute;
+    top: 42px;
+    left: 52px;
+    right: 52px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 14;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  /* Kinetic Stat / Callout Header (10 template-specific architectures!) */
   #kinetic-callout {
     position: absolute;
-    top: 96px;
+    top: 104px;
     left: 50%;
     transform: translateX(-50%);
     display: none;
@@ -75,63 +92,79 @@
     z-index: 13;
     max-width: 940px;
     padding: 18px 44px 20px;
-    border-radius: 22px;
+    border-radius: 20px;
+  }
+  #kc-kicker {
+    display: none;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
   }
   #kc-big {
-    font-size: 96px;
+    font-size: 94px;
     font-weight: 900;
-    line-height: 0.98;
-    letter-spacing: -0.03em;
+    line-height: 0.96;
+    letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
     text-transform: uppercase;
     white-space: nowrap;
   }
   #kc-bar {
-    height: 7px;
+    height: 6px;
     width: 160px;
     border-radius: 999px;
     margin: 12px 0 8px;
   }
   #kc-sub {
-    font-size: 26px;
+    font-size: 25px;
     font-weight: 800;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     white-space: nowrap;
   }
+  #kc-meter {
+    display: none;
+    margin-top: 10px;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
 
-  /* Big animated Fact Number stamp (for Rapid-Fire Quick Facts) */
+  /* Fact Number Stamp (Quick Facts pillar) */
   #fact-badge {
     position: absolute;
-    top: 86px;
-    left: 64px;
+    top: 108px;
+    left: 56px;
     display: none;
     align-items: center;
     justify-content: center;
-    min-width: 148px;
-    height: 112px;
-    padding: 0 26px;
-    border-radius: 22px;
-    font-size: 68px;
+    min-width: 142px;
+    height: 106px;
+    padding: 0 24px;
+    border-radius: 20px;
+    font-size: 64px;
     font-weight: 900;
-    z-index: 13;
+    z-index: 14;
   }
 
-  /* Split-Screen headers */
+  /* Split-Screen VS headers */
   #split-headers {
     position: absolute;
-    top: 100px;
+    top: 110px;
     left: 36px;
     right: 36px;
     display: none;
     grid-template-columns: 1fr 1fr;
     gap: 44px;
-    z-index: 13;
+    z-index: 14;
   }
   .split-hdr {
     text-align: center;
     padding: 16px 18px;
-    border-radius: 18px;
+    border-radius: 16px;
   }
   .split-hdr-title {
     font-size: 32px;
@@ -147,44 +180,43 @@
     margin-top: 4px;
   }
 
-  /* Captions container */
+  /* Captions Container — 100% Locked Position, Zero Jitter */
   #caption-wrap {
     position: absolute;
-    left: 48px;
-    right: 48px;
-    top: 1510px;
+    left: 44px;
+    right: 44px;
+    top: 1505px;
     min-height: 175px;
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 14;
+    z-index: 15;
   }
   #caption-box {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    gap: 12px 24px;
+    gap: 10px 22px;
     text-align: center;
-    max-width: 960px;
+    max-width: 970px;
     padding: 18px 30px;
-    border-radius: 24px;
+    border-radius: 20px;
   }
   .cap-word {
     display: inline-block;
-    font-size: 60px;
+    font-size: 58px;
     font-weight: 900;
     line-height: 1.12;
     letter-spacing: 0.01em;
     text-transform: uppercase;
-  }
-  .cap-word.active {
-    /* Color highlight only — zero scale/margin jitter so caption box stays 100% locked */
+    padding: 2px 6px;
+    border-radius: 8px;
   }
 
   #watermark {
     position: absolute;
-    bottom: 58px;
+    bottom: 54px;
     left: 0;
     right: 0;
     text-align: center;
@@ -192,13 +224,13 @@
     font-weight: 900;
     letter-spacing: 0.34em;
     text-transform: uppercase;
-    z-index: 14;
+    z-index: 15;
   }
 
   #transition-wipe {
     position: absolute;
     inset: 0;
-    z-index: 16;
+    z-index: 18;
     pointer-events: none;
     opacity: 0;
   }
@@ -217,11 +249,17 @@
   </div>
 
   <div id="progress-track"><div id="progress-fill"></div></div>
+  <div id="top-meta">
+    <span id="meta-left">FACTECK</span>
+    <span id="meta-right">01 / 08</span>
+  </div>
 
   <div id="kinetic-callout">
+    <div id="kc-kicker"></div>
     <div id="kc-big">9,000</div>
     <div id="kc-bar"></div>
     <div id="kc-sub">STORES</div>
+    <div id="kc-meter"></div>
   </div>
 
   <div id="fact-badge">#1</div>
@@ -249,7 +287,6 @@
 
   const bgCanvas = document.getElementById('bg-canvas');
   const bctx = bgCanvas.getContext('2d');
-  const cameraRig = document.getElementById('camera-rig');
   const backLayer = document.getElementById('layer-backdrop');
   const propLayer = document.getElementById('layer-props');
   const actorLayer = document.getElementById('layer-actor');
@@ -257,10 +294,15 @@
 
   const progressTrack = document.getElementById('progress-track');
   const progressFill = document.getElementById('progress-fill');
+  const topMeta = document.getElementById('top-meta');
+  const metaLeft = document.getElementById('meta-left');
+  const metaRight = document.getElementById('meta-right');
   const kineticCallout = document.getElementById('kinetic-callout');
+  const kcKicker = document.getElementById('kc-kicker');
   const kcBig = document.getElementById('kc-big');
   const kcBar = document.getElementById('kc-bar');
   const kcSub = document.getElementById('kc-sub');
+  const kcMeter = document.getElementById('kc-meter');
   const factBadge = document.getElementById('fact-badge');
   const splitHeaders = document.getElementById('split-headers');
   const splitHdrL = document.getElementById('split-hdr-l');
@@ -273,48 +315,232 @@
   const watermark = document.getElementById('watermark');
   const transitionWipe = document.getElementById('transition-wipe');
 
-  // ── 4 Completely Distinct Visual Art Styles ───────────────────────────
-  const EDITORIAL_THEMES = [
-    { bg: '#F7F4EC', band: '#FDE8E8', floor: '#E8E2D5', ink: '#111827', accent: '#E11D48', accent2: '#1D4ED8', muted: '#475569', card: '#FFFFFF', shadow: 'rgba(17,24,39,0.14)', isLight: true },
-    { bg: '#F3F6FA', band: '#DBEAFE', floor: '#DCE4F0', ink: '#0F172A', accent: '#1D4ED8', accent2: '#F59E0B', muted: '#475569', card: '#FFFFFF', shadow: 'rgba(15,23,42,0.14)', isLight: true },
-    { bg: '#FAF5EB', band: '#FEF3C7', floor: '#EBE2CE', ink: '#1C1917', accent: '#D97706', accent2: '#059669', muted: '#57534E', card: '#FFFFFF', shadow: 'rgba(28,25,23,0.14)', isLight: true },
-    { bg: '#F2F8F5', band: '#D1FAE5', floor: '#D9EAE2', ink: '#0F172A', accent: '#059669', accent2: '#E11D48', muted: '#475569', card: '#FFFFFF', shadow: 'rgba(15,23,42,0.14)', isLight: true },
-    { bg: '#F7F3FA', band: '#EDE9FE', floor: '#E4DDF0', ink: '#1E1B4B', accent: '#7C3AED', accent2: '#E11D48', muted: '#4C1D95', card: '#FFFFFF', shadow: 'rgba(30,27,75,0.14)', isLight: true },
+  // ── Strictly Enforced 10-Template Registry (ZERO Legacy Dark-Neon Fallback!) ──
+  const TEMPLATE_MAP = {
+    T01: 'T01_editorial_paper',
+    T02: 'T02_chalkboard_academy',
+    T03: 'T03_blueprint_schematic',
+    T04: 'T04_comic_halftone',
+    T05: 'T05_notebook_doodle',
+    T06: 'T06_swiss_split',
+    T07: 'T07_pitch_deck',
+    T08: 'T08_noir_spotlight',
+    T09: 'T09_retro_terminal',
+    T10: 'T10_flat_pop_studio',
+  };
+  const VALID_TEMPLATE_NAMES = new Set(Object.values(TEMPLATE_MAP));
+
+  function resolveTemplate(manifest) {
+    const raw = (manifest && (manifest.template_name || manifest.template_id || manifest.art_style)) || '';
+    if (TEMPLATE_MAP[raw]) return TEMPLATE_MAP[raw];
+    if (VALID_TEMPLATE_NAMES.has(raw)) return raw;
+    throw new Error(
+      `[FACTECK v5.0] Legacy or unsupported template "${raw}" is retired and blocked. ` +
+      `Must specify one of T01..T10 (${Object.values(TEMPLATE_MAP).join(', ')}).`
+    );
+  }
+
+  // ── 10 Completely Distinct Template Palettes, Fonts, and Layouts ──────
+  const STUDIO_BACKDROPS = [
+    { bg: '#0D6E6E', band: '#128585', floor: '#074848', accent: '#FDE047', accent2: '#FB7185' }, // Rich Matte Teal
+    { bg: '#C84630', band: '#DF5A42', floor: '#8A2B1C', accent: '#FEF08A', accent2: '#38BDF8' }, // Warm Coral
+    { bg: '#3730A3', band: '#4F46E5', floor: '#231D70', accent: '#FDE047', accent2: '#34D399' }, // Royal Indigo
+    { bg: '#B45309', band: '#D97706', floor: '#78350F', accent: '#FEF08A', accent2: '#F8FAFC' }, // Deep Ochre
+    { bg: '#6D28D9', band: '#7C3AED', floor: '#4C1D95', accent: '#FDE047', accent2: '#38BDF8' }, // Lush Plum
+    { bg: '#047857', band: '#059669', floor: '#064E3B', accent: '#FEF08A', accent2: '#FB7185' }, // Studio Emerald
   ];
 
-  const BLUEPRINT_THEMES = [
-    { bg: '#0B2545', band: '#133C6D', floor: '#071B33', ink: '#F8FAFC', accent: '#FDE047', accent2: '#38BDF8', muted: '#CBD5E1', card: '#081C36', shadow: 'rgba(0,0,0,0.45)', isLight: false, grid: 'rgba(186,230,253,0.16)' },
-    { bg: '#113327', band: '#194A39', floor: '#0B241B', ink: '#F8FAFC', accent: '#FDE047', accent2: '#6EE7B7', muted: '#D1FAE5', card: '#0D291F', shadow: 'rgba(0,0,0,0.45)', isLight: false, grid: 'rgba(167,243,208,0.14)' },
-    { bg: '#1B2A4A', band: '#253B66', floor: '#111C33', ink: '#F8FAFC', accent: '#FB923C', accent2: '#7DD3FC', muted: '#CBD5E1', card: '#142038', shadow: 'rgba(0,0,0,0.45)', isLight: false, grid: 'rgba(147,197,253,0.16)' },
+  const SWISS_SPLITS = [
+    { topBg: '#DC2626', botBg: '#F8F7F2', topInk: '#FFFFFF', botInk: '#111827', accent: '#DC2626', accentAlt: '#FACC15', mode: 'top_bot' },
+    { topBg: '#111827', botBg: '#FACC15', topInk: '#FACC15', botInk: '#111827', accent: '#111827', accentAlt: '#DC2626', mode: 'left_right' },
+    { topBg: '#1D4ED8', botBg: '#F8F7F2', topInk: '#FFFFFF', botInk: '#0F172A', accent: '#1D4ED8', accentAlt: '#FACC15', mode: 'top_bot' },
+    { topBg: '#065F46', botBg: '#FAF5EC', topInk: '#FDE047', botInk: '#111827', accent: '#065F46', accentAlt: '#FDE047', mode: 'left_right' },
   ];
 
-  const COLOR_POP_THEMES = [
-    { bg: '#0D5C63', band: '#137A82', floor: '#083E43', ink: '#FFFDF7', accent: '#FDE047', accent2: '#FB7185', muted: '#CCFBF1', card: '#07353A', shadow: 'rgba(0,0,0,0.34)', isLight: false },
-    { bg: '#9F1239', band: '#BE123C', floor: '#6F0C27', ink: '#FFFDF7', accent: '#FDE047', accent2: '#38BDF8', muted: '#FFE4E6', card: '#640A23', shadow: 'rgba(0,0,0,0.34)', isLight: false },
-    { bg: '#B45309', band: '#D97706', floor: '#78350F', ink: '#FFFDF7', accent: '#FEF08A', accent2: '#111827', muted: '#FEF3C7', card: '#692D0B', shadow: 'rgba(0,0,0,0.34)', isLight: false },
-    { bg: '#1E3A8A', band: '#2563EB', floor: '#14265E', ink: '#FFFDF7', accent: '#FACC15', accent2: '#34D399', muted: '#DBEAFE', card: '#101F4D', shadow: 'rgba(0,0,0,0.34)', isLight: false },
-    { bg: '#065F46', band: '#047857', floor: '#043E2E', ink: '#FFFDF7', accent: '#FDE047', accent2: '#F472B6', muted: '#D1FAE5', card: '#033628', shadow: 'rgba(0,0,0,0.34)', isLight: false },
-    { bg: '#581C87', band: '#7E22CE', floor: '#3B0F5C', ink: '#FFFDF7', accent: '#FDE047', accent2: '#38BDF8', muted: '#F3E8FF', card: '#340D52', shadow: 'rgba(0,0,0,0.34)', isLight: false },
-  ];
-
-  const DARK_NEON_THEMES = [
-    { bg: '#091122', band: '#122140', floor: '#050A14', ink: '#F8FAFC', accent: '#38BDF8', accent2: '#FB7185', muted: '#94A3B8', card: '#0D172E', shadow: 'rgba(0,0,0,0.65)', isLight: false },
-    { bg: '#12091E', band: '#23113A', floor: '#090410', ink: '#F8FAFC', accent: '#C084FC', accent2: '#34D399', muted: '#CBD5E1', card: '#170B29', shadow: 'rgba(0,0,0,0.65)', isLight: false },
-    { bg: '#081814', band: '#0E2E26', floor: '#040E0B', ink: '#F8FAFC', accent: '#10B981', accent2: '#FBBF24', muted: '#A7F3D0', card: '#0B221C', shadow: 'rgba(0,0,0,0.65)', isLight: false },
-    { bg: '#1C090D', band: '#330F17', floor: '#0D0406', ink: '#F8FAFC', accent: '#FF4D5A', accent2: '#FBBF24', muted: '#FECDD3', card: '#240A10', shadow: 'rgba(0,0,0,0.65)', isLight: false },
-  ];
-
-  function getTheme(artStyle, scIdx, sc) {
-    let base;
-    if (artStyle === 'blueprint_sketch') base = BLUEPRINT_THEMES[scIdx % BLUEPRINT_THEMES.length];
-    else if (artStyle === 'color_pop') base = COLOR_POP_THEMES[scIdx % COLOR_POP_THEMES.length];
-    else if (artStyle === 'dark_neon') base = DARK_NEON_THEMES[scIdx % DARK_NEON_THEMES.length];
-    else base = EDITORIAL_THEMES[scIdx % EDITORIAL_THEMES.length];
-
-    if (sc && sc.accent_color) {
-      return { ...base, accent: sc.accent_color };
+  function getTemplateTheme(tpl, scIdx, sc) {
+    if (tpl === 'T01_editorial_paper') {
+      const variants = [
+        { bg: '#F7F3EA', band: '#FBE4E6', floor: '#EAE3D3', ink: '#111827', accent: '#C81E3A', accent2: '#1D4ED8', muted: '#475569', card: '#FFFFFF', shadow: 'rgba(17,24,39,0.14)', isLight: true },
+        { bg: '#F4F6FA', band: '#DCEAFE', floor: '#E1E7F0', ink: '#0F172A', accent: '#1E40AF', accent2: '#C81E3A', muted: '#475569', card: '#FFFFFF', shadow: 'rgba(15,23,42,0.14)', isLight: true },
+      ];
+      const base = variants[scIdx % variants.length];
+      return {
+        ...base,
+        headFont: "'Roboto Slab', 'Liberation Serif', Georgia, serif",
+        bodyFont: "'Inter', 'DejaVu Sans', sans-serif",
+        floorY: 1265,
+      };
     }
-    return base;
+
+    if (tpl === 'T02_chalkboard_academy') {
+      const boards = ['#18342B', '#1C3830', '#162F28'];
+      return {
+        bg: boards[scIdx % boards.length],
+        band: '#23493E',
+        floor: '#11251F',
+        ink: '#F8FAFC',
+        accent: '#FEF08A',
+        accent2: '#FDBA74',
+        muted: '#D1FAE5',
+        card: '#132B23',
+        shadow: 'rgba(0,0,0,0.42)',
+        isLight: false,
+        headFont: "'Humor Sans', 'Comic Neue', cursive",
+        bodyFont: "'Humor Sans', 'Comic Neue', cursive",
+        floorY: 1260,
+      };
+    }
+
+    if (tpl === 'T03_blueprint_schematic') {
+      return {
+        bg: '#0A2548',
+        band: '#123A6E',
+        floor: '#071B36',
+        ink: '#F8FAFC',
+        accent: '#38BDF8',
+        accent2: '#FDE047',
+        muted: '#BAE6FD',
+        card: '#081D3A',
+        shadow: 'rgba(0,0,0,0.45)',
+        isLight: false,
+        headFont: "'JetBrains Mono', 'DejaVu Sans Mono', monospace",
+        bodyFont: "'JetBrains Mono', 'DejaVu Sans Mono', monospace",
+        floorY: 1260,
+      };
+    }
+
+    if (tpl === 'T04_comic_halftone') {
+      const panels = [
+        { bg: '#FFF7D6', band: '#FDE047', accent: '#DC2626', accent2: '#2563EB' },
+        { bg: '#FEF2F2', band: '#FCA5A5', accent: '#1D4ED8', accent2: '#FACC15' },
+        { bg: '#EFF6FF', band: '#93C5FD', accent: '#DC2626', accent2: '#FACC15' },
+      ];
+      const p = panels[scIdx % panels.length];
+      return {
+        ...p,
+        floor: '#FDE68A',
+        ink: '#111827',
+        muted: '#374151',
+        card: '#FFFFFF',
+        shadow: 'rgba(17,24,39,0.22)',
+        isLight: true,
+        headFont: "'Comic Neue', 'Bebas Neue', sans-serif",
+        bodyFont: "'Comic Neue', 'Inter', sans-serif",
+        floorY: 1275,
+      };
+    }
+
+    if (tpl === 'T05_notebook_doodle') {
+      return {
+        bg: '#FAF9F3',
+        band: '#FEF08A',
+        floor: '#F0EFE6',
+        ink: '#1E3A8A',
+        accent: '#1D4ED8',
+        accent2: '#DC2626',
+        highlight: '#FEF08A',
+        muted: '#475569',
+        card: '#FEF9C3',
+        shadow: 'rgba(30,58,138,0.14)',
+        isLight: true,
+        headFont: "'Humor Sans', 'Comic Neue', cursive",
+        bodyFont: "'Humor Sans', 'Inter', sans-serif",
+        floorY: 1270,
+      };
+    }
+
+    if (tpl === 'T06_swiss_split') {
+      const sw = SWISS_SPLITS[scIdx % SWISS_SPLITS.length];
+      return {
+        bg: sw.botBg,
+        topBg: sw.topBg,
+        botBg: sw.botBg,
+        topInk: sw.topInk,
+        botInk: sw.botInk,
+        splitMode: sw.mode,
+        band: sw.topBg,
+        floor: sw.botBg,
+        ink: sw.botInk,
+        accent: sw.accent,
+        accent2: sw.accentAlt,
+        muted: '#475569',
+        card: '#FFFFFF',
+        shadow: 'rgba(0,0,0,0.20)',
+        isLight: sw.botBg !== '#111827',
+        headFont: "'Bebas Neue', 'Inter Display', sans-serif",
+        bodyFont: "'Inter', 'DejaVu Sans', sans-serif",
+        floorY: 1320,
+      };
+    }
+
+    if (tpl === 'T07_pitch_deck') {
+      const accents = ['#2563EB', '#059669', '#7C3AED', '#DC2626'];
+      return {
+        bg: '#F1F5F9',
+        band: '#E2E8F0',
+        floor: '#E2E8F0',
+        ink: '#0F294A',
+        accent: accents[scIdx % accents.length],
+        accent2: '#0EA5E9',
+        muted: '#64748B',
+        card: '#FFFFFF',
+        shadow: 'rgba(15,23,42,0.10)',
+        isLight: true,
+        headFont: "'Space Grotesk', 'Inter', sans-serif",
+        bodyFont: "'Space Grotesk', 'Inter', sans-serif",
+        floorY: 1295,
+      };
+    }
+
+    if (tpl === 'T08_noir_spotlight') {
+      return {
+        bg: '#101217',
+        band: '#2A2214',
+        floor: '#0B0C10',
+        ink: '#FAF5E8',
+        accent: '#F5B041',
+        accent2: '#FDE68A',
+        muted: '#C8BFA8',
+        card: '#191B22',
+        shadow: 'rgba(0,0,0,0.68)',
+        isLight: false,
+        headFont: "'Roboto Slab', 'Bebas Neue', Georgia, serif",
+        bodyFont: "'Inter', 'DejaVu Sans', sans-serif",
+        floorY: 1275,
+      };
+    }
+
+    if (tpl === 'T09_retro_terminal') {
+      return {
+        bg: '#070D0A',
+        band: '#0E1F16',
+        floor: '#040907',
+        ink: '#22C55E',
+        accent: '#22C55E',
+        accent2: '#F59E0B',
+        muted: '#86EFAC',
+        card: '#08140E',
+        shadow: 'rgba(0,0,0,0.72)',
+        isLight: false,
+        headFont: "'JetBrains Mono', 'DejaVu Sans Mono', monospace",
+        bodyFont: "'JetBrains Mono', 'DejaVu Sans Mono', monospace",
+        floorY: 1270,
+      };
+    }
+
+    // T10_flat_pop_studio
+    const st = STUDIO_BACKDROPS[scIdx % STUDIO_BACKDROPS.length];
+    return {
+      ...st,
+      ink: '#FFFFFF',
+      muted: '#F8FAFC',
+      card: '#FFFFFF',
+      shadow: 'rgba(0,0,0,0.28)',
+      isLight: false,
+      headFont: "'Montserrat', 'Inter Display', sans-serif",
+      bodyFont: "'Montserrat', 'Inter', sans-serif",
+      floorY: 1275,
+    };
   }
 
   let MANIFEST = null;
@@ -333,9 +559,16 @@
     return n;
   }
 
-  // ── Cached Per-Scene Art-Style Canvas Backdrop ────────────────────────
-  function getBgCanvas(artStyle, scIdx, sc, th) {
-    const key = `${artStyle}_${scIdx}_${sc.prop || ''}_${th.bg}_${th.accent}`;
+  // Deterministic pseudo-random for static chalk texture / halftone / paper grain
+  function seeded(seed) {
+    let s = seed % 2147483647;
+    if (s <= 0) s += 2147483646;
+    return () => (s = (s * 16807) % 2147483647) / 2147483647;
+  }
+
+  // ── Cached Per-Scene Template Canvas Backdrop (100% Static, Zero Wobble!) ──
+  function getBgCanvas(tpl, scIdx, sc, th) {
+    const key = `${tpl}_${scIdx}_${sc.prop || ''}_${th.bg}_${th.accent}`;
     if (BG_CACHE.has(key)) return BG_CACHE.get(key);
 
     const off = document.createElement('canvas');
@@ -344,8 +577,7 @@
     const c = off.getContext('2d');
 
     if (sc.prop === 'split_vs_visual') {
-      // Crisp 50/50 split backdrop adapted to art style
-      c.fillStyle = th.isLight ? '#E0F2FE' : '#0C2D48';
+      c.fillStyle = th.isLight ? '#DBEAFE' : '#0C2D48';
       c.fillRect(0, 0, 540, H);
       c.fillStyle = th.isLight ? '#FFE4E6' : '#4C0D19';
       c.fillRect(540, 0, 540, H);
@@ -357,125 +589,454 @@
       return off;
     }
 
-    // Solid / subtle editorial paper or style base
     c.fillStyle = th.bg;
     c.fillRect(0, 0, W, H);
 
-    if (artStyle === 'editorial_daylight') {
-      // Clean Vox / Kurzgesagt-lite editorial graphic backdrop
-      // Large bold pastel geometric accent shape shifting position every scene
+    // 1. T01 — Clean Editorial Daylight (Vox cream paper, editorial rules, subtle dot grid)
+    if (tpl === 'T01_editorial_paper') {
       c.fillStyle = th.band;
-      if (scIdx % 3 === 0) {
-        c.beginPath(); c.arc(780, 620, 420, 0, Math.PI * 2); c.fill();
-      } else if (scIdx % 3 === 1) {
-        c.beginPath(); c.moveTo(0, 320); c.lineTo(W, 180); c.lineTo(W, 920); c.lineTo(0, 1040); c.closePath(); c.fill();
+      if (scIdx % 2 === 0) {
+        c.fillRect(60, 320, 960, 740);
       } else {
-        c.fillRect(90, 260, 900, 760);
+        c.beginPath(); c.arc(760, 680, 410, 0, Math.PI * 2); c.fill();
       }
-      // Subtle editorial paper dot grid
-      c.fillStyle = 'rgba(17,24,39,0.055)';
-      for (let x = 40; x < W; x += 44) {
-        for (let y = 40; y < 1300; y += 44) {
-          c.beginPath(); c.arc(x, y, 2.2, 0, Math.PI * 2); c.fill();
-        }
-      }
-      // Clean matte ground band
-      c.fillStyle = th.floor;
-      c.fillRect(0, 1260, W, H - 1260);
-      c.fillStyle = th.ink;
-      c.fillRect(0, 1258, W, 5);
-    } else if (artStyle === 'blueprint_sketch') {
-      // Engineering blueprint / chalkboard grid + registration corners
-      c.strokeStyle = th.grid || 'rgba(255,255,255,0.14)';
+      // Subtle editorial paper grid
+      c.strokeStyle = 'rgba(17,24,39,0.055)';
       c.lineWidth = 1.5;
-      for (let x = 0; x <= W; x += 48) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke(); }
-      for (let y = 0; y <= H; y += 48) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
-      c.strokeStyle = 'rgba(255,255,255,0.28)';
-      c.lineWidth = 3;
-      c.strokeRect(42, 56, W - 84, 1380);
-      // Floor draft line
+      for (let x = 52; x <= W - 52; x += 54) { c.beginPath(); c.moveTo(x, 96); c.lineTo(x, 1265); c.stroke(); }
+      for (let y = 96; y <= 1265; y += 54) { c.beginPath(); c.moveTo(52, y); c.lineTo(W - 52, y); c.stroke(); }
+      // Top magazine rule under masthead
+      c.fillStyle = th.ink;
+      c.fillRect(52, 88, W - 104, 4);
+      c.fillStyle = th.accent;
+      c.fillRect(52, 88, 220, 4);
+      // Warm matte parchment ground
       c.fillStyle = th.floor;
-      c.fillRect(0, 1260, W, H - 1260);
+      c.fillRect(0, 1265, W, H - 1265);
+      c.fillStyle = th.ink;
+      c.fillRect(0, 1263, W, 5);
+    }
+
+    // 2. T02 — Chalkboard Academy (Slate classroom green, chalk-dust texture, wood chalk tray!)
+    else if (tpl === 'T02_chalkboard_academy') {
+      // Soft chalk-eraser dust smudges (deterministic)
+      const rng = seeded(101 + scIdx * 17);
+      for (let i = 0; i < 18; i++) {
+        const gx = rng() * W, gy = 140 + rng() * 1120, gr = 120 + rng() * 220;
+        const grad = c.createRadialGradient(gx, gy, 10, gx, gy, gr);
+        grad.addColorStop(0, 'rgba(255,255,255,0.038)');
+        grad.addColorStop(1, 'rgba(255,255,255,0)');
+        c.fillStyle = grad;
+        c.fillRect(gx - gr, gy - gr, gr * 2, gr * 2);
+      }
+      // Subtle faint chalk grain speckles
+      c.fillStyle = 'rgba(255,255,255,0.045)';
+      for (let i = 0; i < 450; i++) {
+        c.fillRect(rng() * W, rng() * 1350, 2, 2);
+      }
+      // Faint hand-drawn chalk equation doodles in background corners
+      c.strokeStyle = 'rgba(255,255,255,0.12)';
+      c.lineWidth = 3;
+      c.strokeRect(36, 94, W - 72, 1220);
+      // Chalk dashed floor line
+      c.strokeStyle = 'rgba(254,240,138,0.55)';
+      c.lineWidth = 5;
+      c.setLineDash([18, 12]);
+      c.beginPath(); c.moveTo(60, 1260); c.lineTo(W - 60, 1260); c.stroke();
+      c.setLineDash([]);
+      // Realistic wooden classroom chalk tray ledge!
+      c.fillStyle = '#5C3A21';
+      c.fillRect(0, 1318, W, 38);
+      c.fillStyle = '#7C5131';
+      c.fillRect(0, 1318, W, 12);
+      c.fillStyle = '#3B2313';
+      c.fillRect(0, 1352, W, 8);
+      // Chalk sticks & felt eraser resting on the wood tray!
+      c.fillStyle = '#F8FAFC';
+      c.fillRect(140, 1306, 78, 13);
+      c.fillStyle = '#FEF08A';
+      c.fillRect(240, 1308, 62, 11);
+      c.fillStyle = '#1E293B';
+      c.fillRect(790, 1292, 135, 28);
+      c.fillStyle = '#92400E';
+      c.fillRect(790, 1284, 135, 12);
+      // Dark floor below tray
+      c.fillStyle = th.floor;
+      c.fillRect(0, 1360, W, H - 1360);
+    }
+
+    // 3. T03 — Blueprint Schematic (Deep CAD navy, major/minor engineering grid, rulers & registration marks)
+    else if (tpl === 'T03_blueprint_schematic') {
+      // Minor 24px grid
+      c.strokeStyle = 'rgba(56,189,248,0.10)';
+      c.lineWidth = 1;
+      for (let x = 0; x <= W; x += 24) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke(); }
+      for (let y = 0; y <= H; y += 24) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
+      // Major 96px CAD grid
+      c.strokeStyle = 'rgba(186,230,253,0.22)';
+      c.lineWidth = 2;
+      for (let x = 0; x <= W; x += 96) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke(); }
+      for (let y = 0; y <= H; y += 96) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
+      // Outer architectural CAD border + corner registration crosshairs
+      c.strokeStyle = 'rgba(248,250,252,0.55)';
+      c.lineWidth = 3;
+      c.strokeRect(36, 92, W - 72, 1265);
+      c.strokeStyle = 'rgba(56,189,248,0.75)';
+      for (const [rx, ry] of [[56, 112], [W - 56, 112], [56, 1335], [W - 56, 1335]]) {
+        c.beginPath(); c.moveTo(rx - 14, ry); c.lineTo(rx + 14, ry); c.stroke();
+        c.beginPath(); c.moveTo(rx, ry - 14); c.lineTo(rx, ry + 14); c.stroke();
+      }
+      // Left-edge CAD scale ruler ticks
+      c.strokeStyle = 'rgba(186,230,253,0.45)';
+      c.lineWidth = 2;
+      for (let y = 140; y <= 1300; y += 20) {
+        const len = (y % 100 === 0) ? 18 : 9;
+        c.beginPath(); c.moveTo(36, y); c.lineTo(36 + len, y); c.stroke();
+      }
+      // Technical floor baseline + CAD title block
+      c.fillStyle = th.floor;
+      c.fillRect(0, 1357, W, H - 1357);
       c.strokeStyle = th.accent;
       c.lineWidth = 4;
-      c.beginPath(); c.moveTo(42, 1260); c.lineTo(W - 42, 1260); c.stroke();
-    } else if (artStyle === 'color_pop') {
-      // Bold Split-Color Pop: high-contrast diagonal geometric color block
+      c.beginPath(); c.moveTo(36, 1260); c.lineTo(W - 36, 1260); c.stroke();
+      c.strokeStyle = 'rgba(255,255,255,0.42)';
+      c.lineWidth = 2;
+      c.strokeRect(690, 1280, 340, 62);
+      c.fillStyle = 'rgba(186,230,253,0.85)';
+      c.font = '700 18px "JetBrains Mono", monospace';
+      c.fillText(`FIG 0${scIdx + 1} · SCALE 1:1 · CAD`, 712, 1317);
+    }
+
+    // 4. T04 — Comic Halftone (Ben-Day dots + thick black multi-panel comic borders!)
+    else if (tpl === 'T04_comic_halftone') {
+      // Sunburst subtle diagonal rays in main panel
       c.fillStyle = th.band;
-      c.beginPath();
-      if (scIdx % 2 === 0) {
-        c.moveTo(0, 0); c.lineTo(W, 0); c.lineTo(W, 740); c.lineTo(0, 960);
-      } else {
-        c.moveTo(0, 380); c.lineTo(W, 200); c.lineTo(W, 1260); c.lineTo(0, 1260);
+      c.fillRect(36, 96, W - 72, 1255);
+      c.fillStyle = th.bg;
+      c.fillRect(46, 106, W - 92, 1235);
+      // Crisp Ben-Day halftone dots sweeping top-left & bottom-right corners
+      c.fillStyle = 'rgba(220,38,38,0.16)';
+      for (let x = 58; x < W - 58; x += 26) {
+        for (let y = 118; y < 560; y += 26) {
+          const dist = Math.hypot(x - 100, y - 140);
+          const r = clamp(9 - dist * 0.011, 0, 8.5);
+          if (r > 1.2) { c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); }
+        }
       }
-      c.closePath(); c.fill();
+      c.fillStyle = 'rgba(37,99,235,0.14)';
+      for (let x = 420; x < W - 58; x += 26) {
+        for (let y = 820; y < 1330; y += 26) {
+          const dist = Math.hypot(x - 980, y - 1280);
+          const r = clamp(9 - dist * 0.011, 0, 8.5);
+          if (r > 1.2) { c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); }
+        }
+      }
+      // Comic floor ground strip inside panel
       c.fillStyle = th.floor;
-      c.fillRect(0, 1260, W, H - 1260);
-      c.fillStyle = 'rgba(255,255,255,0.22)';
-      c.fillRect(0, 1258, W, 5);
-    } else {
-      // Style 2: Dark Neon Tech
-      const g = c.createRadialGradient(540, 680, 60, 540, 740, 820);
-      g.addColorStop(0, th.band);
-      g.addColorStop(1, th.bg);
-      c.fillStyle = g;
-      c.fillRect(0, 0, W, H);
-      c.fillStyle = th.floor;
-      c.fillRect(0, 1260, W, H - 1260);
-      c.strokeStyle = th.accent;
+      c.fillRect(46, 1275, W - 92, 66);
+      c.fillStyle = '#111827';
+      c.fillRect(46, 1272, W - 92, 6);
+      // Thick matte-black comic panel gutter frame!
+      c.strokeStyle = '#111827';
+      c.lineWidth = 11;
+      c.strokeRect(40, 100, W - 80, 1246);
+      // Lower comic caption gutter background
+      c.fillStyle = '#FFFFFF';
+      c.fillRect(0, 1368, W, H - 1368);
+    }
+
+    // 5. T05 — Notebook Doodle (College-ruled lined notebook paper, crimson margin, 3 binder holes!)
+    else if (tpl === 'T05_notebook_doodle') {
+      // College-ruled horizontal pale-blue lines
+      c.strokeStyle = 'rgba(59,130,246,0.24)';
+      c.lineWidth = 2;
+      for (let y = 132; y < H; y += 44) {
+        c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke();
+      }
+      // Classic crimson vertical double margin line
+      c.strokeStyle = 'rgba(220,38,38,0.45)';
       c.lineWidth = 3;
-      c.beginPath(); c.moveTo(0, 1260); c.lineTo(W, 1260); c.stroke();
+      c.beginPath(); c.moveTo(118, 0); c.lineTo(118, H); c.stroke();
+      c.lineWidth = 1.5;
+      c.beginPath(); c.moveTo(126, 0); c.lineTo(126, H); c.stroke();
+      // Three punched 3-ring binder holes on left margin
+      for (const hy of [340, 960, 1580]) {
+        c.fillStyle = '#D6D3C9';
+        c.beginPath(); c.arc(54, hy, 26, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = 'rgba(17,24,39,0.25)';
+        c.lineWidth = 3;
+        c.stroke();
+      }
+      // Sketchy blue ballpoint ground line
+      c.strokeStyle = '#1E3A8A';
+      c.lineWidth = 5;
+      c.beginPath(); c.moveTo(136, 1270); c.lineTo(W - 44, 1270); c.stroke();
+      c.lineWidth = 2.5;
+      c.beginPath(); c.moveTo(148, 1277); c.lineTo(W - 60, 1275); c.stroke();
+    }
+
+    // 6. T06 — Swiss Split (High-contrast 50/50 split-color architectural poster!)
+    else if (tpl === 'T06_swiss_split') {
+      if (th.splitMode === 'left_right') {
+        c.fillStyle = th.topBg;
+        c.fillRect(0, 0, 540, H);
+        c.fillStyle = th.botBg;
+        c.fillRect(540, 0, 540, H);
+        // Razor-sharp Swiss vertical divider
+        c.fillStyle = th.accent2;
+        c.fillRect(536, 0, 8, H);
+        // Bottom caption anchor band
+        c.fillStyle = '#111827';
+        c.fillRect(0, 1445, W, H - 1445);
+      } else {
+        // Bold 50/50 Top/Bottom Swiss split!
+        c.fillStyle = th.topBg;
+        c.fillRect(0, 0, W, 620);
+        c.fillStyle = th.botBg;
+        c.fillRect(0, 620, W, H - 620);
+        c.fillStyle = '#111827';
+        c.fillRect(0, 616, W, 8);
+        c.fillRect(0, 1320, W, 6);
+      }
+      // Crisp Swiss architectural hairlines
+      c.strokeStyle = 'rgba(17,24,39,0.12)';
+      c.lineWidth = 1.5;
+      c.beginPath(); c.moveTo(52, 0); c.lineTo(52, H); c.stroke();
+      c.beginPath(); c.moveTo(W - 52, 0); c.lineTo(W - 52, H); c.stroke();
+    }
+
+    // 7. T07 — Pitch Deck (Modern Corporate Infographic, elevated white slide canvas & subtle KPI grid)
+    else if (tpl === 'T07_pitch_deck') {
+      // Top executive slide header bar
+      c.fillStyle = '#FFFFFF';
+      c.fillRect(0, 0, W, 98);
+      c.fillStyle = '#CBD5E1';
+      c.fillRect(0, 97, W, 2);
+      // Main elevated white slide stage card!
+      c.shadowColor = 'rgba(15,23,42,0.09)';
+      c.shadowBlur = 36;
+      c.shadowOffsetY = 14;
+      c.fillStyle = '#FFFFFF';
+      c.beginPath();
+      c.roundRect(44, 365, W - 88, 1000, 28);
+      c.fill();
+      c.shadowColor = 'transparent';
+      // Thin colored top accent bar on main deck card
+      c.fillStyle = th.accent;
+      c.beginPath();
+      c.roundRect(44, 365, W - 88, 12, [28, 28, 0, 0]);
+      c.fill();
+      // Subtle presentation chart grid lines inside card
+      c.strokeStyle = '#F1F5F9';
+      c.lineWidth = 2;
+      for (let y = 480; y <= 1260; y += 110) {
+        c.beginPath(); c.moveTo(88, y); c.lineTo(W - 88, y); c.stroke();
+      }
+      // Floor line inside deck card
+      c.fillStyle = '#CBD5E1';
+      c.fillRect(88, 1295, W - 176, 4);
+    }
+
+    // 8. T08 — Noir Spotlight (Deep charcoal stage + warm amber overhead volumetric spotlight cone!)
+    else if (tpl === 'T08_noir_spotlight') {
+      // Subtle velvet vignette
+      const vig = c.createRadialGradient(540, 740, 120, 540, 820, 1050);
+      vig.addColorStop(0, '#1D1C1A');
+      vig.addColorStop(1, '#08090C');
+      c.fillStyle = vig;
+      c.fillRect(0, 0, W, H);
+      // Dramatic warm-amber overhead volumetric spotlight cone!
+      const beamGrad = c.createLinearGradient(540, 0, 540, 1340);
+      beamGrad.addColorStop(0, 'rgba(245,176,65,0.34)');
+      beamGrad.addColorStop(0.55, 'rgba(245,176,65,0.14)');
+      beamGrad.addColorStop(1, 'rgba(245,176,65,0.02)');
+      c.fillStyle = beamGrad;
+      c.beginPath();
+      c.moveTo(395, 0);
+      c.lineTo(685, 0);
+      c.lineTo(1015, 1340);
+      c.lineTo(65, 1340);
+      c.closePath();
+      c.fill();
+      // Stage floor + warm golden spotlight pool ellipse
+      c.fillStyle = '#090A0D';
+      c.fillRect(0, 1275, W, H - 1275);
+      const poolGrad = c.createRadialGradient(540, 1285, 20, 540, 1285, 440);
+      poolGrad.addColorStop(0, 'rgba(245,176,65,0.34)');
+      poolGrad.addColorStop(0.6, 'rgba(245,176,65,0.10)');
+      poolGrad.addColorStop(1, 'rgba(245,176,65,0)');
+      c.fillStyle = poolGrad;
+      c.beginPath();
+      c.ellipse(540, 1288, 460, 78, 0, 0, Math.PI * 2);
+      c.fill();
+      // Sleek gold stage horizon rule
+      c.strokeStyle = 'rgba(245,176,65,0.38)';
+      c.lineWidth = 2;
+      c.beginPath(); c.moveTo(80, 1275); c.lineTo(W - 80, 1275); c.stroke();
+    }
+
+    // 9. T09 — Retro Terminal (Obsidian CRT screen, window dots, subtle scanlines, emerald frame!)
+    else if (tpl === 'T09_retro_terminal') {
+      // Terminal window outer chrome
+      c.fillStyle = '#0B1710';
+      c.fillRect(36, 42, W - 72, 54);
+      // Traffic-light phosphor dots
+      for (const [dx, col] of [[68, '#EF4444'], [98, '#F59E0B'], [128, '#22C55E']]) {
+        c.fillStyle = col;
+        c.beginPath(); c.arc(dx, 69, 9, 0, Math.PI * 2); c.fill();
+      }
+      // Subtle CRT horizontal scanlines (static, ultra-clean)
+      c.fillStyle = 'rgba(34,197,94,0.045)';
+      for (let y = 100; y < H; y += 6) {
+        c.fillRect(36, y, W - 72, 2);
+      }
+      // Main emerald terminal console border
+      c.strokeStyle = '#22C55E';
+      c.lineWidth = 3;
+      c.strokeRect(36, 42, W - 72, 1345);
+      c.beginPath(); c.moveTo(36, 96); c.lineTo(W - 36, 96); c.stroke();
+      // Dashed emerald floor prompt line
+      c.strokeStyle = 'rgba(34,197,94,0.6)';
+      c.lineWidth = 3;
+      c.setLineDash([12, 8]);
+      c.beginPath(); c.moveTo(56, 1270); c.lineTo(W - 56, 1270); c.stroke();
+      c.setLineDash([]);
+      // Terminal bottom status bar inside frame
+      c.fillStyle = '#0A1A11';
+      c.fillRect(38, 1325, W - 76, 60);
+      c.fillStyle = '#22C55E';
+      c.font = '700 20px "JetBrains Mono", monospace';
+      c.fillText(`SYS::OK  |  MEM: 64TB  |  SCENE_0${scIdx + 1}`, 66, 1362);
+    }
+
+    // 10. T10 — Flat Pop Studio (Rich saturated matte backdrops snap-changing per scene + cyclorama arch!)
+    else {
+      // Bold flat geometric studio arch / circle behind action
+      c.fillStyle = th.band;
+      if (scIdx % 2 === 0) {
+        c.beginPath(); c.arc(540, 740, 460, 0, Math.PI * 2); c.fill();
+      } else {
+        c.beginPath();
+        c.roundRect(70, 320, W - 140, 960, [470, 470, 0, 0]);
+        c.fill();
+      }
+      // Clean deeper-tone studio cyclorama floor
+      c.fillStyle = th.floor;
+      c.fillRect(0, 1275, W, H - 1275);
+      c.fillStyle = 'rgba(255,255,255,0.28)';
+      c.fillRect(0, 1272, W, 6);
     }
 
     BG_CACHE.set(key, off);
     return off;
   }
 
-  // ── Expressive Anti-Aliased Character Rig (Rock-Solid Grounding + Clean Gestures) ──
-  function drawCharacter(g, opts, th, artStyle, t, sceneT = 1.0) {
-    const { cx = 310, floorY = 1260, scale = 1.0, gesture = 'explain', emotion = 'confident', flip = 1 } = opts;
+  // ── 10 Bespoke Stickman Character Styles (Smooth Eased Entrance + Deliberate Gestures, ZERO Wobble!) ──
+  function drawCharacter(g, opts, th, tpl, t, sceneT = 1.0, propX = 735) {
+    const { cx = 275, floorY = th.floorY || 1265, scale = 0.96, gesture = 'point_prop', emotion = 'confident', flip = 1 } = opts;
 
-    // Smooth one-time ease-out entrance slide (0.0s -> 0.28s), then rock-solid grounded on floor!
     const enter = easeOutCubic(clamp(sceneT / 0.28, 0, 1));
-    const slideOffset = (1 - enter) * (flip > 0 ? -42 : 42);
-
-    // Smooth, deliberate gestures on arms/head only — ZERO body sway or floor bounce wobble
+    const slideOffset = (1 - enter) * (flip > 0 ? -44 : 44);
     const talkCycle = Math.sin(sceneT * 3.4);
     const nodDeg = Math.sin(sceneT * 2.6) * 2.8;
     const stride = gesture === 'walk' ? Math.sin(sceneT * 5.2) * 28 : 0;
-
-    const isEditorial = artStyle === 'editorial_daylight';
-    const isBlueprint = artStyle === 'blueprint_sketch';
-    const isNeon = artStyle === 'dark_neon';
-
-    const bodyStroke = isEditorial ? '#111827' : isBlueprint ? '#FFFFFF' : isNeon ? '#091122' : '#111827';
-    const outlineColor = isEditorial ? 'none' : isBlueprint ? th.accent : isNeon ? th.accent : '#FFFDF7';
-    const headFill = isEditorial ? '#111827' : isBlueprint ? '#0B2545' : isNeon ? '#070D1A' : '#111827';
-    const headStroke = isEditorial ? '#111827' : isBlueprint ? '#FFFFFF' : isNeon ? th.accent : '#FFFDF7';
 
     const root = el('g', {
       transform: `translate(${(cx + slideOffset).toFixed(2)}, ${floorY}) scale(${scale * flip}, ${scale})`,
       opacity: clamp(enter * 1.4, 0, 1).toFixed(3),
     }, g);
 
-    // Ground shadow
-    el('ellipse', { cx: 0, cy: 4, rx: 108, ry: 18, fill: th.shadow }, root);
+    // Template-specific ground shadow
+    if (tpl === 'T08_noir_spotlight') {
+      // Long dramatic floor shadow stretched away from spotlight
+      el('ellipse', { cx: -32, cy: 10, rx: 148, ry: 22, fill: 'rgba(0,0,0,0.72)' }, root);
+    } else if (tpl !== 'T05_notebook_doodle') {
+      el('ellipse', { cx: 0, cy: 5, rx: 104, ry: 16, fill: th.shadow }, root);
+    }
+
+    // Template-specific character color & stroke system
+    const isChalk = tpl === 'T02_chalkboard_academy';
+    const isBlueprint = tpl === 'T03_blueprint_schematic';
+    const isComic = tpl === 'T04_comic_halftone';
+    const isNotebook = tpl === 'T05_notebook_doodle';
+    const isSwiss = tpl === 'T06_swiss_split';
+    const isPitch = tpl === 'T07_pitch_deck';
+    const isNoir = tpl === 'T08_noir_spotlight';
+    const isTerminal = tpl === 'T09_retro_terminal';
+    const isPopStudio = tpl === 'T10_flat_pop_studio';
+
+    // Determine Swiss contrast if left/right split
+    const swissDarkSide = isSwiss && th.splitMode === 'left_right' && cx < 540;
+
+    const bodyStroke = isChalk ? '#F8FAFC'
+      : isBlueprint ? '#FFFFFF'
+      : isNotebook ? '#1D4ED8'
+      : isSwiss ? (swissDarkSide ? '#FFFFFF' : '#111827')
+      : isPitch ? '#0F294A'
+      : isNoir ? '#FAF5E8'
+      : isTerminal ? '#070D0A'
+      : '#111827';
+
+    const headFill = isChalk ? '#18342B'
+      : isBlueprint ? '#0A2548'
+      : isNotebook ? '#FAF9F3'
+      : isSwiss ? (swissDarkSide ? '#FFFFFF' : '#111827')
+      : isPitch ? '#0F294A'
+      : isNoir ? '#FAF5E8'
+      : isTerminal ? '#070D0A'
+      : '#111827';
+
+    const headStroke = isChalk ? '#FEF08A'
+      : isBlueprint ? '#38BDF8'
+      : isComic ? '#111827'
+      : isNotebook ? '#1D4ED8'
+      : isNoir ? '#F5B041'
+      : isTerminal ? '#22C55E'
+      : isPopStudio ? '#FFFFFF'
+      : bodyStroke;
+
+    const lineCap = isSwiss ? 'butt' : 'round';
 
     function limb(x1, y1, mx, my, x2, y2, w) {
       const d = `M ${x1} ${y1} Q ${mx} ${my} ${x2} ${y2}`;
-      if (isNeon) {
-        el('path', { d, stroke: th.accent, 'stroke-width': w + 18, opacity: 0.22, fill: 'none', 'stroke-linecap': 'round' }, root);
-        el('path', { d, stroke: th.accent, 'stroke-width': w + 7, fill: 'none', 'stroke-linecap': 'round' }, root);
-      } else if (outlineColor !== 'none') {
-        el('path', { d, stroke: outlineColor, 'stroke-width': w + 8, fill: 'none', 'stroke-linecap': 'round' }, root);
+      if (isChalk) {
+        // Textured chalk dust outer pass + crisp chalk stroke + sketchy inner trace
+        el('path', { d, stroke: 'rgba(248,250,252,0.22)', 'stroke-width': w + 9, fill: 'none', 'stroke-linecap': 'round', 'stroke-dasharray': '14 4' }, root);
+        el('path', { d, stroke: '#F8FAFC', 'stroke-width': w - 4, fill: 'none', 'stroke-linecap': 'round' }, root);
+        el('path', { d: `M ${x1 + 2} ${y1 + 1} Q ${mx - 2} ${my + 2} ${x2 + 1} ${y2 - 1}`, stroke: 'rgba(254,240,138,0.45)', 'stroke-width': 3, fill: 'none', 'stroke-linecap': 'round' }, root);
+      } else if (isBlueprint) {
+        // Precision CAD double technical drafting line
+        el('path', { d, stroke: '#38BDF8', 'stroke-width': w + 4, opacity: 0.35, fill: 'none', 'stroke-linecap': 'round' }, root);
+        el('path', { d, stroke: '#FFFFFF', 'stroke-width': Math.max(8, w - 12), fill: 'none', 'stroke-linecap': 'round' }, root);
+      } else if (isComic) {
+        // Heavy comic ink + crisp white specular ink shine!
+        el('path', { d, stroke: '#111827', 'stroke-width': w + 10, fill: 'none', 'stroke-linecap': 'round' }, root);
+        el('path', { d: `M ${x1 - 4} ${y1 - 3} Q ${mx - 4} ${my - 3} ${x2 - 4} ${y2 - 3}`, stroke: '#FFFFFF', 'stroke-width': 4, opacity: 0.65, fill: 'none', 'stroke-linecap': 'round' }, root);
+      } else if (isNotebook) {
+        // Authentic blue Bic ballpoint pen double-sketched lines!
+        el('path', { d, stroke: '#1D4ED8', 'stroke-width': Math.max(10, w - 12), fill: 'none', 'stroke-linecap': 'round' }, root);
+        el('path', { d: `M ${x1 + 4} ${y1 - 2} Q ${mx - 3} ${my + 3} ${x2 + 3} ${y2 + 2}`, stroke: '#2563EB', 'stroke-width': 5, opacity: 0.72, fill: 'none', 'stroke-linecap': 'round' }, root);
+      } else if (isTerminal) {
+        // Phosphor green outline + dark obsidian core
+        el('path', { d, stroke: '#22C55E', 'stroke-width': w + 6, fill: 'none', 'stroke-linecap': 'square' }, root);
+        el('path', { d, stroke: '#070D0A', 'stroke-width': Math.max(8, w - 8), fill: 'none', 'stroke-linecap': 'square' }, root);
+      } else if (isPopStudio) {
+        // Crisp thick white studio sticker contour around matte black body!
+        el('path', { d, stroke: '#FFFFFF', 'stroke-width': w + 14, fill: 'none', 'stroke-linecap': 'round' }, root);
+        el('path', { d, stroke: '#111827', 'stroke-width': w, fill: 'none', 'stroke-linecap': 'round' }, root);
+      } else if (isNoir) {
+        // Warm gold rim-light edge + high-contrast ivory silhouette
+        el('path', { d: `M ${x1 + 3} ${y1 - 3} Q ${mx + 3} ${my - 3} ${x2 + 3} ${y2 - 3}`, stroke: '#F5B041', 'stroke-width': w + 3, opacity: 0.55, fill: 'none', 'stroke-linecap': 'round' }, root);
+        el('path', { d, stroke: '#FAF5E8', 'stroke-width': w, fill: 'none', 'stroke-linecap': 'round' }, root);
+      } else {
+        el('path', { d, stroke: bodyStroke, 'stroke-width': w, fill: 'none', 'stroke-linecap': lineCap }, root);
       }
-      el('path', { d, stroke: bodyStroke, 'stroke-width': w, fill: 'none', 'stroke-linecap': 'round' }, root);
     }
 
     const hipY = -230;
     const shoulderY = -435;
 
-    // Grounded legs (smooth stride only if gesture === 'walk')
+    // Legs
     if (gesture === 'kneel') {
       limb(-12, hipY + 70, -85, -110, -55, -6, 26);
       limb(12, hipY + 70, 82, -95, 118, -6, 26);
@@ -484,13 +1045,22 @@
       limb(14, hipY, 46 + stride * 0.4, -115, 58 + stride, -6, 26);
     }
 
-    // Rock-solid torso
+    // Torso
     const leanX = gesture === 'point_prop' ? 16 : gesture === 'kneel' ? 22 : 0;
     const torsoTopY = gesture === 'kneel' ? shoulderY + 85 : shoulderY;
     const torsoBotY = gesture === 'kneel' ? hipY + 75 : hipY;
     limb(leanX, torsoTopY, leanX * 0.5, (torsoTopY + torsoBotY) / 2, 0, torsoBotY, 34);
 
-    // Expressive continuously moving arms!
+    // Corporate necktie for T07_pitch_deck (and subtle editorial crimson tie accent for T01!)
+    if (isPitch || tpl === 'T01_editorial_paper') {
+      const tieCol = isPitch ? th.accent : '#C81E3A';
+      el('polygon', {
+        points: `${leanX - 6},${torsoTopY + 12} ${leanX + 10},${torsoTopY + 12} ${leanX + 16},${torsoTopY + 108} ${leanX + 2},${torsoTopY + 132} ${leanX - 10},${torsoTopY + 108}`,
+        fill: tieCol, stroke: isPitch ? '#FFFFFF' : 'none', 'stroke-width': 3
+      }, root);
+    }
+
+    // Arms
     if (gesture === 'point_prop') {
       limb(leanX - 12, torsoTopY + 26, -72, torsoTopY + 115, -45 + talkCycle * 10, torsoTopY + 175, 22);
       limb(leanX + 14, torsoTopY + 24, 115, torsoTopY + 10 + talkCycle * 14, 198, torsoTopY - 38 + talkCycle * 22, 22);
@@ -504,30 +1074,93 @@
       limb(leanX - 14, torsoTopY + 28, -90, torsoTopY + 95, -20, torsoTopY + 115 + talkCycle * 8, 22);
       limb(leanX + 14, torsoTopY + 28, 105, torsoTopY + 85, 165, torsoTopY + 45 + talkCycle * 12, 22);
     } else {
-      // 'explain' or 'walk' — lively presenter gestures!
       limb(leanX - 14, torsoTopY + 26, -96, torsoTopY + 95 + talkCycle * 18, -118, torsoTopY + 42 + talkCycle * 26, 22);
       limb(leanX + 14, torsoTopY + 26, 106, torsoTopY + 85 - talkCycle * 18, 148, torsoTopY + 18 - talkCycle * 28, 22);
     }
 
-    // Expressive nodding head
+    // Blueprint CAD hollow compass joints & vertical height measurement bracket!
+    if (isBlueprint) {
+      for (const [jx, jy] of [[leanX, torsoTopY + 22], [0, torsoBotY], [-58, -6], [58, -6]]) {
+        el('circle', { cx: jx, cy: jy, r: 10, fill: '#0A2548', stroke: '#38BDF8', 'stroke-width': 4 }, root);
+      }
+      // Technical height bracket next to stickman
+      el('path', { d: 'M -135 -520 L -155 -520 L -155 0 L -135 0', stroke: '#38BDF8', 'stroke-width': 2.5, fill: 'none', 'stroke-dasharray': '8 6' }, root);
+    }
+
+    // Chalkboard hand-drawn chalk pointer arrow from stickman toward prop!
+    if (isChalk) {
+      el('path', {
+        d: 'M 218 -465 Q 275 -505 322 -478',
+        stroke: '#FEF08A', 'stroke-width': 7, fill: 'none', 'stroke-linecap': 'round', 'stroke-dasharray': '18 6'
+      }, root);
+      el('path', {
+        d: 'M 302 -502 L 328 -476 L 296 -460',
+        stroke: '#FEF08A', 'stroke-width': 7, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round'
+      }, root);
+    }
+
+    // Terminal status tag under stickman
+    if (isTerminal) {
+      const stg = el('text', { x: 0, y: 38, 'text-anchor': 'middle', fill: '#22C55E', 'font-family': "'JetBrains Mono', monospace", 'font-size': 22, 'font-weight': 800, transform: `scale(${flip}, 1)` }, root);
+      stg.textContent = '[ACTOR::LIVE]';
+    }
+
+    // Head
     const headY = torsoTopY - 82;
     const hGroup = el('g', { transform: `translate(${leanX}, ${headY}) rotate(${nodDeg.toFixed(2)})` }, root);
-    if (isNeon) {
-      el('circle', { cx: 0, cy: 0, r: 84, fill: 'none', stroke: th.accent, 'stroke-width': 16, opacity: 0.22 }, hGroup);
-    }
-    el('circle', { cx: 0, cy: 0, r: 78, fill: headFill, stroke: headStroke, 'stroke-width': isEditorial ? 0 : 6 }, hGroup);
+    const headR = isComic ? 84 : 78;
 
-    // Animated blinking eyes & expressive eyebrows
+    if (isPopStudio) {
+      el('circle', { cx: 0, cy: 0, r: headR + 10, fill: '#FFFFFF' }, hGroup);
+    } else if (isNoir) {
+      el('circle', { cx: 4, cy: -4, r: headR + 4, fill: '#F5B041', opacity: 0.6 }, hGroup);
+    } else if (isChalk) {
+      el('circle', { cx: 0, cy: 0, r: headR + 4, fill: 'none', stroke: 'rgba(248,250,252,0.28)', 'stroke-width': 10, 'stroke-dasharray': '18 6' }, hGroup);
+    }
+
+    el('circle', {
+      cx: 0, cy: 0, r: headR,
+      fill: headFill,
+      stroke: headStroke,
+      'stroke-width': (isChalk || isBlueprint || isNotebook || isTerminal) ? 9 : isComic ? 7 : isNoir ? 3 : 0
+    }, hGroup);
+
+    // Extra sketchy blue pen double-outline on T05_notebook_doodle head
+    if (isNotebook) {
+      el('circle', { cx: 3, cy: -2, r: headR - 3, fill: 'none', stroke: '#2563EB', 'stroke-width': 3.5, opacity: 0.65 }, hGroup);
+    }
+
+    // Eyes & eyebrows
     const blink = ((t * 0.9 + 0.4) % 3.4) > 3.26 ? 0.16 : 1.0;
     const eyeRy = (emotion === 'shocked' ? 17 : 14) * blink;
+    const eyeFill = (isNoir || isNotebook || (isSwiss && swissDarkSide)) ? '#111827'
+      : isTerminal ? '#F59E0B'
+      : '#FFFFFF';
+    const pupilFill = (isNoir || isNotebook || (isSwiss && swissDarkSide)) ? '#FFFFFF'
+      : isTerminal ? '#070D0A'
+      : '#0F172A';
+
     for (const s of [-1, 1]) {
       const ex = s * 25;
-      el('ellipse', { cx: ex, cy: -4, rx: 12, ry: eyeRy, fill: '#FFFFFF' }, hGroup);
-      if (blink > 0.4) {
-        el('circle', { cx: ex + 4, cy: -3, r: 5.5, fill: '#0F172A' }, hGroup);
+      if (isTerminal) {
+        // Retro pixel/visor square eyes!
+        el('rect', { x: ex - 12, y: -14, width: 24, height: Math.max(4, eyeRy * 1.5), rx: 3, fill: '#F59E0B' }, hGroup);
+      } else {
+        el('ellipse', { cx: ex, cy: -4, rx: 12, ry: eyeRy, fill: eyeFill }, hGroup);
+        if (blink > 0.4) {
+          el('circle', { cx: ex + 4, cy: -3, r: 5.5, fill: pupilFill }, hGroup);
+        }
       }
     }
-    const browCol = th.accent;
+
+    // Sleek round corporate glasses for T07_pitch_deck!
+    if (isPitch) {
+      el('circle', { cx: -25, cy: -4, r: 22, fill: 'none', stroke: '#38BDF8', 'stroke-width': 5 }, hGroup);
+      el('circle', { cx: 25, cy: -4, r: 22, fill: 'none', stroke: '#38BDF8', 'stroke-width': 5 }, hGroup);
+      el('line', { x1: -3, y1: -4, x2: 3, y2: -4, stroke: '#38BDF8', 'stroke-width': 5 }, hGroup);
+    }
+
+    const browCol = isNoir ? '#111827' : isNotebook ? '#DC2626' : isSwiss ? th.accent2 : th.accent;
     if (emotion === 'intense' || emotion === 'focused') {
       el('line', { x1: -40, y1: -28, x2: -12, y2: -18, stroke: browCol, 'stroke-width': 7, 'stroke-linecap': 'round' }, hGroup);
       el('line', { x1: 12, y1: -18, x2: 40, y2: -28, stroke: browCol, 'stroke-width': 7, 'stroke-linecap': 'round' }, hGroup);
@@ -540,8 +1173,43 @@
     }
   }
 
+  // ── Template-Specific Stage Decoration Behind Props (Enhances Visual Distinctiveness!) ──
+  function drawTemplatePropBackplate(g, cx, cy, th, tpl, scIdx) {
+    if (tpl === 'T04_comic_halftone') {
+      // Jagged 14-point Comic Action Starburst behind prop!
+      let pts = '';
+      for (let i = 0; i < 28; i++) {
+        const ang = (i / 28) * Math.PI * 2;
+        const r = i % 2 === 0 ? 268 : 198;
+        pts += `${(cx + Math.cos(ang) * r).toFixed(1)},${(cy + Math.sin(ang) * r).toFixed(1)} `;
+      }
+      el('polygon', { points: pts.trim(), fill: '#FEF08A', stroke: '#111827', 'stroke-width': 8, 'stroke-linejoin': 'miter' }, g);
+    } else if (tpl === 'T03_blueprint_schematic') {
+      // Technical CAD schematic bounding frame + corner measurement ticks
+      el('rect', { x: cx - 265, y: cy - 235, width: 530, height: 470, rx: 4, fill: 'rgba(18,58,110,0.35)', stroke: '#38BDF8', 'stroke-width': 3, 'stroke-dasharray': '12 8' }, g);
+      const fig = el('text', { x: cx - 248, y: cy - 248, fill: '#38BDF8', 'font-family': "'JetBrains Mono', monospace", 'font-size': 22, 'font-weight': 800 }, g);
+      fig.textContent = `[ SPEC_0${scIdx + 1} // CAD ]`;
+    } else if (tpl === 'T05_notebook_doodle') {
+      // Hand-sketched yellow highlighter wash & doodle stars around prop
+      el('rect', { x: cx - 240, y: cy - 210, width: 480, height: 420, rx: 14, fill: 'rgba(254,240,138,0.45)', stroke: '#1D4ED8', 'stroke-width': 3, 'stroke-dasharray': '10 8' }, g);
+    } else if (tpl === 'T07_pitch_deck') {
+      // Sleek corporate infographic sub-panel card
+      el('rect', { x: cx - 255, y: cy - 225, width: 510, height: 450, rx: 24, fill: '#F8FAFC', stroke: '#CBD5E1', 'stroke-width': 3 }, g);
+      const lbl = el('text', { x: cx - 225, y: cy - 188, fill: '#64748B', 'font-family': "'Space Grotesk', sans-serif", 'font-size': 20, 'font-weight': 700, 'letter-spacing': 2 }, g);
+      lbl.textContent = 'VISUAL EXHIBIT · DATA MODEL';
+    } else if (tpl === 'T09_retro_terminal') {
+      // Hacker terminal dashed ASCII box around prop
+      el('rect', { x: cx - 265, y: cy - 230, width: 530, height: 460, rx: 6, fill: 'rgba(14,31,22,0.72)', stroke: '#22C55E', 'stroke-width': 3 }, g);
+      const hdr = el('text', { x: cx - 246, y: cy - 242, fill: '#F59E0B', 'font-family': "'JetBrains Mono', monospace", 'font-size': 21, 'font-weight': 800 }, g);
+      hdr.textContent = `> RENDER_MODULE_0${scIdx + 1}.BIN`;
+    } else if (tpl === 'T10_flat_pop_studio') {
+      // Bold flat pop pedestal halo behind prop
+      el('circle', { cx, cy, r: 255, fill: 'rgba(255,255,255,0.16)' }, g);
+    }
+  }
+
   // ── 18 Literal Story-Matched Vector Props (Clean Ease-Out Entrance, Zero Wobble!) ──
-  function drawLiteralProp(g, propName, cx, cy, scale, th, artStyle, t, p, sc, sceneT = 1.0) {
+  function drawLiteralProp(g, propName, cx, cy, scale, th, tpl, t, p, sc, sceneT = 1.0) {
     const enter = easeOutCubic(clamp(sceneT / 0.28, 0, 1));
     const slideY = (1 - enter) * 34;
     const enterScale = scale * (0.92 + enter * 0.08);
@@ -550,10 +1218,10 @@
       opacity: clamp(enter * 1.4, 0, 1).toFixed(3),
     }, g);
 
-    const strokeInk = artStyle === 'editorial_daylight' ? '#111827' : artStyle === 'blueprint_sketch' ? '#FFFFFF' : '#FFFFFF';
-    const fillCard = artStyle === 'editorial_daylight' ? '#FFFFFF' : artStyle === 'blueprint_sketch' ? '#0B2545' : '#111827';
+    const strokeInk = th.isLight ? '#111827' : tpl === 'T09_retro_terminal' ? '#22C55E' : '#FFFFFF';
+    const fillCard = th.isLight ? '#FFFFFF' : tpl === 'T03_blueprint_schematic' ? '#0A2548' : tpl === 'T02_chalkboard_academy' ? '#132B23' : '#111827';
 
-    // 1. REJECTED $50M CHECK (actual bank check + animated slamming REJECTED stamp!)
+    // 1. REJECTED CHECK (dynamic header & payee + slamming REJECTED stamp!)
     if (propName === 'rejected_check') {
       el('rect', { x: -245, y: -135, width: 490, height: 270, rx: 18, fill: th.shadow, transform: 'translate(12, 14)' }, root);
       el('rect', { x: -245, y: -135, width: 490, height: 270, rx: 18, fill: '#FFFDF7', stroke: '#111827', 'stroke-width': 7 }, root);
@@ -567,7 +1235,6 @@
       amt.textContent = labelTxt;
       const to = el('text', { x: -215, y: 98, fill: '#475569', 'font-size': 25, 'font-weight': 800 }, root);
       to.textContent = sc.check_to || (isNetflixCheck ? 'PAY TO: NETFLIX INC.' : 'VERIFIED CASE FILE');
-      // Animated slamming red REJECTED stamp!
       const stampP = easeOutBack(clamp((p - 0.22) / 0.16, 0, 1));
       if (stampP > 0.01) {
         const sg = el('g', { transform: `translate(36, 36) rotate(-11) scale(${(1.5 - stampP * 0.5).toFixed(3)})`, opacity: clamp(stampP * 1.4, 0, 1) }, root);
@@ -578,22 +1245,15 @@
       return;
     }
 
-    // 2. BLOCKBUSTER STOREFRONT SIGN (iconic blue & yellow torn-ticket sign + brick shop!)
+    // 2. BLOCKBUSTER STOREFRONT SIGN
     if (propName === 'blockbuster_store') {
-      // Storefront building body
       el('rect', { x: -210, y: -30, width: 420, height: 245, rx: 14, fill: '#1E293B', stroke: strokeInk, 'stroke-width': 6 }, root);
-      // Blue & gold iconic ticket awning sign
-      el('path', {
-        d: 'M -235 -175 L 235 -175 L 235 -105 Q 210 -95 235 -85 L 235 -35 L -235 -35 L -235 -85 Q -210 -95 -235 -105 Z',
-        fill: '#1D4ED8', stroke: '#FACC15', 'stroke-width': 9
-      }, root);
+      el('path', { d: 'M -235 -175 L 235 -175 L 235 -105 Q 210 -95 235 -85 L 235 -35 L -235 -35 L -235 -85 Q -210 -95 -235 -105 Z', fill: '#1D4ED8', stroke: '#FACC15', 'stroke-width': 9 }, root);
       const bTxt = el('text', { x: 0, y: -92, 'text-anchor': 'middle', fill: '#FACC15', 'font-size': 52, 'font-weight': 900, 'letter-spacing': 2 }, root);
       bTxt.textContent = sc.prop_label || 'BLOCKBUSTER';
-      // Illuminated storefront windows & double doors
       el('rect', { x: -180, y: 8, width: 120, height: 125, rx: 8, fill: '#93C5FD', stroke: '#FACC15', 'stroke-width': 5 }, root);
       el('rect', { x: 60, y: 8, width: 120, height: 125, rx: 8, fill: '#93C5FD', stroke: '#FACC15', 'stroke-width': 5 }, root);
       el('rect', { x: -42, y: 36, width: 84, height: 175, rx: 6, fill: '#334155', stroke: '#FFFFFF', 'stroke-width': 4 }, root);
-      // VHS shelf bars visible in windows
       for (let r = 0; r < 3; r++) {
         el('line', { x1: -165, y1: 42 + r * 34, x2: -75, y2: 42 + r * 34, stroke: '#1E3A8A', 'stroke-width': 7 }, root);
         el('line', { x1: 75, y1: 42 + r * 34, x2: 165, y2: 42 + r * 34, stroke: '#1E3A8A', 'stroke-width': 7 }, root);
@@ -601,33 +1261,27 @@
       return;
     }
 
-    // 3. RED NETFLIX DVD ENVELOPES (flying animated red mailers with $0 LATE FEES!)
+    // 3. RED NETFLIX DVD ENVELOPES
     if (propName === 'red_dvd_envelope') {
-      // Flying motion streaks behind envelope
       for (let i = 0; i < 4; i++) {
         const lx = -290 - ((t * 220 + i * 70) % 90);
         el('line', { x1: lx, y1: -85 + i * 58, x2: lx + 85, y2: -85 + i * 58, stroke: '#E11D48', 'stroke-width': 7, 'stroke-linecap': 'round', opacity: 0.7 }, root);
       }
-      // Shadow + iconic red DVD mailer envelope
       el('rect', { x: -200, y: -130, width: 400, height: 260, rx: 16, fill: th.shadow, transform: 'translate(14, 16)' }, root);
       el('rect', { x: -200, y: -130, width: 400, height: 260, rx: 16, fill: '#E11D48', stroke: '#111827', 'stroke-width': 7 }, root);
-      // White address window + disc circle peek
       el('rect', { x: -165, y: -88, width: 220, height: 74, rx: 8, fill: '#FFFFFF', stroke: '#111827', 'stroke-width': 4 }, root);
-      const nTxt = el('text', { x: -55, y: -38, 'text-anchor': 'middle', fill: '#E11D48', 'font-size': 42, 'font-weight': 900, 'letter-spacing': 3 }, root);
+      const nTxt = el('text', { x: -55, y: -40, 'text-anchor': 'middle', fill: '#E11D48', 'font-size': 36, 'font-weight': 900, 'letter-spacing': 2 }, root);
       nTxt.textContent = 'DVD MAIL';
-      // Shiny silver DVD peeking out right edge
       el('circle', { cx: 145, cy: 10, r: 78, fill: '#E2E8F0', stroke: '#111827', 'stroke-width': 6 }, root);
       el('circle', { cx: 145, cy: 10, r: 22, fill: '#E11D48', stroke: '#111827', 'stroke-width': 4 }, root);
-      // "$0 LATE FEES" green badge
       el('rect', { x: -165, y: 26, width: 245, height: 64, rx: 14, fill: '#10B981', stroke: '#111827', 'stroke-width': 5 }, root);
       const zTxt = el('text', { x: -42, y: 69, 'text-anchor': 'middle', fill: '#FFFFFF', 'font-size': 30, 'font-weight': 900 }, root);
       zTxt.textContent = '$0 LATE FEES';
       return;
     }
 
-    // 4. CASH LATE FEES (towering green cash stacks + ticking clock!)
+    // 4. CASH LATE FEES
     if (propName === 'cash_late_fees') {
-      // Towering stacks of green cash bills
       for (let col = -1; col <= 1; col++) {
         const stacks = col === 0 ? 7 : 5;
         for (let s = 0; s < stacks; s++) {
@@ -637,7 +1291,6 @@
           el('rect', { x: bx + 46, y: by, width: 36, height: 28, fill: '#FEF08A', stroke: '#064E3B', 'stroke-width': 3 }, root);
         }
       }
-      // Oversized red warning clock ticking rapidly above cash
       el('circle', { cx: 0, cy: -135, r: 84, fill: '#FFFFFF', stroke: '#E11D48', 'stroke-width': 11 }, root);
       const ang = t * 140;
       el('line', { x1: 0, y1: -135, x2: Math.cos(ang * 0.0174) * 52, y2: -135 + Math.sin(ang * 0.0174) * 52, stroke: '#E11D48', 'stroke-width': 8, 'stroke-linecap': 'round' }, root);
@@ -647,20 +1300,16 @@
 
     // 5. COUCH + STREAMING TV WITH PULSING PLAY BUTTON
     if (propName === 'couch_tv_play') {
-      // Widescreen modern TV on top
       el('rect', { x: -220, y: -215, width: 440, height: 255, rx: 18, fill: '#0F172A', stroke: strokeInk, 'stroke-width': 8 }, root);
       el('rect', { x: -200, y: -195, width: 400, height: 215, rx: 10, fill: '#1E293B' }, root);
-      // Giant pulsing crimson Play button inside TV
       const pScale = 1 + Math.sin(t * 6) * 0.08;
       const pg = el('g', { transform: `translate(0, -88) scale(${pScale.toFixed(3)})` }, root);
       el('circle', { cx: 0, cy: 0, r: 62, fill: '#E11D48', stroke: '#FFFFFF', 'stroke-width': 6 }, pg);
       el('polygon', { points: '-18,-28 34,0 -18,28', fill: '#FFFFFF' }, pg);
-      // Animated streaming Wi-Fi arcs radiating from TV
       for (let r = 1; r <= 3; r++) {
         const op = 0.35 + 0.55 * Math.sin(t * 5 - r);
         el('path', { d: `M ${-40 - r * 18} ${-240 - r * 12} Q 0 ${-275 - r * 22} ${40 + r * 18} ${-240 - r * 12}`, stroke: '#E11D48', 'stroke-width': 6, fill: 'none', 'stroke-linecap': 'round', opacity: clamp(op, 0.15, 0.95) }, root);
       }
-      // Cozy red/navy living room couch below TV
       el('rect', { x: -185, y: 85, width: 370, height: 95, rx: 22, fill: '#2563EB', stroke: '#111827', 'stroke-width': 6 }, root);
       el('rect', { x: -215, y: 115, width: 52, height: 90, rx: 16, fill: '#1D4ED8', stroke: '#111827', 'stroke-width': 6 }, root);
       el('rect', { x: 163, y: 115, width: 52, height: 90, rx: 16, fill: '#1D4ED8', stroke: '#111827', 'stroke-width': 6 }, root);
@@ -668,15 +1317,12 @@
       return;
     }
 
-    // 6. FALLING CRASH CHART (live animated downward plunge + BANKRUPT impact!)
+    // 6. FALLING CRASH CHART
     if (propName === 'falling_chart') {
-      // Chart frame card
       el('rect', { x: -235, y: -185, width: 470, height: 370, rx: 20, fill: fillCard, stroke: strokeInk, 'stroke-width': 7 }, root);
-      // Subtle horizontal chart lines
       for (let y = -115; y <= 115; y += 58) {
         el('line', { x1: -205, y1: y, x2: 205, y2: y, stroke: 'rgba(100,116,139,0.28)', 'stroke-width': 3 }, root);
       }
-      // Live animated jagged red crash line drawing from left to right!
       const pts = [[-195, -110], [-95, -135], [-15, -45], [55, -70], [135, 65], [185, 138]];
       const prog = easeOutCubic(clamp(p / 0.65, 0.08, 1));
       const maxSeg = prog * (pts.length - 1);
@@ -695,7 +1341,6 @@
       }
       el('path', { d, stroke: '#E11D48', 'stroke-width': 16, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, root);
       el('circle', { cx: lastX, cy: lastY, r: 16, fill: '#E11D48', stroke: '#FFFFFF', 'stroke-width': 4 }, root);
-      // BANKRUPT badge
       if (prog > 0.72) {
         el('rect', { x: -165, y: 55, width: 255, height: 68, rx: 12, fill: '#E11D48', stroke: '#111827', 'stroke-width': 5 }, root);
         const bt = el('text', { x: -38, y: 102, 'text-anchor': 'middle', fill: '#FFFFFF', 'font-size': 36, 'font-weight': 900, 'letter-spacing': 3 }, root);
@@ -704,14 +1349,20 @@
       return;
     }
 
-    // 7. RISING ROCKET CHART (live animated surging green exponential curve!)
+    // 7. RISING ROCKET CHART
     if (propName === 'rising_rocket_chart') {
       el('rect', { x: -235, y: -185, width: 470, height: 370, rx: 20, fill: fillCard, stroke: strokeInk, 'stroke-width': 7 }, root);
       for (let y = -115; y <= 115; y += 58) {
         el('line', { x1: -205, y1: y, x2: 205, y2: y, stroke: 'rgba(100,116,139,0.28)', 'stroke-width': 3 }, root);
       }
-      const pts = [[-195, 130], [-95, 118], [5, 82], [85, 12], [148, -82], [190, -148]];
+      // Subtle animated corporate bars behind line for Pitch Deck / charts
+      const barH = [48, 86, 134, 198, 260];
       const prog = easeOutCubic(clamp(p / 0.65, 0.08, 1));
+      for (let b = 0; b < barH.length; b++) {
+        const bh = barH[b] * prog;
+        el('rect', { x: -180 + b * 76, y: 145 - bh, width: 46, height: bh, rx: 6, fill: 'rgba(5,150,105,0.22)' }, root);
+      }
+      const pts = [[-195, 130], [-95, 118], [5, 82], [85, 12], [148, -82], [190, -148]];
       const maxSeg = prog * (pts.length - 1);
       let d = `M ${pts[0][0]} ${pts[0][1]}`;
       let lastX = pts[0][0], lastY = pts[0][1];
@@ -741,7 +1392,7 @@
         el('line', { x1: -160, y1: i * 30, x2: -195, y2: i * 30, stroke: '#F59E0B', 'stroke-width': 9, 'stroke-linecap': 'round' }, root);
         el('line', { x1: 160, y1: i * 30, x2: 195, y2: i * 30, stroke: '#F59E0B', 'stroke-width': 9, 'stroke-linecap': 'round' }, root);
       }
-      const txt = el('text', { x: 0, y: 18, 'text-anchor': 'middle', fill: '#FFFFFF', 'font-size': 56, 'font-weight': 900 }, root);
+      const txt = el('text', { x: 0, y: 18, 'text-anchor': 'middle', fill: '#FFFFFF', 'font-size': 52, 'font-weight': 900 }, root);
       txt.textContent = sc.prop_label || 'GPU';
       return;
     }
@@ -750,7 +1401,6 @@
     if (propName === 'undersea_cable') {
       el('rect', { x: -240, y: -62, width: 480, height: 124, rx: 62, fill: '#1E293B', stroke: strokeInk, 'stroke-width': 8 }, root);
       el('ellipse', { cx: 185, cy: 0, rx: 38, ry: 58, fill: '#F59E0B', stroke: '#111827', 'stroke-width': 6 }, root);
-      // Glowing glass laser fiber cores shooting light pulses!
       for (const fy of [-26, 0, 26]) {
         el('line', { x1: -190, y1: fy, x2: 175, y2: fy, stroke: '#38BDF8', 'stroke-width': 8, 'stroke-linecap': 'round' }, root);
         const px = -180 + ((t * 340 + (fy + 40) * 3) % 340);
@@ -764,7 +1414,6 @@
       el('rect', { x: -245, y: -42, width: 155, height: 84, rx: 8, fill: '#1D4ED8', stroke: strokeInk, 'stroke-width': 6 }, root);
       el('rect', { x: 90, y: -42, width: 155, height: 84, rx: 8, fill: '#1D4ED8', stroke: strokeInk, 'stroke-width': 6 }, root);
       el('rect', { x: -64, y: -74, width: 128, height: 148, rx: 18, fill: '#F59E0B', stroke: strokeInk, 'stroke-width': 7 }, root);
-      // Signal waves downward
       for (let r = 1; r <= 3; r++) {
         el('path', { d: `M ${-35 * r} ${95 + r * 24} Q 0 ${125 + r * 30} ${35 * r} ${95 + r * 24}`, stroke: th.accent, 'stroke-width': 7, fill: 'none', 'stroke-linecap': 'round', opacity: 0.4 + 0.5 * Math.sin(t * 6 - r) }, root);
       }
@@ -808,7 +1457,7 @@
       return;
     }
 
-    // 14. MORPHING ORIGIN PROP (sand->silicon, heart->youtube, noodle->phone, card->console)
+    // 14-17. MORPHING ORIGIN PROPS
     if (['sand_to_silicon', 'youtube_heart_video', 'noodle_to_phone', 'playing_card_console'].includes(propName)) {
       const pairs = {
         sand_to_silicon: ['SAND', '#F59E0B', 'CHIP', '#059669'],
@@ -826,51 +1475,174 @@
       return;
     }
 
-    // Fallback: crisp editorial badge prop
+    // Fallback: crisp badge prop
     el('rect', { x: -185, y: -115, width: 370, height: 230, rx: 24, fill: th.accent, stroke: '#111827', 'stroke-width': 7 }, root);
-    const ft = el('text', { x: 0, y: 18, 'text-anchor': 'middle', fill: '#FFFFFF', 'font-size': 48, 'font-weight': 900 }, root);
+    const ft = el('text', { x: 0, y: 18, 'text-anchor': 'middle', fill: th.isLight ? '#FFFFFF' : '#111827', 'font-size': 48, 'font-weight': 900 }, root);
     ft.textContent = sc.prop_label || 'FACT';
   }
 
-  // ── Kinetic Callout (with optional live ticking counter!) ─────────────
-  function renderCallout(sc, th, artStyle, sceneT, p) {
+  // ── 10 Template-Specific Callout & Kinetic Number Systems ─────────────
+  function renderCallout(sc, th, tpl, scIdx, sceneT, p) {
     const co = sc.callout || sc.hud_callout;
     if (!co) {
       kineticCallout.style.display = 'none';
       return;
     }
+
+    const hasFactNum = sc.fact_number !== undefined && sc.fact_number !== null && sc.fact_number !== '';
     kineticCallout.style.display = 'flex';
-    kineticCallout.style.left = (sc.fact_number !== undefined && sc.fact_number !== null && sc.fact_number !== '') ? '57%' : '50%';
-    // Crisp ease-out entrance only — then 100% locked static (zero wobble)
+    kineticCallout.style.top = tpl === 'T06_swiss_split' ? '168px' : '112px';
+    kineticCallout.style.left = hasFactNum ? '58%' : '50%';
+    kineticCallout.style.fontFamily = th.headFont;
+    kineticCallout.style.padding = '18px 44px 20px';
+
     const enter = easeOutCubic(clamp(sceneT / 0.22, 0, 1));
     kineticCallout.style.opacity = clamp(enter * 1.4, 0, 1).toFixed(3);
-    kineticCallout.style.transform = `translateX(-50%) translateY(${((1 - enter) * -14).toFixed(2)}px)`;
+    const baseTilt = tpl === 'T05_notebook_doodle' ? ' rotate(-1.8deg)' : tpl === 'T04_comic_halftone' ? ' rotate(-1.2deg)' : '';
+    kineticCallout.style.transform = `translateX(-50%) translateY(${((1 - enter) * -14).toFixed(2)}px)${baseTilt}`;
 
-    const accent = co.color || th.accent;
-    if (artStyle === 'editorial_daylight') {
+    // Reset defaults
+    kcKicker.style.display = 'none';
+    kcMeter.style.display = 'none';
+    kcBar.style.display = 'block';
+    kcBig.style.fontSize = '94px';
+    kcBig.style.background = 'transparent';
+    kcBig.style.padding = '0';
+    kcBig.style.borderRadius = '0';
+    kcBig.style.fontFamily = th.headFont;
+    kcSub.style.fontFamily = th.bodyFont;
+
+    const accent = th.accent;
+
+    if (tpl === 'T01_editorial_paper') {
       kineticCallout.style.background = '#FFFFFF';
-      kineticCallout.style.border = `5px solid #111827`;
-      kineticCallout.style.boxShadow = `10px 10px 0px ${accent}`;
-      kcBig.style.color = accent;
+      kineticCallout.style.border = '4px solid #111827';
+      kineticCallout.style.borderTop = `10px solid ${accent}`;
+      kineticCallout.style.borderRadius = '6px';
+      kineticCallout.style.boxShadow = `10px 10px 0 ${accent}`;
+      kcBig.style.color = '#111827';
+      kcBar.style.background = accent;
+      kcSub.style.color = '#475569';
+    } else if (tpl === 'T02_chalkboard_academy') {
+      // Hand-drawn chalk oval / equation box with generous horizontal breathing room!
+      kineticCallout.style.background = 'rgba(17,41,33,0.72)';
+      kineticCallout.style.border = '5px dashed #FEF08A';
+      kineticCallout.style.borderRadius = '999px';
+      kineticCallout.style.padding = '22px 84px 26px';
+      kineticCallout.style.boxShadow = 'none';
+      kcKicker.style.display = 'block';
+      kcKicker.style.color = '#FDBA74';
+      kcKicker.textContent = `= LESSON ${scIdx + 1} =`;
+      kcBig.style.color = '#FEF08A';
+      kcBar.style.background = '#F8FAFC';
+      kcSub.style.color = '#F8FAFC';
+    } else if (tpl === 'T03_blueprint_schematic') {
+      kineticCallout.style.background = 'rgba(7,27,54,0.92)';
+      kineticCallout.style.border = '3px dashed #38BDF8';
+      kineticCallout.style.borderRadius = '4px';
+      kineticCallout.style.boxShadow = '0 0 0 6px rgba(56,189,248,0.12)';
+      kcKicker.style.display = 'block';
+      kcKicker.style.color = '#38BDF8';
+      kcKicker.textContent = `|<-- DATUM_0${scIdx + 1} -->|`;
+      kcBig.style.color = '#FDE047';
+      kcBar.style.background = '#38BDF8';
+      kcSub.style.color = '#FFFFFF';
+    } else if (tpl === 'T04_comic_halftone') {
+      // Bold pop comic stat banner!
+      kineticCallout.style.background = '#FEF08A';
+      kineticCallout.style.border = '7px solid #111827';
+      kineticCallout.style.borderRadius = '14px';
+      kineticCallout.style.boxShadow = '12px 12px 0 #111827';
+      kcBig.style.color = '#DC2626';
+      kcBig.style.fontSize = '102px';
       kcBar.style.background = '#111827';
       kcSub.style.color = '#111827';
-    } else if (artStyle === 'blueprint_sketch') {
-      kineticCallout.style.background = 'rgba(7,27,51,0.92)';
-      kineticCallout.style.border = `3px dashed ${accent}`;
-      kineticCallout.style.boxShadow = '0 14px 30px rgba(0,0,0,0.4)';
-      kcBig.style.color = accent;
-      kcBar.style.background = '#FFFFFF';
-      kcSub.style.color = '#FFFFFF';
+    } else if (tpl === 'T05_notebook_doodle') {
+      // Pinned yellow sticky-note card + fluorescent yellow highlighter behind stat!
+      kineticCallout.style.background = '#FEF9C3';
+      kineticCallout.style.border = '4px solid #1E3A8A';
+      kineticCallout.style.borderRadius = '4px';
+      kineticCallout.style.boxShadow = '8px 12px 18px rgba(30,58,138,0.18)';
+      kcKicker.style.display = 'block';
+      kcKicker.style.color = '#DC2626';
+      kcKicker.textContent = '📌 NOTE #' + (scIdx + 1);
+      kcBig.style.color = '#1E3A8A';
+      kcBig.style.background = '#FDE047';
+      kcBig.style.padding = '2px 22px';
+      kcBig.style.borderRadius = '8px';
+      kcBar.style.background = '#1D4ED8';
+      kcSub.style.color = '#1E3A8A';
+    } else if (tpl === 'T06_swiss_split') {
+      // GIANT oversized architectural Swiss poster typography (210px, filling 35-40% of frame!)
+      kineticCallout.style.background = 'transparent';
+      kineticCallout.style.border = 'none';
+      kineticCallout.style.boxShadow = 'none';
+      kineticCallout.style.padding = '8px 20px';
+      kcBig.style.fontSize = hasFactNum ? '156px' : '216px';
+      kcBig.style.letterSpacing = '0.02em';
+      kcBig.style.color = th.splitMode === 'top_bot' ? th.topInk : '#111827';
+      if (th.splitMode === 'left_right') {
+        kineticCallout.style.background = '#FFFFFF';
+        kineticCallout.style.border = '6px solid #111827';
+        kineticCallout.style.padding = '16px 40px';
+      }
+      kcBar.style.background = th.splitMode === 'top_bot' ? th.accent2 : '#DC2626';
+      kcBar.style.width = '300px';
+      kcSub.style.color = th.splitMode === 'top_bot' ? th.topInk : '#111827';
+      kcSub.style.fontSize = '34px';
+    } else if (tpl === 'T07_pitch_deck') {
+      // Modern Corporate Executive KPI Card
+      kineticCallout.style.background = '#FFFFFF';
+      kineticCallout.style.border = '2px solid #E2E8F0';
+      kineticCallout.style.borderLeft = `12px solid ${accent}`;
+      kineticCallout.style.borderRadius = '18px';
+      kineticCallout.style.boxShadow = '0 14px 36px rgba(15,23,42,0.10)';
+      kcKicker.style.display = 'block';
+      kcKicker.style.color = '#059669';
+      kcKicker.textContent = '▲ KEY METRIC · VERIFIED';
+      kcBig.style.color = '#0F294A';
+      kcBar.style.background = '#E2E8F0';
+      kcSub.style.color = '#64748B';
+    } else if (tpl === 'T08_noir_spotlight') {
+      // Borderless cinematic gold spotlight headline
+      kineticCallout.style.background = 'transparent';
+      kineticCallout.style.border = 'none';
+      kineticCallout.style.boxShadow = 'none';
+      kcBig.style.color = '#F5B041';
+      kcBig.style.fontSize = '106px';
+      kcBar.style.background = '#F5B041';
+      kcBar.style.width = '220px';
+      kcSub.style.color = '#FAF5E8';
+    } else if (tpl === 'T09_retro_terminal') {
+      // Hacker terminal command header + live ASCII progress bar meter!
+      kineticCallout.style.background = 'rgba(4,12,8,0.94)';
+      kineticCallout.style.border = '3px solid #22C55E';
+      kineticCallout.style.borderRadius = '6px';
+      kineticCallout.style.boxShadow = 'none';
+      kcKicker.style.display = 'block';
+      kcKicker.style.color = '#F59E0B';
+      kcKicker.textContent = `> STEP_0${scIdx + 1} :: EXEC`;
+      kcBig.style.color = '#22C55E';
+      kcBig.style.fontSize = '84px';
+      kcBar.style.display = 'none';
+      kcSub.style.color = '#86EFAC';
+      kcMeter.style.display = 'block';
+      kcMeter.style.color = '#F59E0B';
+      const pct = Math.round(easeOutCubic(clamp(p / 0.65, 0.12, 1)) * 100);
+      const filled = Math.round(pct / 10);
+      kcMeter.textContent = `[${'█'.repeat(filled)}${'░'.repeat(10 - filled)}] ${pct}%`;
     } else {
-      kineticCallout.style.background = 'rgba(10,14,26,0.86)';
-      kineticCallout.style.border = `4px solid ${accent}`;
-      kineticCallout.style.boxShadow = `0 16px 36px rgba(0,0,0,0.45)`;
-      kcBig.style.color = accent;
-      kcBar.style.background = '#FFFFFF';
-      kcSub.style.color = '#F8FAFC';
+      // T10_flat_pop_studio — Chunky white studio pill card!
+      kineticCallout.style.background = '#FFFFFF';
+      kineticCallout.style.border = '6px solid #111827';
+      kineticCallout.style.borderRadius = '999px';
+      kineticCallout.style.padding = '20px 56px 22px';
+      kineticCallout.style.boxShadow = '0 16px 0 rgba(0,0,0,0.22)';
+      kcBig.style.color = th.bg;
+      kcBar.style.background = th.accent;
+      kcSub.style.color = '#111827';
     }
 
-    // Animated ticking number if count_to is provided!
     if (typeof co.count_to === 'number') {
       const val = Math.round(easeOutCubic(clamp(p / 0.55, 0, 1)) * co.count_to);
       kcBig.textContent = `${co.prefix || ''}${val.toLocaleString()}${co.suffix || ''}`;
@@ -880,8 +1652,8 @@
     kcSub.textContent = co.sub || co.label || '';
   }
 
-  // ── Bold High-Contrast Captions (100% Locked Position, Zero Jitter) ───
-  function renderCaptions(sc, t, th, artStyle) {
+  // ── 10 Template-Specific Caption Styles (100% Locked Position, Zero Jitter!) ──
+  function renderCaptions(sc, t, th, tpl) {
     const words = sc.words || [];
     if (!words.length) {
       captionBox.innerHTML = '';
@@ -896,45 +1668,120 @@
     const start = Math.floor(activeIdx / chunkSize) * chunkSize;
     const slice = words.slice(start, start + chunkSize);
 
-    if (artStyle === 'editorial_daylight') {
+    // Style caption box per template
+    captionBox.style.fontFamily = th.bodyFont;
+    let inactiveColor = '#FFFFFF';
+    let activeColor = th.accent;
+    let activeBg = 'transparent';
+
+    if (tpl === 'T01_editorial_paper') {
       captionBox.style.background = '#111827';
-      captionBox.style.boxShadow = `0 14px 34px rgba(17,24,39,0.28)`;
-      captionBox.style.border = `4px solid #111827`;
-    } else if (artStyle === 'color_pop') {
-      captionBox.style.background = 'rgba(10,14,24,0.88)';
-      captionBox.style.boxShadow = '0 14px 32px rgba(0,0,0,0.42)';
-      captionBox.style.border = `3px solid rgba(255,255,255,0.22)`;
-    } else {
-      captionBox.style.background = 'rgba(6,10,20,0.82)';
-      captionBox.style.boxShadow = '0 14px 34px rgba(0,0,0,0.55)';
+      captionBox.style.border = '4px solid #111827';
+      captionBox.style.borderRadius = '8px';
+      captionBox.style.boxShadow = '0 14px 30px rgba(17,24,39,0.24)';
+      activeColor = '#FDE047';
+    } else if (tpl === 'T02_chalkboard_academy') {
+      captionBox.style.background = 'rgba(17,37,31,0.92)';
+      captionBox.style.border = '4px dashed rgba(248,250,252,0.45)';
+      captionBox.style.borderRadius = '18px';
+      captionBox.style.boxShadow = 'none';
+      activeColor = '#FEF08A';
+    } else if (tpl === 'T03_blueprint_schematic') {
+      captionBox.style.background = 'rgba(6,22,46,0.94)';
+      captionBox.style.border = '3px solid #38BDF8';
+      captionBox.style.borderRadius = '4px';
+      captionBox.style.boxShadow = 'none';
+      activeColor = '#FDE047';
+    } else if (tpl === 'T04_comic_halftone') {
+      captionBox.style.background = '#FEF08A';
+      captionBox.style.border = '6px solid #111827';
+      captionBox.style.borderRadius = '12px';
+      captionBox.style.boxShadow = '10px 10px 0 #111827';
+      inactiveColor = '#111827';
+      activeColor = '#DC2626';
+    } else if (tpl === 'T05_notebook_doodle') {
+      captionBox.style.background = '#FFFFFF';
+      captionBox.style.border = '4px solid #1E3A8A';
+      captionBox.style.borderRadius = '10px';
+      captionBox.style.boxShadow = '6px 8px 0 rgba(30,58,138,0.18)';
+      inactiveColor = '#1E3A8A';
+      activeColor = '#111827';
+      activeBg = '#FDE047'; // Fluorescent highlighter stroke behind spoken word!
+    } else if (tpl === 'T06_swiss_split') {
+      captionBox.style.background = '#111827';
       captionBox.style.border = 'none';
+      captionBox.style.borderRadius = '0px';
+      captionBox.style.boxShadow = 'none';
+      activeColor = '#FACC15';
+    } else if (tpl === 'T07_pitch_deck') {
+      captionBox.style.background = '#0F294A';
+      captionBox.style.border = `3px solid ${th.accent}`;
+      captionBox.style.borderRadius = '18px';
+      captionBox.style.boxShadow = '0 14px 32px rgba(15,41,74,0.22)';
+      activeColor = '#38BDF8';
+    } else if (tpl === 'T08_noir_spotlight') {
+      captionBox.style.background = 'rgba(10,11,15,0.86)';
+      captionBox.style.border = '2px solid rgba(245,176,65,0.45)';
+      captionBox.style.borderRadius = '10px';
+      captionBox.style.boxShadow = '0 16px 36px rgba(0,0,0,0.65)';
+      inactiveColor = '#FAF5E8';
+      activeColor = '#F5B041';
+    } else if (tpl === 'T09_retro_terminal') {
+      captionBox.style.background = '#040B07';
+      captionBox.style.border = '3px solid #22C55E';
+      captionBox.style.borderRadius = '4px';
+      captionBox.style.boxShadow = 'none';
+      inactiveColor = '#86EFAC';
+      activeColor = '#F59E0B';
+    } else {
+      // T10_flat_pop_studio — Chunky white studio pill!
+      captionBox.style.background = '#FFFFFF';
+      captionBox.style.border = '5px solid #111827';
+      captionBox.style.borderRadius = '999px';
+      captionBox.style.boxShadow = '0 12px 0 rgba(0,0,0,0.22)';
+      inactiveColor = '#111827';
+      activeColor = '#FFFFFF';
+      activeBg = th.bg;
     }
 
     captionBox.innerHTML = '';
+    if (tpl === 'T09_retro_terminal') {
+      const prompt = document.createElement('span');
+      prompt.className = 'cap-word';
+      prompt.style.fontFamily = th.bodyFont;
+      prompt.style.fontSize = '50px';
+      prompt.style.color = '#22C55E';
+      prompt.textContent = '>';
+      captionBox.appendChild(prompt);
+    }
+
     for (let i = 0; i < slice.length; i++) {
       const w = slice[i];
       const isAct = (start + i) === activeIdx;
       const span = document.createElement('span');
-      span.className = 'cap-word' + (isAct ? ' active' : '');
+      span.className = 'cap-word';
+      span.style.fontFamily = th.bodyFont;
+      if (tpl === 'T09_retro_terminal' || tpl === 'T03_blueprint_schematic') span.style.fontSize = '48px';
+      else if (tpl === 'T06_swiss_split') span.style.fontSize = '62px';
       span.textContent = w.word;
-      span.style.color = isAct
-        ? (artStyle === 'editorial_daylight' ? '#FDE047' : th.accent)
-        : '#FFFFFF';
+      span.style.color = isAct ? activeColor : inactiveColor;
+      span.style.background = isAct ? activeBg : 'transparent';
       captionBox.appendChild(span);
     }
   }
 
   window.loadManifest = function(manifest) {
+    resolveTemplate(manifest); // Fail immediately if legacy/invalid template!
     MANIFEST = manifest;
     BG_CACHE.clear();
   };
 
   window.renderFrame = function(frameIdx, totalFrames, fps) {
     if (!MANIFEST) return;
+    const tpl = resolveTemplate(MANIFEST);
     const t = frameIdx / fps;
     const duration = Math.max(0.1, Number(MANIFEST.duration) || (totalFrames / fps));
     const scenes = MANIFEST.scenes || [];
-    const artStyle = MANIFEST.art_style || 'editorial_daylight';
 
     let scIdx = scenes.length - 1;
     for (let i = 0; i < scenes.length; i++) {
@@ -944,20 +1791,42 @@
     const scDur = Math.max(0.1, sc.end - sc.start);
     const sceneT = Math.max(0, t - sc.start);
     const p = clamp(sceneT / scDur, 0, 1);
-    const th = getTheme(artStyle, scIdx, sc);
+    const th = getTemplateTheme(tpl, scIdx, sc);
 
-    // 1. Locked 1:1 Progress bar & watermark
-    progressTrack.style.background = th.isLight ? 'rgba(17,24,39,0.14)' : 'rgba(255,255,255,0.18)';
+    // 1. Locked Progress Bar, Top Meta & Watermark
+    progressTrack.style.background = tpl === 'T06_swiss_split' ? 'rgba(255,255,255,0.28)' : th.isLight ? 'rgba(17,24,39,0.14)' : 'rgba(255,255,255,0.18)';
     progressFill.style.width = `${clamp((t / duration) * 100, 0, 100).toFixed(2)}%`;
-    progressFill.style.background = th.accent;
-    watermark.style.color = th.isLight ? 'rgba(17,24,39,0.42)' : 'rgba(255,255,255,0.45)';
+    progressFill.style.background = tpl === 'T06_swiss_split' ? th.accent2 : th.accent;
 
-    // 2. Rock-solid captions (zero jitter)
-    renderCaptions(sc, t, th, artStyle);
+    topMeta.style.fontFamily = th.bodyFont;
+    topMeta.style.color = tpl === 'T06_swiss_split' ? th.topInk : th.isLight ? th.ink : th.muted;
+    const metaLabels = {
+      T01_editorial_paper: ['FACTECK · REPORT', `PART 0${scIdx + 1} / 0${scenes.length}`],
+      T02_chalkboard_academy: ['FACTECK ACADEMY', `BOARD 0${scIdx + 1} / 0${scenes.length}`],
+      T03_blueprint_schematic: ['FACTECK // SCHEMATIC', `DWG-0${scIdx + 1}`],
+      T04_comic_halftone: ['FACTECK COMICS!', `ISSUE #0${scIdx + 1}`],
+      T05_notebook_doodle: ['FIELD NOTES', `PAGE 0${scIdx + 1}`],
+      T06_swiss_split: ['FACTECK · ARCHIVE', `0${scIdx + 1} / 0${scenes.length}`],
+      T07_pitch_deck: ['FACTECK BRIEFING', `SLIDE 0${scIdx + 1} OF 0${scenes.length}`],
+      T08_noir_spotlight: ['FACTECK PRESENTS', `ACT 0${scIdx + 1}`],
+      T09_retro_terminal: ['facteck@sys:~/briefing — bash', `[0${scIdx + 1}/0${scenes.length}]`],
+      T10_flat_pop_studio: ['FACTECK STUDIO', `0${scIdx + 1} · 0${scenes.length}`],
+    }[tpl];
+    metaLeft.textContent = metaLabels[0];
+    metaRight.textContent = metaLabels[1];
+    topMeta.style.top = tpl === 'T09_retro_terminal' ? '47px' : '42px';
+    topMeta.style.left = tpl === 'T09_retro_terminal' ? '158px' : '52px';
+    topMeta.style.right = tpl === 'T09_retro_terminal' ? '56px' : '52px';
 
-    // 3. 100% Rock-Solid Static Frame & Background Canvas (ZERO zoom, ZERO pan, ZERO wobble)
-    cameraRig.style.transform = 'none';
-    const bgOff = getBgCanvas(artStyle, scIdx, sc, th);
+    watermark.style.fontFamily = th.bodyFont;
+    watermark.style.color = th.isLight ? 'rgba(17,24,39,0.42)' : 'rgba(255,255,255,0.46)';
+    watermark.textContent = `FACTECK`;
+
+    // 2. Rock-solid Captions
+    renderCaptions(sc, t, th, tpl);
+
+    // 3. 100% Static Cached Canvas Backdrop
+    const bgOff = getBgCanvas(tpl, scIdx, sc, th);
     bctx.clearRect(0, 0, W, H);
     bctx.drawImage(bgOff, 0, 0);
 
@@ -969,12 +1838,14 @@
 
     const propName = sc.prop || 'gpu_chip';
     const layout = sc.layout || (scIdx % 2 === 0 ? 'actor_left' : 'actor_right');
+    const floorY = th.floorY || 1265;
+    const propBaseY = tpl === 'T06_swiss_split' ? 895 : 770;
 
     if (propName === 'split_vs_visual') {
-      drawLiteralProp(propLayer, sc.left_prop || 'couch_tv_play', 270, 620, 0.72, th, artStyle, t, p, sc, sceneT);
-      drawCharacter(actorLayer, { cx: 270, floorY: 1265, scale: 0.78, gesture: 'celebrate', emotion: 'confident', flip: 1 }, th, artStyle, t, sceneT);
-      drawLiteralProp(propLayer, sc.right_prop || 'blockbuster_store', 810, 620, 0.72, th, artStyle, t, p, sc, sceneT);
-      drawCharacter(actorLayer, { cx: 810, floorY: 1265, scale: 0.78, gesture: 'shock', emotion: 'overwhelmed', flip: -1 }, th, artStyle, t, sceneT);
+      drawLiteralProp(propLayer, sc.left_prop || 'couch_tv_play', 270, 620, 0.72, th, tpl, t, p, sc, sceneT);
+      drawCharacter(actorLayer, { cx: 270, floorY: 1265, scale: 0.78, gesture: 'celebrate', emotion: 'confident', flip: 1 }, th, tpl, t, sceneT);
+      drawLiteralProp(propLayer, sc.right_prop || 'blockbuster_store', 810, 620, 0.72, th, tpl, t, p, sc, sceneT);
+      drawCharacter(actorLayer, { cx: 810, floorY: 1265, scale: 0.78, gesture: 'shock', emotion: 'overwhelmed', flip: -1 }, th, tpl, t, sceneT);
 
       splitHeaders.style.display = 'grid';
       splitLTitle.textContent = sc.split_left?.label || 'NEW ERA';
@@ -982,6 +1853,7 @@
       splitRTitle.textContent = sc.split_right?.label || 'OLD WAY';
       splitRSub.textContent = sc.split_right?.sub || 'OBSOLETE';
       for (const [hdr, col] of [[splitHdrL, '#1D4ED8'], [splitHdrR, '#E11D48']]) {
+        hdr.style.fontFamily = th.headFont;
         hdr.style.background = th.isLight ? '#FFFFFF' : 'rgba(10,14,24,0.88)';
         hdr.style.border = `4px solid ${col}`;
         hdr.querySelector('.split-hdr-title').style.color = col;
@@ -991,25 +1863,30 @@
     } else {
       splitHeaders.style.display = 'none';
       if (layout === 'prop_hero') {
-        drawLiteralProp(propLayer, propName, 685, 745, 1.02, th, artStyle, t, p, sc, sceneT);
-        drawCharacter(actorLayer, { cx: 215, floorY: 1265, scale: 0.88, gesture: sc.gesture || 'point_prop', emotion: sc.emotion || 'confident', flip: 1 }, th, artStyle, t, sceneT);
+        drawTemplatePropBackplate(backLayer, 690, propBaseY, th, tpl, scIdx);
+        drawLiteralProp(propLayer, propName, 690, propBaseY, 0.98, th, tpl, t, p, sc, sceneT);
+        drawCharacter(actorLayer, { cx: 215, floorY, scale: 0.86, gesture: sc.gesture || 'point_prop', emotion: sc.emotion || 'confident', flip: 1 }, th, tpl, t, sceneT, 690);
       } else if (layout === 'actor_right') {
-        drawLiteralProp(propLayer, propName, 345, 760, 0.98, th, artStyle, t, p, sc, sceneT);
-        drawCharacter(actorLayer, { cx: 805, floorY: 1265, scale: 0.96, gesture: sc.gesture || 'point_prop', emotion: sc.emotion || 'curious', flip: -1 }, th, artStyle, t, sceneT);
+        drawTemplatePropBackplate(backLayer, 345, propBaseY, th, tpl, scIdx);
+        drawLiteralProp(propLayer, propName, 345, propBaseY, 0.94, th, tpl, t, p, sc, sceneT);
+        drawCharacter(actorLayer, { cx: 810, floorY, scale: 0.94, gesture: sc.gesture || 'point_prop', emotion: sc.emotion || 'curious', flip: -1 }, th, tpl, t, sceneT, 345);
       } else {
-        drawCharacter(actorLayer, { cx: 275, floorY: 1265, scale: 0.96, gesture: sc.gesture || 'point_prop', emotion: sc.emotion || 'confident', flip: 1 }, th, artStyle, t, sceneT);
-        drawLiteralProp(propLayer, propName, 735, 760, 0.98, th, artStyle, t, p, sc, sceneT);
+        drawTemplatePropBackplate(backLayer, 735, propBaseY, th, tpl, scIdx);
+        drawCharacter(actorLayer, { cx: 270, floorY, scale: 0.94, gesture: sc.gesture || 'point_prop', emotion: sc.emotion || 'confident', flip: 1 }, th, tpl, t, sceneT, 735);
+        drawLiteralProp(propLayer, propName, 735, propBaseY, 0.94, th, tpl, t, p, sc, sceneT);
       }
-      renderCallout(sc, th, artStyle, sceneT, p);
+      renderCallout(sc, th, tpl, scIdx, sceneT, p);
     }
 
-    // 5. Optional Fact Number stamp (clean one-time ease-out entrance, then 100% locked)
+    // 5. Fact Number Stamp (Quick Facts pillar — template-styled!)
     if (sc.fact_number !== undefined && sc.fact_number !== null && sc.fact_number !== '') {
       factBadge.style.display = 'flex';
       factBadge.textContent = `#${sc.fact_number}`;
-      factBadge.style.background = th.accent;
-      factBadge.style.color = th.isLight ? '#FFFFFF' : '#111827';
+      factBadge.style.fontFamily = th.headFont;
+      factBadge.style.background = tpl === 'T04_comic_halftone' ? '#DC2626' : tpl === 'T10_flat_pop_studio' ? '#FFFFFF' : th.accent;
+      factBadge.style.color = tpl === 'T10_flat_pop_studio' ? th.bg : (th.isLight || tpl === 'T04_comic_halftone' ? '#FFFFFF' : '#111827');
       factBadge.style.border = `5px solid ${th.isLight ? '#111827' : '#FFFFFF'}`;
+      factBadge.style.borderRadius = tpl === 'T10_flat_pop_studio' ? '999px' : tpl === 'T06_swiss_split' ? '0px' : '18px';
       const fEnter = easeOutCubic(clamp(sceneT / 0.22, 0, 1));
       factBadge.style.opacity = clamp(fEnter * 1.4, 0, 1).toFixed(3);
       factBadge.style.transform = `translateY(${((1 - fEnter) * -12).toFixed(2)}px)`;
@@ -1017,9 +1894,9 @@
       factBadge.style.display = 'none';
     }
 
-    // 6. Clean subtle cut transition (no screen shake or zoom)
+    // 6. Clean subtle cut transition (zero wobble or camera shake)
     if (scIdx > 0 && sceneT < 0.08) {
-      transitionWipe.style.opacity = ((1 - sceneT / 0.08) * 0.16).toFixed(3);
+      transitionWipe.style.opacity = ((1 - sceneT / 0.08) * 0.14).toFixed(3);
       transitionWipe.style.background = th.accent;
     } else {
       transitionWipe.style.opacity = '0';

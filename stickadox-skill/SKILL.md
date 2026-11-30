@@ -1,65 +1,79 @@
 ---
 name: faceless-shorts
-description: Make monetization-ready, high-retention FACTECK YouTube Shorts / TikToks / Reels strictly focused on real-world Facts & Tech across 3 rotating pillars — Tech & Company Journeys (journey), Rapid-Fire Quick Facts (quick_facts), and How Real Tech & Hidden Systems Work (tech_explainer) — NEVER weird or sci-fi "What If" hypotheticals. Rotates every video across 4 completely different visual art styles (editorial_daylight Vox/Kurzgesagt-lite cream paper + matte ink, dark_neon ~25% max, blueprint_sketch engineering navy/chalkboard, and color_pop bold snap-changing saturated backdrops — NEVER repeating the same art style back-to-back). Every 28-38s Short (85-110 conversational spoken words, 8-10 rapid scenes) uses a 100% rock-solid static frame (ZERO camera wobble, zoom, pan, or zoompan; locked background, headers, badges, captions, and progress bar) with smooth anti-aliased element-only animation (clean ease-out slide-ins/pop-ins, purposeful character gestures, live-drawing charts, ticking counters), 18 literal story-matched vector props, natural creator voiceover (en-US-AndrewNeural / en-US-BrianNeural at +4% to +8% rate, +0Hz, FFmpeg silenceremove >150ms, gentle compression + clarity EQ), subtle copyright-free ducked beat (-24 dB) + crisp SFX, strict <3.8 MB H.264/AAC compression (Make.com 512 MB/month cap), and gap-free 8/day scheduling in weekly-batch/queue.json. Automatically triggers a 4-video batch when the user types "make 4 videos" or "batch".
+description: Make monetization-ready, high-retention FACTECK YouTube Shorts / TikToks / Reels strictly focused on real-world Facts & Tech across 3 rotating pillars — Tech & Company Journeys (journey), Rapid-Fire Quick Facts (quick_facts), and How Real Tech & Hidden Systems Work (tech_explainer) — NEVER weird or sci-fi "What If" hypotheticals. Permanently retires the legacy dark-neon wireframe template and enforces strict 10-template point-to-point Stickman round-robin rotation (T01_editorial_paper through T10_flat_pop_studio — ZERO repeats within 10 consecutive scheduled days). Every 28-38s Short (85-110 conversational spoken words, 8-10 rapid scenes) uses a 100% rock-solid static camera (ZERO zoom, pan, zoompan, or wobble), 18 literal story-matched vector props, natural creator voiceover (en-US-AndrewNeural / en-US-BrianNeural at +4% to +8% rate, +0Hz, FFmpeg silenceremove >150ms), subtle sidechain-ducked music (-24 dB) + crisp SFX, strict <3.8 MB H.264/AAC compression (Make.com 512 MB/month cap), and gap-free 8/day scheduling in weekly-batch/queue.json. Automatically triggers a batch when the user asks to generate videos.
 ---
 
-# Faceless Shorts — FACTECK v4.0 (Monetization-Ready Multi-Style Facts & Tech)
+# FACTECK Faceless Shorts Engine (v5.0 — 10-Template Point-to-Point Stickman System)
 
-Create snappy, high-retention vertical `1080x1920` `30fps` Shorts strictly dedicated to **real-world Facts & Tech** with **4 rotating visual art styles**, **continuous kinetic motion**, **literal story-matched props + animated callouts**, **natural human creator voiceover**, and **strict `< 3.8 MB`** compression.
-
-- **Skill root (`SKILL`):** `/home/antigravity/faceless-shorts` (synced to `factech242-ai/daily-youtube` under `stickadox-skill/`).
-- **Style manual:** Read [`styles/stickadox/STYLE.md`](styles/stickadox/STYLE.md) for all 4 art styles, 18 literal story-matched props, continuous motion specs, and sound design details.
+Build monetization-ready, documentary-grade vertical Shorts (`1080×1920`, `30 fps`, `28–38s`, strictly `< 3.8 MB` each) for **FACTECK** using **10 completely distinct, point-to-point Stickman templates** (`T01` through `T10`) — with the old single-template dark-neon wireframe permanently retired and blocked.
 
 ---
 
-## 1. Break the Dark Neon Template — 4 Rotating Visual Art Styles (`art_style`)
+## 1. Content & Topic Rules (Real-World Facts & Tech ONLY)
 
-**NEVER** render consecutive videos in the same art style, and use `dark_neon` on **at most ~25% of videos**:
+### Strictly Banned Topics (NEVER Generate)
+- **ZERO weird, abstract, or sci-fi "What If" hypotheticals** (e.g., *"What if you felt zero pain"*, *"What if you could read every lie"*, supernatural powers, bizarre dystopian scenarios).
+- Every script must be **100% real-world, verified Facts & Tech**.
 
-1. **`editorial_daylight` (Style 1 — Clean Editorial Daylight):** Crisp warm cream/off-white editorial paper (`#F7F4EC`), bold matte ink-black (`#111827`) vector characters, pastel geometric backdrops shifting per scene, vibrant crimson/navy/amber/emerald solid shapes (Vox / Kurzgesagt-lite feel).
-2. **`dark_neon` (Style 2 — Dark Neon Tech, ~25% max):** Sleek midnight tech backdrop with luminous neon rim accents.
-3. **`blueprint_sketch` (Style 3 — Blueprint / Technical Sketch):** Deep blueprint navy (`#0B2545`) or chalkboard green (`#113327`) with crisp white & chalk-yellow technical grids, dashed callout frames, and schematic illustrations.
-4. **`color_pop` (Style 4 — Bold Split-Color Pop):** Saturated solid-color backdrops (deep teal, crimson, warm amber, cobalt, emerald, plum) that **snap-change color on every single scene cut**.
-
-Log both `"category"` and `"visual_style"` (plus `"visual_signature"`) in `weekly-batch/queue.json` and enforce zero back-to-back repeats.
-
----
-
-## 2. Strict Real-World Facts & Tech Content Pillars (`category`)
-
-- **STRICTLY BANNED:** Weird, supernatural, or sci-fi **"What If" hypotheticals** (zero pain, reading lies, time-freeze fantasies, superpowers).
-- **Rotate Evenly Across 3 Approved Pillars (zero consecutive repeats):**
-  1. **`journey`** — Tech & Company Journeys (NVIDIA, TSMC, Netflix vs Blockbuster, YouTube's dating-site pivot, Samsung noodles→smartphones, Nintendo cards→Switch, Apple 1997 turnaround, etc.).
-  2. **`quick_facts`** — Rapid-Fire Quick Facts (7–10 verified punchy 1-sentence facts with big animated `#1`..`#10` stamps, `28–38s`).
-  3. **`tech_explainer`** — How Real Tech & Hidden Systems Work (undersea cables, GPS without internet, microchips from sand, noise-canceling headphones, Wi-Fi, lithium batteries, etc.).
-- **100% Real, Verified Facts:** Real dates, real numbers, verified engineering/history — never fabricate stats.
+### Approved 3 Rotating FACTECK Pillars (Rotate Evenly — Zero Back-to-Back Pillar Repeats)
+1. **Pillar A — Tech & Company Journeys (`journey`):** Fast-paced 30–38s origin stories, pivots, and rivalries of real tech/business icons (*NVIDIA from Denny's booth to $3T, How TSMC controls 90% of advanced chips, How Netflix destroyed Blockbuster, How YouTube started as a dating site, Samsung from noodles to smartphones*).
+2. **Pillar B — Rapid-Fire Quick Facts (`quick_facts`):** Ultra-snappy numbered countdowns (`7 Wild Tech Facts`, `7 Crazy AI Facts`, `7 Engineering Facts`) with animated `#1..#7` badges and 1 punchy verified sentence per fact (~3.5s/fact).
+3. **Pillar C — How Real Tech & Hidden Systems Work (`tech_explainer`):** Crystal-clear visual explainers of everyday & hidden infrastructure (*Undersea internet cables, GPS with zero internet, Noise-canceling headphones, Microchips from sand, Face ID infrared dots, Encryption*).
 
 ---
 
-## 3. Rock-Solid Static Frame, Literal Props & Smooth Element Motion
+## 2. Non-Negotiable Core Visual & Technical Quality Rules (Apply to ALL 10 Templates)
 
-- **100% Rock-Solid Frame (ZERO Camera Wobble, Zoom, Pan, or `zoompan`):**
-  - **STRICTLY BANNED:** Oscillating/sine-wave zoom, camera shake, full-frame panning, word-beat zoom bumps, or FFmpeg `zoompan` filters on the full frame.
-  - Lock the **background canvas, top header, badges, captions, and progress bar 100% static** at exact 1:1 pixel alignment (`transform: none`, `drawImage(bg, 0, 0)`). Active caption words highlight by color only (zero scale/margin layout shift).
-  - Keep motion **strictly on scene elements** (characters, literal props, live charts, ticking counters) using smooth, anti-aliased float-coordinate animations (clean `easeOutCubic` slide-ins/pop-ins, deliberate arm gestures, natural blinking, live-drawing chart curves, and ticking counters) so every frame looks razor-crisp and completely stable.
-- **Literal Story-Matched Props (`scene.prop` — ZERO generic icons):** Use literal props that directly depict the spoken line (`rejected_check`, `blockbuster_store`, `red_dvd_envelope`, `cash_late_fees`, `couch_tv_play`, `falling_chart`, `rising_rocket_chart`, `split_vs_visual`, `dennys_booth`, `gpu_chip`, `undersea_cable`, `satellite_orbit`, `sound_waves_cancel`, `sand_to_silicon`, `youtube_heart_video`, `noodle_to_phone`, `playing_card_console`, `server_rack`).
-- **Animated Kinetic Text/Number Callouts (`scene.callout`):** Clean one-time ease-out entrance for bold editorial numbers/dates (`"$50 MILLION"`, `"9,000 STORES"`, `"$800M / YR"`, `"2007"`, `"$300B+"`), supporting live numeric count-up (`count_to`), then 100% locked static.
-
----
-
-## 4. Natural Human Voiceover, Sound Design & Strict `< 3.8 MB` Cap
-
-- **Spoken Creator Scripts (`85–110 words` → `28–38s`):** Write like a real YouTube creator talking — contractions (*"didn't"*, *"that's"*, *"here's"*, *"could've"*), casual transitions (*"And get this —"*, *"Turns out..."*, *"Here's the crazy part —"*), varied sentence lengths, and natural em-dash/comma rhythm.
-- **Natural TTS (`scripts/tts.py`):** **`en-US-AndrewNeural`** (fallback `en-US-BrianNeural`), natural **`+4%` to `+8%`** rate (default **`+6%`**, `+0Hz` pitch — **NEVER** robotic `+18%`), FFmpeg `silenceremove` stripping dead silence `> 150ms`, creator-mic mastering (`highpass=f=70`, gentle `acompressor`, warmth `180Hz` + clarity `3400Hz` EQ, `loudnorm -16 LUFS`).
-- **Sound Design (`scripts/sfx.py`):** Subtle copyright-free beat (`editorial_beat_bgm.wav` for daylight/blueprint/color-pop; `dark_ambient_bgm.wav` for dark-neon) at **`-24 dB` sidechain-ducked** under narrator (`~-27 dB`), plus crisp `whoosh` on transitions, `pop` on kinetic callouts/numbers, and `bass_drop` on twists (`-13 dB`).
-- **Strict `< 3.8 MB` Cap (`scripts/render.mjs` & `scripts/verify.py`):** `1080x1920 @ 30fps`, `libx264 -preset fast -crf 26 -maxrate 680k -bufsize 1360k -pix_fmt yuv420p`, `aac -b:a 96k`, `-movflags +faststart`, plus automatic `< 3.70 MB` clamp — guaranteed strictly `< 3.8 MB` for Make.com's 512 MB/month free transfer cap.
+1. **100% Rock-Solid Static Camera:**
+   - **ZERO** full-frame zooming, **ZERO** FFmpeg `zoompan`, **ZERO** panning, **ZERO** sine-wave camera wobble or pixel jitter.
+   - Lock the background canvas, top masthead/progress bar, headers, captions, and watermark 100% steady (`#camera-rig { transform: none !important; }`).
+   - Animate **ONLY** scene elements (stickman gestures/entrances, literal props, live-drawing charts, ticking kinetic numbers) using smooth anti-aliased ease-out float-coordinate motion (`easeOutCubic` / `easeOutBack`).
+2. **Literal Story-Matched Vector Props (18 Bespoke Props):**
+   - Draw recognizable visual props matching the exact words spoken: `rejected_check`, `blockbuster_store`, `red_dvd_envelope`, `cash_late_fees`, `couch_tv_play`, `falling_chart`, `rising_rocket_chart`, `gpu_chip`, `undersea_cable`, `satellite_orbit`, `sound_waves_cancel`, `dennys_booth`, `server_rack`, `sand_to_silicon`, `youtube_heart_video`, `noodle_to_phone`, `playing_card_console`, `split_vs_visual`. Never substitute generic boxes or squiggly lines.
+3. **Zero Legacy Dark-Neon Fallback:**
+   - The legacy `dark_neon` / `dark_neon_grid` / `holo_card` renderer is permanently deleted and rejected. Both `scripts/tts.py` and `renderer/scene.html` throw an immediate hard error if any legacy or invalid template is passed.
+4. **Strict `< 3.8 MB` File-Size Cap (Make.com 512 MB/month Limit):**
+   - `1080×1920`, `30 fps`, `libx264` (`-crf 26 -maxrate 680k -bufsize 1360k -pix_fmt yuv420p`) + `aac` `96k` `48 kHz` + `-movflags +faststart`.
+   - Every `.mp4` must pass `scripts/verify.py` (`ffprobe` valid video/audio, `28–38s`, strictly `< 3.8 MB` — typical output `1.4–2.1 MB`).
 
 ---
 
-## 5. Gap-Free 8/Day Drip Scheduling & Future Batch Rule (`weekly-batch/upload_drip.py`)
+## 3. The 10 Point-to-Point Stickman Templates (Strict Round-Robin `T01 → T10 → T01`)
 
-- `BATCH_SIZE = 8`, `time.sleep(240)` spacing between posts (skip sleep after the 8th video), `timeout-minutes: 45` in `.github/workflows/daily-drip.yml`.
-- Always filter `"uploaded": false` entries and sort strictly chronologically by `publish_at` before picking the next 8 videos.
-- Enforce **2-hour earliest-unused-future-slot guard** (`now_utc + 2 hours`, never jumping to the end of the queue) and include `"privacy_status": "private"` in every webhook payload.
-- Run `validate_queue()` both **before uploading** and **before committing** `weekly-batch/queue.json` to confirm: (a) zero duplicate dates, (b) valid ISO-8601 UTC format (`YYYY-MM-DDT11:30:00Z`), and (c) zero unintentional gaps between pending dates.
-- **Future Batch Rule:** Whenever a new batch is generated, read the latest `publish_at` date in `weekly-batch/queue.json` and start on the very next calendar day at `11:30:00Z` (automatically skipping any already-occupied dates) with zero gaps or overlaps.
+Every template has its own unique **background texture/canvas, stickman drawing style, typography, callout/badge layout, caption bar design, and scene framing** (NOT color swaps):
+
+| ID | Template Name | Canvas & Texture | Stickman Drawing Style | Typography | Callout & Captions |
+| --- | --- | --- | --- | --- | --- |
+| **`T01`** | `T01_editorial_paper` | Cream/off-white subtle grid paper, crimson/navy editorial block & top magazine rule | Bold matte-black ink silhouette + crimson tie accent | `Roboto Slab` + `Inter` | Hard-shadow editorial stat card; dark ink caption bar w/ gold highlight |
+| **`T02`** | `T02_chalkboard_academy` | Matte classroom green chalkboard, chalk-dust smudges, wooden tray w/ chalk & eraser | Sketchy white/pastel-yellow chalk strokes + hand-drawn chalk arrow | `Humor Sans` | Dashed chalk oval/equation callout; chalk-bordered slate captions |
+| **`T03`** | `T03_blueprint_schematic` | Deep CAD navy, 24px/96px technical grid, crosshairs, margin rulers & title block | Precision white/cyan CAD drafting lines, hollow compass joints & height bracket | `JetBrains Mono` | Dashed CAD bracket readout + `[ SPEC_0X // CAD ]` prop frame; cyan-bordered captions |
+| **`T04`** | `T04_comic_halftone` | Warm yellow/cream Ben-Day halftone dots + thick `11px` black comic panel borders | Heavy matte-black comic ink w/ white specular shine + jagged action starburst | `Comic Neue` | Tilted comic banner w/ hard black drop shadow; yellow comic narration captions |
+| **`T05`** | `T05_notebook_doodle` | College-ruled notebook paper, red double margin line & 3 punched binder holes | Double-traced blue Bic ballpoint-pen stickman w/ hollow paper head | `Humor Sans` + `Inter` | Tilted pinned yellow sticky-note + fluorescent highlighter behind stat & active caption word |
+| **`T06`** | `T06_swiss_split` | High-contrast 50/50 split-color canvas (alternating Top/Bottom & Left/Right splits) | Minimalist Bauhaus/Swiss geometric monochrome stickman (sharp unrounded caps) | `Bebas Neue` (`216px`!) | Giant oversized kinetic poster typography filling 35–40% of frame; zero-radius Swiss captions |
+| **`T07`** | `T07_pitch_deck` | Clean light-gray executive canvas w/ elevated white Keynote shadow slide cards | Sleek corporate navy stickman w/ colored necktie & round glasses | `Space Grotesk` | Executive KPI metric card (`▲ KEY METRIC`); frosted navy corporate pill captions |
+| **`T08`** | `T08_noir_spotlight` | Deep matte charcoal stage + warm-amber overhead volumetric spotlight cone & floor pool | High-contrast warm-ivory silhouette stickman w/ gold rim-light & stage shadow | `Roboto Slab` + `Inter` | Borderless cinematic metallic-gold typography; sleek gold-hairline subtitle bar |
+| **`T09`** | `T09_retro_terminal` | Matte obsidian CRT screen, traffic-light terminal chrome, subtle static scanlines | Crisp emerald-green phosphor outline stickman w/ amber visor eyes & `[ACTOR::LIVE]` | `JetBrains Mono` | `> STEP_0X :: EXEC` command box + live `[████████░░]` ASCII meter; `>` prompt captions |
+| **`T10`** | `T10_flat_pop_studio` | Rich matte Teal, Coral, Indigo, Ochre, Plum studio backdrops snap-changing per scene | Matte-black smooth stickman wrapped in thick `14px` crisp white studio sticker cutout | `Montserrat` | Chunky rounded white studio pill-badge counter & rounded white pill captions |
+
+### Strict 10-Day Rotation & Queue Enforcement
+- Every script JSON and every entry in `weekly-batch/queue.json` MUST include `template_id` (`"T01"`–`"T10"`) and `template_name`.
+- Assign strictly round-robin (`T01 → T02 → T03 → T04 → T05 → T06 → T07 → T08 → T09 → T10 → T01`).
+- `weekly-batch/upload_drip.py` `validate_queue()` rejects any queue where a `template_id` repeats within **10 consecutive pending days**!
+
+---
+
+## 4. Natural Human Voiceover & Cinema Audio Mix
+- **Voice:** `en-US-AndrewNeural` (primary) / `en-US-BrianNeural` (fallback) at natural **`+4%` to `+8%`** rate, **`+0Hz`** pitch (NEVER robotic `+18%`).
+- **Pacing & Mastering (`scripts/tts.py`):** FFmpeg `silenceremove` trimming dead-air pauses `> 150ms` + gentle `acompressor` + warm clarity EQ + `loudnorm I=-16 TP=-1.5`.
+- **3-Layer Mix (`scripts/sfx.py`):** Voiceover `0 dB` + subtle copyright-free music bed at **`-24 dB`** sidechain-ducked under narration (`dark_ambient_bgm.wav` for `T08`/`T09`; `editorial_beat_bgm.wav` for `T01`–`T07`, `T10`) + crisp transition/reveal SFX at `-13 dB`.
+
+---
+
+## 5. Daily 8/Day Drip Pipeline & Scheduling (`factech242-ai/daily-youtube`)
+- **`weekly-batch/upload_drip.py`:** `BATCH_SIZE = 8`, `time.sleep(240)` between POSTs (skipped after 8th), chronological sorting of `uploaded: false`, `now_utc + 2 hours` safety buffer (reassigns to earliest unused future `11:30:00Z` slot — never jumps to end of queue), `"privacy_status": "private"`, and pre/post `validate_queue()` (zero duplicate dates, strict `YYYY-MM-DDT11:30:00Z`, zero unintentional gaps, zero `template_id` repeats in any 10 consecutive days).
+- **`.github/workflows/daily-drip.yml`:** `timeout-minutes: 45`.
+- **Commands:**
+  - Assign 10-template rotation: `python3 scripts/assign_visual_dna.py weekly_scripts_v4 0`
+  - Render 10-template PNG showcase: `node scripts/render_10_template_preview.mjs`
+  - Render single Short: `node scripts/render.mjs <script.json> <output.mp4> --workers 2 --rate +8%`
+  - Verify strict compliance: `python3 scripts/verify.py <output.mp4>`

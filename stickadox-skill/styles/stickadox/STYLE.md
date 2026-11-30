@@ -1,41 +1,80 @@
-# FACTECK v4.0 — Multi-Style Kinetic Visual Storytelling Style Guide
+# FACTECK Stickman Visual Style Guide (v5.0 — 10 Point-to-Point Templates)
 
-Monetization-ready vertical (`1080x1920`, `30fps`, **strictly `< 3.8 MB`**) visual system engineered for **real-world Facts & Tech** Shorts (`journey`, `quick_facts`, `tech_explainer`), rotating cleanly across **4 distinct visual art styles** with continuous motion, literal story-matched props, animated kinetic callouts, natural human creator voiceover, and ducked sound design.
-
----
-
-## 1. 4 Rotating Visual Art Styles (`manifest.art_style`)
-
-**Never use the same `art_style` on two consecutive videos** (`dark_neon` capped at ~25% of batch):
-
-| Art Style Key | Aesthetic & Palette | BGM Bed |
-|---|---|---|
-| `editorial_daylight` | **Clean Editorial Daylight (Vox / Kurzgesagt-lite):** Crisp off-white/cream paper (`#F7F4EC`), shifting pastel geometric bands, matte ink-black (`#111827`) vector character, bold crimson/cobalt/amber/emerald flat shapes & solid drop-shadow callouts | `editorial_beat_bgm.wav` (`-24 dB` ducked) |
-| `dark_neon` | **Dark Neon Tech (~25% max):** Deep midnight radial stage (`#091122` / `#12091E` / `#081814`), luminous neon rim character & glowing props | `dark_ambient_bgm.wav` (`-24 dB` ducked) |
-| `blueprint_sketch` | **Blueprint / Technical Sketch:** Engineering navy (`#0B2545`) or chalkboard green (`#113327`), white drafting grid, dashed yellow/white schematic callouts | `editorial_beat_bgm.wav` (`-24 dB` ducked) |
-| `color_pop` | **Bold Split-Color Pop:** Saturated full-screen color backdrops (deep teal, crimson, warm amber, cobalt, emerald, plum) that **snap-change color on every cut** | `editorial_beat_bgm.wav` (`-24 dB` ducked) |
+> **PERMANENTLY LOCKED:** The legacy single dark-neon wireframe template is **retired and blocked** in code (`renderer/scene.html` & `scripts/tts.py`). Every FACTECK Short MUST use one of the **10 distinct point-to-point Stickman templates (`T01`–`T10`)** in strict round-robin order (`T01 → T10 → T01`) so **no template repeats within 10 consecutive scheduled days**.
 
 ---
 
-## 2. Rock-Solid Static Frame & Smooth Element-Only Animation
+## Non-Negotiable Visual Laws (All 10 Templates)
 
-- **100% Static Frame (ZERO Camera Wobble, Zoom, Pan, or `zoompan`):** The full frame, background canvas (`drawImage(bg, 0, 0)`), top progress bar, callout headers, badges, and caption box stay **100% locked at 1:1 pixel coordinates** (`camera-rig: transform: none`). Active caption words highlight by color only (zero scale/margin layout shift).
-- **Grounded Character Rig (`scene.gesture`):** Character feet and torso anchor rock-solid on the floor line after a clean `0.28s` `easeOutCubic` entrance slide-in (zero horizontal sway or bounce jitter), while smooth anti-aliased arm gestures (`explain`, `point_prop`, `walk`, `celebrate`, `shock`, `hold_prop`, `kneel`), subtle head nods, and natural blinking eyes keep every scene alive.
-- **Smooth Element-Only Prop Animations:** Props enter with a clean `0.28s` `easeOutCubic` slide/pop-in and lock rock-solid (zero sine-wave wobble/tilt), while purposeful internal animations run smoothly (slamming `"REJECTED"` stamp, live-drawing crash/rocket charts, pulsing Play buttons, ticking clocks, streaking laser light packets, and ticking `callout.count_to` counters).
-
----
-
-## 3. 18 Literal Story-Matched Vector Props (`scene.prop`)
-
-Zero generic icons — props depict the exact physical subject spoken by the narrator:
-- **Business & Tech Journeys:** `rejected_check` · `blockbuster_store` · `red_dvd_envelope` · `cash_late_fees` · `couch_tv_play` · `falling_chart` · `rising_rocket_chart` · `dennys_booth` · `youtube_heart_video` · `noodle_to_phone` · `playing_card_console` · `split_vs_visual`
-- **How Real Tech Works & Quick Facts:** `gpu_chip` · `undersea_cable` · `satellite_orbit` · `sound_waves_cancel` · `sand_to_silicon` · `server_rack`
+1. **100% Rock-Solid Static Camera:**
+   - **Zero** full-frame zooming, **zero** FFmpeg `zoompan`, **zero** camera pan, **zero** sine-wave wobble or jitter.
+   - Background canvas, top progress bar, masthead, callout anchor, caption box, and watermark stay 100% locked pixel-for-pixel.
+   - Motion lives **strictly on scene elements**: smooth `easeOutCubic` entrances, purposeful stickman arm/head gestures, live-drawing charts, animated pulse waves, and ticking kinetic counters.
+2. **Literal Story-Matched Vector Props (18 Props):**
+   - Every scene pairs the stickman with a crisp, recognizable vector prop matching the spoken beat (`rejected_check`, `blockbuster_store`, `red_dvd_envelope`, `cash_late_fees`, `couch_tv_play`, `falling_chart`, `rising_rocket_chart`, `gpu_chip`, `undersea_cable`, `satellite_orbit`, `sound_waves_cancel`, `dennys_booth`, `server_rack`, `sand_to_silicon`, `youtube_heart_video`, `noodle_to_phone`, `playing_card_console`, `split_vs_visual`).
+3. **Strict Technical Envelope:**
+   - `1080×1920`, `30 fps`, `H.264 (yuv420p)` + `AAC 96k / 48 kHz`, `28–38s`, strictly **`< 3.8 MB`** per `.mp4`.
 
 ---
 
-## 4. Kinetic On-Screen Callouts, Natural Audio & `< 3.8 MB` Encoding
+## Detailed Specification of All 10 Templates
 
-- **Kinetic Callouts (`scene.callout`):** `{ "big": "$800M/YR", "sub": "FROM LATE FEES" }` or ticking `{ "count_to": 9000, "sub": "STORES WORLDWIDE" }` popping on beat with `pop.wav` SFX.
-- **Natural Voiceover (`scripts/tts.py`):** `en-US-AndrewNeural` (fallback `en-US-BrianNeural`), natural **`+6%`** rate (`+4%`–`+8%`), `+0Hz` pitch, FFmpeg `silenceremove` (`>150ms`), creator-mic compression (`acompressor`) + warmth/clarity EQ + `loudnorm -16 LUFS`.
-- **Sound Design (`scripts/sfx.py`):** Subtle copyright-free beat at `-24 dB` sidechain-ducked under voice (`~-27 dB`) + crisp `whoosh` on scene cuts, `pop` on callouts/numbers, `bass_drop` on twists (`-13 dB`).
-- **Strict File-Size Cap (`scripts/render.mjs` & `scripts/verify.py`):** `libx264 -preset fast -crf 26 -maxrate 680k -bufsize 1360k -pix_fmt yuv420p`, `aac -b:a 96k`, `-movflags +faststart`, auto `< 3.70 MB` clamp — **100% strictly `< 3.8 MB`**.
+### `T01_editorial_paper` — Clean Editorial Daylight
+- **Canvas:** Warm cream/off-white subtle grid paper (`#F7F3EA`), crimson/navy geometric paper block, top magazine rule (`FACTECK · REPORT`), solid parchment ground band.
+- **Stickman:** Bold matte-black ink silhouette (`#111827`) with crisp white eyes and crimson tie accent.
+- **Typography:** `Roboto Slab` serif headlines + `Inter` clean body/captions.
+- **Callout & Captions:** Crisp white editorial card (`border-top: 10px solid accent`, hard offset shadow); matte-black editorial caption bar with gold active highlight.
+
+### `T02_chalkboard_academy` — Chalkboard Explainer
+- **Canvas:** Deep matte classroom green slate (`#18342B`), deterministic soft chalk-dust smudges & speckles, realistic wooden chalk tray with white/yellow chalk sticks and felt eraser.
+- **Stickman:** Double-pass sketchy white & pastel-yellow chalk strokes (`#F8FAFC` / `#FEF08A`), hollow slate head, and hand-drawn curved chalk arrow pointing directly at the prop.
+- **Typography:** `Humor Sans` hand-drawn chalk lettering.
+- **Callout & Captions:** Hand-drawn dashed yellow chalk oval (`= LESSON X =`) and dashed chalk-bordered slate captions with pastel-yellow active highlight.
+
+### `T03_blueprint_schematic` — Engineering Blueprint
+- **Canvas:** Deep Prussian CAD navy (`#0A2548`), minor `24px` + major `96px` engineering grids, corner registration crosshairs, left-edge scale ruler ticks, and bottom-right CAD title block (`FIG 0X · SCALE 1:1 · CAD`).
+- **Stickman:** Precision thin-to-medium white/cyan CAD vector lines, hollow geometric compass-circle joints (shoulders, hips, feet), and dashed technical height measurement bracket.
+- **Typography:** `JetBrains Mono` monospace everywhere.
+- **Callout & Captions:** Dashed cyan CAD datum box (`|<-- DATUM_0X -->|`) + dashed `[ SPEC_0X // CAD ]` prop frame; crisp cyan-bordered monospace captions.
+
+### `T04_comic_halftone` — Comic / Pop-Panel
+- **Canvas:** Warm yellow/cream comic panel (`#FFF7D6`) with Ben-Day halftone dot gradients in corners and thick `11px` matte-black comic panel gutter borders.
+- **Stickman:** Heavy thick-ink comic stickman (`#111827`) with white comic specular shine line, oversized expressive head, and jagged 14-point yellow/black comic starburst behind the prop.
+- **Typography:** `Comic Neue` bold comic lettering.
+- **Callout & Captions:** Slightly tilted yellow comic banner with thick `7px` black border and hard `12px` drop shadow; classic yellow-and-black comic narration box captions with crimson active highlight.
+
+### `T05_notebook_doodle` — Ballpoint Notebook
+- **Canvas:** College-ruled loose-leaf paper (`#FAF9F3`), pale-blue horizontal rules every `44px`, vertical crimson double-margin line, and 3 punched binder holes along the left edge.
+- **Stickman:** Authentic double-traced blue Bic ballpoint-pen stickman (`#1D4ED8`) with hollow notebook-paper head and red/blue pen accents.
+- **Typography:** `Humor Sans` handwritten notes + `Inter`.
+- **Callout & Captions:** Slightly tilted pinned yellow sticky-note (`📌 NOTE #X`) with a fluorescent yellow highlighter stroke behind the stat; crisp white index-card captions with fluorescent yellow highlighter pill behind the active spoken word.
+
+### `T06_swiss_split` — Bold Swiss Split-Screen
+- **Canvas:** High-contrast 50/50 split-color architectural poster canvas alternating between Top/Bottom (bold crimson/cobalt top + cream bottom) and Left/Right 50/50 vertical splits with razor-sharp Swiss grid hairlines.
+- **Stickman:** Minimalist Bauhaus/Swiss geometric monochrome stickman with sharp unrounded (`butt`) line caps automatically inverting contrast against light or dark halves.
+- **Typography:** Giant oversized `Bebas Neue` (`216px`!) filling 35–40% of the top slab + `Inter`.
+- **Callout & Captions:** Borderless giant Swiss poster typography with golden accent rule; zero-radius stark black/gold Swiss captions.
+
+### `T07_pitch_deck` — Modern Corporate Infographic
+- **Canvas:** Clean light-gray studio slide canvas (`#F1F5F9`) with crisp top briefing bar (`FACTECK BRIEFING | SLIDE 0X OF 08`) and elevated white shadow slide card (`border-radius: 28px`, subtle chart grid).
+- **Stickman:** Sleek corporate navy stickman (`#0F294A`) wearing a crisp business necktie and sleek round sky-blue glasses, paired with a `VISUAL EXHIBIT · DATA MODEL` sub-panel behind the prop.
+- **Typography:** `Space Grotesk` executive geometric sans.
+- **Callout & Captions:** Elevated white Executive KPI Metric Card (`▲ KEY METRIC · VERIFIED`, left color stripe); frosted dark-navy corporate pill captions with sky-blue active word.
+
+### `T08_noir_spotlight` — Dramatic Story Spotlight
+- **Canvas:** Velvety deep matte charcoal stage (`#101217`) illuminated by a clean warm-amber overhead volumetric spotlight cone casting an elliptical golden light pool onto the stage floor.
+- **Stickman:** High-contrast warm-ivory stage silhouette stickman (`#FAF5E8`) with subtle warm-gold rim-light highlight and elongated dramatic stage shadow.
+- **Typography:** `Roboto Slab` metallic gold (`#F5B041`) + `Inter`.
+- **Callout & Captions:** Borderless cinematic gold stat typography floating inside the upper amber beam; sleek translucent black cinema subtitle bar with thin gold border.
+
+### `T09_retro_terminal` — Tech Terminal / Hacker UI
+- **Canvas:** Matte obsidian CRT console (`#070D0A`) with macOS/Unix terminal window bar (`● ● ●  facteck@sys:~/briefing — bash`), ultra-subtle static scanlines, crisp emerald border, and bottom `SYS::OK | MEM: 64TB` bar.
+- **Stickman:** Emerald-green phosphor vector stickman (`#22C55E`) with dark obsidian core, square amber pixel/visor eyes (`#F59E0B`), and `[ACTOR::LIVE]` status readout.
+- **Typography:** `JetBrains Mono` monospace everywhere.
+- **Callout & Captions:** `> STEP_0X :: EXEC` command header with live-filling ASCII block meter (`[████████░░] 82%`) + `> RENDER_MODULE.BIN` prop frame; `>` prompt obsidian terminal captions with amber active word.
+
+### `T10_flat_pop_studio` — Vibrant Flat Vector Pop
+- **Canvas:** Rich matte saturated studio backdrops (`#0D6E6E` Teal, `#C84630` Coral, `#3730A3` Royal Indigo, `#B45309` Ochre, `#6D28D9` Plum, `#047857` Emerald) that snap-change every scene cut, paired with flat geometric cyclorama arches & deeper studio floor.
+- **Stickman:** Bold matte-black smooth-stroke stickman wrapped in a thick `14px` crisp white studio sticker cutout contour so it pops explosively off every saturated backdrop.
+- **Typography:** `Montserrat` ExtraBold/Black geometric display.
+- **Callout & Captions:** Chunky rounded white studio pill-badge counter (`border-radius: 999px`) and rounded white pill captions with solid studio-color highlight pill on the active word.

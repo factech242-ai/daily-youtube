@@ -91,11 +91,15 @@ def ensure_future_publish_at(item: dict, all_items: list[dict]) -> bool:
     return True
 
 
+VALID_TEMPLATE_IDS = {f"T{i:02d}" for i in range(1, 11)}
+
+
 def validate_queue(all_items: list[dict]) -> None:
     """Validate queue.json before uploading and before committing:
     (a) zero duplicate dates among pending entries,
     (b) valid ISO-8601 UTC format strictly matching YYYY-MM-DDT11:30:00Z,
-    (c) zero unintentional gaps between pending dates (only skipping dates already scheduled/reserved).
+    (c) zero unintentional gaps between pending dates (only skipping dates already scheduled/reserved),
+    (d) valid template_id (T01..T10) on every pending entry with ZERO repeats within any 10 consecutive days.
     """
     uploaded_dates = set(RESERVED_DATES)
     for entry in all_items:
@@ -120,12 +124,18 @@ def validate_queue(all_items: list[dict]) -> None:
                 f"validate_queue failed: invalid ISO-8601 UTC slot '{ts}' for '{entry.get('title')}' "
                 f"(expected YYYY-MM-DDT11:30:00Z)"
             )
+        tpl_id = (entry.get("template_id") or "").strip()
+        if tpl_id not in VALID_TEMPLATE_IDS:
+            raise ValueError(
+                f"validate_queue failed: invalid or missing template_id '{tpl_id}' for '{entry.get('title')}' "
+                f"(expected T01..T10)"
+            )
         dt = parse_utc(ts)
         d_str = dt.strftime("%Y-%m-%d")
         if d_str in seen_pending_dates:
             raise ValueError(f"validate_queue failed: duplicate pending publish date {d_str} ('{entry.get('title')}')")
         seen_pending_dates.add(d_str)
-        parsed.append((dt, d_str, entry.get("title", "")))
+        parsed.append((dt, d_str, entry.get("title", ""), tpl_id))
 
     parsed.sort(key=lambda x: x[0])
     for i in range(1, len(parsed)):
@@ -142,9 +152,22 @@ def validate_queue(all_items: list[dict]) -> None:
                         f"validate_queue failed: unintentional gap on {skipped} "
                         f"between {prev_dt} and {curr_dt}"
                     )
+
+    # Enforce strict 10-template rotation: no template repeats within 10 consecutive pending entries
+    for i in range(len(parsed)):
+        window = parsed[max(0, i - 9) : i]
+        curr_tpl = parsed[i][3]
+        for prev_item in window:
+            if prev_item[3] == curr_tpl:
+                raise ValueError(
+                    f"validate_queue failed: template_id {curr_tpl} repeated within 10 consecutive days "
+                    f"({prev_item[1]} and {parsed[i][1]})"
+                )
+
     print(
         f"[drip] validate_queue PASSED: {len(parsed)} pending entries "
-        f"({parsed[0][1]} -> {parsed[-1][1]}), valid YYYY-MM-DDT11:30:00Z, zero duplicates, zero unintentional gaps.",
+        f"({parsed[0][1]} -> {parsed[-1][1]}), valid YYYY-MM-DDT11:30:00Z, zero duplicates, "
+        f"zero unintentional gaps, strict 10-template rotation (T01..T10).",
         flush=True,
     )
 
