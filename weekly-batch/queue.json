@@ -822,5 +822,57 @@
     "uploaded": false,
     "size_mb": 1.47,
     "duration_sec": 31.72
+  },
+  {
+    "index": 63,
+    "title": "How WhatsApp Built A $19 Billion App With 55 People #shorts",
+    "description": "Jan Koum was rejected by Facebook in 2009 \u2014 five years later, Facebook paid $19 billion for his 55-person app WhatsApp. #shorts #whatsapp #tech #business #facts",
+    "category": "journey",
+    "visual_style": "editorial_daylight",
+    "visual_signature": "editorial_daylight + journey + how_whatsapp_built_a_19_billion_app_with_55_people",
+    "filename": "b56_49_How_WhatsApp_Built_A_19_Billion_App_With_55_People.mp4",
+    "publish_at": "2027-01-22T11:30:00Z",
+    "uploaded": false,
+    "size_mb": 1.51,
+    "duration_sec": 32.97
+  },
+  {
+    "index": 64,
+    "title": "7 Mind-Blowing Energy & Electricity Facts #shorts",
+    "description": "From one lightning bolt heating air 5x hotter than the Sun's surface to one hour of sunlight powering Earth for a year \u2014 7 verified energy facts. #shorts #energy #science #facts",
+    "category": "quick_facts",
+    "visual_style": "blueprint_sketch",
+    "visual_signature": "blueprint_sketch + quick_facts + 7_mind_blowing_energy_electricity_facts",
+    "filename": "b56_50_7_Mind_Blowing_Energy_Electricity_Facts.mp4",
+    "publish_at": "2027-01-23T11:30:00Z",
+    "uploaded": false,
+    "size_mb": 1.91,
+    "duration_sec": 32.72
+  },
+  {
+    "index": 65,
+    "title": "How Encryption Keeps Your Messages Private #shorts",
+    "description": "How can two phones agree on a secret lock over public Wi-Fi where anyone can eavesdrop? Public-key encryption explained simply. #shorts #tech #encryption #privacy #facts",
+    "category": "tech_explainer",
+    "visual_style": "color_pop",
+    "visual_signature": "color_pop + tech_explainer + how_encryption_keeps_your_messages_private",
+    "filename": "b56_51_How_Encryption_Keeps_Your_Messages_Private.mp4",
+    "publish_at": "2027-01-24T11:30:00Z",
+    "uploaded": false,
+    "size_mb": 1.53,
+    "duration_sec": 29.87
+  },
+  {
+    "index": 66,
+    "title": "How Slack Started As A Failed Video Game #shorts",
+    "description": "Stewart Butterfield's team spent millions building a quirky game called Glitch \u2014 it flopped, so they sold their internal chat tool for $27.7B. #shorts #slack #tech #business #facts",
+    "category": "journey",
+    "visual_style": "dark_neon",
+    "visual_signature": "dark_neon + journey + how_slack_started_as_a_failed_video_game",
+    "filename": "b56_52_How_Slack_Started_As_A_Failed_Video_Game.mp4",
+    "publish_at": "2027-01-25T11:30:00Z",
+    "uploaded": false,
+    "size_mb": 1.5,
+    "duration_sec": 32.55
   }
 ]
