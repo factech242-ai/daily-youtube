@@ -91,7 +91,7 @@ def ensure_future_publish_at(item: dict, all_items: list[dict]) -> bool:
     return True
 
 
-VALID_TEMPLATE_IDS = {f"T{i:02d}" for i in range(1, 11)}
+VALID_TEMPLATE_IDS = {f"T{i:02d}" for i in range(1, 21)}
 
 
 def validate_queue(all_items: list[dict]) -> None:

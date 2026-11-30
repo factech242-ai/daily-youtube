@@ -300,6 +300,16 @@ async def build_narration(script_path: Path, work_dir: Path, voice: str, rate: s
         "T08": "T08_noir_spotlight",
         "T09": "T09_retro_terminal",
         "T10": "T10_flat_pop_studio",
+        "T11": "T11_vintage_newspaper",
+        "T12": "T12_risograph_print",
+        "T13": "T13_bauhaus_grid",
+        "T14": "T14_craft_cardboard",
+        "T15": "T15_isometric_lab",
+        "T16": "T16_minimal_monochrome",
+        "T17": "T17_pastel_magazine",
+        "T18": "T18_cyber_amber_hud",
+        "T19": "T19_whiteboard_marker",
+        "T20": "T20_museum_plaque",
     }
     raw_tpl = script.get("template_id") or script.get("template_name") or script.get("art_style") or ""
     if raw_tpl in TEMPLATE_MAP:
@@ -310,7 +320,7 @@ async def build_narration(script_path: Path, work_dir: Path, voice: str, rate: s
     else:
         raise ValueError(
             f"[tts] Legacy or missing template_id '{raw_tpl}' rejected! "
-            f"Must specify one of T01..T10 ({', '.join(TEMPLATE_MAP.values())})."
+            f"Must specify an active template from T01..T20."
         )
 
     manifest = {
@@ -319,6 +329,8 @@ async def build_narration(script_path: Path, work_dir: Path, voice: str, rate: s
         "category": script.get("category", "tech_explainer"),
         "template_id": tpl_id,
         "template_name": tpl_name,
+        "style_season": script.get("style_season", "S1"),
+        "season_override": script.get("season_override"),
         "art_style": tpl_name,
         "tags": script.get("tags", []),
         "handle": script.get("handle", "FACTECK"),

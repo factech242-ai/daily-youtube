@@ -1,0 +1,53 @@
+{
+  "current_season": "S1",
+  "last_refresh_date": "2026-11-30",
+  "refresh_interval_days": 45,
+  "swap_count_per_season": 5,
+  "active_templates": [
+    "T01_editorial_paper",
+    "T02_chalkboard_academy",
+    "T03_blueprint_schematic",
+    "T04_comic_halftone",
+    "T05_notebook_doodle",
+    "T06_swiss_split",
+    "T07_pitch_deck",
+    "T08_noir_spotlight",
+    "T09_retro_terminal",
+    "T10_flat_pop_studio"
+  ],
+  "template_usage_counts": {
+    "T01_editorial_paper": 5,
+    "T02_chalkboard_academy": 5,
+    "T03_blueprint_schematic": 5,
+    "T04_comic_halftone": 5,
+    "T05_notebook_doodle": 5,
+    "T06_swiss_split": 5,
+    "T07_pitch_deck": 5,
+    "T08_noir_spotlight": 5,
+    "T09_retro_terminal": 4,
+    "T10_flat_pop_studio": 4
+  },
+  "retired_templates": [],
+  "season_overrides": {},
+  "season_history": [
+    {
+      "season": "S1",
+      "activated_on": "2026-11-30",
+      "swapped_out": [],
+      "swapped_in": [
+        "T01_editorial_paper",
+        "T02_chalkboard_academy",
+        "T03_blueprint_schematic",
+        "T04_comic_halftone",
+        "T05_notebook_doodle",
+        "T06_swiss_split",
+        "T07_pitch_deck",
+        "T08_noir_spotlight",
+        "T09_retro_terminal",
+        "T10_flat_pop_studio"
+      ],
+      "refreshed_retained": [],
+      "notes": "Initial 10-template point-to-point Stickman launch (legacy dark-neon permanently retired)."
+    }
+  ]
+}

@@ -56,16 +56,25 @@ Every template has its own unique **background texture/canvas, stickman drawing 
 | **`T10`** | `T10_flat_pop_studio` | Rich matte Teal, Coral, Indigo, Ochre, Plum studio backdrops snap-changing per scene | Matte-black smooth stickman wrapped in thick `14px` crisp white studio sticker cutout | `Montserrat` | Chunky rounded white studio pill-badge counter & rounded white pill captions |
 
 ### Strict 10-Day Rotation & Queue Enforcement
-- Every script JSON and every entry in `weekly-batch/queue.json` MUST include `template_id` (`"T01"`–`"T10"`) and `template_name`.
-- Assign strictly round-robin (`T01 → T02 → T03 → T04 → T05 → T06 → T07 → T08 → T09 → T10 → T01`).
+- Every script JSON and every entry in `weekly-batch/queue.json` MUST include `template_id` (`"T01"`–`"T20"`), `template_name`, and `style_season` (`"S1"`, `"S2"`, etc.).
+- Assign strictly round-robin across the 10 `active_templates` in `weekly-batch/style_state.json`.
 - `weekly-batch/upload_drip.py` `validate_queue()` rejects any queue where a `template_id` repeats within **10 consecutive pending days**!
+
+### Automatic 45-Day Template Refresh & Evolution System (`weekly-batch/style_state.json`)
+- State file `weekly-batch/style_state.json` tracks: `current_season` (starting at `S1`), `last_refresh_date`, `refresh_interval_days: 45`, `active_templates` (10 active IDs), `template_usage_counts`, `retired_templates`, `season_overrides`, and `season_history`.
+- **Mandatory Batch Start Check:** At the start of every new batch (`scripts/style_evolution.py`, called automatically by `assign_visual_dna.py`, `build_batch56_scripts.py`, and `render_batch56_wave.py`), evaluate `(current_date - last_refresh_date) >= 45 days`.
+- **Automatic Style Season Upgrade (`S1 → S2 → S3 …`):** Whenever `>= 45` days have passed, automatically:
+  1. **Swap Out 4–5 Most-Used Templates:** Move the 4–5 highest-usage active templates into `retired_templates` (so they are never immediately repeated) and activate 4–5 brand-new Stickman templates from the `T11`–`T20` next-season catalog (`T11_vintage_newspaper`, `T12_risograph_print`, `T13_bauhaus_grid`, `T14_craft_cardboard`, `T15_isometric_lab`, `T16_minimal_monochrome`, `T17_pastel_magazine`, `T18_cyber_amber_hud`, `T19_whiteboard_marker`, `T20_museum_plaque`).
+  2. **Evolve Remaining 5–6 Templates:** Generate fresh `season_overrides` (evolved accent colors, caption highlight tints, and cut-transition accents) applied live by `renderer/scene.html` so the channel visibly levels up every 45–60 days.
+  3. **Preserve All Core Quality Guardrails:** Every auto-refreshed template strictly obeys (a) 100% rock-solid static camera (zero zoom/pan/wobble), (b) literal story-matched props, (c) natural human voiceover + subtle `-24 dB` music/SFX, and (d) `< 3.8 MB` file-size cap.
+  4. **Update State & Queue Logs:** Increment `current_season`, update `last_refresh_date` in `weekly-batch/style_state.json`, and log `style_season` on every entry in `weekly-batch/queue.json`.
 
 ---
 
 ## 4. Natural Human Voiceover & Cinema Audio Mix
 - **Voice:** `en-US-AndrewNeural` (primary) / `en-US-BrianNeural` (fallback) at natural **`+4%` to `+8%`** rate, **`+0Hz`** pitch (NEVER robotic `+18%`).
 - **Pacing & Mastering (`scripts/tts.py`):** FFmpeg `silenceremove` trimming dead-air pauses `> 150ms` + gentle `acompressor` + warm clarity EQ + `loudnorm I=-16 TP=-1.5`.
-- **3-Layer Mix (`scripts/sfx.py`):** Voiceover `0 dB` + subtle copyright-free music bed at **`-24 dB`** sidechain-ducked under narration (`dark_ambient_bgm.wav` for `T08`/`T09`; `editorial_beat_bgm.wav` for `T01`–`T07`, `T10`) + crisp transition/reveal SFX at `-13 dB`.
+- **3-Layer Mix (`scripts/sfx.py`):** Voiceover `0 dB` + subtle copyright-free music bed at **`-24 dB`** sidechain-ducked under narration (`dark_ambient_bgm.wav` for moody templates `T08`/`T09`/`T18`/`T20`; `editorial_beat_bgm.wav` for all others) + crisp transition/reveal SFX at `-13 dB`.
 
 ---
 
@@ -73,7 +82,8 @@ Every template has its own unique **background texture/canvas, stickman drawing 
 - **`weekly-batch/upload_drip.py`:** `BATCH_SIZE = 8`, `time.sleep(240)` between POSTs (skipped after 8th), chronological sorting of `uploaded: false`, `now_utc + 2 hours` safety buffer (reassigns to earliest unused future `11:30:00Z` slot — never jumps to end of queue), `"privacy_status": "private"`, and pre/post `validate_queue()` (zero duplicate dates, strict `YYYY-MM-DDT11:30:00Z`, zero unintentional gaps, zero `template_id` repeats in any 10 consecutive days).
 - **`.github/workflows/daily-drip.yml`:** `timeout-minutes: 45`.
 - **Commands:**
-  - Assign 10-template rotation: `python3 scripts/assign_visual_dna.py weekly_scripts_v4 0`
+  - Check / auto-refresh 45-day style season: `python3 scripts/style_evolution.py` (test future season: `--simulate-date YYYY-MM-DD --dry-run`)
+  - Assign active seasonal 10-template rotation: `python3 scripts/assign_visual_dna.py weekly_scripts_v4 0`
   - Render 10-template PNG showcase: `node scripts/render_10_template_preview.mjs`
   - Render single Short: `node scripts/render.mjs <script.json> <output.mp4> --workers 2 --rate +8%`
   - Verify strict compliance: `python3 scripts/verify.py <output.mp4>`

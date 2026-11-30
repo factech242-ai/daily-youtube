@@ -71,6 +71,7 @@ def sync_to_repo(commit_msg: str, push: bool = True):
                 "category": meta["category"],
                 "template_id": meta["template_id"],
                 "template_name": meta["template_name"],
+                "style_season": meta.get("style_season", "S1"),
                 "visual_style": meta["template_name"],
                 "visual_signature": meta["visual_signature"],
                 "filename": meta["repo_filename"],
@@ -117,6 +118,14 @@ def main():
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--no-push", action="store_true")
     args = parser.parse_args()
+
+    # Automatic 45-Day Style Season Refresh check at the start of every batch run!
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import style_evolution  # noqa: E402
+    state, did_refresh = style_evolution.check_and_refresh_season(REPO_DIR / "weekly-batch" / "style_state.json")
+    if did_refresh:
+        import assign_visual_dna  # noqa: E402
+        assign_visual_dna.assign_directory(SCRIPTS_DIR, 0)
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     qa_dir = OUT_DIR / "_qa"

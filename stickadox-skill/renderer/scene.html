@@ -315,7 +315,7 @@
   const watermark = document.getElementById('watermark');
   const transitionWipe = document.getElementById('transition-wipe');
 
-  // ── Strictly Enforced 10-Template Registry (ZERO Legacy Dark-Neon Fallback!) ──
+  // ── Strictly Enforced 20-Template Seasonal Registry (S1=T01..T10, Reserve=T11..T20; ZERO Legacy Dark-Neon!) ──
   const TEMPLATE_MAP = {
     T01: 'T01_editorial_paper',
     T02: 'T02_chalkboard_academy',
@@ -327,6 +327,17 @@
     T08: 'T08_noir_spotlight',
     T09: 'T09_retro_terminal',
     T10: 'T10_flat_pop_studio',
+    // Automatic 45-Day Next-Season Refresh Pool (S2/S3/S4+)
+    T11: 'T11_vintage_newspaper',
+    T12: 'T12_risograph_print',
+    T13: 'T13_bauhaus_grid',
+    T14: 'T14_craft_cardboard',
+    T15: 'T15_isometric_lab',
+    T16: 'T16_minimal_monochrome',
+    T17: 'T17_pastel_magazine',
+    T18: 'T18_cyber_amber_hud',
+    T19: 'T19_whiteboard_marker',
+    T20: 'T20_museum_plaque',
   };
   const VALID_TEMPLATE_NAMES = new Set(Object.values(TEMPLATE_MAP));
 
@@ -335,8 +346,8 @@
     if (TEMPLATE_MAP[raw]) return TEMPLATE_MAP[raw];
     if (VALID_TEMPLATE_NAMES.has(raw)) return raw;
     throw new Error(
-      `[FACTECK v5.0] Legacy or unsupported template "${raw}" is retired and blocked. ` +
-      `Must specify one of T01..T10 (${Object.values(TEMPLATE_MAP).join(', ')}).`
+      `[FACTECK v5.1] Legacy or unsupported template "${raw}" is retired and blocked. ` +
+      `Must specify an active template from T01..T20.`
     );
   }
 
@@ -528,6 +539,24 @@
       };
     }
 
+    // T11..T20 Automatic Next-Season Refresh Presets
+    const RESERVE_THEMES = {
+      T11_vintage_newspaper: { bg: '#EFE8D8', band: '#E5DBC5', floor: '#DFD4BC', ink: '#1C1917', accent: '#991B1B', accent2: '#1E3A8A', muted: '#57534E', card: '#F7F2E6', shadow: 'rgba(28,25,23,0.16)', isLight: true, headFont: "'Roboto Slab', Georgia, serif", bodyFont: "'Liberation Serif', Georgia, serif", floorY: 1270 },
+      T12_risograph_print:   { bg: '#FDF6EC', band: '#CCFBF1', floor: '#F5E8D7', ink: '#0F4C5C', accent: '#E36414', accent2: '#0F766E', muted: '#334155', card: '#FFFFFF', shadow: 'rgba(15,76,92,0.16)', isLight: true, headFont: "'Montserrat', sans-serif", bodyFont: "'Space Grotesk', sans-serif", floorY: 1270 },
+      T13_bauhaus_grid:      { bg: '#F7F4EB', band: '#FACC15', floor: '#E8E3D5', ink: '#111827', accent: '#DC2626', accent2: '#1D4ED8', muted: '#374151', card: '#FFFFFF', shadow: 'rgba(17,24,39,0.18)', isLight: true, headFont: "'Bebas Neue', sans-serif", bodyFont: "'Inter', sans-serif", floorY: 1280 },
+      T14_craft_cardboard:   { bg: '#D6B88D', band: '#C8A575', floor: '#B99260', ink: '#1C1917', accent: '#991B1B', accent2: '#FFFFFF', muted: '#44403C', card: '#FBF7EE', shadow: 'rgba(28,25,23,0.24)', isLight: true, headFont: "'Humor Sans', cursive", bodyFont: "'Inter', sans-serif", floorY: 1270 },
+      T15_isometric_lab:     { bg: '#F8FAFC', band: '#DBEAFE', floor: '#E2E8F0', ink: '#1E3A8A', accent: '#2563EB', accent2: '#0EA5E9', muted: '#475569', card: '#FFFFFF', shadow: 'rgba(30,58,138,0.12)', isLight: true, headFont: "'JetBrains Mono', monospace", bodyFont: "'Space Grotesk', sans-serif", floorY: 1275 },
+      T16_minimal_monochrome:{ bg: '#FAFAFA', band: '#E5E7EB', floor: '#F3F4F6', ink: '#09090B', accent: '#FF3B30', accent2: '#09090B', muted: '#52525B', card: '#FFFFFF', shadow: 'rgba(9,9,11,0.14)', isLight: true, headFont: "'Bebas Neue', sans-serif", bodyFont: "'Inter', sans-serif", floorY: 1280 },
+      T17_pastel_magazine:   { bg: '#F2F7F4', band: '#FCE7F3', floor: '#E4EFE8', ink: '#1F2937', accent: '#BE185D', accent2: '#0D9488', muted: '#4B5563', card: '#FFFFFF', shadow: 'rgba(31,41,55,0.10)', isLight: true, headFont: "'Roboto Slab', serif", bodyFont: "'Montserrat', sans-serif", floorY: 1275 },
+      T18_cyber_amber_hud:   { bg: '#161513', band: '#26221C', floor: '#0E0D0B', ink: '#FDE68A', accent: '#F59E0B', accent2: '#FAF5E8', muted: '#D6C7A9', card: '#1E1B16', shadow: 'rgba(0,0,0,0.65)', isLight: false, headFont: "'JetBrains Mono', monospace", bodyFont: "'JetBrains Mono', monospace", floorY: 1270 },
+      T19_whiteboard_marker: { bg: '#FFFFFF', band: '#F1F5F9', floor: '#E2E8F0', ink: '#111827', accent: '#DC2626', accent2: '#2563EB', muted: '#475569', card: '#F8FAFC', shadow: 'rgba(15,23,42,0.12)', isLight: true, headFont: "'Humor Sans', cursive", bodyFont: "'Comic Neue', sans-serif", floorY: 1265 },
+      T20_museum_plaque:     { bg: '#1B2A24', band: '#263B33', floor: '#121D19', ink: '#FAF5E8', accent: '#D4AF37', accent2: '#E5D3B3', muted: '#CBD5C0', card: '#14201C', shadow: 'rgba(0,0,0,0.62)', isLight: false, headFont: "'Roboto Slab', Georgia, serif", bodyFont: "'Inter', sans-serif", floorY: 1275 },
+    };
+
+    if (RESERVE_THEMES[tpl]) {
+      return { ...RESERVE_THEMES[tpl] };
+    }
+
     // T10_flat_pop_studio
     const st = STUDIO_BACKDROPS[scIdx % STUDIO_BACKDROPS.length];
     return {
@@ -540,6 +569,18 @@
       headFont: "'Montserrat', 'Inter Display', sans-serif",
       bodyFont: "'Montserrat', 'Inter', sans-serif",
       floorY: 1275,
+    };
+  }
+
+  function applySeasonOverride(th, manifest) {
+    const ov = manifest && manifest.season_override;
+    if (!ov || typeof ov !== 'object') return th;
+    return {
+      ...th,
+      accent: ov.accent || th.accent,
+      accent2: ov.accent2 || th.accent2,
+      captionActiveOverride: ov.caption_active || null,
+      transitionOverride: ov.transition || null,
     };
   }
 
@@ -907,6 +948,94 @@
       c.fillStyle = '#22C55E';
       c.font = '700 20px "JetBrains Mono", monospace';
       c.fillText(`SYS::OK  |  MEM: 64TB  |  SCENE_0${scIdx + 1}`, 66, 1362);
+    }
+
+    // 11..20: Automatic 45-Day Next-Season Refresh Canvas Textures (T11..T20)
+    else if (tpl === 'T11_vintage_newspaper') {
+      // Classic broadsheet newsprint column rules + double masthead header
+      c.fillStyle = '#1C1917';
+      c.fillRect(48, 86, W - 96, 6);
+      c.fillRect(48, 96, W - 96, 2);
+      c.strokeStyle = 'rgba(28,25,23,0.16)';
+      c.lineWidth = 2;
+      for (const cx of [360, 720]) { c.beginPath(); c.moveTo(cx, 110); c.lineTo(cx, 1270); c.stroke(); }
+      c.fillStyle = th.floor;
+      c.fillRect(0, 1270, W, H - 1270);
+      c.fillStyle = '#1C1917';
+      c.fillRect(48, 1268, W - 96, 5);
+    } else if (tpl === 'T12_risograph_print') {
+      // Dual-ink Risograph offset geometric overprint shapes + registration marks
+      c.fillStyle = 'rgba(15,118,110,0.18)';
+      c.fillRect(80, 290, 640, 760);
+      c.fillStyle = 'rgba(227,100,20,0.16)';
+      c.beginPath(); c.arc(720, 720, 340, 0, Math.PI * 2); c.fill();
+      c.fillStyle = th.floor;
+      c.fillRect(0, 1270, W, H - 1270);
+      c.fillStyle = '#0F4C5C';
+      c.fillRect(0, 1268, W, 6);
+    } else if (tpl === 'T13_bauhaus_grid') {
+      // Bold primary Bauhaus architectural blocks
+      c.fillStyle = '#FACC15'; c.fillRect(0, 0, 340, 520);
+      c.fillStyle = '#1D4ED8'; c.fillRect(W - 180, 520, 180, 760);
+      c.fillStyle = '#111827';
+      c.fillRect(340, 0, 6, 1280);
+      c.fillRect(0, 520, W, 6);
+      c.fillStyle = th.floor; c.fillRect(0, 1280, W, H - 1280);
+      c.fillStyle = '#111827'; c.fillRect(0, 1278, W, 6);
+    } else if (tpl === 'T14_craft_cardboard') {
+      // Warm kraft paper grain + subtle diagonal corrugated weave
+      const rng = seeded(404 + scIdx * 13);
+      c.fillStyle = 'rgba(28,25,23,0.06)';
+      for (let i = 0; i < 650; i++) c.fillRect(rng() * W, rng() * H, 4, 2);
+      c.fillStyle = th.floor; c.fillRect(0, 1270, W, H - 1270);
+      c.strokeStyle = '#1C1917'; c.lineWidth = 5;
+      c.beginPath(); c.moveTo(44, 1270); c.lineTo(W - 44, 1270); c.stroke();
+    } else if (tpl === 'T15_isometric_lab') {
+      // Crisp cobalt isometric 30-degree laboratory grid
+      c.strokeStyle = 'rgba(37,99,235,0.12)'; c.lineWidth = 1.5;
+      for (let k = -H; k < W + H; k += 64) {
+        c.beginPath(); c.moveTo(k, 0); c.lineTo(k + H * 1.732, H); c.stroke();
+        c.beginPath(); c.moveTo(k, 0); c.lineTo(k - H * 1.732, H); c.stroke();
+      }
+      c.fillStyle = th.floor; c.fillRect(0, 1275, W, H - 1275);
+      c.fillStyle = '#2563EB'; c.fillRect(48, 1273, W - 96, 5);
+    } else if (tpl === 'T16_minimal_monochrome') {
+      c.fillStyle = '#FF3B30'; c.fillRect(52, 92, 160, 8);
+      c.fillStyle = '#09090B'; c.fillRect(212, 96, W - 264, 2);
+      c.fillStyle = th.floor; c.fillRect(0, 1280, W, H - 1280);
+      c.fillStyle = '#09090B'; c.fillRect(0, 1278, W, 6);
+    } else if (tpl === 'T17_pastel_magazine') {
+      c.fillStyle = th.band;
+      c.beginPath(); c.roundRect(64, 290, W - 128, 920, 48); c.fill();
+      c.fillStyle = th.floor; c.fillRect(0, 1275, W, H - 1275);
+    } else if (tpl === 'T18_cyber_amber_hud') {
+      // Matte warm-charcoal avionics telemetry grid (zero neon!)
+      c.strokeStyle = 'rgba(245,158,11,0.12)'; c.lineWidth = 1.5;
+      for (let x = 48; x < W - 48; x += 72) { c.beginPath(); c.moveTo(x, 96); c.lineTo(x, 1270); c.stroke(); }
+      c.strokeStyle = 'rgba(245,158,11,0.55)'; c.lineWidth = 3;
+      c.strokeRect(42, 92, W - 84, 1245);
+      c.fillStyle = th.floor; c.fillRect(0, 1270, W, H - 1270);
+      c.fillStyle = '#F59E0B'; c.fillRect(42, 1268, W - 84, 4);
+    } else if (tpl === 'T19_whiteboard_marker') {
+      // Bright glossy dry-erase whiteboard + aluminum marker tray!
+      c.strokeStyle = '#CBD5E1'; c.lineWidth = 8;
+      c.strokeRect(24, 92, W - 48, 1220);
+      c.fillStyle = '#94A3B8'; c.fillRect(0, 1312, W, 32);
+      c.fillStyle = '#CBD5E1'; c.fillRect(0, 1312, W, 10);
+      // Red & blue dry-erase markers resting on tray
+      c.fillStyle = '#DC2626'; c.fillRect(150, 1296, 92, 16);
+      c.fillStyle = '#2563EB'; c.fillRect(264, 1296, 92, 16);
+      c.fillStyle = th.floor; c.fillRect(0, 1344, W, H - 1344);
+    } else if (tpl === 'T20_museum_plaque') {
+      // Deep matte gallery wall + warm gallery overhead wash + brass molding
+      const g = c.createRadialGradient(540, 420, 40, 540, 620, 820);
+      g.addColorStop(0, 'rgba(212,175,55,0.18)');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      c.fillStyle = g; c.fillRect(0, 0, W, 1275);
+      c.strokeStyle = '#D4AF37'; c.lineWidth = 3;
+      c.strokeRect(48, 96, W - 96, 1220);
+      c.fillStyle = th.floor; c.fillRect(0, 1275, W, H - 1275);
+      c.fillStyle = '#D4AF37'; c.fillRect(48, 1273, W - 96, 4);
     }
 
     // 10. T10 — Flat Pop Studio (Rich saturated matte backdrops snap-changing per scene + cyclorama arch!)
@@ -1791,7 +1920,7 @@
     const scDur = Math.max(0.1, sc.end - sc.start);
     const sceneT = Math.max(0, t - sc.start);
     const p = clamp(sceneT / scDur, 0, 1);
-    const th = getTemplateTheme(tpl, scIdx, sc);
+    const th = applySeasonOverride(getTemplateTheme(tpl, scIdx, sc), MANIFEST);
 
     // 1. Locked Progress Bar, Top Meta & Watermark
     progressTrack.style.background = tpl === 'T06_swiss_split' ? 'rgba(255,255,255,0.28)' : th.isLight ? 'rgba(17,24,39,0.14)' : 'rgba(255,255,255,0.18)';
@@ -1800,18 +1929,29 @@
 
     topMeta.style.fontFamily = th.bodyFont;
     topMeta.style.color = tpl === 'T06_swiss_split' ? th.topInk : th.isLight ? th.ink : th.muted;
+    const seasonTag = MANIFEST.style_season ? ` · ${MANIFEST.style_season}` : '';
     const metaLabels = {
-      T01_editorial_paper: ['FACTECK · REPORT', `PART 0${scIdx + 1} / 0${scenes.length}`],
-      T02_chalkboard_academy: ['FACTECK ACADEMY', `BOARD 0${scIdx + 1} / 0${scenes.length}`],
-      T03_blueprint_schematic: ['FACTECK // SCHEMATIC', `DWG-0${scIdx + 1}`],
-      T04_comic_halftone: ['FACTECK COMICS!', `ISSUE #0${scIdx + 1}`],
-      T05_notebook_doodle: ['FIELD NOTES', `PAGE 0${scIdx + 1}`],
-      T06_swiss_split: ['FACTECK · ARCHIVE', `0${scIdx + 1} / 0${scenes.length}`],
-      T07_pitch_deck: ['FACTECK BRIEFING', `SLIDE 0${scIdx + 1} OF 0${scenes.length}`],
-      T08_noir_spotlight: ['FACTECK PRESENTS', `ACT 0${scIdx + 1}`],
+      T01_editorial_paper: [`FACTECK · REPORT${seasonTag}`, `PART 0${scIdx + 1} / 0${scenes.length}`],
+      T02_chalkboard_academy: [`FACTECK ACADEMY${seasonTag}`, `BOARD 0${scIdx + 1} / 0${scenes.length}`],
+      T03_blueprint_schematic: [`FACTECK // SCHEMATIC${seasonTag}`, `DWG-0${scIdx + 1}`],
+      T04_comic_halftone: [`FACTECK COMICS!${seasonTag}`, `ISSUE #0${scIdx + 1}`],
+      T05_notebook_doodle: [`FIELD NOTES${seasonTag}`, `PAGE 0${scIdx + 1}`],
+      T06_swiss_split: [`FACTECK · ARCHIVE${seasonTag}`, `0${scIdx + 1} / 0${scenes.length}`],
+      T07_pitch_deck: [`FACTECK BRIEFING${seasonTag}`, `SLIDE 0${scIdx + 1} OF 0${scenes.length}`],
+      T08_noir_spotlight: [`FACTECK PRESENTS${seasonTag}`, `ACT 0${scIdx + 1}`],
       T09_retro_terminal: ['facteck@sys:~/briefing — bash', `[0${scIdx + 1}/0${scenes.length}]`],
-      T10_flat_pop_studio: ['FACTECK STUDIO', `0${scIdx + 1} · 0${scenes.length}`],
-    }[tpl];
+      T10_flat_pop_studio: [`FACTECK STUDIO${seasonTag}`, `0${scIdx + 1} · 0${scenes.length}`],
+      T11_vintage_newspaper: [`THE FACTECK CHRONICLE${seasonTag}`, `COL 0${scIdx + 1}`],
+      T12_risograph_print: [`FACTECK PRESS${seasonTag}`, `PRINT 0${scIdx + 1}`],
+      T13_bauhaus_grid: [`FACTECK · MODULAR${seasonTag}`, `0${scIdx + 1} / 0${scenes.length}`],
+      T14_craft_cardboard: [`FACTECK WORKSHOP${seasonTag}`, `NOTE 0${scIdx + 1}`],
+      T15_isometric_lab: [`FACTECK // LAB${seasonTag}`, `EXP-0${scIdx + 1}`],
+      T16_minimal_monochrome: [`FACTECK MONO${seasonTag}`, `0${scIdx + 1} / 0${scenes.length}`],
+      T17_pastel_magazine: [`FACTECK DIGEST${seasonTag}`, `VOL 0${scIdx + 1}`],
+      T18_cyber_amber_hud: [`FACTECK AVIONICS${seasonTag}`, `SYS-0${scIdx + 1}`],
+      T19_whiteboard_marker: [`FACTECK WHITEBOARD${seasonTag}`, `STEP 0${scIdx + 1}`],
+      T20_museum_plaque: [`FACTECK GALLERY${seasonTag}`, `EXHIBIT 0${scIdx + 1}`],
+    }[tpl] || [`FACTECK${seasonTag}`, `0${scIdx + 1} / 0${scenes.length}`];
     metaLeft.textContent = metaLabels[0];
     metaRight.textContent = metaLabels[1];
     topMeta.style.top = tpl === 'T09_retro_terminal' ? '47px' : '42px';
@@ -1897,7 +2037,7 @@
     // 6. Clean subtle cut transition (zero wobble or camera shake)
     if (scIdx > 0 && sceneT < 0.08) {
       transitionWipe.style.opacity = ((1 - sceneT / 0.08) * 0.14).toFixed(3);
-      transitionWipe.style.background = th.accent;
+      transitionWipe.style.background = th.transitionOverride || th.accent;
     } else {
       transitionWipe.style.opacity = '0';
     }

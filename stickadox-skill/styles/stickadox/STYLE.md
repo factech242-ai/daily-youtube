@@ -78,3 +78,24 @@
 - **Stickman:** Bold matte-black smooth-stroke stickman wrapped in a thick `14px` crisp white studio sticker cutout contour so it pops explosively off every saturated backdrop.
 - **Typography:** `Montserrat` ExtraBold/Black geometric display.
 - **Callout & Captions:** Chunky rounded white studio pill-badge counter (`border-radius: 999px`) and rounded white pill captions with solid studio-color highlight pill on the active word.
+
+---
+
+## Automatic 45-Day Style Season Refresh & Reserve Catalog (`S1 → S2 → S3 …`)
+
+Tracked automatically in `weekly-batch/style_state.json` and executed by `scripts/style_evolution.py` at the start of every new batch whenever `(current_date - last_refresh_date) >= 45 days`:
+- **Swap Out 4–5 Most-Used Templates:** Retires the top 4–5 highest-usage templates into `retired_templates` so they do not immediately repeat.
+- **Activate 4–5 Brand-New Next-Season Templates (`T11`–`T20`):**
+  - `T11_vintage_newspaper` — Broadsheet newsprint columns, double editorial masthead, classic serif headlines
+  - `T12_risograph_print` — Dual-ink teal/coral Risograph art print overprint & grain
+  - `T13_bauhaus_grid` — Bold primary red/blue/yellow Bauhaus architectural blocks & geometric stickman
+  - `T14_craft_cardboard` — Warm kraft-paper cardboard texture, bold black marker & taped note cards
+  - `T15_isometric_lab` — Crisp cobalt-on-white 30° isometric laboratory grid & technical readouts
+  - `T16_minimal_monochrome` — Stark black-and-white editorial minimalism with single electric vermilion accent
+  - `T17_pastel_magazine` — Soft sage/peach/lavender editorial digest spread & rounded pull-quote cards
+  - `T18_cyber_amber_hud` — Matte warm-charcoal avionics cockpit telemetry (NOT legacy dark-neon)
+  - `T19_whiteboard_marker` — Bright glossy dry-erase whiteboard with aluminum tray & chisel-tip marker stickman
+  - `T20_museum_plaque` — Deep matte gallery wall with warm brass molding & gallery exhibition plaques
+- **Evolve Remaining 5–6 Templates:** Writes fresh seasonal `season_overrides` (evolved accent colors, caption highlights, and cut-transition tints) rendered live by `renderer/scene.html`.
+- **Guardrails Locked Forever:** Every auto-refreshed template enforces 100% rock-solid static camera, literal story-matched props, natural voiceover + `-24 dB` ducked audio, and `< 3.8 MB` file-size cap.
+

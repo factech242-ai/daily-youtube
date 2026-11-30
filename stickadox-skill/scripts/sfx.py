@@ -109,7 +109,10 @@ def build_audio_mix(work_dir: Path, assets_dir: Path | None = None):
 
     narration_wav = work_dir / "narration.wav"
     tpl_name = timeline.get("template_name") or timeline.get("template_id") or timeline.get("art_style", "T01_editorial_paper")
-    use_moody_bed = tpl_name in {"T08", "T09", "T08_noir_spotlight", "T09_retro_terminal"}
+    use_moody_bed = tpl_name in {
+        "T08", "T09", "T18", "T20",
+        "T08_noir_spotlight", "T09_retro_terminal", "T18_cyber_amber_hud", "T20_museum_plaque",
+    }
     bgm_path = assets["bgm"] if use_moody_bed else assets.get("bgm_editorial", assets["bgm"])
     mix_wav = work_dir / "mix.wav"
 

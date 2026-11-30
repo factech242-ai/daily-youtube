@@ -10,7 +10,8 @@
     "duration_sec": 52.84,
     "uploaded_at": "2026-11-28T13:50:32Z",
     "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/31f889f5b12f7bd5d771fba607092ea6c64895ea/weekly-batch/videos/01_What_If_You_Stopped_Sleeping_Forever.mp4",
-    "template_id": "T01"
+    "template_id": "T01",
+    "style_season": "S1"
   },
   {
     "index": 2,
@@ -23,7 +24,8 @@
     "duration_sec": 56.73,
     "uploaded_at": "2026-11-28T13:50:35Z",
     "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/31f889f5b12f7bd5d771fba607092ea6c64895ea/weekly-batch/videos/02_What_If_Everyone_Could_Hear_Your_Inner_Monologue.mp4",
-    "template_id": "T02"
+    "template_id": "T02",
+    "style_season": "S1"
   },
   {
     "index": 3,
@@ -36,7 +38,8 @@
     "duration_sec": 51.86,
     "uploaded_at": "2026-11-28T13:50:37Z",
     "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/31f889f5b12f7bd5d771fba607092ea6c64895ea/weekly-batch/videos/03_What_If_You_Could_See_Everyones_Countdown_Timer.mp4",
-    "template_id": "T03"
+    "template_id": "T03",
+    "style_season": "S1"
   },
   {
     "index": 12,
@@ -53,7 +56,8 @@
     "visual_signature": "noir_spotlight + amber_gold + stat_counter",
     "uploaded_at": "2026-11-29T21:12:16Z",
     "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/01405b9f6a575f02f860f1ac735fe35a7740e7aa/weekly-batch/videos/12_What_If_You_Could_See_Ten_Seconds_Into_The_Future.mp4",
-    "template_id": "T04"
+    "template_id": "T04",
+    "style_season": "S1"
   },
   {
     "index": 4,
@@ -66,7 +70,8 @@
     "duration_sec": 54.14,
     "uploaded_at": "2026-11-28T13:50:39Z",
     "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/31f889f5b12f7bd5d771fba607092ea6c64895ea/weekly-batch/videos/04_What_If_You_Could_Pause_Time_For_Everyone_Except_Yourself.mp4",
-    "template_id": "T05"
+    "template_id": "T05",
+    "style_season": "S1"
   },
   {
     "index": 13,
@@ -83,7 +88,8 @@
     "visual_signature": "isometric_room + emerald_mint + kinetic_callout",
     "uploaded_at": "2026-11-29T21:16:16Z",
     "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/01405b9f6a575f02f860f1ac735fe35a7740e7aa/weekly-batch/videos/13_What_If_Your_Brain_Ran_At_One_Hundred_Times_Speed.mp4",
-    "template_id": "T06"
+    "template_id": "T06",
+    "style_season": "S1"
   },
   {
     "index": 5,
@@ -96,7 +102,8 @@
     "duration_sec": 53.68,
     "uploaded_at": "2026-11-28T14:09:35Z",
     "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/bea6aead437b38e9ff7eaa264b3e447adce7f089/weekly-batch/videos/05_What_If_You_Could_Read_Every_Lie_Instantly.mp4",
-    "template_id": "T07"
+    "template_id": "T07",
+    "style_season": "S1"
   },
   {
     "index": 14,
@@ -113,7 +120,8 @@
     "visual_signature": "split_vs_arena + cyan_blue + progress_gauge",
     "uploaded_at": "2026-11-29T21:20:17Z",
     "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/01405b9f6a575f02f860f1ac735fe35a7740e7aa/weekly-batch/videos/14_What_If_You_Could_Switch_Bodies_With_Anyone_For_An_Hour.mp4",
-    "template_id": "T08"
+    "template_id": "T08",
+    "style_season": "S1"
   },
   {
     "index": 6,
@@ -126,7 +134,8 @@
     "duration_sec": 59.13,
     "uploaded_at": "2026-11-28T14:09:37Z",
     "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/bea6aead437b38e9ff7eaa264b3e447adce7f089/weekly-batch/videos/06_What_If_You_Lived_The_Same_Day_Ten_Thousand_Times.mp4",
-    "template_id": "T09"
+    "template_id": "T09",
+    "style_season": "S1"
   },
   {
     "index": 15,
@@ -142,7 +151,8 @@
     "duration_sec": 34.88,
     "uploaded_at": "2026-11-30T12:33:04Z",
     "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/6d75bbec3e0a288b5107fdda9d913e73ebf6310c/weekly-batch/videos/b56_01_How_Netflix_Destroyed_Blockbuster_In_10_Years.mp4",
-    "template_id": "T10"
+    "template_id": "T10",
+    "style_season": "S1"
   },
   {
     "index": 7,
@@ -159,7 +169,8 @@
     "visual_signature": "halftone_editorial + cyan_blue + holo_card",
     "uploaded_at": "2026-11-29T12:18:58Z",
     "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/b918fe713b3917df1553e57ff8b910b016873749/weekly-batch/videos/07_What_If_You_Could_Feel_Zero_Physical_Pain.mp4",
-    "template_id": "T01"
+    "template_id": "T01",
+    "style_season": "S1"
   },
   {
     "index": 16,
@@ -175,7 +186,8 @@
     "duration_sec": 35.55,
     "uploaded_at": "2026-11-30T12:37:04Z",
     "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/6d75bbec3e0a288b5107fdda9d913e73ebf6310c/weekly-batch/videos/b56_02_7_Wild_Tech_Facts_In_30_Seconds.mp4",
-    "template_id": "T02"
+    "template_id": "T02",
+    "style_season": "S1"
   },
   {
     "index": 8,
@@ -192,7 +204,8 @@
     "visual_signature": "dark_neon_grid + monochrome + kinetic_callout",
     "uploaded_at": "2026-11-29T12:22:58Z",
     "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/b918fe713b3917df1553e57ff8b910b016873749/weekly-batch/videos/08_What_If_Money_Disappeared_From_Earth_Tonight.mp4",
-    "template_id": "T03"
+    "template_id": "T03",
+    "style_season": "S1"
   },
   {
     "index": 17,
@@ -208,7 +221,8 @@
     "duration_sec": 31.95,
     "uploaded_at": "2026-11-30T12:41:05Z",
     "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/6d75bbec3e0a288b5107fdda9d913e73ebf6310c/weekly-batch/videos/b56_03_How_Undersea_Cables_Carry_99_Of_The_Internet.mp4",
-    "template_id": "T04"
+    "template_id": "T04",
+    "style_season": "S1"
   },
   {
     "index": 9,
@@ -225,7 +239,8 @@
     "visual_signature": "blueprint_lab + cyan_blue + split_badge",
     "uploaded_at": "2026-11-29T12:26:59Z",
     "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/b918fe713b3917df1553e57ff8b910b016873749/weekly-batch/videos/09_What_If_You_Could_Edit_Your_Own_Memories.mp4",
-    "template_id": "T05"
+    "template_id": "T05",
+    "style_season": "S1"
   },
   {
     "index": 18,
@@ -241,7 +256,8 @@
     "duration_sec": 37.05,
     "uploaded_at": "2026-11-30T12:45:05Z",
     "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/6d75bbec3e0a288b5107fdda9d913e73ebf6310c/weekly-batch/videos/b56_04_How_NVIDIA_Went_From_A_Denny_s_Booth_To_3_Trillion.mp4",
-    "template_id": "T06"
+    "template_id": "T06",
+    "style_season": "S1"
   },
   {
     "index": 10,
@@ -258,7 +274,8 @@
     "visual_signature": "offwhite_studio + crimson_coral + kinetic_callout",
     "uploaded_at": "2026-11-29T12:30:59Z",
     "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/b918fe713b3917df1553e57ff8b910b016873749/weekly-batch/videos/10_What_If_You_Never_Aged_Past_Twenty_Five.mp4",
-    "template_id": "T07"
+    "template_id": "T07",
+    "style_season": "S1"
   },
   {
     "index": 19,
@@ -274,7 +291,8 @@
     "duration_sec": 36.62,
     "uploaded_at": "2026-11-30T12:49:06Z",
     "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/6d75bbec3e0a288b5107fdda9d913e73ebf6310c/weekly-batch/videos/b56_05_7_Mind_Blowing_Space_Tech_Facts.mp4",
-    "template_id": "T08"
+    "template_id": "T08",
+    "style_season": "S1"
   },
   {
     "index": 20,
@@ -290,7 +308,8 @@
     "duration_sec": 33.7,
     "uploaded_at": "2026-11-30T12:53:06Z",
     "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/6d75bbec3e0a288b5107fdda9d913e73ebf6310c/weekly-batch/videos/b56_06_How_GPS_Works_With_Zero_Internet.mp4",
-    "template_id": "T09"
+    "template_id": "T09",
+    "style_season": "S1"
   },
   {
     "index": 21,
@@ -306,7 +325,8 @@
     "duration_sec": 34.01,
     "uploaded_at": "2026-11-30T12:57:06Z",
     "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/6d75bbec3e0a288b5107fdda9d913e73ebf6310c/weekly-batch/videos/b56_07_How_YouTube_Started_As_A_Failed_Dating_Site.mp4",
-    "template_id": "T10"
+    "template_id": "T10",
+    "style_season": "S1"
   },
   {
     "index": 22,
@@ -322,7 +342,8 @@
     "duration_sec": 37.58,
     "uploaded_at": "2026-11-30T13:01:07Z",
     "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/6d75bbec3e0a288b5107fdda9d913e73ebf6310c/weekly-batch/videos/b56_08_7_Crazy_AI_Facts_You_Didn_t_Know.mp4",
-    "template_id": "T01"
+    "template_id": "T01",
+    "style_season": "S1"
   },
   {
     "index": 23,
@@ -337,7 +358,8 @@
     "size_mb": 1.6,
     "duration_sec": 36.17,
     "template_id": "T01",
-    "template_name": "T01_editorial_paper"
+    "template_name": "T01_editorial_paper",
+    "style_season": "S1"
   },
   {
     "index": 24,
@@ -352,7 +374,8 @@
     "size_mb": 1.82,
     "duration_sec": 33.84,
     "template_id": "T02",
-    "template_name": "T02_chalkboard_academy"
+    "template_name": "T02_chalkboard_academy",
+    "style_season": "S1"
   },
   {
     "index": 25,
@@ -367,7 +390,8 @@
     "size_mb": 1.94,
     "duration_sec": 35.23,
     "template_id": "T03",
-    "template_name": "T03_blueprint_schematic"
+    "template_name": "T03_blueprint_schematic",
+    "style_season": "S1"
   },
   {
     "index": 26,
@@ -382,7 +406,8 @@
     "size_mb": 1.73,
     "duration_sec": 31.25,
     "template_id": "T04",
-    "template_name": "T04_comic_halftone"
+    "template_name": "T04_comic_halftone",
+    "style_season": "S1"
   },
   {
     "index": 27,
@@ -397,7 +422,8 @@
     "size_mb": 1.52,
     "duration_sec": 33.6,
     "template_id": "T05",
-    "template_name": "T05_notebook_doodle"
+    "template_name": "T05_notebook_doodle",
+    "style_season": "S1"
   },
   {
     "index": 28,
@@ -412,7 +438,8 @@
     "size_mb": 1.99,
     "duration_sec": 36.77,
     "template_id": "T06",
-    "template_name": "T06_swiss_split"
+    "template_name": "T06_swiss_split",
+    "style_season": "S1"
   },
   {
     "index": 29,
@@ -427,7 +454,8 @@
     "size_mb": 1.84,
     "duration_sec": 31.9,
     "template_id": "T07",
-    "template_name": "T07_pitch_deck"
+    "template_name": "T07_pitch_deck",
+    "style_season": "S1"
   },
   {
     "index": 30,
@@ -442,7 +470,8 @@
     "size_mb": 1.53,
     "duration_sec": 35.97,
     "template_id": "T08",
-    "template_name": "T08_noir_spotlight"
+    "template_name": "T08_noir_spotlight",
+    "style_season": "S1"
   },
   {
     "index": 11,
@@ -459,7 +488,8 @@
     "visual_signature": "blueprint_lab + violet_magenta + progress_gauge",
     "uploaded_at": "2026-11-29T21:08:15Z",
     "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/01405b9f6a575f02f860f1ac735fe35a7740e7aa/weekly-batch/videos/11_What_If_You_Were_The_Last_Human_On_Earth.mp4",
-    "template_id": "T02"
+    "template_id": "T02",
+    "style_season": "S1"
   },
   {
     "index": 31,
@@ -474,7 +504,8 @@
     "size_mb": 1.68,
     "duration_sec": 34.55,
     "template_id": "T09",
-    "template_name": "T09_retro_terminal"
+    "template_name": "T09_retro_terminal",
+    "style_season": "S1"
   },
   {
     "index": 32,
@@ -489,7 +520,8 @@
     "size_mb": 1.69,
     "duration_sec": 30.02,
     "template_id": "T10",
-    "template_name": "T10_flat_pop_studio"
+    "template_name": "T10_flat_pop_studio",
+    "style_season": "S1"
   },
   {
     "index": 33,
@@ -504,7 +536,8 @@
     "size_mb": 1.69,
     "duration_sec": 33.97,
     "template_id": "T01",
-    "template_name": "T01_editorial_paper"
+    "template_name": "T01_editorial_paper",
+    "style_season": "S1"
   },
   {
     "index": 34,
@@ -519,7 +552,8 @@
     "size_mb": 1.53,
     "duration_sec": 33.7,
     "template_id": "T02",
-    "template_name": "T02_chalkboard_academy"
+    "template_name": "T02_chalkboard_academy",
+    "style_season": "S1"
   },
   {
     "index": 35,
@@ -534,7 +568,8 @@
     "size_mb": 1.51,
     "duration_sec": 29.04,
     "template_id": "T03",
-    "template_name": "T03_blueprint_schematic"
+    "template_name": "T03_blueprint_schematic",
+    "style_season": "S1"
   },
   {
     "index": 36,
@@ -549,7 +584,8 @@
     "size_mb": 1.69,
     "duration_sec": 29.05,
     "template_id": "T04",
-    "template_name": "T04_comic_halftone"
+    "template_name": "T04_comic_halftone",
+    "style_season": "S1"
   },
   {
     "index": 37,
@@ -564,7 +600,8 @@
     "size_mb": 1.71,
     "duration_sec": 32.17,
     "template_id": "T05",
-    "template_name": "T05_notebook_doodle"
+    "template_name": "T05_notebook_doodle",
+    "style_season": "S1"
   },
   {
     "index": 38,
@@ -579,7 +616,8 @@
     "size_mb": 1.45,
     "duration_sec": 28.06,
     "template_id": "T06",
-    "template_name": "T06_swiss_split"
+    "template_name": "T06_swiss_split",
+    "style_season": "S1"
   },
   {
     "index": 39,
@@ -594,7 +632,8 @@
     "size_mb": 1.59,
     "duration_sec": 33.22,
     "template_id": "T07",
-    "template_name": "T07_pitch_deck"
+    "template_name": "T07_pitch_deck",
+    "style_season": "S1"
   },
   {
     "index": 40,
@@ -609,7 +648,8 @@
     "size_mb": 1.75,
     "duration_sec": 31.93,
     "template_id": "T08",
-    "template_name": "T08_noir_spotlight"
+    "template_name": "T08_noir_spotlight",
+    "style_season": "S1"
   },
   {
     "index": 41,
@@ -624,7 +664,8 @@
     "size_mb": 1.52,
     "duration_sec": 30.68,
     "template_id": "T09",
-    "template_name": "T09_retro_terminal"
+    "template_name": "T09_retro_terminal",
+    "style_season": "S1"
   },
   {
     "index": 42,
@@ -639,7 +680,8 @@
     "size_mb": 1.61,
     "duration_sec": 31.25,
     "template_id": "T10",
-    "template_name": "T10_flat_pop_studio"
+    "template_name": "T10_flat_pop_studio",
+    "style_season": "S1"
   },
   {
     "index": 43,
@@ -654,7 +696,8 @@
     "size_mb": 1.54,
     "duration_sec": 31.36,
     "template_id": "T01",
-    "template_name": "T01_editorial_paper"
+    "template_name": "T01_editorial_paper",
+    "style_season": "S1"
   },
   {
     "index": 44,
@@ -669,7 +712,8 @@
     "size_mb": 1.78,
     "duration_sec": 29.04,
     "template_id": "T02",
-    "template_name": "T02_chalkboard_academy"
+    "template_name": "T02_chalkboard_academy",
+    "style_season": "S1"
   },
   {
     "index": 45,
@@ -684,7 +728,8 @@
     "size_mb": 1.57,
     "duration_sec": 32.61,
     "template_id": "T03",
-    "template_name": "T03_blueprint_schematic"
+    "template_name": "T03_blueprint_schematic",
+    "style_season": "S1"
   },
   {
     "index": 46,
@@ -699,7 +744,8 @@
     "size_mb": 1.6,
     "duration_sec": 35.39,
     "template_id": "T04",
-    "template_name": "T04_comic_halftone"
+    "template_name": "T04_comic_halftone",
+    "style_season": "S1"
   },
   {
     "index": 47,
@@ -714,7 +760,8 @@
     "size_mb": 1.59,
     "duration_sec": 29.84,
     "template_id": "T05",
-    "template_name": "T05_notebook_doodle"
+    "template_name": "T05_notebook_doodle",
+    "style_season": "S1"
   },
   {
     "index": 48,
@@ -729,7 +776,8 @@
     "size_mb": 1.79,
     "duration_sec": 32.37,
     "template_id": "T06",
-    "template_name": "T06_swiss_split"
+    "template_name": "T06_swiss_split",
+    "style_season": "S1"
   },
   {
     "index": 49,
@@ -744,7 +792,8 @@
     "size_mb": 1.64,
     "duration_sec": 30.48,
     "template_id": "T07",
-    "template_name": "T07_pitch_deck"
+    "template_name": "T07_pitch_deck",
+    "style_season": "S1"
   },
   {
     "index": 50,
@@ -759,7 +808,8 @@
     "size_mb": 1.42,
     "duration_sec": 30.17,
     "template_id": "T08",
-    "template_name": "T08_noir_spotlight"
+    "template_name": "T08_noir_spotlight",
+    "style_season": "S1"
   },
   {
     "index": 51,
@@ -774,7 +824,8 @@
     "size_mb": 1.51,
     "duration_sec": 32.56,
     "template_id": "T09",
-    "template_name": "T09_retro_terminal"
+    "template_name": "T09_retro_terminal",
+    "style_season": "S1"
   },
   {
     "index": 52,
@@ -789,7 +840,8 @@
     "size_mb": 1.93,
     "duration_sec": 33.86,
     "template_id": "T10",
-    "template_name": "T10_flat_pop_studio"
+    "template_name": "T10_flat_pop_studio",
+    "style_season": "S1"
   },
   {
     "index": 53,
@@ -804,7 +856,8 @@
     "size_mb": 1.76,
     "duration_sec": 29.04,
     "template_id": "T01",
-    "template_name": "T01_editorial_paper"
+    "template_name": "T01_editorial_paper",
+    "style_season": "S1"
   },
   {
     "index": 54,
@@ -819,7 +872,8 @@
     "size_mb": 1.51,
     "duration_sec": 32.12,
     "template_id": "T02",
-    "template_name": "T02_chalkboard_academy"
+    "template_name": "T02_chalkboard_academy",
+    "style_season": "S1"
   },
   {
     "index": 55,
@@ -834,7 +888,8 @@
     "size_mb": 1.56,
     "duration_sec": 33.14,
     "template_id": "T03",
-    "template_name": "T03_blueprint_schematic"
+    "template_name": "T03_blueprint_schematic",
+    "style_season": "S1"
   },
   {
     "index": 56,
@@ -849,7 +904,8 @@
     "size_mb": 1.73,
     "duration_sec": 29.05,
     "template_id": "T04",
-    "template_name": "T04_comic_halftone"
+    "template_name": "T04_comic_halftone",
+    "style_season": "S1"
   },
   {
     "index": 57,
@@ -864,7 +920,8 @@
     "size_mb": 1.56,
     "duration_sec": 31.32,
     "template_id": "T05",
-    "template_name": "T05_notebook_doodle"
+    "template_name": "T05_notebook_doodle",
+    "style_season": "S1"
   },
   {
     "index": 58,
@@ -879,7 +936,8 @@
     "size_mb": 1.56,
     "duration_sec": 35.55,
     "template_id": "T06",
-    "template_name": "T06_swiss_split"
+    "template_name": "T06_swiss_split",
+    "style_season": "S1"
   },
   {
     "index": 59,
@@ -894,7 +952,8 @@
     "size_mb": 1.56,
     "duration_sec": 30.46,
     "template_id": "T07",
-    "template_name": "T07_pitch_deck"
+    "template_name": "T07_pitch_deck",
+    "style_season": "S1"
   },
   {
     "index": 60,
@@ -909,7 +968,8 @@
     "size_mb": 1.9,
     "duration_sec": 35.48,
     "template_id": "T08",
-    "template_name": "T08_noir_spotlight"
+    "template_name": "T08_noir_spotlight",
+    "style_season": "S1"
   },
   {
     "index": 61,
@@ -924,7 +984,8 @@
     "size_mb": 1.89,
     "duration_sec": 35.43,
     "template_id": "T09",
-    "template_name": "T09_retro_terminal"
+    "template_name": "T09_retro_terminal",
+    "style_season": "S1"
   },
   {
     "index": 62,
@@ -939,7 +1000,8 @@
     "size_mb": 1.47,
     "duration_sec": 31.72,
     "template_id": "T10",
-    "template_name": "T10_flat_pop_studio"
+    "template_name": "T10_flat_pop_studio",
+    "style_season": "S1"
   },
   {
     "index": 63,
@@ -954,7 +1016,8 @@
     "size_mb": 1.51,
     "duration_sec": 32.97,
     "template_id": "T01",
-    "template_name": "T01_editorial_paper"
+    "template_name": "T01_editorial_paper",
+    "style_season": "S1"
   },
   {
     "index": 64,
@@ -969,7 +1032,8 @@
     "size_mb": 1.91,
     "duration_sec": 32.72,
     "template_id": "T02",
-    "template_name": "T02_chalkboard_academy"
+    "template_name": "T02_chalkboard_academy",
+    "style_season": "S1"
   },
   {
     "index": 65,
@@ -984,7 +1048,8 @@
     "size_mb": 1.53,
     "duration_sec": 29.87,
     "template_id": "T03",
-    "template_name": "T03_blueprint_schematic"
+    "template_name": "T03_blueprint_schematic",
+    "style_season": "S1"
   },
   {
     "index": 66,
@@ -999,7 +1064,8 @@
     "size_mb": 1.5,
     "duration_sec": 32.55,
     "template_id": "T04",
-    "template_name": "T04_comic_halftone"
+    "template_name": "T04_comic_halftone",
+    "style_season": "S1"
   },
   {
     "index": 67,
@@ -1014,7 +1080,8 @@
     "size_mb": 1.57,
     "duration_sec": 35.29,
     "template_id": "T05",
-    "template_name": "T05_notebook_doodle"
+    "template_name": "T05_notebook_doodle",
+    "style_season": "S1"
   },
   {
     "index": 68,
@@ -1029,7 +1096,8 @@
     "size_mb": 1.78,
     "duration_sec": 28.94,
     "template_id": "T06",
-    "template_name": "T06_swiss_split"
+    "template_name": "T06_swiss_split",
+    "style_season": "S1"
   },
   {
     "index": 69,
@@ -1044,7 +1112,8 @@
     "size_mb": 1.61,
     "duration_sec": 34.05,
     "template_id": "T07",
-    "template_name": "T07_pitch_deck"
+    "template_name": "T07_pitch_deck",
+    "style_season": "S1"
   },
   {
     "index": 70,
@@ -1059,6 +1128,7 @@
     "size_mb": 1.63,
     "duration_sec": 34.26,
     "template_id": "T08",
-    "template_name": "T08_noir_spotlight"
+    "template_name": "T08_noir_spotlight",
+    "style_season": "S1"
   }
 ]

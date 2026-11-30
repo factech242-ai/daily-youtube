@@ -39,24 +39,20 @@ def main():
     cursor = datetime(2026, 12, 4, 11, 30, 0, tzinfo=timezone.utc)
     word_counts = []
 
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import style_evolution
+    state, _ = style_evolution.check_and_refresh_season()
+    season = state["current_season"]
+    TEMPLATES = [(t.split("_", 1)[0], t) for t in state["active_templates"]]
+    overrides = state.get("season_overrides", {})
+
     for i, sc in enumerate(scripts, start=1):
         title = sc["title"]
         assert "what if" not in title.lower(), f"Banned What-If topic: {title}"
         assert title not in titles, f"Duplicate title: {title}"
         titles.add(title)
 
-        TEMPLATES = [
-            ("T01", "T01_editorial_paper"),
-            ("T02", "T02_chalkboard_academy"),
-            ("T03", "T03_blueprint_schematic"),
-            ("T04", "T04_comic_halftone"),
-            ("T05", "T05_notebook_doodle"),
-            ("T06", "T06_swiss_split"),
-            ("T07", "T07_pitch_deck"),
-            ("T08", "T08_noir_spotlight"),
-            ("T09", "T09_retro_terminal"),
-            ("T10", "T10_flat_pop_studio"),
-        ]
         cat = sc["category"]
         tpl_id, tpl_name = TEMPLATES[(i - 1) % 10]
         assert cat in {"journey", "quick_facts", "tech_explainer"}, cat
@@ -79,9 +75,12 @@ def main():
         payload["batch_index"] = i
         payload["template_id"] = tpl_id
         payload["template_name"] = tpl_name
+        payload["style_season"] = season
+        if tpl_name in overrides:
+            payload["season_override"] = overrides[tpl_name]
         payload["art_style"] = tpl_name
         payload["visual_style"] = tpl_name
-        payload["visual_signature"] = f"{tpl_name} + {cat} + {slugify(title).lower()}"
+        payload["visual_signature"] = f"{season} + {tpl_name} + {cat} + {slugify(title).lower()}"
         payload["publish_at"] = pub_at
         payload["repo_filename"] = f"b56_{i:02d}_{slugify(title)}.mp4"
 
