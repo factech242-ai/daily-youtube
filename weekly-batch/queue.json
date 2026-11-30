@@ -874,5 +874,57 @@
     "uploaded": false,
     "size_mb": 1.5,
     "duration_sec": 32.55
+  },
+  {
+    "index": 67,
+    "title": "7 Mind-Blowing Camera & Photography Facts #shorts",
+    "description": "From the world's first photo taking 8 hours to expose to Kodak inventing the digital camera in 1975 \u2014 7 verified camera facts. #shorts #camera #tech #history #facts",
+    "category": "quick_facts",
+    "visual_style": "editorial_daylight",
+    "visual_signature": "editorial_daylight + quick_facts + 7_mind_blowing_camera_photography_facts",
+    "filename": "b56_53_7_Mind_Blowing_Camera_Photography_Facts.mp4",
+    "publish_at": "2027-01-26T11:30:00Z",
+    "uploaded": false,
+    "size_mb": 1.57,
+    "duration_sec": 35.29
+  },
+  {
+    "index": 68,
+    "title": "How Wireless Charging Sends Power Without Wires #shorts",
+    "description": "How does setting your phone on a plastic pad fill its battery with zero metal contact? Electromagnetic induction explained in 30s. #shorts #tech #charging #physics #facts",
+    "category": "tech_explainer",
+    "visual_style": "blueprint_sketch",
+    "visual_signature": "blueprint_sketch + tech_explainer + how_wireless_charging_sends_power_without_wires",
+    "filename": "b56_54_How_Wireless_Charging_Sends_Power_Without_Wires.mp4",
+    "publish_at": "2027-01-27T11:30:00Z",
+    "uploaded": false,
+    "size_mb": 1.78,
+    "duration_sec": 28.94
+  },
+  {
+    "index": 69,
+    "title": "How ASML Built A $350M Machine Nobody Can Copy #shorts",
+    "description": "Every advanced Apple and NVIDIA chip depends on one Dutch company: ASML, the only maker of EUV lithography machines on Earth. #shorts #asml #tech #chips #facts",
+    "category": "journey",
+    "visual_style": "color_pop",
+    "visual_signature": "color_pop + journey + how_asml_built_a_350m_machine_nobody_can_copy",
+    "filename": "b56_55_How_ASML_Built_A_350M_Machine_Nobody_Can_Copy.mp4",
+    "publish_at": "2027-01-28T11:30:00Z",
+    "uploaded": false,
+    "size_mb": 1.61,
+    "duration_sec": 34.05
+  },
+  {
+    "index": 70,
+    "title": "7 Mind-Blowing Future Tech Facts Happening Right Now #shorts",
+    "description": "From DNA storing exabytes of digital data to solid-state batteries and bionic limbs \u2014 7 verified breakthroughs happening today. #shorts #futuretech #science #tech #facts",
+    "category": "quick_facts",
+    "visual_style": "dark_neon",
+    "visual_signature": "dark_neon + quick_facts + 7_mind_blowing_future_tech_facts_happening_right_now",
+    "filename": "b56_56_7_Mind_Blowing_Future_Tech_Facts_Happening_Right_Now.mp4",
+    "publish_at": "2027-01-29T11:30:00Z",
+    "uploaded": false,
+    "size_mb": 1.63,
+    "duration_sec": 34.26
   }
 ]
