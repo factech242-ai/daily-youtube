@@ -1060,15 +1060,28 @@
     return off;
   }
 
-  // ── 10 Bespoke Stickman Character Styles (Smooth Eased Entrance + Deliberate Gestures, ZERO Wobble!) ──
+  // ── 10+ Bespoke Multi-Character Role-Coded Stickman Engine (ZERO Wobble, ZERO Solo-Stickman!) ──
   function drawCharacter(g, opts, th, tpl, t, sceneT = 1.0, propX = 735) {
-    const { cx = 275, floorY = th.floorY || 1265, scale = 0.96, gesture = 'point_prop', emotion = 'confident', flip = 1 } = opts;
+    const {
+      cx = 275,
+      floorY = th.floorY || 1265,
+      scale = 0.82,
+      gesture = 'point_prop',
+      emotion = 'confident',
+      flip = 1,
+      role = 'host',
+      side_color = null,
+      label = '',
+      has_crown = false,
+      prop_hand = null,
+      phase = 0,
+    } = opts;
 
-    const enter = easeOutCubic(clamp(sceneT / 0.28, 0, 1));
-    const slideOffset = (1 - enter) * (flip > 0 ? -44 : 44);
-    const talkCycle = Math.sin(sceneT * 3.4);
-    const nodDeg = Math.sin(sceneT * 2.6) * 2.8;
-    const stride = gesture === 'walk' ? Math.sin(sceneT * 5.2) * 28 : 0;
+    const enter = easeOutCubic(clamp((sceneT - phase * 0.05) / 0.28, 0, 1));
+    const slideOffset = (1 - enter) * (flip > 0 ? -40 : 40);
+    const talkCycle = Math.sin(sceneT * 3.4 + phase * 1.7);
+    const nodDeg = Math.sin(sceneT * 2.6 + phase * 1.3) * 2.8;
+    const stride = (gesture === 'walk' || gesture === 'walk_away') ? Math.sin(sceneT * 5.2 + phase) * 26 : 0;
 
     const root = el('g', {
       transform: `translate(${(cx + slideOffset).toFixed(2)}, ${floorY}) scale(${scale * flip}, ${scale})`,
@@ -1077,13 +1090,11 @@
 
     // Template-specific ground shadow
     if (tpl === 'T08_noir_spotlight') {
-      // Long dramatic floor shadow stretched away from spotlight
-      el('ellipse', { cx: -32, cy: 10, rx: 148, ry: 22, fill: 'rgba(0,0,0,0.72)' }, root);
+      el('ellipse', { cx: -28, cy: 10, rx: 132, ry: 20, fill: 'rgba(0,0,0,0.72)' }, root);
     } else if (tpl !== 'T05_notebook_doodle') {
-      el('ellipse', { cx: 0, cy: 5, rx: 104, ry: 16, fill: th.shadow }, root);
+      el('ellipse', { cx: 0, cy: 5, rx: 98, ry: 15, fill: th.shadow }, root);
     }
 
-    // Template-specific character color & stroke system
     const isChalk = tpl === 'T02_chalkboard_academy';
     const isBlueprint = tpl === 'T03_blueprint_schematic';
     const isComic = tpl === 'T04_comic_halftone';
@@ -1094,8 +1105,16 @@
     const isTerminal = tpl === 'T09_retro_terminal';
     const isPopStudio = tpl === 'T10_flat_pop_studio';
 
-    // Determine Swiss contrast if left/right split
     const swissDarkSide = isSwiss && th.splitMode === 'left_right' && cx < 540;
+
+    // Color-coded accent per role/opposing side so viewers instantly tell who is who!
+    const roleAccent = side_color || (
+      (role === 'ceo' || role === 'rival' || role === 'giant_ceo') ? '#E11D48'
+      : (role === 'founder' || role === 'engineer') ? '#2563EB'
+      : role === 'scientist' ? '#7C3AED'
+      : role === 'challenger' ? '#10B981'
+      : th.accent
+    );
 
     const bodyStroke = isChalk ? '#F8FAFC'
       : isBlueprint ? '#FFFFFF'
@@ -1129,32 +1148,25 @@
     function limb(x1, y1, mx, my, x2, y2, w) {
       const d = `M ${x1} ${y1} Q ${mx} ${my} ${x2} ${y2}`;
       if (isChalk) {
-        // Textured chalk dust outer pass + crisp chalk stroke + sketchy inner trace
         el('path', { d, stroke: 'rgba(248,250,252,0.22)', 'stroke-width': w + 9, fill: 'none', 'stroke-linecap': 'round', 'stroke-dasharray': '14 4' }, root);
         el('path', { d, stroke: '#F8FAFC', 'stroke-width': w - 4, fill: 'none', 'stroke-linecap': 'round' }, root);
         el('path', { d: `M ${x1 + 2} ${y1 + 1} Q ${mx - 2} ${my + 2} ${x2 + 1} ${y2 - 1}`, stroke: 'rgba(254,240,138,0.45)', 'stroke-width': 3, fill: 'none', 'stroke-linecap': 'round' }, root);
       } else if (isBlueprint) {
-        // Precision CAD double technical drafting line
         el('path', { d, stroke: '#38BDF8', 'stroke-width': w + 4, opacity: 0.35, fill: 'none', 'stroke-linecap': 'round' }, root);
         el('path', { d, stroke: '#FFFFFF', 'stroke-width': Math.max(8, w - 12), fill: 'none', 'stroke-linecap': 'round' }, root);
       } else if (isComic) {
-        // Heavy comic ink + crisp white specular ink shine!
         el('path', { d, stroke: '#111827', 'stroke-width': w + 10, fill: 'none', 'stroke-linecap': 'round' }, root);
         el('path', { d: `M ${x1 - 4} ${y1 - 3} Q ${mx - 4} ${my - 3} ${x2 - 4} ${y2 - 3}`, stroke: '#FFFFFF', 'stroke-width': 4, opacity: 0.65, fill: 'none', 'stroke-linecap': 'round' }, root);
       } else if (isNotebook) {
-        // Authentic blue Bic ballpoint pen double-sketched lines!
         el('path', { d, stroke: '#1D4ED8', 'stroke-width': Math.max(10, w - 12), fill: 'none', 'stroke-linecap': 'round' }, root);
         el('path', { d: `M ${x1 + 4} ${y1 - 2} Q ${mx - 3} ${my + 3} ${x2 + 3} ${y2 + 2}`, stroke: '#2563EB', 'stroke-width': 5, opacity: 0.72, fill: 'none', 'stroke-linecap': 'round' }, root);
       } else if (isTerminal) {
-        // Phosphor green outline + dark obsidian core
         el('path', { d, stroke: '#22C55E', 'stroke-width': w + 6, fill: 'none', 'stroke-linecap': 'square' }, root);
         el('path', { d, stroke: '#070D0A', 'stroke-width': Math.max(8, w - 8), fill: 'none', 'stroke-linecap': 'square' }, root);
       } else if (isPopStudio) {
-        // Crisp thick white studio sticker contour around matte black body!
         el('path', { d, stroke: '#FFFFFF', 'stroke-width': w + 14, fill: 'none', 'stroke-linecap': 'round' }, root);
         el('path', { d, stroke: '#111827', 'stroke-width': w, fill: 'none', 'stroke-linecap': 'round' }, root);
       } else if (isNoir) {
-        // Warm gold rim-light edge + high-contrast ivory silhouette
         el('path', { d: `M ${x1 + 3} ${y1 - 3} Q ${mx + 3} ${my - 3} ${x2 + 3} ${y2 - 3}`, stroke: '#F5B041', 'stroke-width': w + 3, opacity: 0.55, fill: 'none', 'stroke-linecap': 'round' }, root);
         el('path', { d, stroke: '#FAF5E8', 'stroke-width': w, fill: 'none', 'stroke-linecap': 'round' }, root);
       } else {
@@ -1175,69 +1187,97 @@
     }
 
     // Torso
-    const leanX = gesture === 'point_prop' ? 16 : gesture === 'kneel' ? 22 : 0;
+    const leanX = (gesture === 'point_prop' || gesture === 'pitch') ? 14 : gesture === 'kneel' ? 22 : 0;
     const torsoTopY = gesture === 'kneel' ? shoulderY + 85 : shoulderY;
     const torsoBotY = gesture === 'kneel' ? hipY + 75 : hipY;
     limb(leanX, torsoTopY, leanX * 0.5, (torsoTopY + torsoBotY) / 2, 0, torsoBotY, 34);
 
-    // Corporate necktie for T07_pitch_deck (and subtle editorial crimson tie accent for T01!)
-    if (isPitch || tpl === 'T01_editorial_paper') {
-      const tieCol = isPitch ? th.accent : '#C81E3A';
+    // ── ROLE VISUAL MARKERS ON TORSO (Instantly Distinguishable Roles!) ──
+    if (role === 'scientist' || role === 'specialist') {
+      // Crisp Lab Coat silhouette over torso!
+      el('path', {
+        d: `M ${leanX - 36} ${torsoTopY + 14} L ${leanX + 38} ${torsoTopY + 14} L ${48} ${torsoBotY + 34} L ${-48} ${torsoBotY + 34} Z`,
+        fill: '#F8FAFC', stroke: roleAccent, 'stroke-width': 6, 'stroke-linejoin': 'round'
+      }, root);
+      el('line', { x1: leanX, y1: torsoTopY + 18, x2: 0, y2: torsoBotY + 32, stroke: '#94A3B8', 'stroke-width': 4 }, root);
+      // Pocket pen badge
+      el('rect', { x: 10, y: torsoTopY + 62, width: 22, height: 14, rx: 3, fill: roleAccent }, root);
+    } else if (role === 'founder' || role === 'engineer' || role === 'challenger') {
+      // Modern Startup Hoodie collar & pocket accent in side_color!
+      el('path', {
+        d: `M ${leanX - 34} ${torsoTopY + 16} Q ${leanX} ${torsoTopY + 46} ${leanX + 36} ${torsoTopY + 16} L ${34} ${torsoBotY - 12} L ${-34} ${torsoBotY - 12} Z`,
+        fill: roleAccent, stroke: th.isLight ? '#111827' : '#FFFFFF', 'stroke-width': 5, 'stroke-linejoin': 'round'
+      }, root);
+      // Hoodie drawstrings
+      el('line', { x1: leanX - 8, y1: torsoTopY + 30, x2: leanX - 10, y2: torsoTopY + 74, stroke: '#FFFFFF', 'stroke-width': 4, 'stroke-linecap': 'round' }, root);
+      el('line', { x1: leanX + 8, y1: torsoTopY + 30, x2: leanX + 10, y2: torsoTopY + 74, stroke: '#FFFFFF', 'stroke-width': 4, 'stroke-linecap': 'round' }, root);
+    } else if (role === 'ceo' || role === 'rival' || role === 'giant_ceo' || role === 'executive' || isPitch) {
+      // Executive Tie in roleAccent (crimson for rival, corporate blue/gold for exec)!
       el('polygon', {
-        points: `${leanX - 6},${torsoTopY + 12} ${leanX + 10},${torsoTopY + 12} ${leanX + 16},${torsoTopY + 108} ${leanX + 2},${torsoTopY + 132} ${leanX - 10},${torsoTopY + 108}`,
-        fill: tieCol, stroke: isPitch ? '#FFFFFF' : 'none', 'stroke-width': 3
+        points: `${leanX - 8},${torsoTopY + 10} ${leanX + 12},${torsoTopY + 10} ${leanX + 20},${torsoTopY + 114} ${leanX + 2},${torsoTopY + 144} ${leanX - 14},${torsoTopY + 114}`,
+        fill: roleAccent, stroke: '#FFFFFF', 'stroke-width': 4
       }, root);
     }
 
-    // Arms
-    if (gesture === 'point_prop') {
-      limb(leanX - 12, torsoTopY + 26, -72, torsoTopY + 115, -45 + talkCycle * 10, torsoTopY + 175, 22);
-      limb(leanX + 14, torsoTopY + 24, 115, torsoTopY + 10 + talkCycle * 14, 198, torsoTopY - 38 + talkCycle * 22, 22);
+    // ── INTERACTIVE ARMS + HANDHELD ROLE PROPS ──
+    if (gesture === 'point_prop' || gesture === 'pitch') {
+      limb(leanX - 12, torsoTopY + 26, -72, torsoTopY + 110, -42 + talkCycle * 10, torsoTopY + 162, 22);
+      limb(leanX + 14, torsoTopY + 24, 112, torsoTopY + 12 + talkCycle * 14, 192, torsoTopY - 34 + talkCycle * 20, 22);
+    } else if (gesture === 'dismiss') {
+      // Skeptical executive waving offer away + briefcase in other hand!
+      limb(leanX - 14, torsoTopY + 28, -68, torsoTopY + 118, -56, torsoTopY + 185, 22);
+      limb(leanX + 14, torsoTopY + 26, 98, torsoTopY + 32, 165, torsoTopY + 10 + talkCycle * 14, 22);
+    } else if (gesture === 'arms_crossed') {
+      limb(leanX - 14, torsoTopY + 28, -82, torsoTopY + 92, 42, torsoTopY + 86, 22);
+      limb(leanX + 14, torsoTopY + 28, 82, torsoTopY + 92, -42, torsoTopY + 98, 22);
     } else if (gesture === 'celebrate') {
-      limb(leanX - 14, torsoTopY + 24, -115, torsoTopY - 45 + talkCycle * 16, -135, torsoTopY - 128 + talkCycle * 24, 22);
-      limb(leanX + 14, torsoTopY + 24, 115, torsoTopY - 45 - talkCycle * 16, 135, torsoTopY - 128 - talkCycle * 24, 22);
+      limb(leanX - 14, torsoTopY + 24, -112, torsoTopY - 45 + talkCycle * 16, -132, torsoTopY - 122 + talkCycle * 22, 22);
+      limb(leanX + 14, torsoTopY + 24, 112, torsoTopY - 45 - talkCycle * 16, 132, torsoTopY - 122 - talkCycle * 22, 22);
     } else if (gesture === 'shock' || gesture === 'kneel') {
-      limb(leanX - 14, torsoTopY + 26, -115, torsoTopY - 30 + talkCycle * 8, -72, torsoTopY - 95, 22);
-      limb(leanX + 14, torsoTopY + 26, 115, torsoTopY - 30 - talkCycle * 8, 72, torsoTopY - 95, 22);
-    } else if (gesture === 'hold_prop') {
-      limb(leanX - 14, torsoTopY + 28, -90, torsoTopY + 95, -20, torsoTopY + 115 + talkCycle * 8, 22);
-      limb(leanX + 14, torsoTopY + 28, 105, torsoTopY + 85, 165, torsoTopY + 45 + talkCycle * 12, 22);
+      limb(leanX - 14, torsoTopY + 26, -112, torsoTopY - 30 + talkCycle * 8, -72, torsoTopY - 92, 22);
+      limb(leanX + 14, torsoTopY + 26, 112, torsoTopY - 30 - talkCycle * 8, 72, torsoTopY - 92, 22);
+    } else if (gesture === 'hold_prop' || prop_hand === 'laptop' || prop_hand === 'clipboard') {
+      limb(leanX - 14, torsoTopY + 28, -74, torsoTopY + 98, 12, torsoTopY + 108, 22);
+      limb(leanX + 14, torsoTopY + 28, 92, torsoTopY + 92, 134, torsoTopY + 72 + talkCycle * 8, 22);
     } else {
-      limb(leanX - 14, torsoTopY + 26, -96, torsoTopY + 95 + talkCycle * 18, -118, torsoTopY + 42 + talkCycle * 26, 22);
-      limb(leanX + 14, torsoTopY + 26, 106, torsoTopY + 85 - talkCycle * 18, 148, torsoTopY + 18 - talkCycle * 28, 22);
+      limb(leanX - 14, torsoTopY + 26, -94, torsoTopY + 95 + talkCycle * 16, -114, torsoTopY + 42 + talkCycle * 22, 22);
+      limb(leanX + 14, torsoTopY + 26, 102, torsoTopY + 85 - talkCycle * 16, 144, torsoTopY + 18 - talkCycle * 22, 22);
     }
 
-    // Blueprint CAD hollow compass joints & vertical height measurement bracket!
+    // Handheld Role Props (Briefcase, Laptop, Phone, Clipboard, Wrench!)
+    if ((role === 'ceo' || role === 'rival' || role === 'giant_ceo' || prop_hand === 'briefcase') && gesture !== 'celebrate' && gesture !== 'shock') {
+      // Executive leather briefcase in off-hand
+      const bx = -98, by = torsoTopY + 164;
+      el('rect', { x: bx, y: by, width: 88, height: 64, rx: 10, fill: '#78350F', stroke: '#111827', 'stroke-width': 5 }, root);
+      el('path', { d: `M ${bx + 26} ${by} L ${bx + 26} ${by - 16} L ${bx + 62} ${by - 16} L ${bx + 62} ${by}`, stroke: '#111827', 'stroke-width': 6, fill: 'none' }, root);
+      el('rect', { x: bx + 36, y: by + 22, width: 16, height: 12, rx: 2, fill: '#FACC15' }, root);
+    } else if (prop_hand === 'laptop' || role === 'engineer') {
+      // Sleek silver startup laptop held forward!
+      el('polygon', { points: `82,${torsoTopY + 82} 174,${torsoTopY + 82} 198,${torsoTopY + 22} 106,${torsoTopY + 22}`, fill: '#E2E8F0', stroke: '#111827', 'stroke-width': 5 }, root);
+      el('line', { x1: 66, y1: torsoTopY + 86, x2: 178, y2: torsoTopY + 86, stroke: '#111827', 'stroke-width': 9, 'stroke-linecap': 'round' }, root);
+      el('circle', { cx: 142, cy: torsoTopY + 52, r: 9, fill: roleAccent }, root);
+    } else if (prop_hand === 'clipboard' || role === 'scientist') {
+      el('rect', { x: 96, y: torsoTopY + 34, width: 62, height: 84, rx: 8, fill: '#FEF3C7', stroke: '#111827', 'stroke-width': 5 }, root);
+      el('rect', { x: 114, y: torsoTopY + 26, width: 26, height: 14, rx: 4, fill: '#64748B' }, root);
+      el('line', { x1: 108, y1: torsoTopY + 58, x2: 146, y2: torsoTopY + 58, stroke: roleAccent, 'stroke-width': 5 }, root);
+      el('line', { x1: 108, y1: torsoTopY + 78, x2: 146, y2: torsoTopY + 78, stroke: '#475569', 'stroke-width': 5 }, root);
+    } else if (prop_hand === 'phone' || role === 'user') {
+      // Glowing smartphone held up!
+      el('rect', { x: 122, y: torsoTopY - 26, width: 42, height: 72, rx: 8, fill: '#0F172A', stroke: '#FFFFFF', 'stroke-width': 4 }, root);
+      el('rect', { x: 128, y: torsoTopY - 18, width: 30, height: 54, rx: 4, fill: '#38BDF8' }, root);
+    }
+
+    // Blueprint CAD hollow compass joints
     if (isBlueprint) {
       for (const [jx, jy] of [[leanX, torsoTopY + 22], [0, torsoBotY], [-58, -6], [58, -6]]) {
-        el('circle', { cx: jx, cy: jy, r: 10, fill: '#0A2548', stroke: '#38BDF8', 'stroke-width': 4 }, root);
+        el('circle', { cx: jx, cy: jy, r: 9, fill: '#0A2548', stroke: '#38BDF8', 'stroke-width': 4 }, root);
       }
-      // Technical height bracket next to stickman
-      el('path', { d: 'M -135 -520 L -155 -520 L -155 0 L -135 0', stroke: '#38BDF8', 'stroke-width': 2.5, fill: 'none', 'stroke-dasharray': '8 6' }, root);
-    }
-
-    // Chalkboard hand-drawn chalk pointer arrow from stickman toward prop!
-    if (isChalk) {
-      el('path', {
-        d: 'M 218 -465 Q 275 -505 322 -478',
-        stroke: '#FEF08A', 'stroke-width': 7, fill: 'none', 'stroke-linecap': 'round', 'stroke-dasharray': '18 6'
-      }, root);
-      el('path', {
-        d: 'M 302 -502 L 328 -476 L 296 -460',
-        stroke: '#FEF08A', 'stroke-width': 7, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round'
-      }, root);
-    }
-
-    // Terminal status tag under stickman
-    if (isTerminal) {
-      const stg = el('text', { x: 0, y: 38, 'text-anchor': 'middle', fill: '#22C55E', 'font-family': "'JetBrains Mono', monospace", 'font-size': 22, 'font-weight': 800, transform: `scale(${flip}, 1)` }, root);
-      stg.textContent = '[ACTOR::LIVE]';
     }
 
     // Head
     const headY = torsoTopY - 82;
     const hGroup = el('g', { transform: `translate(${leanX}, ${headY}) rotate(${nodDeg.toFixed(2)})` }, root);
-    const headR = isComic ? 84 : 78;
+    const headR = isComic ? 82 : 76;
 
     if (isPopStudio) {
       el('circle', { cx: 0, cy: 0, r: headR + 10, fill: '#FFFFFF' }, hGroup);
@@ -1254,25 +1294,34 @@
       'stroke-width': (isChalk || isBlueprint || isNotebook || isTerminal) ? 9 : isComic ? 7 : isNoir ? 3 : 0
     }, hGroup);
 
-    // Extra sketchy blue pen double-outline on T05_notebook_doodle head
     if (isNotebook) {
       el('circle', { cx: 3, cy: -2, r: headR - 3, fill: 'none', stroke: '#2563EB', 'stroke-width': 3.5, opacity: 0.65 }, hGroup);
     }
 
+    // Golden Crown for giant/incumbent CEO roles!
+    if (has_crown || role === 'giant_ceo' || role === 'ceo') {
+      el('polygon', {
+        points: `-48,-72 -58,-132 -18,-102 0,-142 18,-102 58,-132 48,-72`,
+        fill: '#FACC15', stroke: '#111827', 'stroke-width': 6, 'stroke-linejoin': 'round'
+      }, hGroup);
+    }
+
+    // Tech Headset for Scientist / Specialist roles!
+    if (role === 'scientist' || role === 'specialist') {
+      el('path', { d: `M -78 -4 A 78 78 0 0 1 78 -4`, stroke: roleAccent, 'stroke-width': 10, fill: 'none' }, hGroup);
+      el('rect', { x: -88, y: -18, width: 18, height: 38, rx: 8, fill: roleAccent, stroke: '#111827', 'stroke-width': 4 }, hGroup);
+      el('path', { d: `M -78 12 Q -46 42 4 38`, stroke: roleAccent, 'stroke-width': 6, fill: 'none', 'stroke-linecap': 'round' }, hGroup);
+    }
+
     // Eyes & eyebrows
-    const blink = ((t * 0.9 + 0.4) % 3.4) > 3.26 ? 0.16 : 1.0;
+    const blink = ((t * 0.9 + 0.4 + phase) % 3.4) > 3.26 ? 0.16 : 1.0;
     const eyeRy = (emotion === 'shocked' ? 17 : 14) * blink;
-    const eyeFill = (isNoir || isNotebook || (isSwiss && swissDarkSide)) ? '#111827'
-      : isTerminal ? '#F59E0B'
-      : '#FFFFFF';
-    const pupilFill = (isNoir || isNotebook || (isSwiss && swissDarkSide)) ? '#FFFFFF'
-      : isTerminal ? '#070D0A'
-      : '#0F172A';
+    const eyeFill = (isNoir || isNotebook || (isSwiss && swissDarkSide)) ? '#111827' : isTerminal ? '#F59E0B' : '#FFFFFF';
+    const pupilFill = (isNoir || isNotebook || (isSwiss && swissDarkSide)) ? '#FFFFFF' : isTerminal ? '#070D0A' : '#0F172A';
 
     for (const s of [-1, 1]) {
       const ex = s * 25;
       if (isTerminal) {
-        // Retro pixel/visor square eyes!
         el('rect', { x: ex - 12, y: -14, width: 24, height: Math.max(4, eyeRy * 1.5), rx: 3, fill: '#F59E0B' }, hGroup);
       } else {
         el('ellipse', { cx: ex, cy: -4, rx: 12, ry: eyeRy, fill: eyeFill }, hGroup);
@@ -1282,15 +1331,16 @@
       }
     }
 
-    // Sleek round corporate glasses for T07_pitch_deck!
-    if (isPitch) {
-      el('circle', { cx: -25, cy: -4, r: 22, fill: 'none', stroke: '#38BDF8', 'stroke-width': 5 }, hGroup);
-      el('circle', { cx: 25, cy: -4, r: 22, fill: 'none', stroke: '#38BDF8', 'stroke-width': 5 }, hGroup);
-      el('line', { x1: -3, y1: -4, x2: 3, y2: -4, stroke: '#38BDF8', 'stroke-width': 5 }, hGroup);
+    // Glasses for Founder / Engineer / Pitch Deck roles!
+    if (role === 'founder' || role === 'engineer' || role === 'host' || isPitch) {
+      const gStroke = (role === 'founder' || role === 'engineer') ? roleAccent : '#38BDF8';
+      el('circle', { cx: -25, cy: -4, r: 22, fill: 'none', stroke: gStroke, 'stroke-width': 6 }, hGroup);
+      el('circle', { cx: 25, cy: -4, r: 22, fill: 'none', stroke: gStroke, 'stroke-width': 6 }, hGroup);
+      el('line', { x1: -3, y1: -4, x2: 3, y2: -4, stroke: gStroke, 'stroke-width': 6 }, hGroup);
     }
 
-    const browCol = isNoir ? '#111827' : isNotebook ? '#DC2626' : isSwiss ? th.accent2 : th.accent;
-    if (emotion === 'intense' || emotion === 'focused') {
+    const browCol = roleAccent;
+    if (emotion === 'intense' || emotion === 'focused' || emotion === 'skeptical') {
       el('line', { x1: -40, y1: -28, x2: -12, y2: -18, stroke: browCol, 'stroke-width': 7, 'stroke-linecap': 'round' }, hGroup);
       el('line', { x1: 12, y1: -18, x2: 40, y2: -28, stroke: browCol, 'stroke-width': 7, 'stroke-linecap': 'round' }, hGroup);
     } else if (emotion === 'shocked' || emotion === 'overwhelmed') {
@@ -1299,6 +1349,114 @@
     } else {
       el('path', { d: 'M -40 -24 Q -25 -32 -12 -24', stroke: browCol, 'stroke-width': 7, fill: 'none', 'stroke-linecap': 'round' }, hGroup);
       el('path', { d: 'M 12 -26 Q 26 -35 40 -24', stroke: browCol, 'stroke-width': 7, fill: 'none', 'stroke-linecap': 'round' }, hGroup);
+    }
+
+    // Crisp Unflipped Role Label Pill under character feet!
+    if (label) {
+      const lg = el('g', { transform: `translate(0, 46) scale(${flip}, 1)` }, root);
+      const pillW = Math.max(138, label.length * 18 + 38);
+      el('rect', { x: -pillW / 2, y: -24, width: pillW, height: 42, rx: 12, fill: roleAccent, stroke: th.isLight ? '#111827' : '#FFFFFF', 'stroke-width': 4 }, lg);
+      const lt = el('text', { x: 0, y: 6, 'text-anchor': 'middle', fill: '#FFFFFF', 'font-family': th.bodyFont, 'font-size': 24, 'font-weight': 900, 'letter-spacing': 2 }, lg);
+      lt.textContent = label;
+    }
+  }
+
+  // ── Crowd Renderer (3 to 5 Expressive Smaller Stickmen Reacting Together!) ──
+  function drawCrowd(g, opts, th, tpl, t, sceneT = 1.0) {
+    const {
+      cx = 790,
+      floorY = th.floorY || 1265,
+      count = 4,
+      mood = 'cheer',
+      flip = -1,
+      side_color = '#10B981',
+      label = 'USERS',
+    } = opts;
+    const spacing = 84;
+    const startX = cx - ((count - 1) * spacing) / 2;
+    for (let i = 0; i < count; i++) {
+      const mx = startX + i * spacing;
+      const mScale = (i % 2 === 0 ? 0.54 : 0.50);
+      const mGesture = mood === 'cheer' ? 'celebrate' : mood === 'phones' ? 'hold_prop' : mood === 'walk_away' ? 'walk' : 'explain';
+      const mEmotion = mood === 'amazed' ? 'shocked' : 'confident';
+      drawCharacter(g, {
+        cx: mx,
+        floorY: floorY - (i % 2 === 0 ? 0 : 12),
+        scale: mScale,
+        gesture: mGesture,
+        emotion: mEmotion,
+        flip,
+        role: 'user',
+        side_color,
+        prop_hand: mood === 'phones' ? 'phone' : null,
+        phase: i + 1,
+      }, th, tpl, t, sceneT);
+    }
+    if (label) {
+      const lg = el('g', { transform: `translate(${cx}, ${floorY + 38})` }, g);
+      const pillW = Math.max(132, label.length * 16 + 38);
+      el('rect', { x: -pillW / 2, y: -22, width: pillW, height: 40, rx: 12, fill: side_color, stroke: th.isLight ? '#111827' : '#FFFFFF', 'stroke-width': 4 }, lg);
+      const lt = el('text', { x: 0, y: 6, 'text-anchor': 'middle', fill: '#FFFFFF', 'font-family': th.bodyFont, 'font-size': 22, 'font-weight': 900, 'letter-spacing': 2 }, lg);
+      lt.textContent = label;
+    }
+  }
+
+  // ── Multi-Character Interaction Choreography (Bans Solo-Stickman Scenes Permanently!) ──
+  function resolveInteractionMode(sc, propName, category, scIdx) {
+    if (sc.interaction) return sc.interaction;
+    if (propName === 'rejected_check' || propName === 'dennys_booth') return 'pitch_to_ceo';
+    if (propName === 'falling_chart' || propName === 'rising_rocket_chart' || propName === 'blockbuster_store') return 'david_vs_goliath';
+    if (['gpu_chip', 'server_rack', 'undersea_cable', 'satellite_orbit', 'sound_waves_cancel', 'sand_to_silicon'].includes(propName)) return 'engineers_collab';
+    if (['red_dvd_envelope', 'couch_tv_play', 'cash_late_fees', 'youtube_heart_video', 'noodle_to_phone', 'playing_card_console'].includes(propName)) return 'crowd_migration';
+    if (category === 'quick_facts') return 'facts_crew';
+    return scIdx % 2 === 0 ? 'rivalry_clash' : 'engineers_collab';
+  }
+
+  function renderMultiCharacterCast(actorG, sc, propName, category, scIdx, th, tpl, t, sceneT, floorY) {
+    // 1. Custom explicit cast array (must have >= 2 characters or a crowd!)
+    if (Array.isArray(sc.cast) && sc.cast.length > 0) {
+      for (let i = 0; i < sc.cast.length; i++) {
+        const c = sc.cast[i];
+        if (c.type === 'crowd') {
+          drawCrowd(actorG, { ...c, floorY: c.floorY || floorY }, th, tpl, t, sceneT);
+        } else {
+          drawCharacter(actorG, { ...c, floorY: c.floorY || floorY, phase: i }, th, tpl, t, sceneT);
+        }
+      }
+      return;
+    }
+
+    // 2. Story-Matched Multi-Character Interaction Presets (2 to 5 characters interacting!)
+    const mode = resolveInteractionMode(sc, propName, category, scIdx);
+    const L = sc.left_label || '';
+    const R = sc.right_label || '';
+
+    if (mode === 'pitch_to_ceo') {
+      // 2 startup Founders (glasses + laptop) pitching toward 1 taller skeptical Rival CEO (tie + briefcase + crown)
+      drawCharacter(actorG, { cx: 145, floorY, scale: 0.68, gesture: 'hold_prop', emotion: 'confident', flip: 1, role: 'engineer', side_color: '#0EA5E9', prop_hand: 'laptop', phase: 0 }, th, tpl, t, sceneT);
+      drawCharacter(actorG, { cx: 315, floorY, scale: 0.74, gesture: 'pitch', emotion: 'confident', flip: 1, role: 'founder', side_color: '#2563EB', label: L || 'FOUNDERS', phase: 1 }, th, tpl, t, sceneT);
+      drawCharacter(actorG, { cx: 860, floorY, scale: 0.86, gesture: 'dismiss', emotion: 'skeptical', flip: -1, role: 'ceo', side_color: '#E11D48', has_crown: true, label: R || 'RIVAL CEO', phase: 2 }, th, tpl, t, sceneT);
+    } else if (mode === 'david_vs_goliath') {
+      // Nimble smaller Challenger outsmarting a towering Giant Incumbent Corporate CEO!
+      drawCharacter(actorG, { cx: 215, floorY, scale: 0.68, gesture: 'celebrate', emotion: 'confident', flip: 1, role: 'challenger', side_color: '#10B981', label: L || 'CHALLENGER', phase: 0 }, th, tpl, t, sceneT);
+      drawCharacter(actorG, { cx: 835, floorY, scale: 0.92, gesture: 'shock', emotion: 'overwhelmed', flip: -1, role: 'giant_ceo', side_color: '#E11D48', has_crown: true, label: R || 'GIANT', phase: 1 }, th, tpl, t, sceneT);
+    } else if (mode === 'engineers_collab') {
+      // Scientist (lab coat + headset + clipboard) & Engineer (glasses + laptop) collaborating around tech!
+      drawCharacter(actorG, { cx: 195, floorY, scale: 0.76, gesture: 'explain', emotion: 'focused', flip: 1, role: 'scientist', side_color: '#7C3AED', prop_hand: 'clipboard', label: L || 'SCIENTIST', phase: 0 }, th, tpl, t, sceneT);
+      drawCharacter(actorG, { cx: 880, floorY, scale: 0.76, gesture: 'point_prop', emotion: 'confident', flip: -1, role: 'engineer', side_color: '#2563EB', prop_hand: 'laptop', label: R || 'ENGINEER', phase: 1 }, th, tpl, t, sceneT);
+    } else if (mode === 'crowd_migration') {
+      // Founder/Innovator on left + Crowd of 4 cheering smartphone Users on right!
+      drawCharacter(actorG, { cx: 205, floorY, scale: 0.78, gesture: 'point_prop', emotion: 'confident', flip: 1, role: 'founder', side_color: '#2563EB', label: L || 'CREATOR', phase: 0 }, th, tpl, t, sceneT);
+      drawCrowd(actorG, { cx: 790, floorY, count: 4, mood: scIdx % 2 === 0 ? 'phones' : 'cheer', flip: -1, side_color: '#10B981', label: R || 'USERS' }, th, tpl, t, sceneT);
+    } else if (mode === 'facts_crew') {
+      // Lead Explainer Host + 2 reacting Audience/Specialist characters (shocked/amazed)!
+      drawCharacter(actorG, { cx: 195, floorY, scale: 0.78, gesture: 'point_prop', emotion: 'confident', flip: 1, role: 'host', side_color: '#2563EB', label: L || 'EXPLAINER', phase: 0 }, th, tpl, t, sceneT);
+      drawCharacter(actorG, { cx: 760, floorY, scale: 0.70, gesture: 'shock', emotion: 'shocked', flip: -1, role: 'user', side_color: '#10B981', prop_hand: 'phone', phase: 1 }, th, tpl, t, sceneT);
+      drawCharacter(actorG, { cx: 925, floorY, scale: 0.74, gesture: 'explain', emotion: 'curious', flip: -1, role: 'scientist', side_color: '#7C3AED', label: R || 'REACTING', phase: 2 }, th, tpl, t, sceneT);
+    } else {
+      // rivalry_clash: Founder (blue) vs Rival Executive (crimson) facing off across the center prop!
+      drawCharacter(actorG, { cx: 205, floorY, scale: 0.78, gesture: 'point_prop', emotion: 'focused', flip: 1, role: 'founder', side_color: '#2563EB', label: L || 'FOUNDER', phase: 0 }, th, tpl, t, sceneT);
+      drawCharacter(actorG, { cx: 870, floorY, scale: 0.82, gesture: 'arms_crossed', emotion: 'skeptical', flip: -1, role: 'rival', side_color: '#E11D48', label: R || 'RIVAL', phase: 1 }, th, tpl, t, sceneT);
     }
   }
 
@@ -1315,25 +1473,25 @@
       el('polygon', { points: pts.trim(), fill: '#FEF08A', stroke: '#111827', 'stroke-width': 8, 'stroke-linejoin': 'miter' }, g);
     } else if (tpl === 'T03_blueprint_schematic') {
       // Technical CAD schematic bounding frame + corner measurement ticks
-      el('rect', { x: cx - 265, y: cy - 235, width: 530, height: 470, rx: 4, fill: 'rgba(18,58,110,0.35)', stroke: '#38BDF8', 'stroke-width': 3, 'stroke-dasharray': '12 8' }, g);
-      const fig = el('text', { x: cx - 248, y: cy - 248, fill: '#38BDF8', 'font-family': "'JetBrains Mono', monospace", 'font-size': 22, 'font-weight': 800 }, g);
+      el('rect', { x: cx - 255, y: cy - 205, width: 510, height: 410, rx: 4, fill: 'rgba(18,58,110,0.35)', stroke: '#38BDF8', 'stroke-width': 3, 'stroke-dasharray': '12 8' }, g);
+      const fig = el('text', { x: cx - 238, y: cy - 174, fill: '#38BDF8', 'font-family': "'JetBrains Mono', monospace", 'font-size': 20, 'font-weight': 800 }, g);
       fig.textContent = `[ SPEC_0${scIdx + 1} // CAD ]`;
     } else if (tpl === 'T05_notebook_doodle') {
       // Hand-sketched yellow highlighter wash & doodle stars around prop
-      el('rect', { x: cx - 240, y: cy - 210, width: 480, height: 420, rx: 14, fill: 'rgba(254,240,138,0.45)', stroke: '#1D4ED8', 'stroke-width': 3, 'stroke-dasharray': '10 8' }, g);
+      el('rect', { x: cx - 235, y: cy - 195, width: 470, height: 390, rx: 14, fill: 'rgba(254,240,138,0.45)', stroke: '#1D4ED8', 'stroke-width': 3, 'stroke-dasharray': '10 8' }, g);
     } else if (tpl === 'T07_pitch_deck') {
       // Sleek corporate infographic sub-panel card
-      el('rect', { x: cx - 255, y: cy - 225, width: 510, height: 450, rx: 24, fill: '#F8FAFC', stroke: '#CBD5E1', 'stroke-width': 3 }, g);
-      const lbl = el('text', { x: cx - 225, y: cy - 188, fill: '#64748B', 'font-family': "'Space Grotesk', sans-serif", 'font-size': 20, 'font-weight': 700, 'letter-spacing': 2 }, g);
+      el('rect', { x: cx - 250, y: cy - 205, width: 500, height: 410, rx: 24, fill: '#F8FAFC', stroke: '#CBD5E1', 'stroke-width': 3 }, g);
+      const lbl = el('text', { x: cx - 222, y: cy - 170, fill: '#64748B', 'font-family': "'Space Grotesk', sans-serif", 'font-size': 19, 'font-weight': 700, 'letter-spacing': 2 }, g);
       lbl.textContent = 'VISUAL EXHIBIT · DATA MODEL';
     } else if (tpl === 'T09_retro_terminal') {
       // Hacker terminal dashed ASCII box around prop
-      el('rect', { x: cx - 265, y: cy - 230, width: 530, height: 460, rx: 6, fill: 'rgba(14,31,22,0.72)', stroke: '#22C55E', 'stroke-width': 3 }, g);
-      const hdr = el('text', { x: cx - 246, y: cy - 242, fill: '#F59E0B', 'font-family': "'JetBrains Mono', monospace", 'font-size': 21, 'font-weight': 800 }, g);
+      el('rect', { x: cx - 255, y: cy - 205, width: 510, height: 410, rx: 6, fill: 'rgba(14,31,22,0.72)', stroke: '#22C55E', 'stroke-width': 3 }, g);
+      const hdr = el('text', { x: cx - 236, y: cy - 174, fill: '#F59E0B', 'font-family': "'JetBrains Mono', monospace", 'font-size': 19, 'font-weight': 800 }, g);
       hdr.textContent = `> RENDER_MODULE_0${scIdx + 1}.BIN`;
     } else if (tpl === 'T10_flat_pop_studio') {
       // Bold flat pop pedestal halo behind prop
-      el('circle', { cx, cy, r: 255, fill: 'rgba(255,255,255,0.16)' }, g);
+      el('circle', { cx, cy, r: 235, fill: 'rgba(255,255,255,0.16)' }, g);
     }
   }
 
@@ -1977,15 +2135,17 @@
     fgLayer.innerHTML = '';
 
     const propName = sc.prop || 'gpu_chip';
-    const layout = sc.layout || (scIdx % 2 === 0 ? 'actor_left' : 'actor_right');
+    const category = MANIFEST.category || 'tech_explainer';
     const floorY = th.floorY || 1265;
-    const propBaseY = tpl === 'T06_swiss_split' ? 895 : 770;
+    const propCenterY = tpl === 'T06_swiss_split' ? 765 : 595;
+    const propScale = tpl === 'T06_swiss_split' ? 0.72 : 0.80;
 
     if (propName === 'split_vs_visual') {
-      drawLiteralProp(propLayer, sc.left_prop || 'couch_tv_play', 270, 620, 0.72, th, tpl, t, p, sc, sceneT);
-      drawCharacter(actorLayer, { cx: 270, floorY: 1265, scale: 0.78, gesture: 'celebrate', emotion: 'confident', flip: 1 }, th, tpl, t, sceneT);
-      drawLiteralProp(propLayer, sc.right_prop || 'blockbuster_store', 810, 620, 0.72, th, tpl, t, p, sc, sceneT);
-      drawCharacter(actorLayer, { cx: 810, floorY: 1265, scale: 0.78, gesture: 'shock', emotion: 'overwhelmed', flip: -1 }, th, tpl, t, sceneT);
+      drawLiteralProp(propLayer, sc.left_prop || 'couch_tv_play', 270, 585, 0.68, th, tpl, t, p, sc, sceneT);
+      drawCharacter(actorLayer, { cx: 185, floorY, scale: 0.70, gesture: 'celebrate', emotion: 'confident', flip: 1, role: 'founder', side_color: '#10B981', label: sc.split_left?.label || 'WINNER', phase: 0 }, th, tpl, t, sceneT);
+      drawCharacter(actorLayer, { cx: 365, floorY, scale: 0.60, gesture: 'hold_prop', emotion: 'confident', flip: -1, role: 'user', side_color: '#2563EB', prop_hand: 'phone', phase: 1 }, th, tpl, t, sceneT);
+      drawLiteralProp(propLayer, sc.right_prop || 'blockbuster_store', 810, 585, 0.68, th, tpl, t, p, sc, sceneT);
+      drawCharacter(actorLayer, { cx: 810, floorY, scale: 0.82, gesture: 'shock', emotion: 'overwhelmed', flip: -1, role: 'giant_ceo', side_color: '#E11D48', has_crown: true, label: sc.split_right?.label || 'RIVAL', phase: 2 }, th, tpl, t, sceneT);
 
       splitHeaders.style.display = 'grid';
       splitLTitle.textContent = sc.split_left?.label || 'NEW ERA';
@@ -2002,19 +2162,10 @@
       kineticCallout.style.display = 'none';
     } else {
       splitHeaders.style.display = 'none';
-      if (layout === 'prop_hero') {
-        drawTemplatePropBackplate(backLayer, 690, propBaseY, th, tpl, scIdx);
-        drawLiteralProp(propLayer, propName, 690, propBaseY, 0.98, th, tpl, t, p, sc, sceneT);
-        drawCharacter(actorLayer, { cx: 215, floorY, scale: 0.86, gesture: sc.gesture || 'point_prop', emotion: sc.emotion || 'confident', flip: 1 }, th, tpl, t, sceneT, 690);
-      } else if (layout === 'actor_right') {
-        drawTemplatePropBackplate(backLayer, 345, propBaseY, th, tpl, scIdx);
-        drawLiteralProp(propLayer, propName, 345, propBaseY, 0.94, th, tpl, t, p, sc, sceneT);
-        drawCharacter(actorLayer, { cx: 810, floorY, scale: 0.94, gesture: sc.gesture || 'point_prop', emotion: sc.emotion || 'curious', flip: -1 }, th, tpl, t, sceneT, 345);
-      } else {
-        drawTemplatePropBackplate(backLayer, 735, propBaseY, th, tpl, scIdx);
-        drawCharacter(actorLayer, { cx: 270, floorY, scale: 0.94, gesture: sc.gesture || 'point_prop', emotion: sc.emotion || 'confident', flip: 1 }, th, tpl, t, sceneT, 735);
-        drawLiteralProp(propLayer, propName, 735, propBaseY, 0.94, th, tpl, t, p, sc, sceneT);
-      }
+      // Literal story-matched prop centered in clean upper stage above multi-character interaction!
+      drawTemplatePropBackplate(backLayer, 540, propCenterY, th, tpl, scIdx);
+      drawLiteralProp(propLayer, propName, 540, propCenterY, propScale, th, tpl, t, p, sc, sceneT);
+      renderMultiCharacterCast(actorLayer, sc, propName, category, scIdx, th, tpl, t, sceneT, floorY);
       renderCallout(sc, th, tpl, scIdx, sceneT, p);
     }
 

@@ -331,6 +331,7 @@ async def build_narration(script_path: Path, work_dir: Path, voice: str, rate: s
         "template_name": tpl_name,
         "style_season": script.get("style_season", "S1"),
         "season_override": script.get("season_override"),
+        "research_brief": script.get("research_brief"),
         "art_style": tpl_name,
         "tags": script.get("tags", []),
         "handle": script.get("handle", "FACTECK"),

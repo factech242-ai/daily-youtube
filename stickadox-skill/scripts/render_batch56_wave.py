@@ -136,6 +136,7 @@ def main():
     all_scripts = sorted(SCRIPTS_DIR.glob("*.json"))
     slice_scripts = all_scripts[args.start - 1 : args.start - 1 + args.count]
 
+    import topic_research  # noqa: E402
     for sf in slice_scripts:
         meta = json.loads(sf.read_text(encoding="utf-8"))
         b_idx = meta["batch_index"]
@@ -146,7 +147,11 @@ def main():
             print(f"[wave] SKIP #{b_idx:02d} (already verified): {meta['title']}")
             continue
 
-        # Special fast reuse for #01 if our already-verified rock-solid Editorial Daylight test matches!
+        # Permanent Pre-Production Gate: Deep Research Brief + Multi-Character Cast (Zero Solo-Stickman!)
+        gate_errors = topic_research.validate_script_brief(meta, check_overlap=False)
+        if gate_errors:
+            raise ValueError(f"[gate] Script #{b_idx:02d} failed research/multi-character gate: {gate_errors}")
+
         print(f"\n=== [{b_idx:02d}/56] {meta['visual_style']} | {meta['category']} | {meta['title']} ===", flush=True)
         subprocess.run(
             [

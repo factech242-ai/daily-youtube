@@ -20,19 +20,34 @@ Build monetization-ready, documentary-grade vertical Shorts (`1080×1920`, `30 f
 2. **Pillar B — Rapid-Fire Quick Facts (`quick_facts`):** Ultra-snappy numbered countdowns (`7 Wild Tech Facts`, `7 Crazy AI Facts`, `7 Engineering Facts`) with animated `#1..#7` badges and 1 punchy verified sentence per fact (~3.5s/fact).
 3. **Pillar C — How Real Tech & Hidden Systems Work (`tech_explainer`):** Crystal-clear visual explainers of everyday & hidden infrastructure (*Undersea internet cables, GPS with zero internet, Noise-canceling headphones, Microchips from sand, Face ID infrared dots, Encryption*).
 
+### Deep Pre-Production Topic Research (MANDATORY Before Writing Any Script)
+- **Never pick generic, surface-level, or overused topics.** Before generating any batch or single Short, execute `scripts/topic_research.py`:
+  1. **Hunt for Hidden Twists & Real Numbers:** Prioritize stories with a shocking turning point, massive financial stake, fierce rivalry, or counterintuitive engineering breakthrough — backed by verified dates, dollar figures, and real names.
+  2. **Score & Filter 3–5 Candidates per Slot:** Brainstorm at least **3–5 candidate angles**, verify every claim/number, and select only the top scorer based on: (a) instant 2-second curiosity hook, (b) high multi-character visual storytelling potential, and (c) **zero overlap** with anything already in `weekly-batch/queue.json`.
+  3. **Log `research_brief` Metadata:** Store `candidates_evaluated` (≥ 3 scored angles), `verified_facts` (key dates/numbers/names), and `source_angle` directly in every script JSON (enforced by `topic_research.validate_script_brief()`).
+
 ---
 
 ## 2. Non-Negotiable Core Visual & Technical Quality Rules (Apply to ALL 10 Templates)
 
-1. **100% Rock-Solid Static Camera:**
+1. **Multi-Character Cast & Interactions (Solo-Stickman Videos Permanently BANNED):**
+   - **ZERO solo-stickman scenes.** Every scene MUST feature **2 to 5+ distinct role-coded characters (or crowds of 3–6 users)** actively interacting with each other and the central literal prop (`renderer/scene.html` + `topic_research.py` enforce this in code).
+   - **Clear Role Visual Markers:**
+     - **Founder / Engineer (`founder`, `engineer`, `challenger`):** Glasses, startup hoodie accent, laptop/wrench prop.
+     - **Executive / Rival CEO (`ceo`, `rival`, `giant_ceo`):** Business tie, leather briefcase, optional golden crown, taller/larger silhouette.
+     - **Scientist / Tech Specialist (`scientist`, `specialist`):** White lab coat, comms headset, clipboard.
+     - **Users / Customers / Crowd (`crowd` / `user`):** Groups of 3–5 smaller stickmen cheering, holding glowing smartphones, or migrating together.
+     - **Color-Coded Sides:** Distinct accent colors & crisp unflipped role pills (e.g., Founder/Challenger in blue/emerald vs. Rival CEO in crimson) so viewers instantly follow opposing sides.
+   - **6 Built-In Multi-Character Interaction Presets (`sc.interaction` or explicit `sc.cast`):** `pitch_to_ceo`, `david_vs_goliath`, `engineers_collab`, `crowd_migration`, `rivalry_clash`, `facts_crew` (plus role-coded team `split_vs_visual`).
+2. **100% Rock-Solid Static Camera:**
    - **ZERO** full-frame zooming, **ZERO** FFmpeg `zoompan`, **ZERO** panning, **ZERO** sine-wave camera wobble or pixel jitter.
    - Lock the background canvas, top masthead/progress bar, headers, captions, and watermark 100% steady (`#camera-rig { transform: none !important; }`).
-   - Animate **ONLY** scene elements (stickman gestures/entrances, literal props, live-drawing charts, ticking kinetic numbers) using smooth anti-aliased ease-out float-coordinate motion (`easeOutCubic` / `easeOutBack`).
-2. **Literal Story-Matched Vector Props (18 Bespoke Props):**
+   - Animate **ONLY** scene elements (multi-character gestures/entrances, literal props, live-drawing charts, ticking kinetic numbers) using smooth anti-aliased ease-out float-coordinate motion (`easeOutCubic` / `easeOutBack`).
+3. **Literal Story-Matched Vector Props (18 Bespoke Props):**
    - Draw recognizable visual props matching the exact words spoken: `rejected_check`, `blockbuster_store`, `red_dvd_envelope`, `cash_late_fees`, `couch_tv_play`, `falling_chart`, `rising_rocket_chart`, `gpu_chip`, `undersea_cable`, `satellite_orbit`, `sound_waves_cancel`, `dennys_booth`, `server_rack`, `sand_to_silicon`, `youtube_heart_video`, `noodle_to_phone`, `playing_card_console`, `split_vs_visual`. Never substitute generic boxes or squiggly lines.
-3. **Zero Legacy Dark-Neon Fallback:**
+4. **Zero Legacy Dark-Neon Fallback:**
    - The legacy `dark_neon` / `dark_neon_grid` / `holo_card` renderer is permanently deleted and rejected. Both `scripts/tts.py` and `renderer/scene.html` throw an immediate hard error if any legacy or invalid template is passed.
-4. **Strict `< 3.8 MB` File-Size Cap (Make.com 512 MB/month Limit):**
+5. **Strict `< 3.8 MB` File-Size Cap (Make.com 512 MB/month Limit):**
    - `1080×1920`, `30 fps`, `libx264` (`-crf 26 -maxrate 680k -bufsize 1360k -pix_fmt yuv420p`) + `aac` `96k` `48 kHz` + `-movflags +faststart`.
    - Every `.mp4` must pass `scripts/verify.py` (`ffprobe` valid video/audio, `28–38s`, strictly `< 3.8 MB` — typical output `1.4–2.1 MB`).
 
