@@ -692,5 +692,70 @@
     "uploaded": false,
     "size_mb": 1.93,
     "duration_sec": 33.86
+  },
+  {
+    "index": 53,
+    "title": "How Bluetooth Connects Without Getting Confused #shorts",
+    "description": "How do 50 people wear Bluetooth earbuds in the same gym without hearing each other's music? Frequency hopping explained in 30s. #shorts #tech #bluetooth #science #facts",
+    "category": "tech_explainer",
+    "visual_style": "color_pop",
+    "visual_signature": "color_pop + tech_explainer + how_bluetooth_connects_without_getting_confused",
+    "filename": "b56_39_How_Bluetooth_Connects_Without_Getting_Confused.mp4",
+    "publish_at": "2027-01-12T11:30:00Z",
+    "uploaded": false,
+    "size_mb": 1.76,
+    "duration_sec": 29.04
+  },
+  {
+    "index": 54,
+    "title": "How Sony Crushed Sega With One Sentence #shorts",
+    "description": "At E3 1995, Sega announced its Saturn console at $399. Sony walked on stage, said just '$299', and walked off \u2014 changing gaming forever. #shorts #sony #playstation #gaming #facts",
+    "category": "journey",
+    "visual_style": "dark_neon",
+    "visual_signature": "dark_neon + journey + how_sony_crushed_sega_with_one_sentence",
+    "filename": "b56_40_How_Sony_Crushed_Sega_With_One_Sentence.mp4",
+    "publish_at": "2027-01-13T11:30:00Z",
+    "uploaded": false,
+    "size_mb": 1.51,
+    "duration_sec": 32.12
+  },
+  {
+    "index": 55,
+    "title": "7 Mind-Blowing Psychology Facts #shorts",
+    "description": "From the Zeigarnik Effect keeping unfinished tasks stuck in your head to the Spotlight Effect \u2014 7 verified psychology facts. #shorts #psychology #science #facts",
+    "category": "quick_facts",
+    "visual_style": "editorial_daylight",
+    "visual_signature": "editorial_daylight + quick_facts + 7_mind_blowing_psychology_facts",
+    "filename": "b56_41_7_Mind_Blowing_Psychology_Facts.mp4",
+    "publish_at": "2027-01-14T11:30:00Z",
+    "uploaded": false,
+    "size_mb": 1.56,
+    "duration_sec": 33.14
+  },
+  {
+    "index": 56,
+    "title": "How Airplanes Actually Stay In The Air #shorts",
+    "description": "How does a 400-ton metal tube float smoothly through thin air? Wing angle and pressure differences explained in 30 seconds. #shorts #aviation #physics #science #facts",
+    "category": "tech_explainer",
+    "visual_style": "blueprint_sketch",
+    "visual_signature": "blueprint_sketch + tech_explainer + how_airplanes_actually_stay_in_the_air",
+    "filename": "b56_42_How_Airplanes_Actually_Stay_In_The_Air.mp4",
+    "publish_at": "2027-01-15T11:30:00Z",
+    "uploaded": false,
+    "size_mb": 1.71,
+    "duration_sec": 27.9
+  },
+  {
+    "index": 57,
+    "title": "How Instagram Sold For $1 Billion With 13 People #shorts",
+    "description": "Instagram started as a cluttered check-in app called Burbn \u2014 then stripped everything except photos and hit 1M users in 2 months. #shorts #instagram #tech #business #facts",
+    "category": "journey",
+    "visual_style": "color_pop",
+    "visual_signature": "color_pop + journey + how_instagram_sold_for_1_billion_with_13_people",
+    "filename": "b56_43_How_Instagram_Sold_For_1_Billion_With_13_People.mp4",
+    "publish_at": "2027-01-16T11:30:00Z",
+    "uploaded": false,
+    "size_mb": 1.56,
+    "duration_sec": 31.32
   }
 ]
