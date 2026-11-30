@@ -128,9 +128,11 @@
     "visual_signature": "editorial_daylight + journey + how_netflix_destroyed_blockbuster_in_10_years",
     "filename": "b56_01_How_Netflix_Destroyed_Blockbuster_In_10_Years.mp4",
     "publish_at": "2026-12-04T11:30:00Z",
-    "uploaded": false,
+    "uploaded": true,
     "size_mb": 1.66,
-    "duration_sec": 34.88
+    "duration_sec": 34.88,
+    "uploaded_at": "2026-11-30T12:33:04Z",
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/6d75bbec3e0a288b5107fdda9d913e73ebf6310c/weekly-batch/videos/b56_01_How_Netflix_Destroyed_Blockbuster_In_10_Years.mp4"
   },
   {
     "index": 7,
@@ -157,9 +159,11 @@
     "visual_signature": "blueprint_sketch + quick_facts + 7_wild_tech_facts_in_30_seconds",
     "filename": "b56_02_7_Wild_Tech_Facts_In_30_Seconds.mp4",
     "publish_at": "2026-12-05T11:30:00Z",
-    "uploaded": false,
+    "uploaded": true,
     "size_mb": 1.94,
-    "duration_sec": 35.55
+    "duration_sec": 35.55,
+    "uploaded_at": "2026-11-30T12:37:04Z",
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/6d75bbec3e0a288b5107fdda9d913e73ebf6310c/weekly-batch/videos/b56_02_7_Wild_Tech_Facts_In_30_Seconds.mp4"
   },
   {
     "index": 8,
@@ -186,9 +190,11 @@
     "visual_signature": "color_pop + tech_explainer + how_undersea_cables_carry_99_of_the_internet",
     "filename": "b56_03_How_Undersea_Cables_Carry_99_Of_The_Internet.mp4",
     "publish_at": "2026-12-06T11:30:00Z",
-    "uploaded": false,
+    "uploaded": true,
     "size_mb": 1.57,
-    "duration_sec": 31.95
+    "duration_sec": 31.95,
+    "uploaded_at": "2026-11-30T12:41:05Z",
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/6d75bbec3e0a288b5107fdda9d913e73ebf6310c/weekly-batch/videos/b56_03_How_Undersea_Cables_Carry_99_Of_The_Internet.mp4"
   },
   {
     "index": 9,
@@ -215,9 +221,11 @@
     "visual_signature": "dark_neon + journey + how_nvidia_went_from_a_denny_s_booth_to_3_trillion",
     "filename": "b56_04_How_NVIDIA_Went_From_A_Denny_s_Booth_To_3_Trillion.mp4",
     "publish_at": "2026-12-07T11:30:00Z",
-    "uploaded": false,
+    "uploaded": true,
     "size_mb": 1.6,
-    "duration_sec": 37.05
+    "duration_sec": 37.05,
+    "uploaded_at": "2026-11-30T12:45:05Z",
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/6d75bbec3e0a288b5107fdda9d913e73ebf6310c/weekly-batch/videos/b56_04_How_NVIDIA_Went_From_A_Denny_s_Booth_To_3_Trillion.mp4"
   },
   {
     "index": 10,
@@ -244,9 +252,11 @@
     "visual_signature": "editorial_daylight + quick_facts + 7_mind_blowing_space_tech_facts",
     "filename": "b56_05_7_Mind_Blowing_Space_Tech_Facts.mp4",
     "publish_at": "2026-12-08T11:30:00Z",
-    "uploaded": false,
+    "uploaded": true,
     "size_mb": 1.75,
-    "duration_sec": 36.62
+    "duration_sec": 36.62,
+    "uploaded_at": "2026-11-30T12:49:06Z",
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/6d75bbec3e0a288b5107fdda9d913e73ebf6310c/weekly-batch/videos/b56_05_7_Mind_Blowing_Space_Tech_Facts.mp4"
   },
   {
     "index": 20,
@@ -257,9 +267,11 @@
     "visual_signature": "blueprint_sketch + tech_explainer + how_gps_works_with_zero_internet",
     "filename": "b56_06_How_GPS_Works_With_Zero_Internet.mp4",
     "publish_at": "2026-12-09T11:30:00Z",
-    "uploaded": false,
+    "uploaded": true,
     "size_mb": 1.93,
-    "duration_sec": 33.7
+    "duration_sec": 33.7,
+    "uploaded_at": "2026-11-30T12:53:06Z",
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/6d75bbec3e0a288b5107fdda9d913e73ebf6310c/weekly-batch/videos/b56_06_How_GPS_Works_With_Zero_Internet.mp4"
   },
   {
     "index": 21,
@@ -270,9 +282,11 @@
     "visual_signature": "color_pop + journey + how_youtube_started_as_a_failed_dating_site",
     "filename": "b56_07_How_YouTube_Started_As_A_Failed_Dating_Site.mp4",
     "publish_at": "2026-12-10T11:30:00Z",
-    "uploaded": false,
+    "uploaded": true,
     "size_mb": 1.6,
-    "duration_sec": 34.01
+    "duration_sec": 34.01,
+    "uploaded_at": "2026-11-30T12:57:06Z",
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/6d75bbec3e0a288b5107fdda9d913e73ebf6310c/weekly-batch/videos/b56_07_How_YouTube_Started_As_A_Failed_Dating_Site.mp4"
   },
   {
     "index": 22,
@@ -283,9 +297,11 @@
     "visual_signature": "dark_neon + quick_facts + 7_crazy_ai_facts_you_didn_t_know",
     "filename": "b56_08_7_Crazy_AI_Facts_You_Didn_t_Know.mp4",
     "publish_at": "2026-12-11T11:30:00Z",
-    "uploaded": false,
+    "uploaded": true,
     "size_mb": 1.64,
-    "duration_sec": 37.58
+    "duration_sec": 37.58,
+    "uploaded_at": "2026-11-30T13:01:07Z",
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/6d75bbec3e0a288b5107fdda9d913e73ebf6310c/weekly-batch/videos/b56_08_7_Crazy_AI_Facts_You_Didn_t_Know.mp4"
   },
   {
     "index": 23,
