@@ -765,8 +765,195 @@
     c.restore();
   }
 
+  // ── v9.5 Cinematic Shot Backdrops (Shallow-DOF Close-Up, Top-Down Overhead, First-Person POV) ──
+  function drawBlurredCloseupBackdrop(c, env, pal, t = 0, seed = 202) {
+    // Rich out-of-focus studio gradient + soft bokeh discs + volumetric lens vignette (100% static camera!)
+    const bg = c.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, pal.bgTop);
+    bg.addColorStop(0.5, pal.bgMid);
+    bg.addColorStop(1, '#05070B');
+    c.fillStyle = bg;
+    c.fillRect(0, 0, W, H);
+
+    // Warm/cool directional studio backlight bloom
+    const glow = c.createRadialGradient(340, 740, 40, 420, 760, 780);
+    glow.addColorStop(0, hexToRgba(pal.accent, 0.28));
+    glow.addColorStop(0.5, hexToRgba(pal.secondary || pal.accent2, 0.11));
+    glow.addColorStop(1, 'rgba(0,0,0,0)');
+    c.fillStyle = glow;
+    c.fillRect(0, 0, W, H);
+
+    // Soft layered depth-of-field bokeh orbs (distinct from sharp wide-shot scenery!)
+    const rng = makeRng(seed + 77);
+    for (let i = 0; i < 18; i++) {
+      const bx = rng() * W;
+      const by = 180 + rng() * 1240;
+      const br = 36 + rng() * 92;
+      const col = i % 3 === 0 ? pal.accent : (i % 3 === 1 ? (pal.secondary || pal.accent2) : '#FFFFFF');
+      const alpha = 0.045 + rng() * 0.095 + 0.02 * Math.sin(t * 1.4 + i);
+      const bk = c.createRadialGradient(bx, by, br * 0.15, bx, by, br);
+      bk.addColorStop(0, hexToRgba(col, alpha));
+      bk.addColorStop(0.75, hexToRgba(col, alpha * 0.55));
+      bk.addColorStop(1, 'rgba(0,0,0,0)');
+      c.fillStyle = bk;
+      c.beginPath(); c.arc(bx, by, br, 0, Math.PI * 2); c.fill();
+    }
+
+    // Soft out-of-focus architectural bands in far background
+    c.fillStyle = 'rgba(0,0,0,0.22)';
+    for (let i = 0; i < 4; i++) {
+      const rx = 60 + i * 270;
+      c.fillRect(rx, 0, 120, H);
+    }
+
+    // Cinematic shallow-DOF edge vignette
+    const vig = c.createRadialGradient(W / 2, 820, 320, W / 2, 820, 920);
+    vig.addColorStop(0, 'rgba(0,0,0,0)');
+    vig.addColorStop(1, 'rgba(3,5,10,0.62)');
+    c.fillStyle = vig;
+    c.fillRect(0, 0, W, H);
+  }
+
+  function drawTopDownTableBackdrop(c, pal, t = 0, seed = 303) {
+    // 90-degree overhead architectural workbench / dark blueprint surface
+    const bg = c.createRadialGradient(W / 2, 820, 60, W / 2, 820, 980);
+    bg.addColorStop(0, pal.bgMid);
+    bg.addColorStop(0.55, pal.bgTop);
+    bg.addColorStop(1, '#05070B');
+    c.fillStyle = bg;
+    c.fillRect(0, 0, W, H);
+
+    // Overhead precision cutting-mat / blueprint grid
+    c.save();
+    c.strokeStyle = hexToRgba(pal.accent, 0.11);
+    c.lineWidth = 1.5;
+    for (let x = 60; x < W; x += 72) {
+      c.beginPath(); c.moveTo(x, 260); c.lineTo(x, 1400); c.stroke();
+    }
+    for (let y = 260; y <= 1400; y += 72) {
+      c.beginPath(); c.moveTo(60, y); c.lineTo(W - 60, y); c.stroke();
+    }
+
+    // Overhead circular measurement rings around workbench center (540, 820)
+    c.strokeStyle = hexToRgba(pal.accent, 0.24);
+    c.lineWidth = 2.5;
+    c.setLineDash([14, 10]);
+    c.beginPath(); c.arc(W / 2, 820, 310, 0, Math.PI * 2); c.stroke();
+    c.setLineDash([]);
+    c.strokeStyle = hexToRgba(pal.secondary || pal.accent2, 0.18);
+    c.lineWidth = 2;
+    c.beginPath(); c.arc(W / 2, 820, 395, 0, Math.PI * 2); c.stroke();
+
+    // Overhead ruler ticks on left & right workbench borders
+    c.strokeStyle = hexToRgba(pal.accent2 || '#E2E8F0', 0.28);
+    c.lineWidth = 2;
+    for (let y = 340; y <= 1300; y += 24) {
+      const len = y % 96 === 0 ? 28 : 13;
+      c.beginPath(); c.moveTo(48, y); c.lineTo(48 + len, y); c.stroke();
+      c.beginPath(); c.moveTo(W - 48, y); c.lineTo(W - 48 - len, y); c.stroke();
+    }
+
+    // Soft overhead pool of desk-lamp light + central drop shadow under macro object
+    const lamp = c.createRadialGradient(W / 2, 820, 40, W / 2, 820, 440);
+    lamp.addColorStop(0, hexToRgba(pal.accent, 0.20));
+    lamp.addColorStop(1, 'rgba(0,0,0,0)');
+    c.fillStyle = lamp;
+    c.fillRect(0, 260, W, 1140);
+
+    // Subtle overhead rim-lit sleeved arms entering from bottom-left & top-right corners (human scale!)
+    const drawOverheadHand = (sx, sy, ex, ey, sleeveCol) => {
+      c.save();
+      c.strokeStyle = '#070A12';
+      c.lineWidth = 54;
+      c.lineCap = 'round';
+      c.beginPath(); c.moveTo(sx, sy); c.lineTo(ex, ey); c.stroke();
+      c.strokeStyle = sleeveCol;
+      c.lineWidth = 44;
+      c.beginPath(); c.moveTo(sx, sy); c.lineTo(ex, ey); c.stroke();
+      // Rim-lit gloved hand pointing toward center subject
+      c.fillStyle = '#0F172A';
+      c.strokeStyle = pal.accent;
+      c.lineWidth = 4;
+      c.beginPath(); c.arc(ex, ey, 24, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.restore();
+    };
+    const wobble = Math.sin(t * 2.2) * 8;
+    drawOverheadHand(-30, 1280, 210 + wobble, 1085, hexToRgba(pal.accent, 0.72));
+    drawOverheadHand(W + 30, 430, 870 - wobble, 565, hexToRgba(pal.secondary || pal.accent2, 0.65));
+    c.restore();
+  }
+
+  function drawPovInsertBackdrop(c, env, pal, t = 0, seed = 404) {
+    // First-person POV macro studio environment with deep blurred background + instrument illumination
+    drawBlurredCloseupBackdrop(c, env, pal, t, seed);
+
+    // Subtle horizontal scanlines / optical glass sheen
+    c.save();
+    const beam = c.createLinearGradient(0, 320, W, 1320);
+    beam.addColorStop(0, 'rgba(255,255,255,0)');
+    beam.addColorStop(0.48, hexToRgba(pal.accent, 0.07));
+    beam.addColorStop(0.52, hexToRgba('#FFFFFF', 0.05));
+    beam.addColorStop(1, 'rgba(255,255,255,0)');
+    c.fillStyle = beam;
+    c.fillRect(0, 280, W, 1100);
+    c.restore();
+  }
+
+  function drawPovForegroundOverlay(c, pal, t = 0) {
+    // First-person POV optical corner reticles + sleek lower-left silhouetted gloved hand (well above captions!)
+    c.save();
+    const x0 = 78, y0 = 315, x1 = W - 78, y1 = 1325, arm = 54;
+    c.strokeStyle = hexToRgba(pal.accent, 0.62);
+    c.lineWidth = 4;
+    c.lineCap = 'round';
+    // 4 clean optical viewfinder corner brackets
+    for (const [cx, cy, dx, dy] of [
+      [x0, y0, 1, 1], [x1, y0, -1, 1], [x0, y1, 1, -1], [x1, y1, -1, -1],
+    ]) {
+      c.beginPath();
+      c.moveTo(cx + dx * arm, cy);
+      c.lineTo(cx, cy);
+      c.lineTo(cx, cy + dy * arm);
+      c.stroke();
+    }
+    // Subtle center focus crosshairs near top/bottom of POV frame
+    c.strokeStyle = hexToRgba(pal.accent2 || '#E2E8F0', 0.35);
+    c.lineWidth = 2.5;
+    c.beginPath(); c.moveTo(W / 2 - 22, y0 + 10); c.lineTo(W / 2 + 22, y0 + 10); c.stroke();
+    c.beginPath(); c.moveTo(W / 2 - 22, y1 - 10); c.lineTo(W / 2 + 22, y1 - 10); c.stroke();
+
+    // Crisp POV micro-telemetry badge in top-left of optical frame
+    const pulse = 0.55 + 0.45 * Math.sin(t * 4.5);
+    c.fillStyle = hexToRgba(pal.accent, pulse);
+    c.beginPath(); c.arc(x0 + 28, y0 + 30, 7, 0, Math.PI * 2); c.fill();
+    c.font = `800 22px ${pal.bodyFont || 'sans-serif'}`;
+    c.fillStyle = hexToRgba(pal.accent2 || '#E2E8F0', 0.72);
+    c.textAlign = 'left';
+    c.textBaseline = 'middle';
+    c.fillText('POV // MACRO FOCUS', x0 + 48, y0 + 31);
+
+    // Subtle first-person rim-lit foreground hand silhouette reaching from bottom-left (above y=1355!)
+    const dy = Math.sin(t * 2.0) * 6;
+    c.fillStyle = '#090D16';
+    c.strokeStyle = pal.accent;
+    c.lineWidth = 4;
+    c.beginPath();
+    c.moveTo(0, 1345);
+    c.quadraticCurveTo(115, 1185 + dy, 215, 1150 + dy);
+    c.quadraticCurveTo(260, 1138 + dy, 274, 1175 + dy);
+    c.quadraticCurveTo(235, 1235 + dy, 175, 1345);
+    c.closePath();
+    c.fill();
+    c.stroke();
+    c.restore();
+  }
+
   window.FACTECK_STUDIO_ART = {
     drawEnvironment,
+    drawBlurredCloseupBackdrop,
+    drawTopDownTableBackdrop,
+    drawPovInsertBackdrop,
+    drawPovForegroundOverlay,
     drawSubject,
     hexToRgba,
   };
