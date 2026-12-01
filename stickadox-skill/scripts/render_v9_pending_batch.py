@@ -123,6 +123,9 @@ def main():
     print(f"[v9-batch] Updated {total} pending entries in {QUEUE_PATH}. Largest regenerated file: {max_file} ({max_mb} MB)", flush=True)
 
     # Run upload_drip.py validate_queue() check!
+    import types
+    if "requests" not in sys.modules:
+        sys.modules["requests"] = types.ModuleType("requests")
     sys.path.insert(0, str(REPO / "weekly-batch"))
     import upload_drip
     upload_drip.validate_queue(queue)

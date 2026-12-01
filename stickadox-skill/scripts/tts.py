@@ -239,17 +239,35 @@ async def build_narration(script_path: Path, work_dir: Path, voice: str, rate: s
             concat_list.append(gap_wav)
             cursor += SCENE_GAP_SEC
 
-    # Tight 0.22s tail pad for clean loop/fade
+    # Seamless Loop Audio Engineering: strip all trailing silence on final scene (< 50ms loop gap!)
+    if concat_list:
+        last_clip = concat_list[-1]
+        trimmed_end = clips_dir / "scene_last_looptrim.wav"
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-i", str(last_clip),
+                "-af", "areverse,silenceremove=start_periods=1:start_silence=0.015:start_threshold=-38dB,areverse",
+                "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le", str(trimmed_end),
+            ],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True,
+        )
+        new_last_dur = probe_duration(trimmed_end)
+        if new_last_dur >= 0.30:
+            old_last_dur = probe_duration(last_clip)
+            concat_list[-1] = trimmed_end
+            cursor = max(0.30, cursor - (old_last_dur - new_last_dur))
+
+    # Ultra-tight 0.03s (30ms < 50ms) loop-safe click-free pad!
     tail_wav = clips_dir / "tail.wav"
     subprocess.run(
         [
             "ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo",
-            "-t", "0.22", "-c:a", "pcm_s16le", str(tail_wav),
+            "-t", "0.03", "-c:a", "pcm_s16le", str(tail_wav),
         ],
         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True,
     )
     concat_list.append(tail_wav)
-    cursor += 0.22
+    cursor += 0.03
     if timeline_scenes:
         timeline_scenes[-1]["end"] = round(cursor, 4)
 

@@ -24,10 +24,15 @@ Before generating ANY new batch of Shorts, ALWAYS run `python3 weekly-batch/anal
 
 ---
 
-## 2. Content & Topic Rules (Real-World Facts & Tech ONLY)
+## 2. Content, Topic & Viral Retention / Seamless-Loop Engine (MANDATORY)
 - **ZERO weird, abstract, or sci-fi "What If" hypotheticals.** Every script must be **100% real-world, verified Facts & Tech**.
 - **3 Rotating Pillars:** Tech & Company Journeys (`journey`), Rapid-Fire Quick Facts (`quick_facts`), How Real Tech & Hidden Systems Work (`tech_explainer`).
 - **Deep Pre-Production Topic Research (`scripts/topic_research.py`):** Score 3–5 candidate angles, verify dates/dollar figures/names, ensure **zero overlap** with `weekly-batch/queue.json`, and log `research_brief` + `hook_structure` + `runtime_band`.
+- **Viral Retention & Seamless-Loop Architecture (PERMANENTLY LOCKED):**
+  1. **2-Second Shock Hook (Ban Slow Intros):** NEVER start with dates, definitions, or slow context (*"In 1996..."*, *"Have you ever wondered..."*, *"Here's a wild fact..."*). Sentence 1 MUST hit within 2 seconds with a shocking outcome, massive dollar figure, or paradox paired with the most dramatic visual frame.
+  2. **Mid-Video Re-Hook (`12–18s` Mark / Scene 4):** Include a deliberate tension pivot halfway through (*"But here's the crazy part..."*, *"Until one engineer noticed..."*) flagged `is_rehook: true` and synced with a crisp **`sub_drop` SFX** (`scripts/sfx.py`) + clean visual shift to reset attention.
+  3. **True Seamless Loop (Audio + Visual `< 50ms` Tail):** Write the final line so it grammatically flows straight back into Sentence 1 with zero break (e.g., *"...and that's how"* → *"...one line of code blew up a $370M rocket."*). `scripts/tts.py` strips ALL trailing silence off the final scene (`areverse,silenceremove`) leaving only a `30ms` (`< 50ms`) micro-tail, and `scripts/sfx.py` uses `40ms` loop-ready BGM edges so looping back to `0:00` feels completely invisible.
+  4. **Built-In Comment Trigger:** Every Short includes a punchy debate/engagement prompt (`comment_trigger` rendered cleanly above captions on the final scene in `renderer/scene.html`) to drive comments while the video loops.
 
 ---
 

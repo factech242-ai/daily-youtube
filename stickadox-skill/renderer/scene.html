@@ -717,6 +717,24 @@
     // 2. Direct Canvas borderless floating kinetic captions (crisp generous spacing)
     drawCanvasCaptions(ctx, sc, t, pal);
 
+    // 2b. Optional Built-In Comment Trigger debate hook on closing scene (cleanly above captions!)
+    if (sc.comment_trigger) {
+      const trigAlpha = easeOutCubic(clamp((sceneT - 0.15) / 0.35, 0, 1));
+      ctx.save();
+      ctx.globalAlpha = trigAlpha;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = `900 32px ${pal.bodyFont}`;
+      ctx.lineWidth = 9;
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = 'rgba(6, 10, 18, 0.96)';
+      const trigTxt = `💬 ${String(sc.comment_trigger).toUpperCase()}`;
+      ctx.strokeText(trigTxt, W / 2, 1425);
+      ctx.fillStyle = pal.accent2 || '#FDE047';
+      ctx.fillText(trigTxt, W / 2, 1425);
+      ctx.restore();
+    }
+
     // 3. Minimal sleek 6px top progress hairline
     ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
     ctx.fillRect(0, 0, W, 6);

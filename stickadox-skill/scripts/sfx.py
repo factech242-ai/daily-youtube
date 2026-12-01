@@ -157,10 +157,15 @@ def build_mix(work_dir: Path) -> None:
             mix_clip(sfx_bus, clips["cash_chime"], st + 0.22, gain=0.62)
             sfx_count += 1
 
+        # Guaranteed crisp sub_drop SFX on Mid-Video Re-Hook (12-18s tension pivot!)
+        if sc.get("is_rehook") or (len(scenes) >= 6 and idx == len(scenes) // 2):
+            mix_clip(sfx_bus, clips["sub_drop"], st + 0.04, gain=0.66)
+            sfx_count += 1
+
         # Smooth dark tension riser leading into the next tense twist scene
         if idx + 1 < len(scenes):
             nxt = scenes[idx + 1]
-            if nxt.get("impact_stamp") or nxt.get("shot") == "closeup":
+            if nxt.get("impact_stamp") or nxt.get("shot") == "closeup" or nxt.get("is_rehook"):
                 mix_clip(sfx_bus, clips["tension_riser"], max(st, en - 1.05), gain=0.38)
                 sfx_count += 1
 
@@ -169,17 +174,17 @@ def build_mix(work_dir: Path) -> None:
 
     bgm_path = asset_paths["dark_cinema_bgm"]
     mix_wav = work_dir / "mix.wav"
-    fade_out_start = max(0.0, duration - 1.2)
+    fade_out_start = max(0.0, duration - 0.04)
 
-    # 3-Layer Cinema Mix:
-    # - Voiceover: 0 dB
-    # - Dark Cinema Pulse Bed: -23 dB, sidechain-ducked under speech (gently swells in pauses!)
-    # - Frame-Accurate Micro-SFX: -11 dB
+    # 3-Layer Seamless-Loop Cinema Mix:
+    # - Voiceover: 0 dB (<50ms trailing gap for invisible loop back to 0:00!)
+    # - Dark Cinema Pulse Bed: -23 dB, sidechain-ducked, ultra-tight 40ms loop edges
+    # - Frame-Accurate Micro-SFX: -11 dB (including mid-video re-hook sub-drop)
     # - Final Broadcast Master: -14 LUFS, TP=-1.0 dB!
     filter_complex = (
         "[0:a]asplit=2[vox_main][vox_sc];"
         f"[1:a]aloop=loop=-1:size=2304000,atrim=0:{duration:.4f},"
-        f"afade=t=in:st=0:d=0.6,afade=t=out:st={fade_out_start:.4f}:d=1.2,"
+        f"afade=t=in:st=0:d=0.04,afade=t=out:st={fade_out_start:.4f}:d=0.04,"
         "volume=-23dB[bgm_base];"
         "[bgm_base][vox_sc]sidechaincompress=threshold=0.020:ratio=5.0:attack=18:release=320:makeup=1[bgm_ducked];"
         "[2:a]volume=-11dB[sfx_level];"
@@ -206,8 +211,8 @@ def build_mix(work_dir: Path) -> None:
         check=True,
     )
     print(
-        f"[sfx] Built v7.0 cinema mix {mix_wav} ({duration:.2f}s | {sfx_count} beat-synced micro-SFX, "
-        f"bgm={bgm_path.name}@-23dB sidechain-ducked, master=-14 LUFS)"
+        f"[sfx] Built v9.0 seamless-loop cinema mix {mix_wav} ({duration:.2f}s | {sfx_count} beat-synced micro-SFX, "
+        f"bgm={bgm_path.name}@-23dB sidechain-ducked, master=-14 LUFS, loop_tail=<40ms)"
     )
 
 

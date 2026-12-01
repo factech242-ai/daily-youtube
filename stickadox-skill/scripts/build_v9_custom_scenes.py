@@ -185,14 +185,63 @@ def build_actors_for_scene(category: str, sc_idx: int, total: int, pal_accent_re
     ]
 
 
-def build_sfx_cues(sc_idx: int, total: int, narration: str) -> list[dict]:
+def tighten_shock_hook(text: str) -> str:
+    """Strip slow fluff/date intros so Sentence 1 hits within 2 seconds."""
+    s = text.strip()
+    s = re.sub(r"^(Here's a wild fact\s*[—\-:]\s*|Have you ever wondered\s+|Did you know\s+)", "", s, flags=re.IGNORECASE)
+    s = re.sub(r"^In\s+(19|20)\d{2},\s+", "", s, flags=re.IGNORECASE)
+    return s[0].upper() + s[1:] if s else text
+
+
+def pick_comment_trigger(category: str, title: str) -> str:
+    tl = title.lower()
+    if category == "quick_facts":
+        return "WHICH FACT BLEW YOUR MIND? COMMENT #1-7"
+    if any(k in tl for k in ("billion", "trillion", "bankrupt", "crushed", "destroyed", "beat", "sold")):
+        return "GENIUS MOVE OR CRAZY GAMBLE? COMMENT BELOW"
+    if any(k in tl for k in ("hack", "encrypt", "cyber", "face id", "privacy", "credit card")):
+        return "DO YOU TRUST THIS TECH? COMMENT YES OR NO"
+    if category == "journey":
+        return "GENIUS STRATEGY OR LUCKY BREAK? COMMENT BELOW"
+    return "DID YOU KNOW HOW THIS WORKED? COMMENT BELOW"
+
+
+def add_rehook_pivot(narration: str, category: str) -> str:
+    """Ensure the mid-video (12-18s) scene opens with a crisp tension pivot synced with the sub-drop."""
+    s = narration.strip()
+    if category == "quick_facts":
+        return s
+    if re.match(r"^(But |Until |Here's |Then |Next,|Suddenly|That's when|Wait)", s, flags=re.IGNORECASE):
+        return s
+    lead = "But here's the crazy part — " if category == "tech_explainer" else "But here's the turning point — "
+    return lead + s[0].lower() + s[1:]
+
+
+def build_seamless_closing(last_narration: str, first_narration: str) -> str:
+    """Create a grammatical bridge from the closing line back into Sentence 1 for an invisible loop."""
+    base = last_narration.strip().rstrip(".!?")
+    low_first = first_narration.strip().lower()
+    if re.match(r"^(seven|six|five|four|three|ten)\b", low_first):
+        return f"{base} — which brings us right back to"
+    if low_first.startswith(("one ", "your ", "every ", "a ", "an ")):
+        return f"{base} — and that's how"
+    if low_first.startswith(("before ", "when ", "at ")):
+        return f"{base} — even though"
+    if low_first.startswith(("how ", "why ")):
+        return f"{base} — and that's the exact story of"
+    return f"{base} — which is why"
+
+
+def build_sfx_cues(sc_idx: int, total: int, narration: str, is_rehook: bool = False) -> list[dict]:
     nl = narration.lower()
     if sc_idx == 0:
-        return [{"name": "sub_drop", "at": 0.12, "gain": 0.54}, {"name": "pop", "at": 0.45, "gain": 0.36}]
+        return [{"name": "sub_drop", "at": 0.08, "gain": 0.58}, {"name": "pop", "at": 0.42, "gain": 0.36}]
+    if is_rehook:
+        return [{"name": "sub_drop", "at": 0.04, "gain": 0.68}, {"name": "pop", "at": 0.38, "gain": 0.42}]
     if sc_idx == total - 1:
-        return [{"name": "cash_chime", "at": 0.24, "gain": 0.60}]
+        return [{"name": "cash_chime", "at": 0.22, "gain": 0.58}]
     if any(k in nl for k in ("crash", "burn", "bankrupt", "hack", "shock", "fail", "destroy", "drop", "zero")):
-        return [{"name": "sub_drop", "at": 0.16, "gain": 0.60}, {"name": "alarm_pulse", "at": 0.42, "gain": 0.34}]
+        return [{"name": "sub_drop", "at": 0.16, "gain": 0.58}, {"name": "alarm_pulse", "at": 0.42, "gain": 0.34}]
     if any(k in nl for k in ("billion", "trillion", "million", "percent", "second", "laser", "chip", "light")):
         return [{"name": "digital_tick", "at": 0.22, "gain": 0.36}, {"name": "pop", "at": 0.52, "gain": 0.42}]
     return [{"name": "pop", "at": 0.18, "gain": 0.38}, {"name": "digital_tick", "at": 0.56, "gain": 0.32}]
@@ -231,6 +280,10 @@ def main():
         v9_scenes = []
         prev_subj = ""
         scenes = src_script["scenes"]
+        first_hook = tighten_shock_hook(scenes[0]["narration"])
+        rehook_idx = len(scenes) // 2
+        comment_trig = pick_comment_trigger(category, title)
+
         for i, sc in enumerate(scenes):
             subj, env = pick_scene_visuals(title, sc, i, prev_subj)
             prev_subj = subj
@@ -248,10 +301,23 @@ def main():
                 "actors": actors,
                 "seed": num * 100 + i * 17,
             })
-            v9_scenes.append({
-                "narration": sc["narration"],
-                "sfx_cues": build_sfx_cues(i, len(scenes), sc["narration"]),
-            })
+
+            narr = sc["narration"].strip()
+            if i == 0:
+                narr = first_hook
+            elif i == rehook_idx:
+                narr = add_rehook_pivot(narr, category)
+            elif i == len(scenes) - 1:
+                narr = build_seamless_closing(narr, first_hook)
+
+            sc_obj = {
+                "narration": narr,
+                "is_rehook": (i == rehook_idx),
+                "sfx_cues": build_sfx_cues(i, len(scenes), narr, is_rehook=(i == rehook_idx)),
+            }
+            if i == len(scenes) - 1:
+                sc_obj["comment_trigger"] = comment_trig
+            v9_scenes.append(sc_obj)
 
         scene_rel = f"weekly-batch/scenes/{slug}.js"
         scene_js_path = SCENES_DIR / f"{slug}.js"
