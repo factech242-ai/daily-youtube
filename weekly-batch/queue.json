@@ -396,14 +396,16 @@
     "visual_signature": "editorial_daylight + tech_explainer + why_microchips_are_made_from_ordinary_sand",
     "filename": "b56_09_Why_Microchips_Are_Made_From_Ordinary_Sand.mp4",
     "publish_at": "2026-12-12T11:30:00Z",
-    "uploaded": false,
+    "uploaded": true,
     "size_mb": 1.6,
     "duration_sec": 36.17,
     "template_id": "T01",
     "template_name": "T01_editorial_paper",
     "style_season": "S1",
     "hook_structure": "paradox",
-    "runtime_band": "31-44s"
+    "runtime_band": "31-44s",
+    "uploaded_at": "2026-12-01T13:32:04Z",
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/a5fe4678b8665029fd95b05470c70d16ed220f9f/weekly-batch/videos/b56_09_Why_Microchips_Are_Made_From_Ordinary_Sand.mp4"
   },
   {
     "index": 24,
@@ -414,14 +416,16 @@
     "visual_signature": "blueprint_sketch + journey + how_tsmc_controls_90_of_advanced_chips",
     "filename": "b56_10_How_TSMC_Controls_90_Of_Advanced_Chips.mp4",
     "publish_at": "2026-12-13T11:30:00Z",
-    "uploaded": false,
+    "uploaded": true,
     "size_mb": 1.82,
     "duration_sec": 33.84,
     "template_id": "T02",
     "template_name": "T02_chalkboard_academy",
     "style_season": "S1",
     "hook_structure": "shock_number",
-    "runtime_band": "31-44s"
+    "runtime_band": "31-44s",
+    "uploaded_at": "2026-12-01T13:36:04Z",
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/a5fe4678b8665029fd95b05470c70d16ed220f9f/weekly-batch/videos/b56_10_How_TSMC_Controls_90_Of_Advanced_Chips.mp4"
   },
   {
     "index": 25,
@@ -432,14 +436,16 @@
     "visual_signature": "color_pop + quick_facts + 7_insane_human_brain_facts",
     "filename": "b56_11_7_Insane_Human_Brain_Facts.mp4",
     "publish_at": "2026-12-14T11:30:00Z",
-    "uploaded": false,
+    "uploaded": true,
     "size_mb": 1.94,
     "duration_sec": 35.23,
     "template_id": "T03",
     "template_name": "T03_blueprint_schematic",
     "style_season": "S1",
     "hook_structure": "rapid_countdown",
-    "runtime_band": "31-44s"
+    "runtime_band": "31-44s",
+    "uploaded_at": "2026-12-01T13:40:05Z",
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/a5fe4678b8665029fd95b05470c70d16ed220f9f/weekly-batch/videos/b56_11_7_Insane_Human_Brain_Facts.mp4"
   },
   {
     "index": 26,
@@ -450,14 +456,16 @@
     "visual_signature": "dark_neon + tech_explainer + how_noise_canceling_headphones_erase_sound",
     "filename": "b56_12_How_Noise_Canceling_Headphones_Erase_Sound.mp4",
     "publish_at": "2026-12-15T11:30:00Z",
-    "uploaded": false,
+    "uploaded": true,
     "size_mb": 1.73,
     "duration_sec": 31.25,
     "template_id": "T04",
     "template_name": "T04_comic_halftone",
     "style_season": "S1",
     "hook_structure": "myth_buster",
-    "runtime_band": "31-44s"
+    "runtime_band": "31-44s",
+    "uploaded_at": "2026-12-01T13:44:05Z",
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/a5fe4678b8665029fd95b05470c70d16ed220f9f/weekly-batch/videos/b56_12_How_Noise_Canceling_Headphones_Erase_Sound.mp4"
   },
   {
     "index": 27,
@@ -468,14 +476,16 @@
     "visual_signature": "editorial_daylight + journey + how_samsung_went_from_noodles_to_smartphones",
     "filename": "b56_13_How_Samsung_Went_From_Noodles_To_Smartphones.mp4",
     "publish_at": "2026-12-16T11:30:00Z",
-    "uploaded": false,
+    "uploaded": true,
     "size_mb": 1.52,
     "duration_sec": 33.6,
     "template_id": "T05",
     "template_name": "T05_notebook_doodle",
     "style_season": "S1",
     "hook_structure": "paradox",
-    "runtime_band": "31-44s"
+    "runtime_band": "31-44s",
+    "uploaded_at": "2026-12-01T13:48:06Z",
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/a5fe4678b8665029fd95b05470c70d16ed220f9f/weekly-batch/videos/b56_13_How_Samsung_Went_From_Noodles_To_Smartphones.mp4"
   },
   {
     "index": 28,
@@ -486,14 +496,16 @@
     "visual_signature": "blueprint_sketch + quick_facts + 7_surprising_internet_history_facts",
     "filename": "b56_14_7_Surprising_Internet_History_Facts.mp4",
     "publish_at": "2026-12-17T11:30:00Z",
-    "uploaded": false,
+    "uploaded": true,
     "size_mb": 1.99,
     "duration_sec": 36.77,
     "template_id": "T06",
     "template_name": "T06_swiss_split",
     "style_season": "S1",
     "hook_structure": "rapid_countdown",
-    "runtime_band": "31-44s"
+    "runtime_band": "31-44s",
+    "uploaded_at": "2026-12-01T13:52:06Z",
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/a5fe4678b8665029fd95b05470c70d16ed220f9f/weekly-batch/videos/b56_14_7_Surprising_Internet_History_Facts.mp4"
   },
   {
     "index": 29,
@@ -504,14 +516,16 @@
     "visual_signature": "color_pop + tech_explainer + how_wi_fi_sends_movies_through_invisible_air",
     "filename": "b56_15_How_Wi_Fi_Sends_Movies_Through_Invisible_Air.mp4",
     "publish_at": "2026-12-18T11:30:00Z",
-    "uploaded": false,
+    "uploaded": true,
     "size_mb": 1.84,
     "duration_sec": 31.9,
     "template_id": "T07",
     "template_name": "T07_pitch_deck",
     "style_season": "S1",
     "hook_structure": "myth_buster",
-    "runtime_band": "31-44s"
+    "runtime_band": "31-44s",
+    "uploaded_at": "2026-12-01T13:56:06Z",
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/a5fe4678b8665029fd95b05470c70d16ed220f9f/weekly-batch/videos/b56_15_How_Wi_Fi_Sends_Movies_Through_Invisible_Air.mp4"
   },
   {
     "index": 30,
@@ -522,14 +536,16 @@
     "visual_signature": "dark_neon + journey + how_nintendo_went_from_playing_cards_to_switch",
     "filename": "b56_16_How_Nintendo_Went_From_Playing_Cards_To_Switch.mp4",
     "publish_at": "2026-12-19T11:30:00Z",
-    "uploaded": false,
+    "uploaded": true,
     "size_mb": 1.53,
     "duration_sec": 35.97,
     "template_id": "T08",
     "template_name": "T08_noir_spotlight",
     "style_season": "S1",
     "hook_structure": "paradox",
-    "runtime_band": "31-44s"
+    "runtime_band": "31-44s",
+    "uploaded_at": "2026-12-01T14:00:07Z",
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/a5fe4678b8665029fd95b05470c70d16ed220f9f/weekly-batch/videos/b56_16_How_Nintendo_Went_From_Playing_Cards_To_Switch.mp4"
   },
   {
     "index": 11,
