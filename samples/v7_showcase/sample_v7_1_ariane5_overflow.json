@@ -1,0 +1,219 @@
+{
+  "title": "How One Number Overflow Destroyed A $370 Million Rocket #shorts",
+  "description": "On June 4, 1996, Europe's Ariane 5 rocket exploded 37 seconds after liftoff — vaporizing $370 million because a 64-bit number overflowed a 16-bit integer limit of 32,767. #shorts #tech #space #coding #facts",
+  "category": "journey",
+  "template_id": "T01",
+  "template_name": "T01_editorial_paper",
+  "style_season": "S1",
+  "art_style": "T01_editorial_paper",
+  "tags": [
+    "shorts",
+    "tech",
+    "space",
+    "coding",
+    "engineering"
+  ],
+  "research_brief": {
+    "pillar": "journey",
+    "source_angle": "Verified June 4, 1996 ESA Ariane 5 Flight 501 failure: reused Ariane 4 inertial reference software converted a 64-bit float horizontal velocity into a 16-bit signed integer (max 32,767), causing an unhandled operand error at T+36.7s that crashed both backup and main computers within 50ms and triggered self-destruct at T+39s ($370M loss).",
+    "hook_2s": "In 1996, one single number overflow blew up a three hundred seventy million dollar rocket in thirty-seven seconds.",
+    "verified_facts": [
+      "Date & Location: June 4, 1996, Kourou, French Guiana (ESA Ariane 5 Flight 501)",
+      "Development cost & loss: $370 million rocket & 4 Cluster satellites destroyed after 10 years of work",
+      "Root cause: Reused Ariane 4 inertial reference system (SRI) converted a 64-bit float to a 16-bit signed integer (max 32,767)",
+      "Redundancy failure: Backup SRI-1 and main SRI-2 ran identical code and both crashed within 50 milliseconds",
+      "Self-destruct triggered at T+39 seconds after nozzles slammed full deflection and tore boosters loose"
+    ],
+    "candidates_evaluated": [
+      {
+        "angle": "Ariane 5 Flight 501 (1996): 64-bit to 16-bit integer overflow destroyed $370M rocket in 37 seconds",
+        "hook_score": 9.8,
+        "visual_story_score": 9.7,
+        "novelty_score": 9.4,
+        "selected": true
+      },
+      {
+        "angle": "Therac-25 radiation therapy race condition bug",
+        "hook_score": 8.6,
+        "visual_story_score": 7.9,
+        "novelty_score": 8.5,
+        "selected": false
+      },
+      {
+        "angle": "AT&T 1990 single C break statement took down 75 million phone calls",
+        "hook_score": 8.9,
+        "visual_story_score": 8.5,
+        "novelty_score": 8.4,
+        "selected": false
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "narration": "In 1996, one single number overflow blew up a three hundred seventy million dollar rocket in thirty-seven seconds.",
+      "shot": "wide",
+      "setting": "lab",
+      "prop": "speedometer_gauge",
+      "prop_label": "T+37 SEC",
+      "crack_at_max": true,
+      "mood_light": "warm_gold",
+      "interaction": "pitch_to_ceo",
+      "left_label": "ENGINEERS",
+      "right_label": "DIRECTOR",
+      "callout": {
+        "big": "$370M",
+        "sub": "DESTROYED IN 37 SECONDS · 1996"
+      }
+    },
+    {
+      "narration": "Europe spent ten years building Ariane Five, then copied navigation code straight from an older rocket.",
+      "shot": "pov",
+      "setting": "datacenter",
+      "pov_header": "ARIANE 5 FLIGHT SOFTWARE · V4",
+      "pov_button_label": "LAUNCH",
+      "pov_button_color": "#F5B942",
+      "pov_bad_led": 7,
+      "mood_light": "warm_gold",
+      "interaction": "engineers_collab",
+      "callout": {
+        "big": "10 YEARS",
+        "sub": "OF WORK · REUSED OLD CODE"
+      }
+    },
+    {
+      "narration": "Ariane Five accelerated much faster, producing sideways velocity numbers far bigger than the old rocket ever reached.",
+      "shot": "ui_cutaway",
+      "setting": "lab",
+      "cutaway_title": "INERTIAL GUIDANCE · HORIZONTAL VELOCITY",
+      "prop": "flip_calendar",
+      "flip_from": 0,
+      "flip_to": 37,
+      "flip_suffix": "s",
+      "mood_light": "cool_cyan",
+      "interaction": "engineers_collab",
+      "callout": {
+        "big": "64-BIT",
+        "sub": "VELOCITY NUMBER SURGING"
+      }
+    },
+    {
+      "narration": "At thirty-seven seconds, the code stuffed a sixty-four-bit number into a tiny sixteen-bit box capped at thirty-two thousand.",
+      "shot": "closeup",
+      "setting": "lab",
+      "closeup_role": "scientist",
+      "closeup_color": "#F5B942",
+      "emotion": "shocked",
+      "gesture": "shock",
+      "mood_light": "tense_red",
+      "prop": "phone_notification_ui",
+      "phone_time": "T+36.7",
+      "alert_badge": "OVERFLOW",
+      "alert_title": "> 32,767",
+      "alert_body": "16-BIT LIMIT BROKEN",
+      "phone_cta": "SRI CRASHED",
+      "interaction": "engineers_collab",
+      "callout": {
+        "big": "32,767",
+        "sub": "16-BIT INTEGER MAX EXCEEDED"
+      }
+    },
+    {
+      "narration": "Both the main computer and backup ran the exact same bug, crashing fifty milliseconds apart.",
+      "shot": "topdown",
+      "setting": "datacenter",
+      "prop": "topdown_server_grid",
+      "rogue_idx": 3,
+      "mood_light": "tense_red",
+      "interaction": "engineers_collab",
+      "callout": {
+        "big": "50 MS",
+        "sub": "MAIN + BACKUP BOTH FAILED"
+      }
+    },
+    {
+      "narration": "The rocket mistook error text for steering data, slammed its nozzles sideways, and triggered self-destruct.",
+      "shot": "ui_cutaway",
+      "setting": "lab",
+      "cutaway_title": "KOUROU TELEMETRY",
+      "overlay": "cctv",
+      "cctv_label": "CAM-01 · ESA",
+      "prop": "dual_crossing_graph",
+      "line_a_label": "VELOCITY",
+      "line_b_label": "STABILITY",
+      "mood_light": "tense_red",
+      "interaction": "david_vs_goliath",
+      "callout": {
+        "big": "SELF-DESTRUCT",
+        "sub": "TRIGGERED AT T+39 SECONDS"
+      }
+    },
+    {
+      "narration": "Ten years of satellites rained down in flames from a single unchecked line of code.",
+      "shot": "closeup",
+      "setting": "office_skyline",
+      "closeup_role": "giant_ceo",
+      "closeup_color": "#EF4444",
+      "emotion": "crying",
+      "gesture": "shock",
+      "mood_light": "tense_red",
+      "prop": "none",
+      "impact_stamp": "WIPEOUT",
+      "stamp_color": "#EF4444",
+      "shatter_cracks": true,
+      "interaction": "david_vs_goliath",
+      "callout": {
+        "big": "-$370M",
+        "sub": "LOST TO ONE REUSED LINE"
+      }
+    },
+    {
+      "narration": "Now every modern rocket runs independent backup software tested end-to-end before a single engine ignites.",
+      "shot": "wide",
+      "setting": "lab",
+      "prop": "dual_bar_compare",
+      "bar_left": {
+        "label": "64-BIT SAFE",
+        "val": "VERIFIED",
+        "pct": 0.94,
+        "color": "#F5B942"
+      },
+      "bar_right": {
+        "label": "16-BIT CAP",
+        "val": "OVERFLOW",
+        "pct": 0.22,
+        "color": "#EF4444"
+      },
+      "mood_light": "warm_gold",
+      "particle_burst": true,
+      "cast": [
+        {
+          "cx": 205,
+          "scale": 0.78,
+          "gesture": "celebrate",
+          "emotion": "breakthrough",
+          "flip": 1,
+          "role": "engineer",
+          "side_color": "#F5B942",
+          "has_cap": true,
+          "mood_light": "warm_gold",
+          "label": "FLIGHT DEV"
+        },
+        {
+          "cx": 865,
+          "scale": 0.78,
+          "gesture": "explain",
+          "emotion": "smirk",
+          "flip": -1,
+          "role": "scientist",
+          "side_color": "#38BDF8",
+          "mood_light": "cool_cyan",
+          "label": "SAFETY QA"
+        }
+      ],
+      "callout": {
+        "big": "1 BUG",
+        "sub": "REWRITTEN SPACE ENGINEERING"
+      }
+    }
+  ]
+}

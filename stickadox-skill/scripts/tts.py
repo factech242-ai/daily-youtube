@@ -139,7 +139,10 @@ async def synth_scene_with_fallback(text: str, out_mp3: Path, preferred_voice: s
         for boundary in boundaries:
             for attempt in range(1, 3):
                 try:
-                    await synth_scene_once(text, out_mp3, voice, rate, pitch, boundary)
+                    await asyncio.wait_for(
+                        synth_scene_once(text, out_mp3, voice, rate, pitch, boundary),
+                        timeout=25.0,
+                    )
                     return voice
                 except Exception as exc:
                     last_err = exc

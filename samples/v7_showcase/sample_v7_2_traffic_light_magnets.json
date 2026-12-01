@@ -1,0 +1,215 @@
+{
+  "title": "How Traffic Lights Know Your Car Is Waiting At Night #shorts",
+  "description": "Traffic lights don't use weight scales under the road — they use buried copper inductive loops that detect your car's metal via magnetic eddy currents! #shorts #tech #engineering #facts",
+  "category": "tech_explainer",
+  "template_id": "T03",
+  "template_name": "T03_blueprint_schematic",
+  "style_season": "S1",
+  "art_style": "T03_blueprint_schematic",
+  "tags": [
+    "shorts",
+    "tech",
+    "engineering",
+    "science",
+    "facts"
+  ],
+  "research_brief": {
+    "pillar": "tech_explainer",
+    "source_angle": "Verified inductive-loop traffic detector engineering: saw-cut asphalt rectangles contain buried copper wire coils carrying 10-200 kHz AC current; ferrous/metallic vehicle frames induce eddy currents that lower loop inductance by 1-5% and raise resonant frequency, triggering the roadside signal controller — NOT weight sensors.",
+    "hook_2s": "Traffic lights at night do not weigh your car — they actually sense it with an invisible buried metal detector.",
+    "verified_facts": [
+      "Myth busted: Traffic intersections do NOT use underground pressure plates or weight scales",
+      "Hardware: Saw-cut rectangles or octagons in asphalt hide 3-5 loops of insulated copper wire",
+      "Physics: Loop carries alternating current at 10 kHz to 200 kHz, projecting an invisible magnetic field",
+      "Detection: A car's metal chassis induces eddy currents, dropping inductance and spiking resonant frequency",
+      "Real-world quirk: Carbon-fiber bicycles and small motorcycles can fail to trigger loops unless aligned directly over the wire cut"
+    ],
+    "candidates_evaluated": [
+      {
+        "angle": "How traffic lights detect cars using buried inductive magnetic loops (not weight scales)",
+        "hook_score": 9.7,
+        "visual_story_score": 9.6,
+        "novelty_score": 9.5,
+        "selected": true
+      },
+      {
+        "angle": "How barcodes actually read the white spaces instead of black bars",
+        "hook_score": 9.1,
+        "visual_story_score": 8.9,
+        "novelty_score": 8.8,
+        "selected": false
+      },
+      {
+        "angle": "How microwave ovens heat food without melting the glass plate",
+        "hook_score": 8.8,
+        "visual_story_score": 8.7,
+        "novelty_score": 8.2,
+        "selected": false
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "narration": "Traffic lights at night do not weigh your car — they sense it with a hidden metal detector under the road.",
+      "shot": "wide",
+      "setting": "lab",
+      "prop": "dual_bar_compare",
+      "bar_left": {
+        "label": "WEIGHT SCALE",
+        "val": "0% MYTH",
+        "pct": 0.14,
+        "color": "#EF4444"
+      },
+      "bar_right": {
+        "label": "MAGNETIC LOOP",
+        "val": "100% REAL",
+        "pct": 0.94,
+        "color": "#38BDF8"
+      },
+      "mood_light": "cool_cyan",
+      "interaction": "engineers_collab",
+      "left_label": "PHYSICIST",
+      "right_label": "CIVIL ENG",
+      "callout": {
+        "big": "0 SCALES",
+        "sub": "IT'S A BURIED MAGNETIC COIL"
+      }
+    },
+    {
+      "narration": "Notice those rectangle lines cut into the asphalt behind the stop line? Inside sits coiled copper wire.",
+      "shot": "topdown",
+      "setting": "lab",
+      "prop": "world_radar_map",
+      "mood_light": "cool_cyan",
+      "interaction": "engineers_collab",
+      "callout": {
+        "big": "COPPER COIL",
+        "sub": "BURIED 2 INCHES UNDER ASPHALT"
+      }
+    },
+    {
+      "narration": "Electricity pulses through that wire up to two hundred thousand times every second, creating an invisible magnetic field.",
+      "shot": "wide",
+      "setting": "datacenter",
+      "prop": "neural_circuit_net",
+      "mood_light": "cool_cyan",
+      "interaction": "engineers_collab",
+      "left_label": "PHYSICIST",
+      "right_label": "ENGINEER",
+      "callout": {
+        "big": "200 KHZ",
+        "sub": "INVISIBLE MAGNETIC FIELD"
+      }
+    },
+    {
+      "narration": "When your metal car rolls on top, swirling eddy currents shrink the coil's inductance and spike its frequency.",
+      "shot": "ui_cutaway",
+      "setting": "lab",
+      "cutaway_title": "SIGNAL FREQUENCY",
+      "overlay": "cctv",
+      "cctv_label": "CAM-02 · JUNCTION",
+      "prop": "dual_crossing_graph",
+      "line_a_label": "FREQ SPIKE",
+      "line_b_label": "INDUCTANCE",
+      "mood_light": "warm_gold",
+      "interaction": "engineers_collab",
+      "callout": {
+        "big": "EDDY CURRENTS",
+        "sub": "INSTANT FREQUENCY JUMP"
+      }
+    },
+    {
+      "narration": "A metal box on the corner catches that tiny frequency jump in milliseconds and queues your green light.",
+      "shot": "pov",
+      "setting": "datacenter",
+      "pov_header": "ROADSIDE SIGNAL CONTROLLER",
+      "pov_button_label": "GREEN ON",
+      "pov_button_color": "#10B981",
+      "pov_bad_led": 7,
+      "mood_light": "emerald_win",
+      "interaction": "engineers_collab",
+      "callout": {
+        "big": "< 50 MS",
+        "sub": "CONTROLLER QUEUES GREEN"
+      }
+    },
+    {
+      "narration": "That is also why carbon-fiber bicycles and small motorcycles can sit trapped at red lights forever.",
+      "shot": "closeup",
+      "setting": "office_skyline",
+      "closeup_role": "founder",
+      "closeup_color": "#38BDF8",
+      "emotion": "shocked",
+      "gesture": "shock",
+      "mood_light": "tense_red",
+      "prop": "stability_meter",
+      "prop_label": "METAL SIGNAL",
+      "meter_mode": "dropping",
+      "interaction": "facts_crew",
+      "callout": {
+        "big": "NO METAL",
+        "sub": "CARBON BIKES STAY INVISIBLE"
+      }
+    },
+    {
+      "narration": "Pro tip: park your wheel directly on the saw-cut groove so the strongest magnetic edge detects you.",
+      "shot": "ui_cutaway",
+      "setting": "lab",
+      "cutaway_title": "LOOP SENSOR · ALIGNMENT TIP",
+      "mood_light": "warm_gold",
+      "prop": "phone_notification_ui",
+      "phone_time": "02:14",
+      "alert_badge": "DETECTED",
+      "alert_title": "GREEN",
+      "alert_body": "LOOP TRIGGERED",
+      "phone_cta": "PROCEED",
+      "impact_stamp": "SOLVED",
+      "stamp_color": "#10B981",
+      "interaction": "engineers_collab",
+      "callout": {
+        "big": "WIRE EDGE",
+        "sub": "STRONGEST MAGNETIC ZONE"
+      }
+    },
+    {
+      "narration": "Every midnight green light is pure electromagnetism silently reading the steel beneath your tires.",
+      "shot": "wide",
+      "setting": "office_skyline",
+      "prop": "speedometer_gauge",
+      "prop_label": "LOOP SYNC",
+      "crack_at_max": false,
+      "gauge_max": 0.78,
+      "mood_light": "emerald_win",
+      "particle_burst": true,
+      "cast": [
+        {
+          "cx": 205,
+          "scale": 0.78,
+          "gesture": "celebrate",
+          "emotion": "breakthrough",
+          "flip": 1,
+          "role": "scientist",
+          "side_color": "#38BDF8",
+          "mood_light": "cool_cyan",
+          "label": "PHYSICIST"
+        },
+        {
+          "cx": 865,
+          "scale": 0.78,
+          "gesture": "point_prop",
+          "emotion": "smirk",
+          "flip": -1,
+          "role": "engineer",
+          "side_color": "#10B981",
+          "has_cap": true,
+          "mood_light": "emerald_win",
+          "label": "ENGINEER"
+        }
+      ],
+      "callout": {
+        "big": "PHYSICS",
+        "sub": "HIDDEN UNDER EVERY STREET"
+      }
+    }
+  ]
+}
