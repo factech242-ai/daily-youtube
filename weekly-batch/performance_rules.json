@@ -1,19 +1,14 @@
 {
-  "schema_version": "1.0",
-  "last_updated": "2026-12-01T12:57:00Z",
+  "schema_version": "2.0",
+  "last_updated": "2026-12-01T14:49:14Z",
   "allocation_policy": {
     "proven_winners_and_spinoffs_pct": 50,
     "standard_rotation_pct": 30,
     "wildcard_experiments_pct": 20
   },
-  "min_video_age_days": 7,
+  "min_video_age_days": 5,
   "underperform_streak_threshold": 3,
   "spinoff_median_multiplier": 2.0,
-  "metric_weights_2026": {
-    "hook_stayed_to_watch": 0.40,
-    "hold_avg_pct_viewed": 0.35,
-    "growth_engaged_shares_subs": 0.25
-  },
   "pillar_weights": {
     "journey": 1.0,
     "quick_facts": 1.0,
@@ -53,5 +48,26 @@
   "winning_patterns": [],
   "banned_patterns": [],
   "spinoff_queue": [],
-  "history": []
+  "history": [],
+  "engine": "zero_auth_yt_dlp_public_optimizer",
+  "channel_url": "https://www.youtube.com/@facteck-o8p/shorts",
+  "viral_score_weights": {
+    "reach_vs_median_views": 0.5,
+    "like_rate": 0.3,
+    "comment_rate": 0.2
+  },
+  "public_snapshot": {
+    "fetched_shorts": 13,
+    "matched_to_queue": 3,
+    "mature_eligible": 0,
+    "min_age_days": 5,
+    "channel_median_views_all": 1039.0,
+    "top_public_short": {
+      "id": "obAnMjtUIeE",
+      "title": "Why Other People's Thoughts Secretly Control Your Brain \ud83e\udde0 #shorts",
+      "view_count": 1279,
+      "like_count": 39,
+      "comment_count": 3
+    }
+  }
 }

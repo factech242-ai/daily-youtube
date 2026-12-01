@@ -1,526 +1,554 @@
 #!/usr/bin/env python3
 """
-FACTECK Self-Optimizing Analytics Feedback Engine (weekly-batch/analytics_optimizer.py)
+FACTECK Zero-Auth Public Channel Optimizer (yt-dlp powered)
+===========================================================
+Zero Google Cloud Console, zero OAuth tokens, zero API keys, zero GitHub Secrets.
 
-Ingests real YouTube Shorts performance data from:
-  1) A dropped-in YouTube Studio CSV export (weekly-batch/studio_export.csv), AND/OR
-  2) The YouTube Data & Analytics API (via GitHub Secrets / env vars).
+Fetches the latest 50 public Shorts from https://www.youtube.com/@facteck-o8p/shorts
+via `yt-dlp --skip-download --dump-json`, matches mature Shorts (>= 5 days old)
+back to `weekly-batch/queue.json` (pillar, template_id, hook_style, runtime_band),
+scores each video on composite Viral Score (Reach + Engagement), and updates
+`weekly-batch/performance_rules.json`:
 
-Matches published videos in weekly-batch/queue.json (>= 7 days old), scores them using
-2026 Shorts priority metrics (Hook: Stayed to Watch %, Hold: Avg % Viewed, Growth:
-Engaged Views + Shares + Subscribers Gained), and automatically updates
-weekly-batch/performance_rules.json:
-  - Boosts dynamic weights for top-performing pillars, templates, hook structures, runtime bands.
-  - Records top 20% into winning_patterns and bottom 20% into banned_patterns.
-  - Flags any template or hook style that underperforms 3 times in a row for early retirement.
-  - Auto-generates 2-3 high-priority sequel/spin-off topic ideas whenever a Short beats the
-    channel median by >= 2.0x in Engaged Views or Subscribers.
+  - Boosts dynamic weights for top 20% winning pillars, templates, hooks, runtime bands
+  - Flags any template or hook in the bottom 20% 3 times in a row for early retirement
+  - Auto-queues 2-3 sequel / spin-off ideas whenever a Short beats channel median views by 2x+
+
+Usage:
+  python3 weekly-batch/analytics_optimizer.py
+  python3 weekly-batch/analytics_optimizer.py --limit 50 --min-age 5
+  python3 weekly-batch/analytics_optimizer.py --self-test
 """
 
+from __future__ import annotations
+
 import argparse
-import csv
-import datetime as dt
 import json
 import math
-import os
 import re
 import statistics
-import urllib.parse
-import urllib.request
+import subprocess
+import sys
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from typing import Any
 
-BATCH_DIR = Path(__file__).resolve().parent
-QUEUE_PATH = BATCH_DIR / "queue.json"
-RULES_PATH = BATCH_DIR / "performance_rules.json"
-DEFAULT_CSV_PATH = BATCH_DIR / "studio_export.csv"
+REPO_ROOT = Path(__file__).resolve().parent.parent
+WEEKLY_DIR = REPO_ROOT / "weekly-batch"
+QUEUE_PATH = WEEKLY_DIR / "queue.json"
+RULES_PATH = WEEKLY_DIR / "performance_rules.json"
+
+DEFAULT_CHANNEL_URL = "https://www.youtube.com/@facteck-o8p/shorts"
+DEFAULT_LIMIT = 50
+DEFAULT_MIN_AGE_DAYS = 5
+SPINOFF_MULTIPLIER = 2.0
+STREAK_RETIRE_THRESHOLD = 3
 
 
-def normalize_title(title: str) -> str:
-    t = re.sub(r"#\w+", "", (title or "").lower())
-    t = re.sub(r"[^a-z0-9]+", " ", t).strip()
+def normalize_title(text: str) -> str:
+    """Strip #shorts, emojis, and punctuation for robust title matching."""
+    t = (text or "").lower()
+    t = re.sub(r"#\w+", " ", t)
+    t = re.sub(r"[^a-z0-9\s]", " ", t)
+    t = re.sub(r"\s+", " ", t).strip()
     return t
 
 
-def infer_hook_structure(title: str, category: str = "") -> str:
-    tl = (title or "").lower()
-    if category == "quick_facts" or re.match(r"^\d+\s+", tl):
-        return "rapid_countdown"
-    if any(k in tl for k in ("destroyed", "crushed", "beat", "vs", "rival", "nearly went bankrupt", "almost failed", "failed")):
-        return "rivalry_twist"
-    if any(k in tl for k in ("without", "zero", "even when", "pitch darkness", "ordinary sand", "noodles", "playing cards", "snowboard")):
-        return "paradox"
-    if re.search(r"\$\d+|\d+%|\d+\s*(million|billion|trillion|seconds|minutes|days|people)", tl):
-        return "shock_number"
-    return "myth_buster"
+def clean_subject_from_title(title: str) -> str:
+    """Extract a clean human-readable topic subject for spin-off generation."""
+    t = re.sub(r"#\w+", "", title or "")
+    t = re.sub(r"[^\x20-\x7E]", "", t)  # strip emojis
+    t = re.sub(r"\s+", " ", t).strip(" -:?!.")
+    t = re.sub(r"^(how|why|the|what if|7 mind[- ]blowing|7 insane|7 crazy|7 surprising)\s+", "", t, flags=re.IGNORECASE)
+    return t[:64].strip() or "This Tech Breakthrough"
 
 
-def infer_runtime_band(duration_sec: float) -> str:
-    try:
-        d = float(duration_sec or 34.0)
-    except (TypeError, ValueError):
-        d = 34.0
-    return "22-30s" if d <= 30.5 else "31-44s"
-
-
-def parse_float(val) -> float:
-    if val is None:
-        return 0.0
-    s = str(val).strip().replace(",", "").replace("%", "")
-    if not s or s == "-":
-        return 0.0
-    try:
-        return float(s)
-    except ValueError:
-        return 0.0
-
-
-def parse_iso_utc(ts: str) -> dt.datetime | None:
-    if not ts:
+def parse_upload_date(raw: str | None) -> datetime | None:
+    if not raw:
         return None
-    s = ts.strip().replace("Z", "+00:00")
+    s = str(raw).strip()
+    for fmt in ("%Y%m%d", "%Y-%m-%d", "%Y-%m-%dT%H:%M:%SZ"):
+        try:
+            dt = datetime.strptime(s[:len(fmt) + 2] if fmt == "%Y-%m-%dT%H:%M:%SZ" else s, fmt)
+            return dt.replace(tzinfo=timezone.utc)
+        except ValueError:
+            continue
     try:
-        parsed = dt.datetime.fromisoformat(s)
-        if parsed.tzinfo is None:
-            parsed = parsed.replace(tzinfo=dt.timezone.utc)
-        return parsed.astimezone(dt.timezone.utc)
+        return datetime.fromisoformat(s.replace("Z", "+00:00"))
     except ValueError:
         return None
 
 
-def load_studio_csv(csv_path: Path) -> list[dict]:
-    """Parse YouTube Studio Shorts CSV export with resilient column alias matching."""
-    if not csv_path.exists():
-        return []
-    rows = []
-    with csv_path.open("r", encoding="utf-8-sig", newline="") as fh:
-        reader = csv.DictReader(fh)
-        for raw in reader:
-            norm = {re.sub(r"[^a-z0-9]+", "_", k.lower()).strip("_"): v for k, v in raw.items() if k}
-            title = (
-                norm.get("video_title")
-                or norm.get("title")
-                or norm.get("content_title")
-                or ""
-            ).strip()
-            vid_id = (
-                norm.get("content")
-                or norm.get("video_id")
-                or norm.get("id")
-                or ""
-            ).strip()
-            if not title and not vid_id:
-                continue
-            if title.lower() == "total" or vid_id.lower() == "total":
-                continue
-
-            stayed = parse_float(
-                norm.get("stayed_to_watch")
-                or norm.get("stayed_to_watch_pct")
-                or norm.get("viewed_vs_swiped_away")
-                or norm.get("shown_in_feed_stayed_to_watch")
-            )
-            avg_pct = parse_float(
-                norm.get("average_percentage_viewed")
-                or norm.get("avg_percentage_viewed")
-                or norm.get("average_view_percentage")
-            )
-            engaged = parse_float(
-                norm.get("engaged_views")
-                or norm.get("views")
-            )
-            shares = parse_float(norm.get("shares"))
-            subs = parse_float(
-                norm.get("subscribers")
-                or norm.get("subscribers_gained")
-            )
-            rows.append({
-                "video_id": vid_id,
-                "title": title,
-                "stayed_to_watch_pct": stayed,
-                "avg_pct_viewed": avg_pct,
-                "engaged_views": engaged,
-                "shares": shares,
-                "subscribers_gained": subs,
-                "source": "studio_csv",
-            })
-    return rows
-
-
-def get_youtube_access_token() -> str | None:
-    direct = os.environ.get("YOUTUBE_ANALYTICS_TOKEN")
-    if direct:
-        return direct.strip()
-    cid = os.environ.get("YOUTUBE_CLIENT_ID")
-    csec = os.environ.get("YOUTUBE_CLIENT_SECRET")
-    rtok = os.environ.get("YOUTUBE_REFRESH_TOKEN")
-    if not (cid and csec and rtok):
-        return None
-    payload = urllib.parse.urlencode({
-        "client_id": cid,
-        "client_secret": csec,
-        "refresh_token": rtok,
-        "grant_type": "refresh_token",
-    }).encode("utf-8")
-    req = urllib.request.Request("https://oauth2.googleapis.com/token", data=payload, method="POST")
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
-    return data.get("access_token")
-
-
-def fetch_youtube_api_metrics(lookback_days: int = 90) -> list[dict]:
-    """Fetch Shorts analytics directly via YouTube Analytics & Data APIs if credentials exist."""
-    token = get_youtube_access_token()
-    if not token:
-        return []
-    end_d = dt.datetime.now(dt.timezone.utc).date()
-    start_d = end_d - dt.timedelta(days=lookback_days)
-    params = urllib.parse.urlencode({
-        "ids": "channel==MINE",
-        "startDate": start_d.isoformat(),
-        "endDate": end_d.isoformat(),
-        "metrics": "views,averageViewPercentage,shares,subscribersGained",
-        "dimensions": "video",
-        "sort": "-views",
-        "maxResults": 100,
-    })
-    url = f"https://youtubeanalytics.googleapis.com/v2/reports?{params}"
-    req = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}"})
-    with urllib.request.urlopen(req, timeout=25) as resp:
-        report = json.loads(resp.read().decode("utf-8"))
-
-    rows_raw = report.get("rows", [])
-    if not rows_raw:
-        return []
-
-    vid_ids = [r[0] for r in rows_raw]
-    title_map = {}
-    for i in range(0, len(vid_ids), 50):
-        chunk = ",".join(vid_ids[i : i + 50])
-        vurl = f"https://www.googleapis.com/youtube/v3/videos?part=snippet&id={chunk}"
-        vreq = urllib.request.Request(vurl, headers={"Authorization": f"Bearer {token}"})
-        with urllib.request.urlopen(vreq, timeout=20) as vresp:
-            vdata = json.loads(vresp.read().decode("utf-8"))
-        for item in vdata.get("items", []):
-            title_map[item["id"]] = item.get("snippet", {}).get("title", "")
-
-    out = []
-    for r in rows_raw:
-        vid_id, views, avg_pct, shares, subs = r[0], parse_float(r[1]), parse_float(r[2]), parse_float(r[3]), parse_float(r[4])
-        # Note: YouTube Analytics API exposes stayed-to-watch via Studio CSV; approximate smoothly if absent
-        est_stayed = min(92.0, max(45.0, avg_pct * 0.78))
-        out.append({
-            "video_id": vid_id,
-            "title": title_map.get(vid_id, ""),
-            "stayed_to_watch_pct": round(est_stayed, 2),
-            "avg_pct_viewed": avg_pct,
-            "engaged_views": views,
-            "shares": shares,
-            "subscribers_gained": subs,
-            "source": "youtube_api",
+def fetch_public_shorts(channel_url: str = DEFAULT_CHANNEL_URL, limit: int = DEFAULT_LIMIT) -> list[dict[str, Any]]:
+    """Fetch public metadata for the latest N Shorts using zero-auth yt-dlp."""
+    cmd = [
+        "yt-dlp",
+        "--skip-download",
+        "--dump-json",
+        "--playlist-end", str(limit),
+        "--no-warnings",
+        "--ignore-errors",
+        channel_url,
+    ]
+    proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
+    videos: list[dict[str, Any]] = []
+    for line in proc.stdout.splitlines():
+        line = line.strip()
+        if not line.startswith("{"):
+            continue
+        try:
+            raw = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        vid_id = str(raw.get("id") or "").strip()
+        title = str(raw.get("title") or "").strip()
+        if not vid_id and not title:
+            continue
+        videos.append({
+            "id": vid_id,
+            "title": title,
+            "view_count": int(raw.get("view_count") or 0),
+            "like_count": int(raw.get("like_count") or 0),
+            "comment_count": int(raw.get("comment_count") or 0),
+            "upload_date": str(raw.get("upload_date") or "").strip(),
+            "duration": int(raw.get("duration") or 0),
         })
-    return out
+    if not videos and proc.returncode != 0:
+        raise RuntimeError(f"yt-dlp failed (exit {proc.returncode}): {proc.stderr.strip()[:400]}")
+    return videos
 
 
-def generate_spinoffs(winner: dict, existing_titles: set[str]) -> list[dict]:
-    """Generate 2-3 high-priority sequel/spin-off topic ideas for any 2x+ median breakout Short."""
-    raw_title = re.sub(r"#shorts", "", winner["title"], flags=re.IGNORECASE).strip()
-    pillar = winner["pillar"]
-    hook = winner["hook_structure"]
-    tpl = winner["template_id"]
+def default_rules() -> dict[str, Any]:
+    return {
+        "schema_version": "2.0",
+        "engine": "zero_auth_yt_dlp_public_optimizer",
+        "channel_url": DEFAULT_CHANNEL_URL,
+        "last_updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "allocation_policy": {
+            "proven_winners_and_spinoffs_pct": 50,
+            "standard_rotation_pct": 30,
+            "wildcard_experiments_pct": 20,
+        },
+        "min_video_age_days": DEFAULT_MIN_AGE_DAYS,
+        "underperform_streak_threshold": STREAK_RETIRE_THRESHOLD,
+        "spinoff_median_multiplier": SPINOFF_MULTIPLIER,
+        "viral_score_weights": {
+            "reach_vs_median_views": 0.50,
+            "like_rate": 0.30,
+            "comment_rate": 0.20,
+        },
+        "pillar_weights": {
+            "journey": 1.0,
+            "quick_facts": 1.0,
+            "tech_explainer": 1.0,
+        },
+        "template_weights": {f"T{i:02d}": 1.0 for i in range(1, 11)},
+        "hook_structure_weights": {
+            "shock_number": 1.0,
+            "paradox": 1.0,
+            "rivalry_twist": 1.0,
+            "myth_buster": 1.0,
+            "rapid_countdown": 1.0,
+        },
+        "runtime_band_weights": {
+            "22-30s": 1.0,
+            "31-44s": 1.0,
+        },
+        "underperform_streaks": {
+            "templates": {},
+            "hooks": {},
+        },
+        "flagged_for_retirement": {
+            "templates": [],
+            "hooks": [],
+        },
+        "winning_patterns": [],
+        "banned_patterns": [],
+        "spinoff_queue": [],
+        "public_snapshot": {},
+        "history": [],
+    }
 
-    # Extract core subject/entity phrase cleanly before action verbs
-    subject = re.sub(r"^(how|why|7\s+[\w\s-]+facts\s*(about|in)?)\s*", "", raw_title, flags=re.IGNORECASE).strip()
-    subject = re.split(r"\b(went|destroyed|crushed|started|controls|built|beat|nearly|almost|know|heat|carry|work|works|stay|make|makes|stop|stops)\b", subject, maxsplit=1, flags=re.IGNORECASE)[0].strip(" -—:")
-    short_subj = " ".join(subject.split()[:4]).strip(" -—:") or " ".join(raw_title.split()[:4])
 
+def load_rules(path: Path = RULES_PATH) -> dict[str, Any]:
+    base = default_rules()
+    if not path.exists():
+        return base
+    existing = json.loads(path.read_text(encoding="utf-8"))
+    for k, v in base.items():
+        existing.setdefault(k, v)
+    existing["schema_version"] = "2.0"
+    existing["engine"] = "zero_auth_yt_dlp_public_optimizer"
+    existing["channel_url"] = DEFAULT_CHANNEL_URL
+    existing["min_video_age_days"] = DEFAULT_MIN_AGE_DAYS
+    existing["viral_score_weights"] = base["viral_score_weights"]
+    existing.pop("metric_weights_2026", None)
+    return existing
+
+
+def match_queue_entry(video: dict[str, Any], queue: list[dict[str, Any]]) -> dict[str, Any] | None:
+    vid_id = video.get("id", "")
+    norm_t = normalize_title(video.get("title", ""))
+    vid_tokens = set(norm_t.split())
+
+    # 1. Exact youtube_id match
+    if vid_id:
+        for q in queue:
+            if str(q.get("youtube_id") or "").strip() == vid_id:
+                return q
+
+    # 2. Exact normalized title match
+    for q in queue:
+        if normalize_title(q.get("title", "")) == norm_t and norm_t:
+            return q
+
+    # 3. High-confidence token Jaccard match (>= 0.78) to handle minor emoji/subtitle edits
+    best_q = None
+    best_sim = 0.0
+    for q in queue:
+        q_tokens = set(normalize_title(q.get("title", "")).split())
+        if not q_tokens or not vid_tokens:
+            continue
+        inter = len(vid_tokens & q_tokens)
+        union = len(vid_tokens | q_tokens)
+        sim = inter / union
+        if sim > best_sim:
+            best_sim = sim
+            best_q = q
+    if best_sim >= 0.78:
+        return best_q
+    return None
+
+
+def generate_spinoffs(title: str, pillar: str, template_id: str, hook_style: str) -> list[dict[str, Any]]:
+    subj = clean_subject_from_title(title)
     if pillar == "journey":
-        candidates = [
-            f"The Hidden Turning Point Behind {short_subj} Nobody Talks About #shorts",
-            f"How {short_subj} Almost Collapsed Twice Before Winning #shorts",
-            f"The Secret Rival That Nearly Stopped {short_subj} #shorts",
+        ideas = [
+            f"The Hidden Turning Point Behind {subj} Nobody Talks About #shorts",
+            f"The Rival Who Almost Destroyed {subj} Before It Blew Up #shorts",
+            f"How One Risky Bet Made {subj} Unstoppable #shorts",
         ]
     elif pillar == "quick_facts":
-        candidates = [
-            f"7 More Mind-Blowing {short_subj} Facts (Part 2) #shorts",
-            f"5 Hidden Engineering Secrets Behind {short_subj} #shorts",
-            f"7 Insane Numbers Behind {short_subj} That Sound Fake #shorts",
+        ideas = [
+            f"Part 2: 7 More Insane Facts About {subj} #shorts",
+            f"The Wildest Hidden Detail Behind {subj} #shorts",
+            f"5 Counterintuitive Tech Numbers About {subj} #shorts",
         ]
     else:
-        candidates = [
-            f"What Happens Inside {short_subj} When It Fails #shorts",
-            f"The Hidden Engineering Trick That Makes {short_subj} So Fast #shorts",
-            f"Why {short_subj} Works Even Under Extreme Conditions #shorts",
+        ideas = [
+            f"The Secret Failure Mode Inside {subj} Engineers Fear Most #shorts",
+            f"What Happens Inside {subj} In One Millisecond #shorts",
+            f"How Engineers Upgraded {subj} 100x Smaller And Faster #shorts",
         ]
-
-    spinoffs = []
-    for cand in candidates:
-        if normalize_title(cand) not in existing_titles:
-            spinoffs.append({
-                "title": cand,
-                "pillar": pillar,
-                "recommended_template_id": tpl,
-                "recommended_hook_structure": hook,
-                "inspired_by": winner["title"],
-                "winner_engaged_ratio": winner["engaged_ratio"],
-                "winner_subs_ratio": winner["subs_ratio"],
-                "priority": "high",
-            })
-        if len(spinoffs) >= 3:
-            break
-    return spinoffs
+    return [
+        {
+            "idea": idea,
+            "source_winner": title,
+            "recommended_pillar": pillar,
+            "recommended_template": template_id,
+            "recommended_hook": hook_style,
+            "created_at": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+            "status": "pending",
+        }
+        for idea in ideas
+    ]
 
 
-def enrich_queue_metadata(queue: list[dict]) -> bool:
-    """Ensure every queue entry tracks hook_structure and runtime_band without touching uploaded dates."""
-    changed = False
-    for item in queue:
-        if not item.get("hook_structure"):
-            item["hook_structure"] = infer_hook_structure(item.get("title", ""), item.get("category", ""))
-            changed = True
-        if not item.get("runtime_band"):
-            item["runtime_band"] = infer_runtime_band(item.get("duration_sec", 34.0))
-            changed = True
-    return changed
+def clamp_weight(w: float) -> float:
+    return round(max(0.25, min(3.0, w)), 3)
 
 
-def optimize_from_records(
-    queue: list[dict],
-    rules: dict,
-    metric_rows: list[dict],
-    now_utc: dt.datetime | None = None,
-    min_age_days: int = 7,
-) -> tuple[dict, dict]:
-    """Match, score, update weights, flag 3-strike underperformers, and generate 2x+ spin-offs."""
-    now_utc = now_utc or dt.datetime.now(dt.timezone.utc)
-    cutoff = now_utc - dt.timedelta(days=min_age_days)
+def compute_viral_scores(records: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], dict[str, float]]:
+    """
+    Composite Viral Score (0-100):
+      - Reach (50%): view_count relative to channel median (capped at 3.0x median = 100)
+      - Like Rate (30%): (like_count / view_count) relative to channel median like rate (capped at 2.5x = 100)
+      - Comment Rate (20%): (comment_count / view_count) relative to channel median comment rate (or 0.005 baseline)
+    """
+    if not records:
+        return [], {"median_views": 0.0, "median_like_rate": 0.0, "median_comment_rate": 0.0}
 
-    # Index external metrics by video_id and normalized title
-    by_id = {r["video_id"]: r for r in metric_rows if r.get("video_id")}
-    by_title = {normalize_title(r["title"]): r for r in metric_rows if r.get("title")}
+    views_list = [max(1, r["view_count"]) for r in records]
+    like_rates = [r["like_count"] / max(1, r["view_count"]) for r in records]
+    comment_rates = [r["comment_count"] / max(1, r["view_count"]) for r in records]
 
-    matched = []
-    for q in queue:
-        if not q.get("uploaded"):
+    med_views = max(1.0, float(statistics.median(views_list)))
+    med_like = max(0.01, float(statistics.median(like_rates)))
+    nonzero_cr = [c for c in comment_rates if c > 0]
+    med_comment = float(statistics.median(nonzero_cr)) if nonzero_cr else 0.005
+
+    scored: list[dict[str, Any]] = []
+    for r in records:
+        v = max(1, r["view_count"])
+        lr = r["like_count"] / v
+        cr = r["comment_count"] / v
+
+        reach_ratio = v / med_views
+        reach_score = min(reach_ratio / 3.0, 1.0) * 100.0
+        like_score = min((lr / med_like) / 2.5, 1.0) * 100.0
+        comment_score = min((cr / max(med_comment, 0.001)) / 2.5, 1.0) * 100.0
+
+        viral_score = round(0.50 * reach_score + 0.30 * like_score + 0.20 * comment_score, 2)
+        item = dict(r)
+        item.update({
+            "reach_vs_median": round(reach_ratio, 2),
+            "like_rate_pct": round(lr * 100.0, 2),
+            "comment_rate_pct": round(cr * 100.0, 3),
+            "viral_score": viral_score,
+        })
+        scored.append(item)
+
+    scored.sort(key=lambda x: x["viral_score"], reverse=True)
+    medians = {
+        "median_views": round(med_views, 1),
+        "median_like_rate_pct": round(med_like * 100.0, 2),
+        "median_comment_rate_pct": round(med_comment * 100.0, 3),
+    }
+    return scored, medians
+
+
+def run_optimizer(
+    public_videos: list[dict[str, Any]],
+    queue: list[dict[str, Any]],
+    rules: dict[str, Any],
+    min_age_days: int = DEFAULT_MIN_AGE_DAYS,
+    now_utc: datetime | None = None,
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    now = now_utc or datetime.now(timezone.utc)
+    cutoff = now - timedelta(days=min_age_days)
+
+    matched_mature: list[dict[str, Any]] = []
+    matched_total = 0
+    for v in public_videos:
+        q = match_queue_entry(v, queue)
+        if not q:
             continue
-        pub_dt = parse_iso_utc(q.get("publish_at", ""))
-        if pub_dt and pub_dt > cutoff:
+        matched_total += 1
+        up_dt = parse_upload_date(v.get("upload_date")) or parse_upload_date(q.get("publish_at"))
+        if min_age_days > 0 and up_dt and up_dt > cutoff:
             continue
-        vid_id = q.get("youtube_video_id") or q.get("video_id") or ""
-        m = by_id.get(vid_id) or by_title.get(normalize_title(q.get("title", "")))
-        if not m:
-            continue
-        matched.append((q, m))
-
-    if not matched:
-        return rules, {"matched_count": 0, "message": "No mature (>= 7 days old) published videos matched input metrics."}
-
-    med_engaged = max(1.0, statistics.median(m["engaged_views"] for _, m in matched))
-    med_shares = max(1.0, statistics.median(max(1.0, m["shares"]) for _, m in matched))
-    med_subs = max(1.0, statistics.median(max(1.0, m["subscribers_gained"]) for _, m in matched))
-
-    mw = rules.get("metric_weights_2026", {"hook_stayed_to_watch": 0.40, "hold_avg_pct_viewed": 0.35, "growth_engaged_shares_subs": 0.25})
-    scored = []
-    for q, m in matched:
-        hook_score = min(100.0, max(0.0, m["stayed_to_watch_pct"]))
-        hold_score = min(100.0, max(0.0, (m["avg_pct_viewed"] / 115.0) * 100.0))
-
-        eng_ratio = m["engaged_views"] / med_engaged
-        shr_ratio = max(0.1, m["shares"]) / med_shares
-        sub_ratio = max(0.1, m["subscribers_gained"]) / med_subs
-        growth_raw = (eng_ratio * 0.50) + (shr_ratio * 0.25) + (sub_ratio * 0.25)
-        growth_score = min(100.0, max(0.0, growth_raw * 50.0))
-
-        composite = round(
-            hook_score * mw["hook_stayed_to_watch"]
-            + hold_score * mw["hold_avg_pct_viewed"]
-            + growth_score * mw["growth_engaged_shares_subs"],
-            2,
-        )
-        scored.append({
-            "title": q.get("title", ""),
-            "filename": q.get("filename", ""),
-            "publish_at": q.get("publish_at", ""),
-            "pillar": q.get("category", "tech_explainer"),
-            "template_id": q.get("template_id", "T01"),
-            "hook_structure": q.get("hook_structure") or infer_hook_structure(q.get("title", ""), q.get("category", "")),
-            "runtime_band": q.get("runtime_band") or infer_runtime_band(q.get("duration_sec", 34.0)),
-            "hook_score": round(hook_score, 2),
-            "hold_score": round(hold_score, 2),
-            "growth_score": round(growth_score, 2),
-            "composite_score": composite,
-            "stayed_to_watch_pct": m["stayed_to_watch_pct"],
-            "avg_pct_viewed": m["avg_pct_viewed"],
-            "engaged_views": m["engaged_views"],
-            "shares": m["shares"],
-            "subscribers_gained": m["subscribers_gained"],
-            "engaged_ratio": round(eng_ratio, 2),
-            "subs_ratio": round(sub_ratio, 2),
+        age_days = (now - up_dt).days if up_dt else min_age_days
+        dur = q.get("duration_sec") or v.get("duration") or 34
+        runtime_band = q.get("runtime_band") or ("22-30s" if float(dur) <= 30.5 else "31-44s")
+        matched_mature.append({
+            "id": v["id"],
+            "title": q.get("title") or v["title"],
+            "public_title": v["title"],
+            "upload_date": v.get("upload_date", ""),
+            "age_days": age_days,
+            "view_count": v["view_count"],
+            "like_count": v["like_count"],
+            "comment_count": v["comment_count"],
+            "pillar": q.get("category") or "tech_explainer",
+            "template_id": q.get("template_id") or "T01",
+            "hook_style": q.get("hook_structure") or q.get("hook_style") or "shock_number",
+            "runtime_band": runtime_band,
         })
 
-    # Rank strictly by composite score descending
-    ranked = sorted(scored, key=lambda x: x["composite_score"], reverse=True)
-    n = len(ranked)
+    # Always record a clean public snapshot even when channel is brand-new (<5 days old)
+    all_views = [v["view_count"] for v in public_videos]
+    rules["last_updated"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    rules["public_snapshot"] = {
+        "fetched_shorts": len(public_videos),
+        "matched_to_queue": matched_total,
+        "mature_eligible": len(matched_mature),
+        "min_age_days": min_age_days,
+        "channel_median_views_all": round(float(statistics.median(all_views)), 1) if all_views else 0.0,
+        "top_public_short": (
+            {
+                "id": max(public_videos, key=lambda x: x["view_count"])["id"],
+                "title": max(public_videos, key=lambda x: x["view_count"])["title"],
+                "view_count": max(public_videos, key=lambda x: x["view_count"])["view_count"],
+                "like_count": max(public_videos, key=lambda x: x["view_count"])["like_count"],
+                "comment_count": max(public_videos, key=lambda x: x["view_count"])["comment_count"],
+            }
+            if public_videos
+            else None
+        ),
+    }
+
+    if not matched_mature:
+        summary = {
+            "fetched": len(public_videos),
+            "matched_total": matched_total,
+            "mature_scored": 0,
+            "winners": 0,
+            "bottom": 0,
+            "spinoffs_added": 0,
+            "retired_templates": rules["flagged_for_retirement"]["templates"],
+            "retired_hooks": rules["flagged_for_retirement"]["hooks"],
+        }
+        return rules, summary
+
+    scored, medians = compute_viral_scores(matched_mature)
+    n = len(scored)
     top_k = max(1, math.ceil(n * 0.20))
     bot_k = max(1, math.ceil(n * 0.20))
 
-    winners = ranked[:top_k]
-    losers = ranked[-bot_k:] if n > 1 else []
-    median_score = statistics.median(x["composite_score"] for x in ranked)
+    winners = scored[:top_k]
+    bottoms = scored[-bot_k:] if n >= 2 else []
+    bottom_ids = {b["id"] for b in bottoms}
 
-    def adjust(bucket: dict, key: str, delta: float):
-        if key not in bucket:
-            bucket[key] = 1.0
-        bucket[key] = round(min(2.20, max(0.40, bucket[key] + delta)), 3)
-
-    # Boost top performers' pillar, template, hook structure, runtime band
+    # 1. Boost weights for top 20% winning pillars, templates, hooks, runtime bands
     for w in winners:
-        adjust(rules["pillar_weights"], w["pillar"], +0.18)
-        adjust(rules["template_weights"], w["template_id"], +0.20)
-        adjust(rules["hook_structure_weights"], w["hook_structure"], +0.18)
-        adjust(rules["runtime_band_weights"], w["runtime_band"], +0.12)
+        p = w["pillar"]
+        t = w["template_id"]
+        h = w["hook_style"]
+        rb = w["runtime_band"]
+        rules["pillar_weights"][p] = clamp_weight(rules["pillar_weights"].get(p, 1.0) + 0.18)
+        rules["template_weights"][t] = clamp_weight(rules["template_weights"].get(t, 1.0) + 0.18)
+        rules["hook_structure_weights"][h] = clamp_weight(rules["hook_structure_weights"].get(h, 1.0) + 0.18)
+        rules["runtime_band_weights"][rb] = clamp_weight(rules["runtime_band_weights"].get(rb, 1.0) + 0.12)
 
-    # Dampen bottom 20% performers
-    for l in losers:
-        adjust(rules["pillar_weights"], l["pillar"], -0.10)
-        adjust(rules["template_weights"], l["template_id"], -0.15)
-        adjust(rules["hook_structure_weights"], l["hook_structure"], -0.12)
-        adjust(rules["runtime_band_weights"], l["runtime_band"], -0.08)
+    # 2. Penalize bottom 20% & track 3-in-a-row underperformance streaks chronologically
+    chrono = sorted(scored, key=lambda x: (x.get("upload_date") or "", x.get("id") or ""))
+    tpl_streaks: dict[str, int] = dict(rules.get("underperform_streaks", {}).get("templates", {}))
+    hook_streaks: dict[str, int] = dict(rules.get("underperform_streaks", {}).get("hooks", {}))
 
-    # Track 3-in-a-row underperformance streaks in chronological order!
-    streak_limit = int(rules.get("underperform_streak_threshold", 3))
-    t_streaks = rules.setdefault("underperform_streaks", {}).setdefault("templates", {})
-    h_streaks = rules["underperform_streaks"].setdefault("hooks", {})
-    retired_t = set(rules.setdefault("flagged_for_retirement", {}).setdefault("templates", []))
-    retired_h = set(rules["flagged_for_retirement"].setdefault("hooks", []))
+    for item in chrono:
+        t = item["template_id"]
+        h = item["hook_style"]
+        if item["id"] in bottom_ids:
+            tpl_streaks[t] = tpl_streaks.get(t, 0) + 1
+            hook_streaks[h] = hook_streaks.get(h, 0) + 1
+            rules["template_weights"][t] = clamp_weight(rules["template_weights"].get(t, 1.0) - 0.14)
+            rules["hook_structure_weights"][h] = clamp_weight(rules["hook_structure_weights"].get(h, 1.0) - 0.14)
+        else:
+            tpl_streaks[t] = 0
+            hook_streaks[h] = 0
 
-    for item in sorted(scored, key=lambda x: x["publish_at"]):
-        under = item["composite_score"] < (median_score * 0.85) or item in losers
-        tid, hk = item["template_id"], item["hook_structure"]
-        t_streaks[tid] = (t_streaks.get(tid, 0) + 1) if under else 0
-        h_streaks[hk] = (h_streaks.get(hk, 0) + 1) if under else 0
-        if t_streaks[tid] >= streak_limit:
-            retired_t.add(tid)
-        if h_streaks[hk] >= streak_limit:
-            retired_h.add(hk)
+    rules["underperform_streaks"] = {"templates": tpl_streaks, "hooks": hook_streaks}
+    retired_t = sorted({t for t, s in tpl_streaks.items() if s >= STREAK_RETIRE_THRESHOLD} | set(rules["flagged_for_retirement"].get("templates", [])))
+    retired_h = sorted({h for h, s in hook_streaks.items() if s >= STREAK_RETIRE_THRESHOLD} | set(rules["flagged_for_retirement"].get("hooks", [])))
+    rules["flagged_for_retirement"] = {"templates": retired_t, "hooks": retired_h}
 
-    rules["flagged_for_retirement"]["templates"] = sorted(retired_t)
-    rules["flagged_for_retirement"]["hooks"] = sorted(retired_h)
+    # 3. Record winning_patterns (top 20%) & banned_patterns (bottom 20%)
+    rules["winning_patterns"] = [
+        {
+            "id": w["id"],
+            "title": w["title"],
+            "pillar": w["pillar"],
+            "template_id": w["template_id"],
+            "hook_style": w["hook_style"],
+            "view_count": w["view_count"],
+            "like_rate_pct": w["like_rate_pct"],
+            "comment_rate_pct": w["comment_rate_pct"],
+            "viral_score": w["viral_score"],
+        }
+        for w in winners
+    ]
+    rules["banned_patterns"] = [
+        {
+            "id": b["id"],
+            "title": b["title"],
+            "pillar": b["pillar"],
+            "template_id": b["template_id"],
+            "hook_style": b["hook_style"],
+            "view_count": b["view_count"],
+            "viral_score": b["viral_score"],
+        }
+        for b in bottoms
+    ]
 
-    rules["winning_patterns"] = winners
-    rules["banned_patterns"] = losers
+    # 4. Auto-generate 2-3 spin-off ideas for any Short beating channel median views by >= 2.0x
+    existing_ideas = {normalize_title(x.get("idea", "")) for x in rules.get("spinoff_queue", [])}
+    spinoffs_added = 0
+    for item in scored:
+        if item["reach_vs_median"] >= SPINOFF_MULTIPLIER:
+            for cand in generate_spinoffs(item["title"], item["pillar"], item["template_id"], item["hook_style"]):
+                key = normalize_title(cand["idea"])
+                if key not in existing_ideas:
+                    rules["spinoff_queue"].append(cand)
+                    existing_ideas.add(key)
+                    spinoffs_added += 1
 
-    # Auto-generate 2-3 high-priority spin-offs for any Short >= 2.0x median in Engaged Views or Subs!
-    mult = float(rules.get("spinoff_median_multiplier", 2.0))
-    existing_norm = {normalize_title(q.get("title", "")) for q in queue}
-    existing_spinoffs = {normalize_title(s.get("title", "")) for s in rules.get("spinoff_queue", [])}
-    new_spinoffs = []
-    for item in ranked:
-        if item["engaged_ratio"] >= mult or item["subs_ratio"] >= mult:
-            for sp in generate_spinoffs(item, existing_norm | existing_spinoffs):
-                existing_spinoffs.add(normalize_title(sp["title"]))
-                new_spinoffs.append(sp)
-
-    rules["spinoff_queue"] = (new_spinoffs + rules.get("spinoff_queue", []))[:30]
-    rules["last_updated"] = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
-    rules.setdefault("history", []).append({
+    # Keep history compact (last 20 weekly runs)
+    rules["history"].append({
         "run_at": rules["last_updated"],
-        "matched_videos": n,
-        "median_composite": round(median_score, 2),
-        "top_winner": winners[0]["title"],
-        "new_spinoffs": len(new_spinoffs),
-        "flagged_templates": rules["flagged_for_retirement"]["templates"],
-        "flagged_hooks": rules["flagged_for_retirement"]["hooks"],
+        "mature_scored": n,
+        "medians": medians,
+        "top_viral_score": scored[0]["viral_score"],
+        "spinoffs_added": spinoffs_added,
     })
     rules["history"] = rules["history"][-20:]
 
     summary = {
-        "matched_count": n,
-        "median_composite": round(median_score, 2),
-        "winners_count": len(winners),
-        "losers_count": len(losers),
-        "new_spinoffs": len(new_spinoffs),
-        "flagged_templates": rules["flagged_for_retirement"]["templates"],
-        "flagged_hooks": rules["flagged_for_retirement"]["hooks"],
+        "fetched": len(public_videos),
+        "matched_total": matched_total,
+        "mature_scored": n,
+        "medians": medians,
+        "winners": len(winners),
+        "bottom": len(bottoms),
+        "spinoffs_added": spinoffs_added,
+        "retired_templates": retired_t,
+        "retired_hooks": retired_h,
     }
     return rules, summary
 
 
-def run_self_test():
-    """Verify full analytics optimization loop on synthetic 2026 Shorts metrics (no production mutation)."""
-    queue = json.loads(QUEUE_PATH.read_text(encoding="utf-8"))
-    rules = json.loads(RULES_PATH.read_text(encoding="utf-8"))
-    sample_q = []
-    sample_metrics = []
-    base = dt.datetime(2026, 11, 1, 11, 30, tzinfo=dt.timezone.utc)
-    # 6 synthetic mature published Shorts: 1 massive 3x breakout winner + 3 consecutive T08 underperformers!
-    specs = [
-        ("How NVIDIA Went From A Denny's Booth To $3 Trillion #shorts", "journey", "T06", "shock_number", 34.0, 84.0, 108.0, 48000, 920, 410),
-        ("How Undersea Cables Carry 99% Of The Internet #shorts", "tech_explainer", "T04", "paradox", 32.0, 76.0, 96.0, 16500, 210, 110),
-        ("7 Wild Tech Facts In 30 Seconds #shorts", "quick_facts", "T02", "rapid_countdown", 28.0, 74.0, 94.0, 15000, 180, 95),
-        ("Test Underperformer One #shorts", "journey", "T08", "myth_buster", 38.0, 46.0, 58.0, 4100, 25, 14),
-        ("Test Underperformer Two #shorts", "journey", "T08", "myth_buster", 39.0, 44.0, 54.0, 3800, 20, 11),
-        ("Test Underperformer Three #shorts", "journey", "T08", "myth_buster", 40.0, 42.0, 51.0, 3200, 18, 9),
+def run_self_test() -> None:
+    now = datetime(2026, 12, 20, 12, 0, tzinfo=timezone.utc)
+    fake_queue = [
+        {"title": "How NVIDIA Almost Died Before Becoming A $3T Giant #shorts", "category": "journey", "template_id": "T06", "hook_structure": "shock_number", "duration_sec": 34.0},
+        {"title": "How Fiber Optics Move Data At Light Speed #shorts", "category": "tech_explainer", "template_id": "T03", "hook_structure": "paradox", "duration_sec": 31.0},
+        {"title": "7 Insane Human Brain Facts #shorts", "category": "quick_facts", "template_id": "T01", "hook_structure": "rapid_countdown", "duration_sec": 36.0},
+        {"title": "Old Flop A #shorts", "category": "tech_explainer", "template_id": "T08", "hook_structure": "myth_buster", "duration_sec": 39.0},
+        {"title": "Old Flop B #shorts", "category": "tech_explainer", "template_id": "T08", "hook_structure": "myth_buster", "duration_sec": 38.0},
+        {"title": "Old Flop C #shorts", "category": "tech_explainer", "template_id": "T08", "hook_structure": "myth_buster", "duration_sec": 40.0},
+        {"title": "Too New Video #shorts", "category": "journey", "template_id": "T02", "hook_structure": "rivalry_twist", "duration_sec": 33.0},
     ]
-    for i, (t, cat, tid, hk, dur, stay, avgp, eng, shr, sub) in enumerate(specs):
-        sample_q.append({
-            "title": t, "category": cat, "template_id": tid, "hook_structure": hk,
-            "duration_sec": dur, "uploaded": True,
-            "publish_at": (base + dt.timedelta(days=i)).strftime("%Y-%m-%dT11:30:00Z"),
-        })
-        sample_metrics.append({
-            "video_id": f"vid_{i}", "title": t, "stayed_to_watch_pct": stay,
-            "avg_pct_viewed": avgp, "engaged_views": eng, "shares": shr, "subscribers_gained": sub,
-        })
+    fake_public = [
+        {"id": "v1", "title": "How NVIDIA Almost Died Before Becoming A $3T Giant #shorts", "view_count": 48000, "like_count": 3200, "comment_count": 180, "upload_date": "20261201"},
+        {"id": "v2", "title": "How Fiber Optics Move Data At Light Speed #shorts", "view_count": 12000, "like_count": 500, "comment_count": 20, "upload_date": "20261202"},
+        {"id": "v3", "title": "7 Insane Human Brain Facts #shorts", "view_count": 11500, "like_count": 480, "comment_count": 18, "upload_date": "20261203"},
+        {"id": "v4", "title": "Old Flop A #shorts", "view_count": 450, "like_count": 8, "comment_count": 0, "upload_date": "20261204"},
+        {"id": "v5", "title": "Old Flop B #shorts", "view_count": 410, "like_count": 7, "comment_count": 0, "upload_date": "20261205"},
+        {"id": "v6", "title": "Old Flop C #shorts", "view_count": 390, "like_count": 6, "comment_count": 0, "upload_date": "20261206"},
+        {"id": "v7", "title": "Too New Video #shorts", "view_count": 200, "like_count": 5, "comment_count": 0, "upload_date": "20261218"},
+    ]
+    # Run 3 bottom-20% streaks cleanly by having 15 mature items where 3 bottom items are T08+myth_buster
+    for k in range(1, 10):
+        t = f"Mid Video {k} #shorts"
+        fake_queue.append({"title": t, "category": "journey", "template_id": f"T0{(k % 5) + 1}", "hook_structure": "paradox", "duration_sec": 33.0})
+        fake_public.append({"id": f"m{k}", "title": t, "view_count": 10000 + k * 200, "like_count": 400, "comment_count": 12, "upload_date": f"202612{k:02d}"})
 
-    updated, summary = optimize_from_records(
-        sample_q, rules, sample_metrics,
-        now_utc=dt.datetime(2026, 11, 25, 12, 0, tzinfo=dt.timezone.utc),
-        min_age_days=7,
-    )
-    assert summary["matched_count"] == 6, summary
-    assert "T08" in updated["flagged_for_retirement"]["templates"], updated["flagged_for_retirement"]
-    assert "myth_buster" in updated["flagged_for_retirement"]["hooks"], updated["flagged_for_retirement"]
-    assert updated["template_weights"]["T06"] > 1.0, updated["template_weights"]
-    assert len(updated["spinoff_queue"]) >= 2, updated["spinoff_queue"]
-    print("[self-test] PASS!", json.dumps(summary, indent=2))
-    print("[self-test] Generated spin-offs:", [s["title"] for s in updated["spinoff_queue"][:3]])
+    rules, summary = run_optimizer(fake_public, fake_queue, default_rules(), min_age_days=5, now_utc=now)
+    assert summary["mature_scored"] == 15, f"Expected 15 mature videos (excluding 2-day-old v7), got {summary['mature_scored']}"
+    assert rules["template_weights"]["T06"] > 1.0, "Top winner T06 should be boosted"
+    assert "T08" in rules["flagged_for_retirement"]["templates"], f"Expected T08 retired: {rules['flagged_for_retirement']}"
+    assert "myth_buster" in rules["flagged_for_retirement"]["hooks"], f"Expected myth_buster retired: {rules['flagged_for_retirement']}"
+    assert summary["spinoffs_added"] >= 3, f"Expected >=3 spin-offs for 4.8x median winner, got {summary['spinoffs_added']}"
+    print("[analytics-self-test] PASS!")
+    print("  Summary:", json.dumps(summary, indent=2))
+    print("  Sample spin-off:", rules["spinoff_queue"][0]["idea"])
 
 
-def main():
-    parser = argparse.ArgumentParser(description="FACTECK Self-Optimizing Analytics Feedback Engine")
-    parser.add_argument("--csv", type=Path, default=DEFAULT_CSV_PATH, help="Path to YouTube Studio CSV export")
-    parser.add_argument("--use-api", action="store_true", help="Fetch metrics via YouTube Analytics API if credentials are set")
-    parser.add_argument("--min-age-days", type=int, default=7, help="Minimum video age in days before scoring (default: 7)")
-    parser.add_argument("--self-test", action="store_true", help="Run non-destructive verification test")
+def main() -> None:
+    parser = argparse.ArgumentParser(description="FACTECK Zero-Auth Public Channel Optimizer (yt-dlp)")
+    parser.add_argument("--channel-url", default=DEFAULT_CHANNEL_URL, help="Public YouTube Shorts channel URL")
+    parser.add_argument("--limit", type=int, default=DEFAULT_LIMIT, help="Number of latest Shorts to inspect")
+    parser.add_argument("--min-age", type=int, default=DEFAULT_MIN_AGE_DAYS, help="Minimum video age in days")
+    parser.add_argument("--dry-run", action="store_true", help="Print results without writing performance_rules.json")
+    parser.add_argument("--self-test", action="store_true", help="Run offline synthetic verification test")
     args = parser.parse_args()
 
     if args.self_test:
         run_self_test()
         return
 
-    queue = json.loads(QUEUE_PATH.read_text(encoding="utf-8"))
-    if enrich_queue_metadata(queue):
-        QUEUE_PATH.write_text(json.dumps(queue, indent=2) + "\n", encoding="utf-8")
-        print(f"[analytics] Enriched hook_structure & runtime_band metadata in {QUEUE_PATH}")
+    queue = json.loads(QUEUE_PATH.read_text(encoding="utf-8")) if QUEUE_PATH.exists() else []
+    rules = load_rules(RULES_PATH)
 
-    rules = json.loads(RULES_PATH.read_text(encoding="utf-8"))
-    metrics = []
-    if args.csv and args.csv.exists():
-        metrics.extend(load_studio_csv(args.csv))
-        print(f"[analytics] Loaded {len(metrics)} rows from {args.csv}")
-    if args.use_api or os.environ.get("YOUTUBE_ANALYTICS_TOKEN") or os.environ.get("YOUTUBE_REFRESH_TOKEN"):
-        api_rows = fetch_youtube_api_metrics()
-        if api_rows:
-            metrics.extend(api_rows)
-            print(f"[analytics] Loaded {len(api_rows)} rows from YouTube Analytics API")
+    print(f"[analytics] Fetching latest {args.limit} public Shorts via yt-dlp from {args.channel_url} ...", flush=True)
+    public_videos = fetch_public_shorts(args.channel_url, args.limit)
+    print(f"[analytics] Fetched {len(public_videos)} public Shorts (zero auth).", flush=True)
 
-    if not metrics:
-        print("[analytics] No studio_export.csv or YouTube API credentials found yet; performance_rules.json initialized and ready.")
-        return
+    updated_rules, summary = run_optimizer(public_videos, queue, rules, min_age_days=args.min_age)
+    print(f"[analytics] Summary: {json.dumps(summary)}", flush=True)
 
-    rules, summary = optimize_from_records(queue, rules, metrics, min_age_days=args.min_age_days)
-    RULES_PATH.write_text(json.dumps(rules, indent=2) + "\n", encoding="utf-8")
-    print("[analytics] Updated performance_rules.json:", json.dumps(summary, indent=2))
+    if not args.dry_run:
+        RULES_PATH.write_text(json.dumps(updated_rules, indent=2) + "\n", encoding="utf-8")
+        print(f"[analytics] Saved updated rules to {RULES_PATH}", flush=True)
 
 
 if __name__ == "__main__":

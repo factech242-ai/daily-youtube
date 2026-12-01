@@ -9,18 +9,19 @@ Build monetization-ready, Stickadox-grade vertical Shorts (`1080×1920`, `30 fps
 
 ---
 
-## 1. Self-Optimizing Analytics Feedback Engine (MANDATORY Before Every New Batch)
+## 1. Zero-Auth Public Channel Optimizer (MANDATORY Before Every New Batch)
 
-Before generating ANY new batch of Shorts, ALWAYS run `python3 weekly-batch/analytics_optimizer.py` (which ingests `weekly-batch/studio_export.csv` and/or YouTube Analytics API credentials from GitHub Secrets) and read **`weekly-batch/performance_rules.json`**:
+Runs automatically every **Sunday at 12:00 UTC** via `.github/workflows/weekly-analytics.yml` using **`yt-dlp` on `https://www.youtube.com/@facteck-o8p/shorts`** with **ZERO Google Cloud Console, ZERO OAuth tokens, ZERO API keys, and ZERO GitHub Secrets**. Before generating ANY new batch of Shorts, run `python3 weekly-batch/analytics_optimizer.py` (or read the latest committed **`weekly-batch/performance_rules.json`**):
 
 1. **50% / 30% / 20% Batch Allocation Law (PERMANENTLY LOCKED):**
-   - **50% Proven Winners & Spin-Offs:** Allocate half of every new batch to the top-weighted pillar, template, hook structure, runtime band (`22-30s` vs `31-44s`), and high-priority sequel ideas in `performance_rules.json -> spinoff_queue` (auto-generated whenever a Short beats channel median by `>= 2.0×` in Engaged Views or Subscribers).
+   - **50% Proven Winners & Spin-Offs:** Allocate half of every new batch to the top-weighted pillar, template, hook structure, runtime band (`22-30s` vs `31-44s`), and high-priority sequel ideas in `performance_rules.json -> spinoff_queue` (auto-generated whenever a Short beats channel median views by `>= 2.0×`).
    - **30% Standard Rotation:** Maintain balanced coverage across all 3 real-world FACTECK pillars and active `T01`–`T10` dark palettes (zero template repeats within 10 consecutive scheduled days).
    - **20% Wild-Card Experiments:** Reserve 20% of slots to test fresh hook structures, visual framing twists, and emerging real-world tech angles to discover the next viral breakout format.
-2. **2026 Shorts Priority Scoring (`analytics_optimizer.py`):**
-   - Matches published videos in `weekly-batch/queue.json` that are **at least 7 days old** by video ID or normalized title.
-   - Scores every mature Short on **Hook Score** (`Stayed to Watch %`, 40%), **Hold Score** (`Average % Viewed`, 35%), and **Growth Score** (`Engaged Views`, `Shares`, `Subscribers Gained` vs channel median, 25%).
-   - Logs top 20% into `winning_patterns`, bottom 20% into `banned_patterns`, boosts winning dynamic weights, and **flags any template or hook style that underperforms 3 times in a row** into `flagged_for_retirement` for early replacement.
+2. **Composite Viral Score (`weekly-batch/analytics_optimizer.py`):**
+   - Fetches the latest 50 published Shorts' public metadata (`id`, `title`, `view_count`, `like_count`, `comment_count`, `upload_date`) via `yt-dlp --skip-download --dump-json`.
+   - Matches each published Short (**at least 5 days old**) back to `weekly-batch/queue.json` (by ID or normalized title) to resolve `pillar`, `template_id`, `hook_style`, and `runtime_band`.
+   - Scores every mature Short on **Reach** (`view_count` vs channel median, 50%) + **Engagement** (`like_count / view_count` 30% + `comment_count / view_count` 20%).
+   - Boosts weights for top 20% winners (`winning_patterns`), logs bottom 20% (`banned_patterns`), **flags any template or hook that lands in the bottom 20% three times in a row** into `flagged_for_retirement`, and auto-adds 2–3 sequel/spin-off ideas for any Short beating channel median views by `2×+`.
 
 ---
 
