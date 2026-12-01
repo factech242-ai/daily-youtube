@@ -292,6 +292,18 @@ def main():
             sub = str(co.get("sub") or "").strip()
             if sc.get("fact_number"):
                 big = f"#{sc['fact_number']} · {big}" if big else f"FACT #{sc['fact_number']}"
+            if not big:
+                num_m = re.search(r"(\$?\d[\d.,]*\s*(?:billion|million|trillion|percent|%|nm|ms|km|mph|watts|years)?)", sc["narration"], flags=re.IGNORECASE)
+                if i == rehook_idx:
+                    big = "THE TURNING POINT" if category == "journey" else "THE HIDDEN PHYSICS"
+                    sub = sub or "WAIT FOR THIS PART"
+                elif num_m:
+                    big = num_m.group(1).upper().strip()
+                    sub = sub or "KEY BREAKTHROUGH"
+                else:
+                    words = [w.strip(".,!?:;\"'—-") for w in sc["narration"].split() if len(w.strip(".,!?:;\"'—-")) >= 5]
+                    big = " ".join(words[:2]).upper() if words else "KEY INSIGHT"
+                    sub = sub or "REAL-WORLD TECH"
             actors = build_actors_for_scene(category, i, len(scenes), template_id)
             scene_specs.append({
                 "env": env,

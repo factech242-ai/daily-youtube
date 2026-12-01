@@ -724,14 +724,14 @@
       ctx.globalAlpha = trigAlpha;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.font = `900 32px ${pal.bodyFont}`;
-      ctx.lineWidth = 9;
+      ctx.font = `900 27px ${pal.bodyFont}`;
+      ctx.lineWidth = 8;
       ctx.lineJoin = 'round';
       ctx.strokeStyle = 'rgba(6, 10, 18, 0.96)';
-      const trigTxt = `💬 ${String(sc.comment_trigger).toUpperCase()}`;
-      ctx.strokeText(trigTxt, W / 2, 1425);
+      const trigTxt = `▸  ${String(sc.comment_trigger).toUpperCase()}`;
+      ctx.strokeText(trigTxt, W / 2, 1425, 940);
       ctx.fillStyle = pal.accent2 || '#FDE047';
-      ctx.fillText(trigTxt, W / 2, 1425);
+      ctx.fillText(trigTxt, W / 2, 1425, 940);
       ctx.restore();
     }
 

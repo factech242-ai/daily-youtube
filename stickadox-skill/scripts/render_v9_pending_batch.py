@@ -29,8 +29,10 @@ def verify_mp4(mp4_path: Path) -> dict:
     )
     if res.returncode != 0:
         raise RuntimeError(f"verify.py failed on {mp4_path.name}:\n{res.stdout}\n{res.stderr}")
-    # Parse JSON block printed by verify.py
-    idx = res.stdout.find("[")
+    # Parse JSON block printed by verify.py (skip '[verify]' log line!)
+    idx = res.stdout.find("[\n")
+    if idx == -1:
+        idx = res.stdout.rfind("\n[") + 1
     data = json.loads(res.stdout[idx:])[0]
     return data
 
@@ -52,6 +54,11 @@ def compress_under_cap(mp4_path: Path) -> dict:
 
 
 def main():
+    limit = None
+    for a in sys.argv[1:]:
+        if a.startswith("--limit="):
+            limit = int(a.split("=", 1)[1])
+
     queue = json.loads(QUEUE_PATH.read_text(encoding="utf-8"))
     pending = [x for x in queue if not x.get("uploaded")]
     done_map = json.loads(CHECKPOINT.read_text(encoding="utf-8")) if CHECKPOINT.exists() else {}
@@ -63,7 +70,8 @@ def main():
 
     t_start = time.time()
     total = len(pending)
-    print(f"[v9-batch] Starting regeneration of {total} pending videos ({len(done_map)} already checkpointed)...", flush=True)
+    rendered_this_run = 0
+    print(f"[v9-batch] Starting regeneration of {total} pending videos ({len(done_map)} already checkpointed, limit={limit})...", flush=True)
 
     for idx, item in enumerate(pending, 1):
         fname = item["filename"]
@@ -71,19 +79,30 @@ def main():
         if fname in done_map and out_mp4.exists():
             print(f"[v9-batch] [{idx:02d}/{total}] SKIP (checkpointed): {fname} ({done_map[fname]['size_mb']} MB)", flush=True)
             continue
+        if limit is not None and rendered_this_run >= limit:
+            print(f"[v9-batch] Reached wave limit ({limit}); {len(done_map)}/{total} complete.", flush=True)
+            return
 
         sp = scripts_by_fname[fname]
         t0 = time.time()
         print(f"[v9-batch] [{idx:02d}/{total}] Rendering {item.get('template_id')} | {fname} ...", flush=True)
-        subprocess.run(
-            [
-                "node", str(ROOT / "scripts" / "render.mjs"),
-                str(sp), str(out_mp4),
-                "--workers", "2", "--rate", "+8%",
-            ],
-            cwd=str(ROOT),
-            check=True,
-        )
+        for attempt in range(1, 4):
+            try:
+                subprocess.run(
+                    [
+                        "node", str(ROOT / "scripts" / "render.mjs"),
+                        str(sp), str(out_mp4),
+                        "--workers", "2", "--rate", "+8%",
+                    ],
+                    cwd=str(ROOT),
+                    check=True,
+                )
+                break
+            except subprocess.CalledProcessError as exc:
+                if attempt == 3:
+                    raise
+                print(f"[v9-batch]   -> Attempt {attempt} failed ({exc}); retrying in 5s...", flush=True)
+                time.sleep(5)
 
         # Clean up temp .work_* folder inside videos dir immediately
         work_dir = VIDEOS_DIR / f".work_{out_mp4.stem}"
@@ -102,9 +121,16 @@ def main():
         }
         CHECKPOINT.parent.mkdir(parents=True, exist_ok=True)
         CHECKPOINT.write_text(json.dumps(done_map, indent=2), encoding="utf-8")
+        rendered_this_run += 1
         dt = time.time() - t0
         elapsed = (time.time() - t_start) / 60.0
         print(f"[v9-batch] [{idx:02d}/{total}] PASS | {info['size_mb']} MB | {info['duration_sec']}s | {dt:.1f}s (total {elapsed:.1f}m)", flush=True)
+
+    # Verify all pending videos are complete before finalizing queue.json
+    missing = [x["filename"] for x in pending if x["filename"] not in done_map]
+    if missing:
+        print(f"[v9-batch] Still missing {len(missing)} videos; skipping queue finalization.", flush=True)
+        return
 
     # Update ONLY uploaded=false entries' size_mb & duration_sec in queue.json (touch ZERO uploaded=true entries!)
     max_mb = 0.0
