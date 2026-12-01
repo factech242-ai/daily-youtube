@@ -1,34 +1,27 @@
-# FACTECK Stickman Visual Style Guide (v8.0 — Full-Bleed Per-Video Custom Scenes)
+# FACTECK Stickman Visual Style Guide (v9.0 — Stickadox Studio Art & Analytics-Driven)
 
-> **PERMANENTLY LOCKED:** The generic 8-widget slideshow renderer (`cinema_fx.js`) and the 3-box layout (`Top Header Box + Center Bordered Widget Frame + Bottom Caption Box`) are **permanently deleted and blocked in code**. Every FACTECK Short MUST render **full-bleed `1080×1920` edge-to-edge custom scenes** via its own dedicated `weekly-batch/scenes/<video_slug>.js` module drawing the **literal physical subjects and environments** described in the narration.
+> **PERMANENTLY LOCKED:** The generic 8-widget slideshow renderer, 3-box chrome skeleton, disembodied floating heads, and armless capsules are **permanently banned**. Every FACTECK Short renders **full-bleed `1080×1920` layered studio vector art** via its own dedicated `weekly-batch/scenes/<video_slug>.js` module, guided by the **50% / 30% / 20% Self-Optimizing Analytics Feedback Engine** (`weekly-batch/performance_rules.json`).
 
 ---
 
-## Non-Negotiable Visual Laws (FACTECK v8.0)
+## Non-Negotiable Visual Laws (FACTECK v9.0)
 
-1. **Full-Bleed `1080×1920` Edge-to-Edge Worlds (ZERO 3-Box Skeleton):**
-   - No `FACTECK REPORT 01 / PART 01/08` chrome headers.
-   - No giant empty margins or bordered center widget frames.
-   - Use subtle 6px top progress hairline + clean borderless floating headlines integrated into open sky/negative space when a key number or phrase needs emphasis.
-2. **Clean Borderless Floating Kinetic Captions:**
-   - Bold uppercase (`64px`) floating near `y: 1515` over a soft bottom dark gradient scrim.
-   - Thick dark stroke (`-webkit-text-stroke: 11px rgba(6,10,18,0.96); paint-order: stroke fill;`) + crisp dark drop-shadow; active spoken word lights up in the active palette's accent color (`scale(1.06)`). **ZERO rectangular caption box.**
-3. **Draw the LITERAL Physical Subjects (Zero Widget Recycling):**
-   - Every scene module (`weekly-batch/scenes/<video_slug>.js`) is handcrafted for that single video's exact physical world (e.g., night street intersection + glowing traffic light + saw-cut asphalt copper coil + rolling car with eddy currents + roadside NEMA cabinet + carbon-fiber road bike & frustrated cyclist).
-   - Never substitute a generic widget (speedometer, 8-dot button, REC X-graph, neural net, world map, phone card) for a real-world object, and never copy-paste visual assets across consecutive videos.
-4. **Rim-Lit Expressive Stickadox Characters Integrated Into the Scene:**
-   - Characters live *inside* the physical environment (driving the car, riding the bicycle, standing on a launchpad or datacenter floor) with crisp glowing directional rim-lighting, styled outfits (helmets, hoodies, backpacks, lab coats, suits, caps, glasses), and synced animated facial expressions (`confident`, `focused`, `shocked`, `frustrated`, `crying`, `breakthrough`).
-5. **10 Rotating Designer Dark-Theme Palettes (`T01`–`T10`, ZERO Flat `#000000` Voids):**
-   - `T01` Obsidian & Burnished Gold (`#0D0F14` / `#F5B942`)
-   - `T02` Deep Forest Slate & Amber (`#0C1814` / `#FBBF24`)
-   - `T03` Midnight Blueprint Navy (`#0A1628` / `#38BDF8`)
-   - `T04` Charcoal & Editorial Crimson (`#141416` / `#EF4444`)
-   - `T05` Espresso & Copper (`#16110E` / `#EA8C55`)
-   - `T06` Graphite & Cobalt (`#13161C` / `#60A5FA`)
-   - `T07` Carbon & Electric Teal (`#0F1419` / `#14B8A6`)
-   - `T08` Gunmetal Noir & Spotlight Ivory (`#111318` / `#F5B942`)
-   - `T09` Deep Indigo & Mint (`#0C0F24` / `#34D399`)
-   - `T10` Dark Plum & Warm Peach (`#140F1C` / `#FB923C`)
-6. **100% Rock-Solid Static Camera & `< 3.8 MB` Compression:**
-   - Zero `zoompan`, zero full-frame zooming, zero camera wobble.
-   - `1080×1920`, `30 fps`, `H.264 (yuv420p)` + `AAC 96k / 48 kHz`, `28–38s`, strictly **`< 3.8 MB`** per `.mp4`, mastered to **`-14 LUFS`** with `-23 dB` sidechain-ducked dark cinema pulse and beat-synced custom `sfx_cues`.
+1. **Full-Body Rim-Lit Stickadox Characters (ZERO Floating Heads / Armless Capsules):**
+   - Rendered via `helpers.drawStickadoxActor`: proportional head, neck, sloped shoulders, shaded outfit torso (`hoodie`, `lab_coat`, `suit`, `cleanroom_suit`), articulated elbows/arms, expressive hands/gestures (`point_prop`, `point_up`, `explain`, `celebrate`, `shock`, `hold_laptop`, `hold_phone`, `hold_clipboard`, `arms_crossed`), grounded legs/shoes, soft floor contact shadow, and crisp directional **rim-light edge**.
+2. **Layered Studio Shading & Grounded Full-Bleed Environments:**
+   - Soft linear/radial gradients, specular highlights, glowing floor reflections, atmospheric volumetric light, contact shadows, and 14 grounded palette-reactive environments (`desert_dunes`, `foundry_furnace`, `cleanroom_fab`, `neural_cosmos`, `studio_cabin`, `street_storefront`, `datacenter_aisle`, `laboratory_bench`, `space_orbit`, `ocean_abyss`, `keynote_stage`, `garage_workshop`, `airport_runway`, `city_skyline`).
+3. **10 Distinct Dark-Theme Color Worlds + 10 Distinct Top Title Treatments (`T01`–`T10`):**
+   - Never default consecutive videos to the same dark-navy + orange look. Each palette transforms sky/room depth, floor sheen, rim-light hue, caption highlight color, and borderless top title typography:
+     - `T01` Obsidian & Burnished Gold (`Roboto Slab` + gold underline rule)
+     - `T02` Deep Forest Slate & Amber (`Space Grotesk` + dashed amber rule)
+     - `T03` Midnight Blueprint Navy (`JetBrains Mono` `[ BRACKET ]` title)
+     - `T04` Charcoal & Editorial Crimson (`Bebas Neue` oversized + crimson accent slash)
+     - `T05` Espresso & Copper (`Roboto Slab` + vintage copper double rule)
+     - `T06` Graphite & Cobalt (`Bebas Neue` bold Swiss title in sharp yellow/white)
+     - `T07` Carbon & Electric Teal (`Space Grotesk` + twin glowing telemetry dots)
+     - `T08` Gunmetal Noir & Spotlight Ivory (`Roboto Slab` ivory/gold spotlight)
+     - `T09` Deep Indigo & Mint (`JetBrains Mono` `> ` terminal command title)
+     - `T10` Dark Plum & Warm Peach (`Montserrat` warm peach display title)
+4. **Zero Overlap & Guaranteed Crisp Caption Word Spacing:**
+   - Direct Canvas borderless floating kinetic captions (`60px` uppercase, `32px` explicit word spacing so strokes never merge, `11px` crisp dark outline + drop shadow, active word glowing in palette accent).
+5. **100% Rock-Solid Static Camera, Cinema Audio (`-14 LUFS`), and Strict `< 3.8 MB` Cap.**

@@ -3,156 +3,95 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
-<title>FACTECK v8.0 — Full-Bleed Custom Scene Renderer</title>
+<title>FACTECK v9.0 — Stickadox-Level Full-Bleed Studio Renderer</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
     width: 1080px;
     height: 1920px;
     overflow: hidden;
-    background: #0A1628;
-    font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif;
+    background: #0D0F14;
     -webkit-font-smoothing: antialiased;
-    text-rendering: geometricPrecision;
   }
-
-  /* 100% Rock-Solid Static Full-Bleed Stage — ZERO zoom, ZERO pan, ZERO wobble */
-  #stage {
-    position: relative;
-    width: 1080px;
-    height: 1920px;
-    overflow: hidden;
-    transform: none !important;
-  }
-  #scene-canvas, #scene-svg {
-    position: absolute;
-    inset: 0;
-    width: 1080px;
-    height: 1920px;
+  #scene-canvas {
     display: block;
-    transform: none !important;
-  }
-  #scene-canvas { z-index: 1; }
-  #scene-svg { z-index: 2; pointer-events: none; }
-
-  /* Minimal 6px top progress hairline — ZERO chrome header boxes */
-  #progress-track {
-    position: absolute;
-    top: 0;
-    left: 0;
     width: 1080px;
-    height: 6px;
-    background: rgba(255, 255, 255, 0.14);
-    z-index: 20;
-  }
-  #progress-fill {
-    width: 0%;
-    height: 100%;
-    background: #38BDF8;
-  }
-
-  /* Clean Borderless Floating Kinetic Captions — ZERO rectangular box! */
-  #caption-wrap {
-    position: absolute;
-    left: 48px;
-    right: 48px;
-    top: 1515px;
-    min-height: 190px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 15;
-    pointer-events: none;
-  }
-  #caption-box {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 8px 22px;
-    text-align: center;
-    max-width: 980px;
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    padding: 0;
-  }
-  .cap-word {
-    display: inline-block;
-    font-size: 64px;
-    font-weight: 900;
-    line-height: 1.14;
-    letter-spacing: 0.015em;
-    text-transform: uppercase;
-    -webkit-text-stroke: 11px rgba(6, 10, 18, 0.96);
-    paint-order: stroke fill;
-    text-shadow:
-      0 8px 24px rgba(0, 0, 0, 0.92),
-      0 2px 6px rgba(0, 0, 0, 0.98);
-  }
-  .cap-word.active {
-    transform: scale(1.06);
-  }
-
-  #watermark {
-    position: absolute;
-    bottom: 42px;
-    left: 0;
-    right: 0;
-    text-align: center;
-    font-size: 19px;
-    font-weight: 900;
-    letter-spacing: 0.36em;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.34);
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
-    z-index: 15;
-    pointer-events: none;
-  }
-
-  #transition-wipe {
-    position: absolute;
-    inset: 0;
-    z-index: 18;
-    pointer-events: none;
-    opacity: 0;
+    height: 1920px;
+    transform: none !important;
   }
 </style>
 </head>
 <body>
-<div id="stage">
-  <canvas id="scene-canvas" width="1080" height="1920"></canvas>
-  <svg id="scene-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
-  <div id="progress-track"><div id="progress-fill"></div></div>
-  <div id="caption-wrap"><div id="caption-box"></div></div>
-  <div id="watermark">FACTECK</div>
-  <div id="transition-wipe"></div>
-</div>
-
+<canvas id="scene-canvas" width="1080" height="1920"></canvas>
+<script src="./studio_art.js"></script>
 <script>
 (() => {
   const W = 1080, H = 1920;
-  const SVG_NS = 'http://www.w3.org/2000/svg';
-
   const canvas = document.getElementById('scene-canvas');
   const ctx = canvas.getContext('2d');
-  const svg = document.getElementById('scene-svg');
-  const progressFill = document.getElementById('progress-fill');
-  const captionBox = document.getElementById('caption-box');
-  const transitionWipe = document.getElementById('transition-wipe');
 
-  // ── 10 Designer Dark-Theme Studio Palettes (ZERO flat #000000 voids) ──
+  // ── 10 Genuinely Distinct Designer Dark-Theme Studio Palettes (ZERO Flat #000000 Voids!) ──
   const PALETTES = {
-    T01: { id: 'T01', name: 'Obsidian & Burnished Gold',   bg: '#0D0F14', surface: '#181C24', accent: '#F5B942', accent2: '#FFF5E1', danger: '#EF4444', ok: '#10B981', ink: '#FFF5E1', headFont: "'Roboto Slab', Georgia, serif", bodyFont: "'Montserrat', 'Inter', sans-serif" },
-    T02: { id: 'T02', name: 'Deep Forest Slate & Amber',   bg: '#0C1814', surface: '#152922', accent: '#FBBF24', accent2: '#D1FAE5', danger: '#EF4444', ok: '#34D399', ink: '#D1FAE5', headFont: "'Space Grotesk', sans-serif", bodyFont: "'Montserrat', sans-serif" },
-    T03: { id: 'T03', name: 'Midnight Blueprint Navy',     bg: '#0A1628', surface: '#132642', accent: '#38BDF8', accent2: '#FBBF24', danger: '#EF4444', ok: '#10B981', ink: '#F8FAFC', headFont: "'Space Grotesk', 'JetBrains Mono', sans-serif", bodyFont: "'Montserrat', 'Inter', sans-serif" },
-    T04: { id: 'T04', name: 'Charcoal & Editorial Crimson',bg: '#141416', surface: '#222226', accent: '#EF4444', accent2: '#FACC15', danger: '#EF4444', ok: '#10B981', ink: '#F8FAFC', headFont: "'Bebas Neue', 'Montserrat', sans-serif", bodyFont: "'Montserrat', sans-serif" },
-    T05: { id: 'T05', name: 'Espresso & Copper',           bg: '#16110E', surface: '#241C17', accent: '#EA8C55', accent2: '#FEF3C7', danger: '#EF4444', ok: '#10B981', ink: '#FEF3C7', headFont: "'Roboto Slab', Georgia, serif", bodyFont: "'Montserrat', sans-serif" },
-    T06: { id: 'T06', name: 'Graphite & Cobalt',           bg: '#13161C', surface: '#1D4ED8', accent: '#60A5FA', accent2: '#FACC15', danger: '#EF4444', ok: '#10B981', ink: '#F8FAFC', headFont: "'Bebas Neue', sans-serif", bodyFont: "'Montserrat', sans-serif" },
-    T07: { id: 'T07', name: 'Carbon & Electric Teal',      bg: '#0F1419', surface: '#1B242D', accent: '#14B8A6', accent2: '#F97316', danger: '#EF4444', ok: '#10B981', ink: '#F8FAFC', headFont: "'Space Grotesk', sans-serif", bodyFont: "'Montserrat', sans-serif" },
-    T08: { id: 'T08', name: 'Gunmetal Noir & Spotlight',   bg: '#111318', surface: '#1C1F28', accent: '#F5B942', accent2: '#FAF5E8', danger: '#EF4444', ok: '#10B981', ink: '#FAF5E8', headFont: "'Roboto Slab', Georgia, serif", bodyFont: "'Montserrat', sans-serif" },
-    T09: { id: 'T09', name: 'Deep Indigo & Mint',          bg: '#0C0F24', surface: '#161B3B', accent: '#34D399', accent2: '#FBBF24', danger: '#EF4444', ok: '#34D399', ink: '#E2E8F0', headFont: "'JetBrains Mono', monospace", bodyFont: "'Montserrat', sans-serif" },
-    T10: { id: 'T10', name: 'Dark Plum & Warm Peach',      bg: '#140F1C', surface: '#221930', accent: '#FB923C', accent2: '#F3E8FF', danger: '#EF4444', ok: '#10B981', ink: '#F3E8FF', headFont: "'Montserrat', sans-serif", bodyFont: "'Montserrat', sans-serif" },
+    T01: {
+      id: 'T01', name: 'Obsidian & Burnished Gold',
+      bgTop: '#0B0D12', bgMid: '#151923', bgLow: '#231D17', floor: '#0B0D12',
+      accent: '#F5B942', accent2: '#FFF5E1', secondary: '#D97706', danger: '#EF4444', ok: '#10B981',
+      titleStyle: 'editorial_gold', headFont: '"Roboto Slab", Georgia, serif', bodyFont: '"Montserrat", sans-serif',
+    },
+    T02: {
+      id: 'T02', name: 'Deep Forest Slate & Amber',
+      bgTop: '#08130F', bgMid: '#0F221B', bgLow: '#193329', floor: '#07110D',
+      accent: '#FBBF24', accent2: '#D1FAE5', secondary: '#34D399', danger: '#F87171', ok: '#34D399',
+      titleStyle: 'academy_amber', headFont: '"Space Grotesk", sans-serif', bodyFont: '"Montserrat", sans-serif',
+    },
+    T03: {
+      id: 'T03', name: 'Midnight Blueprint Navy',
+      bgTop: '#060F20', bgMid: '#0C1E3B', bgLow: '#153159', floor: '#060E1C',
+      accent: '#38BDF8', accent2: '#E2E8F0', secondary: '#FDE047', danger: '#EF4444', ok: '#10B981',
+      titleStyle: 'blueprint_cad', headFont: '"JetBrains Mono", monospace', bodyFont: '"Montserrat", sans-serif',
+    },
+    T04: {
+      id: 'T04', name: 'Charcoal & Editorial Crimson',
+      bgTop: '#101013', bgMid: '#1B1B20', bgLow: '#2C181C', floor: '#0D0D10',
+      accent: '#EF4444', accent2: '#F8FAFC', secondary: '#FACC15', danger: '#EF4444', ok: '#22C55E',
+      titleStyle: 'crimson_slash', headFont: '"Bebas Neue", "Montserrat", sans-serif', bodyFont: '"Montserrat", sans-serif',
+    },
+    T05: {
+      id: 'T05', name: 'Espresso & Copper',
+      bgTop: '#120D0A', bgMid: '#211712', bgLow: '#332219', floor: '#0E0A08',
+      accent: '#EA8C55', accent2: '#FEF3C7', secondary: '#F59E0B', danger: '#EF4444', ok: '#34D399',
+      titleStyle: 'copper_ledger', headFont: '"Roboto Slab", Georgia, serif', bodyFont: '"Montserrat", sans-serif',
+    },
+    T06: {
+      id: 'T06', name: 'Graphite & Cobalt',
+      bgTop: '#0E1424', bgMid: '#162544', bgLow: '#1B202C', floor: '#0B0E14',
+      accent: '#60A5FA', accent2: '#FACC15', secondary: '#3B82F6', danger: '#EF4444', ok: '#10B981',
+      titleStyle: 'swiss_cobalt', headFont: '"Bebas Neue", "Montserrat", sans-serif', bodyFont: '"Montserrat", sans-serif',
+    },
+    T07: {
+      id: 'T07', name: 'Carbon & Electric Teal',
+      bgTop: '#0B1116', bgMid: '#12222B', bgLow: '#18333D', floor: '#090E12',
+      accent: '#14B8A6', accent2: '#F8FAFC', secondary: '#F97316', danger: '#EF4444', ok: '#14B8A6',
+      titleStyle: 'teal_briefing', headFont: '"Space Grotesk", sans-serif', bodyFont: '"Montserrat", sans-serif',
+    },
+    T08: {
+      id: 'T08', name: 'Gunmetal Noir & Spotlight Ivory',
+      bgTop: '#0D0F14', bgMid: '#181B24', bgLow: '#27231C', floor: '#0A0C10',
+      accent: '#F5B942', accent2: '#FAF5E8', secondary: '#E2E8F0', danger: '#EF4444', ok: '#34D399',
+      titleStyle: 'noir_spotlight', headFont: '"Roboto Slab", Georgia, serif', bodyFont: '"Montserrat", sans-serif',
+    },
+    T09: {
+      id: 'T09', name: 'Deep Indigo & Mint',
+      bgTop: '#090C1E', bgMid: '#131838', bgLow: '#1B254A', floor: '#070A18',
+      accent: '#34D399', accent2: '#FBBF24', secondary: '#818CF8', danger: '#FB7185', ok: '#34D399',
+      titleStyle: 'indigo_terminal', headFont: '"JetBrains Mono", monospace', bodyFont: '"Montserrat", sans-serif',
+    },
+    T10: {
+      id: 'T10', name: 'Dark Plum & Warm Peach',
+      bgTop: '#110C19', bgMid: '#1F152D', bgLow: '#311E3D', floor: '#0C0812',
+      accent: '#FB923C', accent2: '#F3E8FF', secondary: '#C084FC', danger: '#FB7185', ok: '#34D399',
+      titleStyle: 'plum_studio', headFont: '"Montserrat", sans-serif', bodyFont: '"Montserrat", sans-serif',
+    },
   };
   const NAME_TO_ID = {
     T01_editorial_paper: 'T01', T02_chalkboard_academy: 'T02', T03_blueprint_schematic: 'T03',
@@ -161,8 +100,8 @@
   };
 
   function getPalette(manifest) {
-    const raw = (manifest && (manifest.template_id || manifest.template_name)) || 'T03';
-    const id = PALETTES[raw] ? raw : (NAME_TO_ID[raw] || 'T03');
+    const raw = (manifest && (manifest.template_id || manifest.template_name)) || 'T01';
+    const id = PALETTES[raw] ? raw : (NAME_TO_ID[raw] || 'T01');
     return PALETTES[id];
   }
 
@@ -173,123 +112,355 @@
     return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
   }
   function lerp(a, b, t) { return a + (b - a) * clamp(t, 0, 1); }
+  function makeRng(seed) {
+    let s = seed % 2147483647;
+    if (s <= 0) s += 2147483646;
+    return () => (s = (s * 16807) % 2147483647) / 2147483647;
+  }
 
-  // ── Shared Rim-Lit Expressive Stickadox Character Helper (Canvas 2D) ──
+  // ── Full-Body Sleek Stickadox Character Renderer (BANS Floating Heads & Armless Capsules!) ──
+  function drawStickadoxActor(c, x, footY, scale, opts = {}) {
+    const {
+      flip = 1,
+      outfit = 'hoodie',      // hoodie | lab_coat | suit | cleanroom_suit | engineer_vest
+      outfitColor = '#2563EB',
+      rim = '#38BDF8',
+      gesture = 'explain',    // explain | point_prop | point_up | celebrate | shock | arms_crossed | hold_laptop | hold_phone | hold_clipboard | wave
+      emotion = 'confident',  // confident | focused | shocked | frustrated | crying | breakthrough | smirk
+      glasses = false,
+      cap = null,
+      helmet = null,
+      headset = false,
+      crown = false,
+      backpack = false,
+      t = 0,
+      phase = 0,
+      enter = 1.0,
+    } = opts;
+
+    const slideX = (1 - enter) * (flip > 0 ? -48 : 48);
+    const bob = Math.sin(t * 2.6 + phase * 1.4) * 2.4;
+    const talkWave = Math.sin(t * 4.2 + phase * 1.9);
+
+    c.save();
+    c.globalAlpha = clamp(enter * 1.4, 0, 1);
+    c.translate(x + slideX, footY);
+    c.scale(scale * flip, scale);
+
+    // 1. Soft Grounded Contact Shadow
+    const sh = c.createRadialGradient(0, 4, 8, 0, 4, 96);
+    sh.addColorStop(0, 'rgba(0, 0, 0, 0.72)');
+    sh.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    c.fillStyle = sh;
+    c.beginPath(); c.ellipse(0, 6, 98, 20, 0, 0, Math.PI * 2); c.fill();
+
+    const hipY = -196;
+    const shY = -362 + bob;
+
+    // Helper for rim-lit limbs (soft rim glow + light silhouette keyline + sleek dark obsidian limb)
+    function drawLimb(x1, y1, cx, cy, x2, y2, w) {
+      c.lineCap = 'round';
+      c.lineJoin = 'round';
+      // Directional rim-light offset
+      c.save();
+      c.strokeStyle = rim;
+      c.lineWidth = w + 6;
+      c.globalAlpha = 0.42;
+      c.beginPath(); c.moveTo(x1 + 4, y1 - 2); c.quadraticCurveTo(cx + 4, cy - 2, x2 + 4, y2 - 2); c.stroke();
+      c.restore();
+      // Crisp bright silhouette outline
+      c.strokeStyle = 'rgba(226, 232, 240, 0.72)';
+      c.lineWidth = w + 4;
+      c.beginPath(); c.moveTo(x1, y1); c.quadraticCurveTo(cx, cy, x2, y2); c.stroke();
+      // Sleek matte obsidian core
+      c.strokeStyle = '#151B28';
+      c.lineWidth = w - 2;
+      c.beginPath(); c.moveTo(x1, y1); c.quadraticCurveTo(cx, cy, x2, y2); c.stroke();
+    }
+
+    // Optional Backpack behind torso
+    if (backpack) {
+      c.fillStyle = '#1E293B';
+      c.strokeStyle = rim;
+      c.lineWidth = 4;
+      c.beginPath(); c.roundRect(-64, shY + 12, 42, 108, 16); c.fill(); c.stroke();
+    }
+
+    // 2. Grounded Legs + Shoes
+    drawLimb(-18, hipY, -40, -98, -46, -10, 22);
+    drawLimb(18, hipY, 40, -98, 46, -10, 22);
+    // Clean stylized sneakers/shoes
+    for (const sx of [-46, 46]) {
+      c.fillStyle = '#0F172A';
+      c.strokeStyle = 'rgba(226, 232, 240, 0.75)';
+      c.lineWidth = 3.5;
+      c.beginPath(); c.ellipse(sx + 10, -6, 24, 10, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+    }
+
+    // 3. Back Arm (drawn behind torso for realistic 3D depth)
+    if (gesture === 'celebrate') {
+      drawLimb(-34, shY + 18, -96, shY - 38 + talkWave * 10, -112, shY - 108 + talkWave * 14, 18);
+    } else if (gesture === 'shock') {
+      drawLimb(-34, shY + 18, -106, shY - 26, -68, shY - 82, 18);
+    } else if (gesture === 'point_prop' || gesture === 'explain') {
+      drawLimb(-34, shY + 18, -68, shY + 92, -46, shY + 148 + talkWave * 8, 18);
+    } else if (gesture === 'arms_crossed') {
+      drawLimb(-34, shY + 18, -76, shY + 86, 32, shY + 80, 18);
+    } else {
+      drawLimb(-34, shY + 18, -72, shY + 86, -54, shY + 142, 18);
+    }
+
+    // 4. Tailored Proportional Shoulders + Torso + Outfit (NEVER an armless capsule!)
+    c.save();
+    if (outfit === 'lab_coat' || outfit === 'cleanroom_suit') {
+      const coatG = c.createLinearGradient(-46, shY, 46, hipY + 34);
+      coatG.addColorStop(0, outfit === 'cleanroom_suit' ? '#BAE6FD' : '#F1F5F9');
+      coatG.addColorStop(1, outfit === 'cleanroom_suit' ? '#38BDF8' : '#CBD5E1');
+      c.fillStyle = coatG;
+      c.strokeStyle = rim;
+      c.lineWidth = 4.5;
+      c.beginPath();
+      c.moveTo(-44, shY + 14);
+      c.quadraticCurveTo(0, shY - 6, 44, shY + 14);
+      c.lineTo(54, hipY + 38);
+      c.lineTo(-54, hipY + 38);
+      c.closePath();
+      c.fill(); c.stroke();
+      // Center seam + lapel V + pocket badge
+      c.strokeStyle = '#64748B';
+      c.lineWidth = 3.5;
+      c.beginPath(); c.moveTo(0, shY + 26); c.lineTo(0, hipY + 36); c.stroke();
+      c.fillStyle = outfitColor;
+      c.beginPath(); c.moveTo(-16, shY + 4); c.lineTo(0, shY + 46); c.lineTo(16, shY + 4); c.closePath(); c.fill();
+      c.fillRect(14, shY + 62, 22, 14);
+    } else if (outfit === 'suit') {
+      const suitG = c.createLinearGradient(-44, shY, 44, hipY + 14);
+      suitG.addColorStop(0, '#1E293B');
+      suitG.addColorStop(1, '#0F172A');
+      c.fillStyle = suitG;
+      c.strokeStyle = rim;
+      c.lineWidth = 4.5;
+      c.beginPath();
+      c.moveTo(-46, shY + 14);
+      c.quadraticCurveTo(0, shY - 6, 46, shY + 14);
+      c.lineTo(40, hipY + 10);
+      c.lineTo(-40, hipY + 10);
+      c.closePath();
+      c.fill(); c.stroke();
+      // Crisp white shirt V + silk tie
+      c.fillStyle = '#F8FAFC';
+      c.beginPath(); c.moveTo(-16, shY + 4); c.lineTo(0, shY + 58); c.lineTo(16, shY + 4); c.closePath(); c.fill();
+      c.fillStyle = outfitColor;
+      c.beginPath();
+      c.moveTo(-6, shY + 10); c.lineTo(6, shY + 10); c.lineTo(11, shY + 96); c.lineTo(0, shY + 118); c.lineTo(-11, shY + 96);
+      c.closePath(); c.fill();
+    } else {
+      // Sleek modern shaded Hoodie with collar, drawstrings & front pocket
+      const hoodG = c.createLinearGradient(-46, shY, 46, hipY + 12);
+      hoodG.addColorStop(0, outfitColor);
+      hoodG.addColorStop(1, '#111827');
+      c.fillStyle = hoodG;
+      c.strokeStyle = rim;
+      c.lineWidth = 4.5;
+      c.beginPath();
+      c.moveTo(-44, shY + 16);
+      c.quadraticCurveTo(0, shY - 4, 44, shY + 16);
+      c.lineTo(42, hipY + 8);
+      c.lineTo(-42, hipY + 8);
+      c.closePath();
+      c.fill(); c.stroke();
+      // Hoodie collar + drawstrings
+      c.strokeStyle = 'rgba(255,255,255,0.85)';
+      c.lineWidth = 3.5;
+      c.beginPath();
+      c.moveTo(-18, shY + 10); c.quadraticCurveTo(0, shY + 34, 18, shY + 10);
+      c.moveTo(-8, shY + 24); c.lineTo(-10, shY + 66);
+      c.moveTo(8, shY + 24); c.lineTo(10, shY + 66);
+      c.stroke();
+    }
+    // Bright directional rim highlight tracing right shoulder & torso side
+    c.strokeStyle = rim;
+    c.lineWidth = 5;
+    c.lineCap = 'round';
+    c.beginPath(); c.moveTo(22, shY + 6); c.quadraticCurveTo(46, shY + 24, 42, hipY); c.stroke();
+    c.restore();
+
+    // 5. Neck (connects torso naturally to head — zero disembodied look!)
+    c.fillStyle = '#151B28';
+    c.strokeStyle = rim;
+    c.lineWidth = 3;
+    c.fillRect(-13, shY - 26, 26, 34);
+    c.beginPath(); c.moveTo(13, shY - 26); c.lineTo(13, shY + 8); c.stroke();
+
+    // 6. Front Expressive Arm + Hand Gesture + Handheld Props
+    let hx = 136, hy = shY + 32;
+    if (gesture === 'point_prop') {
+      hx = 178; hy = shY - 30 + talkWave * 16;
+      drawLimb(34, shY + 18, 108, shY + 12 + talkWave * 10, hx, hy, 18);
+    } else if (gesture === 'point_up') {
+      hx = 112; hy = shY - 122 + talkWave * 12;
+      drawLimb(34, shY + 18, 104, shY - 38, hx, hy, 18);
+    } else if (gesture === 'celebrate') {
+      hx = 114; hy = shY - 110 - talkWave * 14;
+      drawLimb(34, shY + 18, 98, shY - 40 - talkWave * 10, hx, hy, 18);
+    } else if (gesture === 'shock') {
+      hx = 68; hy = shY - 82;
+      drawLimb(34, shY + 18, 106, shY - 26, hx, hy, 18);
+    } else if (gesture === 'arms_crossed') {
+      hx = -32; hy = shY + 90;
+      drawLimb(34, shY + 18, 76, shY + 88, hx, hy, 18);
+    } else if (gesture === 'hold_laptop' || gesture === 'hold_clipboard' || gesture === 'hold_phone') {
+      hx = 120; hy = shY + 58 + talkWave * 6;
+      drawLimb(34, shY + 18, 86, shY + 76, hx, hy, 18);
+    } else {
+      // 'explain' / 'wave'
+      hx = 144; hy = shY + 8 - talkWave * 16;
+      drawLimb(34, shY + 18, 96, shY + 62 - talkWave * 10, hx, hy, 18);
+    }
+    // Crisp expressive hand sphere
+    c.fillStyle = '#151B28';
+    c.strokeStyle = rim;
+    c.lineWidth = 3.5;
+    c.beginPath(); c.arc(hx, hy, 12, 0, Math.PI * 2); c.fill(); c.stroke();
+
+    // Handheld props
+    if (gesture === 'hold_laptop') {
+      c.fillStyle = '#E2E8F0'; c.strokeStyle = rim; c.lineWidth = 3.5;
+      c.beginPath(); c.moveTo(hx - 22, hy + 8); c.lineTo(hx + 52, hy + 8); c.lineTo(hx + 68, hy - 44); c.lineTo(hx - 6, hy - 44); c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = rim; c.beginPath(); c.arc(hx + 30, hy - 18, 7, 0, Math.PI * 2); c.fill();
+    } else if (gesture === 'hold_phone') {
+      c.fillStyle = '#0F172A'; c.strokeStyle = '#F8FAFC'; c.lineWidth = 3;
+      c.beginPath(); c.roundRect(hx - 14, hy - 54, 34, 58, 7); c.fill(); c.stroke();
+      c.fillStyle = rim; c.fillRect(hx - 9, hy - 46, 24, 42);
+    } else if (gesture === 'hold_clipboard') {
+      c.fillStyle = '#FEF3C7'; c.strokeStyle = '#F8FAFC'; c.lineWidth = 3;
+      c.beginPath(); c.roundRect(hx - 20, hy - 44, 52, 68, 7); c.fill(); c.stroke();
+      c.fillStyle = outfitColor; c.fillRect(hx - 10, hy - 26, 32, 6); c.fillRect(hx - 10, hy - 12, 24, 6);
+    }
+
+    // 7. Expressive Rim-Lit Head (anchored cleanly onto the neck!)
+    drawRimHead(c, 0, shY - 78, 58, {
+      rim,
+      emotion,
+      glasses,
+      hat: cap,
+      helmet,
+      headset,
+      crown,
+      lookX: 10,
+      lookY: gesture === 'point_up' ? -10 : -2,
+      t: t + phase,
+    });
+
+    c.restore();
+  }
+
   function drawRimHead(c, x, y, r, opts = {}) {
     const {
       rim = '#38BDF8',
       fill = '#151B28',
       stroke = '#E2E8F0',
-      emotion = 'confident', // confident | shocked | frustrated | breakthrough | focused | crying
+      emotion = 'confident',
       lookX = 4,
       lookY = -2,
       t = 0,
       helmet = null,
       glasses = false,
       hat = null,
+      headset = false,
+      crown = false,
     } = opts;
 
     c.save();
     c.translate(x, y);
 
-    // Soft outer rim glow
+    // Outer soft rim glow
     c.save();
     c.strokeStyle = rim;
-    c.lineWidth = 10;
-    c.globalAlpha = 0.30;
-    c.beginPath();
-    c.arc(0, 0, r + 2, -Math.PI * 0.55, Math.PI * 0.45);
-    c.stroke();
+    c.lineWidth = 12;
+    c.globalAlpha = 0.28;
+    c.beginPath(); c.arc(0, 0, r + 3, -Math.PI * 0.55, Math.PI * 0.45); c.stroke();
     c.restore();
 
-    // Base head silhouette
-    c.fillStyle = fill;
+    // Subtle shaded 3D sphere head fill
+    const hg = c.createRadialGradient(-r * 0.28, -r * 0.28, r * 0.1, 0, 0, r);
+    hg.addColorStop(0, '#242D40');
+    hg.addColorStop(0.7, fill);
+    hg.addColorStop(1, '#0C1018');
+    c.fillStyle = hg;
     c.strokeStyle = stroke;
-    c.lineWidth = Math.max(3, r * 0.08);
-    c.beginPath();
-    c.arc(0, 0, r, 0, Math.PI * 2);
-    c.fill();
-    c.stroke();
+    c.lineWidth = Math.max(3, r * 0.075);
+    c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2); c.fill(); c.stroke();
 
     // Crisp bright directional rim edge
     c.strokeStyle = rim;
-    c.lineWidth = Math.max(3, r * 0.09);
+    c.lineWidth = Math.max(3.5, r * 0.095);
     c.lineCap = 'round';
-    c.beginPath();
-    c.arc(0, 0, r - 1, -Math.PI * 0.52, Math.PI * 0.42);
-    c.stroke();
+    c.beginPath(); c.arc(0, 0, r - 1, -Math.PI * 0.52, Math.PI * 0.42); c.stroke();
 
-    // Optional bicycle helmet
+    // Optional Crown
+    if (crown) {
+      c.fillStyle = '#FACC15'; c.strokeStyle = '#0F172A'; c.lineWidth = 4;
+      c.beginPath();
+      c.moveTo(-r * 0.62, -r * 0.90); c.lineTo(-r * 0.72, -r * 1.58); c.lineTo(-r * 0.22, -r * 1.24);
+      c.lineTo(0, -r * 1.72); c.lineTo(r * 0.22, -r * 1.24); c.lineTo(r * 0.72, -r * 1.58); c.lineTo(r * 0.62, -r * 0.90);
+      c.closePath(); c.fill(); c.stroke();
+    }
+
+    // Optional Headset
+    if (headset) {
+      c.strokeStyle = rim; c.lineWidth = 7;
+      c.beginPath(); c.arc(0, -4, r * 1.05, Math.PI * 1.05, Math.PI * 1.95); c.stroke();
+      c.fillStyle = rim; c.beginPath(); c.roundRect(-r * 1.16, -14, 14, 30, 6); c.fill();
+    }
+
+    // Optional Helmet
     if (helmet) {
-      c.fillStyle = helmet;
-      c.strokeStyle = '#F8FAFC';
-      c.lineWidth = 3;
+      c.fillStyle = helmet; c.strokeStyle = '#F8FAFC'; c.lineWidth = 3;
       c.beginPath();
       c.arc(0, -r * 0.14, r * 1.10, Math.PI * 1.06, Math.PI * 2.02);
       c.lineTo(r * 1.24, -r * 0.12);
       c.quadraticCurveTo(0, -r * 0.34, -r * 1.12, -r * 0.12);
-      c.closePath();
-      c.fill();
-      c.stroke();
-      // Helmet vent slits
-      c.strokeStyle = '#0F172A';
-      c.lineWidth = 3;
-      c.beginPath();
-      c.moveTo(-r * 0.35, -r * 0.72); c.lineTo(r * 0.15, -r * 0.68);
-      c.moveTo(-r * 0.15, -r * 0.92); c.lineTo(r * 0.42, -r * 0.82);
-      c.stroke();
+      c.closePath(); c.fill(); c.stroke();
     }
 
-    // Optional baseball cap
+    // Optional Cap
     if (hat) {
-      c.fillStyle = hat;
-      c.strokeStyle = '#F8FAFC';
-      c.lineWidth = 3;
+      c.fillStyle = hat; c.strokeStyle = '#F8FAFC'; c.lineWidth = 3;
       c.beginPath();
       c.arc(0, -r * 0.25, r * 0.96, Math.PI, 0);
-      c.lineTo(r * 1.38, -r * 0.22);
-      c.lineTo(r * 1.28, -r * 0.08);
-      c.lineTo(-r * 0.96, -r * 0.20);
-      c.closePath();
-      c.fill();
-      c.stroke();
+      c.lineTo(r * 1.38, -r * 0.22); c.lineTo(r * 1.28, -r * 0.08); c.lineTo(-r * 0.96, -r * 0.20);
+      c.closePath(); c.fill(); c.stroke();
     }
 
-    // Expressive eyes
+    // Eyes
     const blink = ((t * 0.95 + 0.3) % 3.6) > 3.45 ? 0.16 : 1.0;
     const eyeRx = r * 0.16;
     const eyeRy = (emotion === 'shocked' ? r * 0.23 : r * 0.19) * blink;
     for (const s of [-1, 1]) {
-      const ex = s * r * 0.32 + lookX * 0.35;
-      const ey = -r * 0.06 + lookY * 0.35;
+      const ex = s * r * 0.32 + lookX * 0.32;
+      const ey = -r * 0.06 + lookY * 0.32;
       if (emotion === 'breakthrough') {
-        c.fillStyle = 'rgba(251,191,36,0.45)';
-        c.beginPath(); c.arc(ex, ey, r * 0.26, 0, Math.PI * 2); c.fill();
-        c.fillStyle = '#FEF08A';
-        c.beginPath(); c.arc(ex, ey, r * 0.15, 0, Math.PI * 2); c.fill();
+        c.fillStyle = 'rgba(251,191,36,0.45)'; c.beginPath(); c.arc(ex, ey, r * 0.26, 0, Math.PI * 2); c.fill();
+        c.fillStyle = '#FEF08A'; c.beginPath(); c.arc(ex, ey, r * 0.15, 0, Math.PI * 2); c.fill();
       } else {
-        c.fillStyle = '#FFFFFF';
-        c.beginPath(); c.ellipse(ex, ey, eyeRx, eyeRy, 0, 0, Math.PI * 2); c.fill();
+        c.fillStyle = '#FFFFFF'; c.beginPath(); c.ellipse(ex, ey, eyeRx, eyeRy, 0, 0, Math.PI * 2); c.fill();
         if (blink > 0.4) {
-          c.fillStyle = '#0B1220';
-          c.beginPath(); c.arc(ex + lookX * 0.35, ey + lookY * 0.2, r * 0.075, 0, Math.PI * 2); c.fill();
+          c.fillStyle = '#0B1220'; c.beginPath(); c.arc(ex + lookX * 0.32, ey + lookY * 0.18, r * 0.075, 0, Math.PI * 2); c.fill();
         }
       }
     }
 
     if (glasses) {
-      c.strokeStyle = rim;
-      c.lineWidth = Math.max(2.5, r * 0.075);
+      c.strokeStyle = rim; c.lineWidth = Math.max(2.5, r * 0.072);
       for (const s of [-1, 1]) {
-        c.beginPath(); c.arc(s * r * 0.32 + lookX * 0.35, -r * 0.06, r * 0.26, 0, Math.PI * 2); c.stroke();
+        c.beginPath(); c.arc(s * r * 0.32 + lookX * 0.32, -r * 0.06, r * 0.26, 0, Math.PI * 2); c.stroke();
       }
-      c.beginPath(); c.moveTo(-r * 0.06 + lookX * 0.35, -r * 0.06); c.lineTo(r * 0.06 + lookX * 0.35, -r * 0.06); c.stroke();
+      c.beginPath(); c.moveTo(-r * 0.06 + lookX * 0.32, -r * 0.06); c.lineTo(r * 0.06 + lookX * 0.32, -r * 0.06); c.stroke();
     }
 
     // Eyebrows
-    c.strokeStyle = rim;
-    c.lineWidth = Math.max(3, r * 0.085);
-    c.lineCap = 'round';
+    c.strokeStyle = rim; c.lineWidth = Math.max(3, r * 0.085); c.lineCap = 'round';
     if (emotion === 'frustrated' || emotion === 'focused') {
       c.beginPath();
       c.moveTo(-r * 0.50, -r * 0.38); c.lineTo(-r * 0.14, -r * 0.26);
@@ -302,10 +473,8 @@
       c.stroke();
     }
 
-    // Animated mouth
-    c.strokeStyle = '#FFFFFF';
-    c.fillStyle = '#FFFFFF';
-    c.lineWidth = Math.max(3, r * 0.075);
+    // Mouth
+    c.strokeStyle = '#FFFFFF'; c.lineWidth = Math.max(3, r * 0.075);
     if (emotion === 'shocked') {
       c.beginPath(); c.ellipse(0, r * 0.36, r * 0.14, r * 0.18, 0, 0, Math.PI * 2); c.stroke();
     } else if (emotion === 'frustrated' || emotion === 'crying') {
@@ -314,97 +483,195 @@
       c.quadraticCurveTo(-r * 0.12, r * 0.26, 0, r * 0.38);
       c.quadraticCurveTo(r * 0.12, r * 0.50, r * 0.28, r * 0.34);
       c.stroke();
+    } else if (emotion === 'smirk') {
+      c.beginPath(); c.moveTo(-r * 0.20, r * 0.36); c.quadraticCurveTo(r * 0.08, r * 0.38, r * 0.30, r * 0.22); c.stroke();
     } else {
-      const open = 0.08 + Math.abs(Math.sin(t * 7.5)) * 0.11;
-      c.beginPath();
-      c.moveTo(-r * 0.26, r * 0.30);
-      c.quadraticCurveTo(0, r * (0.38 + open), r * 0.26, r * 0.30);
-      c.stroke();
+      const open = 0.07 + Math.abs(Math.sin(t * 7.2)) * 0.10;
+      c.beginPath(); c.moveTo(-r * 0.26, r * 0.30); c.quadraticCurveTo(0, r * (0.38 + open), r * 0.26, r * 0.30); c.stroke();
     }
 
-    // Animated sweat drop for frustrated / shocked
     if (emotion === 'shocked' || emotion === 'frustrated') {
       const dropY = -r * 0.35 + ((t * 28) % (r * 0.42));
       c.fillStyle = '#38BDF8';
       c.beginPath();
-      c.moveTo(r * 0.92, dropY);
-      c.quadraticCurveTo(r * 1.08, dropY + r * 0.24, r * 0.92, dropY + r * 0.34);
-      c.quadraticCurveTo(r * 0.76, dropY + r * 0.24, r * 0.92, dropY);
-      c.fill();
+      c.moveTo(r * 0.92, dropY); c.quadraticCurveTo(r * 1.08, dropY + r * 0.24, r * 0.92, dropY + r * 0.34);
+      c.quadraticCurveTo(r * 0.76, dropY + r * 0.24, r * 0.92, dropY); c.fill();
+    }
+    if (emotion === 'crying') {
+      for (const s of [-1, 1]) {
+        const ty = r * 0.18 + ((t * 48 + (s > 0 ? 18 : 0)) % (r * 0.52));
+        c.fillStyle = '#38BDF8';
+        c.beginPath(); c.ellipse(s * r * 0.32, ty, r * 0.07, r * 0.12, 0, 0, Math.PI * 2); c.fill();
+      }
     }
 
     c.restore();
   }
 
-  // Clean borderless floating headline helper (drawn into open sky/space, NEVER in a boxed chrome card!)
-  function drawFloatingHeadline(c, bigText, subText, y, palette, alpha = 1.0, accentOverride = null) {
+  // ── 10 Distinct Palette-Specific Borderless Top Title Treatments (ZERO Chrome Boxes!) ──
+  function drawFloatingHeadline(c, bigText, subText, y, pal, alpha = 1.0, accentOverride = null) {
     if (!bigText) return;
     c.save();
     c.globalAlpha = clamp(alpha, 0, 1);
-    c.textAlign = 'center';
     c.textBaseline = 'middle';
-
-    // Big floating title with crisp dark halo
-    c.font = `900 84px ${palette.headFont}`;
-    c.lineWidth = 14;
-    c.strokeStyle = 'rgba(6, 10, 18, 0.92)';
     c.lineJoin = 'round';
-    c.strokeText(bigText, W / 2, y);
-    c.fillStyle = accentOverride || palette.accent2 || '#FFFFFF';
-    c.fillText(bigText, W / 2, y);
+    const col = accentOverride || pal.accent;
+    const st = pal.titleStyle || 'editorial_gold';
+
+    let bigFontSize = bigText.length > 14 ? 72 : 84;
+    if (st === 'crimson_slash' || st === 'swiss_cobalt') bigFontSize = bigText.length > 14 ? 86 : 104;
+    else if (st === 'blueprint_cad' || st === 'indigo_terminal') bigFontSize = bigText.length > 14 ? 62 : 72;
+
+    c.font = `900 ${bigFontSize}px ${pal.headFont}`;
+    const displayBig = st === 'indigo_terminal' ? `> ${bigText}` : st === 'blueprint_cad' ? `[ ${bigText} ]` : bigText;
+
+    // Distinct subtle geometric accent ornament per palette (never a chrome box!)
+    c.textAlign = 'center';
+    if (st === 'editorial_gold') {
+      c.fillStyle = col;
+      c.fillRect(W / 2 - 110, y + 48, 220, 4);
+    } else if (st === 'crimson_slash') {
+      c.fillStyle = col;
+      c.beginPath(); c.moveTo(W / 2 - 360, y - 42); c.lineTo(W / 2 - 344, y - 42); c.lineTo(W / 2 - 362, y + 42); c.lineTo(W / 2 - 378, y + 42); c.closePath(); c.fill();
+    } else if (st === 'copper_ledger') {
+      c.fillStyle = col;
+      c.fillRect(W / 2 - 160, y - 54, 320, 3);
+      c.fillRect(W / 2 - 100, y + 48, 200, 2);
+    } else if (st === 'teal_briefing') {
+      c.fillStyle = col;
+      c.beginPath(); c.arc(W / 2 - 220, y + 72, 6, 0, Math.PI * 2); c.fill();
+      c.beginPath(); c.arc(W / 2 + 220, y + 72, 6, 0, Math.PI * 2); c.fill();
+    } else if (st === 'academy_amber') {
+      c.strokeStyle = col; c.lineWidth = 3; c.setLineDash([12, 8]);
+      c.beginPath(); c.moveTo(W / 2 - 180, y + 48); c.lineTo(W / 2 + 180, y + 48); c.stroke();
+      c.setLineDash([]);
+    }
+
+    // Crisp dark outline + glow fill
+    c.lineWidth = 13;
+    c.strokeStyle = 'rgba(6, 10, 18, 0.94)';
+    c.strokeText(displayBig, W / 2, y);
+    c.fillStyle = (st === 'noir_spotlight' || st === 'swiss_cobalt') ? pal.accent2 : col;
+    c.fillText(displayBig, W / 2, y);
 
     if (subText) {
-      c.font = `800 32px ${palette.bodyFont}`;
-      c.lineWidth = 9;
-      c.strokeStyle = 'rgba(6, 10, 18, 0.92)';
-      c.strokeText(subText.toUpperCase(), W / 2, y + 66);
-      c.fillStyle = 'rgba(226, 232, 240, 0.94)';
-      c.fillText(subText.toUpperCase(), W / 2, y + 66);
+      const subY = y + (st === 'editorial_gold' || st === 'copper_ledger' || st === 'academy_amber' ? 78 : 68);
+      c.font = `800 30px ${pal.bodyFont}`;
+      c.lineWidth = 8;
+      c.strokeStyle = 'rgba(6, 10, 18, 0.94)';
+      c.strokeText(subText.toUpperCase(), W / 2, subY);
+      c.fillStyle = 'rgba(241, 245, 249, 0.94)';
+      c.fillText(subText.toUpperCase(), W / 2, subY);
     }
+    c.restore();
+  }
+
+  // ── Direct Canvas Borderless Kinetic Captions (GUARANTEED Crisp Word Spacing — ZERO Merged Words!) ──
+  function drawCanvasCaptions(c, sc, t, pal) {
+    const words = sc.words || [];
+    if (!words.length) return;
+
+    let activeIdx = 0;
+    for (let i = 0; i < words.length; i++) {
+      if (t >= words[i].start) activeIdx = i;
+    }
+
+    const chunkSize = 3;
+    const start = Math.floor(activeIdx / chunkSize) * chunkSize;
+    const slice = words.slice(start, start + chunkSize);
+
+    // Subtle readability gradient scrim behind lower-third captions only
+    const scrim = c.createLinearGradient(0, 1450, 0, H);
+    scrim.addColorStop(0, 'rgba(6, 10, 18, 0)');
+    scrim.addColorStop(0.32, 'rgba(6, 10, 18, 0.56)');
+    scrim.addColorStop(1, 'rgba(6, 10, 18, 0.86)');
+    c.fillStyle = scrim;
+    c.fillRect(0, 1450, W, H - 1450);
+
+    c.save();
+    c.textBaseline = 'middle';
+    c.textAlign = 'left';
+    c.lineJoin = 'round';
+
+    const baseSize = 60;
+    const wordGap = 32; // Generous crisp spacing so strokes NEVER merge!
+    const maxLineW = 940;
+
+    // Measure & wrap words cleanly into 1 or 2 centered lines
+    const tokens = slice.map((w, i) => {
+      const txt = String(w.word || '').toUpperCase().trim();
+      const isAct = (start + i) === activeIdx;
+      c.font = `900 ${isAct ? baseSize + 4 : baseSize}px ${pal.bodyFont}`;
+      const width = c.measureText(txt).width;
+      return { txt, isAct, width, size: isAct ? baseSize + 4 : baseSize };
+    }).filter((x) => x.txt.length > 0);
+
+    const lines = [];
+    let cur = [], curW = 0;
+    for (const tok of tokens) {
+      const addW = cur.length ? wordGap + tok.width : tok.width;
+      if (cur.length && curW + addW > maxLineW) {
+        lines.push({ items: cur, width: curW });
+        cur = [tok];
+        curW = tok.width;
+      } else {
+        cur.push(tok);
+        curW += addW;
+      }
+    }
+    if (cur.length) lines.push({ items: cur, width: curW });
+
+    const lineH = 78;
+    const startY = 1605 - ((lines.length - 1) * lineH) / 2;
+
+    for (let li = 0; li < lines.length; li++) {
+      const line = lines[li];
+      let x = (W - line.width) / 2;
+      const y = startY + li * lineH;
+      for (let wi = 0; wi < line.items.length; wi++) {
+        const tok = line.items[wi];
+        c.font = `900 ${tok.size}px ${pal.bodyFont}`;
+        // Soft drop shadow
+        c.shadowColor = 'rgba(0, 0, 0, 0.92)';
+        c.shadowBlur = 16;
+        c.shadowOffsetY = 6;
+        // Thick crisp dark outline
+        c.lineWidth = 11;
+        c.strokeStyle = 'rgba(6, 10, 18, 0.96)';
+        c.strokeText(tok.txt, x, y);
+        // Active spoken word glowing in palette accent color!
+        c.shadowBlur = tok.isAct ? 18 : 0;
+        c.shadowColor = tok.isAct ? pal.accent : 'transparent';
+        c.fillStyle = tok.isAct ? pal.accent : '#FFFFFF';
+        c.fillText(tok.txt, x, y);
+        x += tok.width + wordGap;
+      }
+    }
+
+    // Minimal subtle FACTECK watermark at very bottom
+    c.shadowBlur = 0;
+    c.shadowColor = 'transparent';
+    c.textAlign = 'center';
+    c.font = `900 18px ${pal.bodyFont}`;
+    c.fillStyle = 'rgba(255, 255, 255, 0.30)';
+    c.fillText('F A C T E C K', W / 2, H - 46);
     c.restore();
   }
 
   window.FACTECK_HELPERS = {
-    W, H, clamp, easeOutCubic, easeOutBack, lerp,
-    drawRimHead, drawFloatingHeadline,
+    W, H, clamp, easeOutCubic, easeOutBack, lerp, makeRng,
+    drawStickadoxActor, drawRimHead, drawFloatingHeadline,
   };
   window.FACTECK_PALETTES = PALETTES;
 
   let MANIFEST = null;
   window.FACTECK_CUSTOM_SCENE = null;
 
-  function renderCaptions(sc, t, pal) {
-    const words = sc.words || [];
-    if (!words.length) {
-      captionBox.innerHTML = '';
-      return;
-    }
-    let activeIdx = 0;
-    for (let i = 0; i < words.length; i++) {
-      if (t >= words[i].start) activeIdx = i;
-    }
-    const chunkSize = 3;
-    const start = Math.floor(activeIdx / chunkSize) * chunkSize;
-    const slice = words.slice(start, start + chunkSize);
-
-    captionBox.style.fontFamily = pal.bodyFont;
-    captionBox.innerHTML = '';
-    for (let i = 0; i < slice.length; i++) {
-      const w = slice[i];
-      const isAct = (start + i) === activeIdx;
-      const span = document.createElement('span');
-      span.className = isAct ? 'cap-word active' : 'cap-word';
-      span.textContent = w.word;
-      span.style.color = isAct ? pal.accent : '#FFFFFF';
-      captionBox.appendChild(span);
-    }
-  }
-
   window.loadManifest = function(manifest) {
     if (!window.FACTECK_CUSTOM_SCENE || typeof window.FACTECK_CUSTOM_SCENE.renderScene !== 'function') {
       throw new Error(
-        '[FACTECK v8.0] Generic widget slideshow renderer is permanently retired. ' +
-        'Every video MUST load a dedicated custom scene_module that registers window.FACTECK_CUSTOM_SCENE.renderScene(...).'
+        '[FACTECK v9.0] Generic widget slideshow renderer is permanently retired. ' +
+        'Every video MUST load a dedicated custom scene_module registering window.FACTECK_CUSTOM_SCENE.renderScene(...).'
       );
     }
     MANIFEST = manifest;
@@ -429,17 +696,11 @@
     const sceneT = Math.max(0, t - sc.start);
     const p = clamp(sceneT / scDur, 0, 1);
 
-    // 1. Minimal top progress hairline
-    progressFill.style.width = `${clamp((t / duration) * 100, 0, 100).toFixed(2)}%`;
-    progressFill.style.background = pal.accent;
-
-    // 2. Full-bleed 1080x1920 custom scene rendering (100% static camera!)
+    // 1. Full-bleed 1080x1920 custom scene rendering (100% static camera!)
     ctx.save();
     ctx.clearRect(0, 0, W, H);
-    svg.innerHTML = '';
     window.FACTECK_CUSTOM_SCENE.renderScene({
       ctx,
-      svg,
       scIdx,
       sc,
       t,
@@ -448,28 +709,30 @@
       duration,
       palette: pal,
       helpers: window.FACTECK_HELPERS,
+      art: window.FACTECK_STUDIO_ART || null,
       manifest: MANIFEST,
     });
     ctx.restore();
 
-    // 3. Subtle bottom gradient readability scrim behind borderless captions ONLY
-    const scrim = ctx.createLinearGradient(0, 1430, 0, 1920);
-    scrim.addColorStop(0, 'rgba(6, 10, 18, 0)');
-    scrim.addColorStop(0.35, 'rgba(6, 10, 18, 0.52)');
-    scrim.addColorStop(1, 'rgba(6, 10, 18, 0.82)');
-    ctx.fillStyle = scrim;
-    ctx.fillRect(0, 1430, W, 490);
+    // 2. Direct Canvas borderless floating kinetic captions (crisp generous spacing)
+    drawCanvasCaptions(ctx, sc, t, pal);
 
-    // 4. Clean borderless floating kinetic captions
-    renderCaptions(sc, t, pal);
+    // 3. Minimal sleek 6px top progress hairline
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+    ctx.fillRect(0, 0, W, 6);
+    ctx.fillStyle = pal.accent;
+    ctx.fillRect(0, 0, W * clamp(t / duration, 0, 1), 6);
 
-    // 5. Crisp 70ms dark cut flash between scenes (zero wobble/zoom)
+    // 4. Clean 70ms dark cut flash between scenes (zero wobble/zoom)
     if (scIdx > 0 && sceneT < 0.07) {
-      transitionWipe.style.opacity = ((1 - sceneT / 0.07) * 0.16).toFixed(3);
-      transitionWipe.style.background = '#050810';
-    } else {
-      transitionWipe.style.opacity = '0';
+      ctx.fillStyle = `rgba(5, 8, 16, ${((1 - sceneT / 0.07) * 0.22).toFixed(3)})`;
+      ctx.fillRect(0, 0, W, H);
     }
+  };
+
+  window.renderFrameDataUrl = function(frameIdx, totalFrames, fps, quality = 0.90) {
+    window.renderFrame(frameIdx, totalFrames, fps);
+    return canvas.toDataURL('image/jpeg', quality);
   };
 })();
 </script>

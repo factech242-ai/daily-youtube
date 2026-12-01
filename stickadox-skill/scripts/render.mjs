@@ -260,6 +260,16 @@ async function main() {
         const { page, client } = workers[w];
         tasks.push(
           (async () => {
+            if (opts.format === 'jpeg') {
+              const dataUrl = await page.evaluate(
+                (idx, total, fps) => window.renderFrameDataUrl(idx, total, fps, 0.90),
+                frameIdx,
+                totalFrames,
+                opts.fps
+              );
+              const b64 = dataUrl.slice(dataUrl.indexOf(',') + 1);
+              return { frameIdx, buf: Buffer.from(b64, 'base64') };
+            }
             await page.evaluate(
               (idx, total, fps) => window.renderFrame(idx, total, fps),
               frameIdx,

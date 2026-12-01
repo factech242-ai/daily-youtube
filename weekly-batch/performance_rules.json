@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "last_updated": "2026-12-01T12:57:00Z",
+  "allocation_policy": {
+    "proven_winners_and_spinoffs_pct": 50,
+    "standard_rotation_pct": 30,
+    "wildcard_experiments_pct": 20
+  },
+  "min_video_age_days": 7,
+  "underperform_streak_threshold": 3,
+  "spinoff_median_multiplier": 2.0,
+  "metric_weights_2026": {
+    "hook_stayed_to_watch": 0.40,
+    "hold_avg_pct_viewed": 0.35,
+    "growth_engaged_shares_subs": 0.25
+  },
+  "pillar_weights": {
+    "journey": 1.0,
+    "quick_facts": 1.0,
+    "tech_explainer": 1.0
+  },
+  "template_weights": {
+    "T01": 1.0,
+    "T02": 1.0,
+    "T03": 1.0,
+    "T04": 1.0,
+    "T05": 1.0,
+    "T06": 1.0,
+    "T07": 1.0,
+    "T08": 1.0,
+    "T09": 1.0,
+    "T10": 1.0
+  },
+  "hook_structure_weights": {
+    "shock_number": 1.0,
+    "paradox": 1.0,
+    "rivalry_twist": 1.0,
+    "myth_buster": 1.0,
+    "rapid_countdown": 1.0
+  },
+  "runtime_band_weights": {
+    "22-30s": 1.0,
+    "31-44s": 1.0
+  },
+  "underperform_streaks": {
+    "templates": {},
+    "hooks": {}
+  },
+  "flagged_for_retirement": {
+    "templates": [],
+    "hooks": []
+  },
+  "winning_patterns": [],
+  "banned_patterns": [],
+  "spinoff_queue": [],
+  "history": []
+}
