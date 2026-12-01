@@ -1,0 +1,109 @@
+{
+  "title": "How One Number Overflow Destroyed A $370 Million Rocket #shorts",
+  "description": "On June 4, 1996, Europe's Ariane 5 rocket exploded 37 seconds after liftoff — vaporizing $370 million because a 64-bit number overflowed a 16-bit integer limit of 32,767. #shorts #tech #space #coding #facts",
+  "category": "journey",
+  "template_id": "T01",
+  "template_name": "T01_editorial_paper",
+  "style_season": "S1",
+  "scene_module": "weekly-batch/scenes/ariane5_rocket_overflow.js",
+  "tags": [
+    "shorts",
+    "tech",
+    "space",
+    "coding",
+    "engineering"
+  ],
+  "research_brief": {
+    "pillar": "journey",
+    "source_angle": "Verified June 4, 1996 ESA Ariane 5 Flight 501 failure: reused Ariane 4 inertial reference software converted a 64-bit float horizontal velocity into a 16-bit signed integer (max 32,767), crashing both backup and main computers within 50ms and triggering self-destruct at T+39s ($370M loss).",
+    "hook_2s": "In 1996, one number overflow blew up a three hundred seventy million dollar rocket in thirty-seven seconds.",
+    "verified_facts": [
+      "Date & Location: June 4, 1996, Kourou, French Guiana (ESA Ariane 5 Flight 501)",
+      "Loss: $370 million rocket & 4 Cluster satellites destroyed after 10 years of work",
+      "Root cause: Reused Ariane 4 software stuffed a 64-bit float into a 16-bit signed integer (max 32,767)",
+      "Redundancy failure: Backup SRI-1 and main SRI-2 ran identical code and crashed 50 milliseconds apart",
+      "Self-destruct triggered at T+39s after nozzles slammed hard-over and tore the boosters loose"
+    ],
+    "candidates_evaluated": [
+      {
+        "angle": "Ariane 5 Flight 501 (1996): 64-bit to 16-bit integer overflow destroyed $370M rocket in 37 seconds",
+        "hook_score": 9.8,
+        "visual_story_score": 9.9,
+        "novelty_score": 9.4,
+        "selected": true
+      },
+      {
+        "angle": "AT&T 1990 single C break statement took down 75M calls",
+        "hook_score": 8.9,
+        "visual_story_score": 8.4,
+        "novelty_score": 8.4,
+        "selected": false
+      },
+      {
+        "angle": "Mariner 1 missing hyphen guidance failure",
+        "hook_score": 8.5,
+        "visual_story_score": 8.2,
+        "novelty_score": 8.0,
+        "selected": false
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "narration": "In 1996, one number overflow blew up a three hundred seventy million dollar rocket in thirty-seven seconds.",
+      "sfx_cues": [
+        { "name": "sub_drop", "at": 0.10, "gain": 0.65 },
+        { "name": "tension_riser", "at": 0.35, "gain": 0.35 }
+      ]
+    },
+    {
+      "narration": "Europe spent ten years building Ariane Five, then copied flight code straight from an older rocket.",
+      "sfx_cues": [
+        { "name": "typing_click", "at": 0.28, "gain": 0.55 },
+        { "name": "digital_tick", "at": 0.55, "gain": 0.36 }
+      ]
+    },
+    {
+      "narration": "Ariane Five climbed way faster, pushing sideways speed numbers far higher than the old rocket ever saw.",
+      "sfx_cues": [
+        { "name": "whoosh", "at": 0.16, "gain": 0.45 },
+        { "name": "tension_riser", "at": 0.42, "gain": 0.36 }
+      ]
+    },
+    {
+      "narration": "At thirty-seven seconds, the code crammed a sixty-four-bit number into a tiny sixteen-bit box capped at thirty-two thousand.",
+      "sfx_cues": [
+        { "name": "digital_tick", "at": 0.25, "gain": 0.38 },
+        { "name": "glass_crack", "at": 0.48, "gain": 0.72 },
+        { "name": "sub_drop", "at": 0.50, "gain": 0.65 }
+      ]
+    },
+    {
+      "narration": "Both the main and backup computers hit the exact same bug and died fifty milliseconds apart.",
+      "sfx_cues": [
+        { "name": "alarm_pulse", "at": 0.26, "gain": 0.45 },
+        { "name": "sub_drop", "at": 0.48, "gain": 0.60 }
+      ]
+    },
+    {
+      "narration": "Error text flooded the steering nozzles, slamming the rocket sideways until the boosters ripped loose.",
+      "sfx_cues": [
+        { "name": "alarm_pulse", "at": 0.18, "gain": 0.42 },
+        { "name": "glass_crack", "at": 0.62, "gain": 0.68 }
+      ]
+    },
+    {
+      "narration": "At thirty-nine seconds, self-destruct vaporized ten years of satellites in mid-air.",
+      "sfx_cues": [
+        { "name": "sub_drop", "at": 0.14, "gain": 0.88 },
+        { "name": "glass_crack", "at": 0.18, "gain": 0.70 }
+      ]
+    },
+    {
+      "narration": "Today, every rocket runs independent backup software tested end-to-end before liftoff.",
+      "sfx_cues": [
+        { "name": "cash_chime", "at": 0.28, "gain": 0.62 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "title": "How Microwave Ovens Heat Food Without Melting The Plate #shorts",
+  "description": "Why does your soup come out boiling hot while the ceramic plate stays cool? Inside your microwave, a copper magnetron flips polar water molecules 2.45 billion times per second! #shorts #science #tech #physics #facts",
+  "category": "tech_explainer",
+  "template_id": "T10",
+  "template_name": "T10_flat_pop_studio",
+  "style_season": "S1",
+  "scene_module": "weekly-batch/scenes/microwave_physics.js",
+  "tags": [
+    "shorts",
+    "science",
+    "tech",
+    "physics",
+    "facts"
+  ],
+  "research_brief": {
+    "pillar": "tech_explainer",
+    "source_angle": "Verified dielectric heating physics: a copper cavity magnetron emits 2.45 GHz (12.2 cm wavelength) microwaves that flip polar H2O molecules 2.45 billion times/sec to generate friction heat; dry ceramic has locked crystal molecules with no free water; sharp metal fork tips concentrate charge into plasma arcs; 1mm Faraday door mesh blocks 12cm waves while passing visible light; standing waves create 6cm hot bands solved by the turntable.",
+    "hook_2s": "Ever pull steaming soup from a microwave while the ceramic plate underneath stays totally cool?",
+    "verified_facts": [
+      "Magnetron frequency: 2.45 GHz (wavelength ~12.2 cm) reflecting off steel cavity walls",
+      "Dielectric heating: Polar H2O molecules flip 2.45 billion times per second, colliding to create friction heat",
+      "Why plates stay cool: Dry ceramic/glass crystal lattices contain no free polar water molecules",
+      "Why metal forks spark: Sharp metal tips concentrate electric fields until air ionizes into plasma arcs",
+      "Door mesh & turntable: 1mm holes are 120x smaller than 12cm microwaves; standing wave hot spots occur every ~6cm"
+    ],
+    "candidates_evaluated": [
+      {
+        "angle": "How microwave ovens heat food without melting the plate (magnetron, H2O dipoles, ceramic, fork sparks, Faraday mesh)",
+        "hook_score": 9.7,
+        "visual_story_score": 9.9,
+        "novelty_score": 9.5,
+        "selected": true
+      },
+      {
+        "angle": "How induction cooktops boil water while staying cool to touch",
+        "hook_score": 9.2,
+        "visual_story_score": 9.1,
+        "novelty_score": 8.9,
+        "selected": false
+      },
+      {
+        "angle": "How noise-canceling windows work",
+        "hook_score": 8.4,
+        "visual_story_score": 8.3,
+        "novelty_score": 8.1,
+        "selected": false
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "narration": "Ever pull steaming soup from a microwave while the ceramic plate underneath stays totally cool?",
+      "sfx_cues": [
+        { "name": "pop", "at": 0.14, "gain": 0.45 },
+        { "name": "digital_tick", "at": 0.55, "gain": 0.34 }
+      ]
+    },
+    {
+      "narration": "Inside sits a copper magnetron firing invisible radio waves that bounce off the metal walls into your food.",
+      "sfx_cues": [
+        { "name": "tension_riser", "at": 0.18, "gain": 0.34 },
+        { "name": "digital_tick", "at": 0.50, "gain": 0.36 }
+      ]
+    },
+    {
+      "narration": "Water molecules act like tiny magnets, flipping two point four billion times a second to create friction heat.",
+      "sfx_cues": [
+        { "name": "whoosh", "at": 0.12, "gain": 0.38 },
+        { "name": "pop", "at": 0.48, "gain": 0.44 }
+      ]
+    },
+    {
+      "narration": "Dry ceramic plates have locked crystal atoms and zero free water, so waves pass right through untouched.",
+      "sfx_cues": [
+        { "name": "digital_tick", "at": 0.30, "gain": 0.34 }
+      ]
+    },
+    {
+      "narration": "Drop a metal fork inside, though, and electrons pile up at the sharp tips until electric plasma sparks fly.",
+      "sfx_cues": [
+        { "name": "glass_crack", "at": 0.35, "gain": 0.68 },
+        { "name": "sub_drop", "at": 0.38, "gain": 0.62 }
+      ]
+    },
+    {
+      "narration": "And that black door mesh has one-millimeter holes — one hundred twenty times smaller than microwaves, trapping radiation inside.",
+      "sfx_cues": [
+        { "name": "typing_click", "at": 0.25, "gain": 0.50 },
+        { "name": "pop", "at": 0.60, "gain": 0.42 }
+      ]
+    },
+    {
+      "narration": "Finally, the spinning glass tray carries your bowl through hot wave peaks spaced every six centimeters.",
+      "sfx_cues": [
+        { "name": "digital_tick", "at": 0.28, "gain": 0.35 },
+        { "name": "digital_tick", "at": 0.56, "gain": 0.35 }
+      ]
+    },
+    {
+      "narration": "Every late-night leftover is pure invisible physics targeting water one molecule at a time.",
+      "sfx_cues": [
+        { "name": "cash_chime", "at": 0.24, "gain": 0.62 }
+      ]
+    }
+  ]
+}

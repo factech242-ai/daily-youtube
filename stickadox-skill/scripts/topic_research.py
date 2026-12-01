@@ -108,25 +108,21 @@ def validate_script_brief(script: dict, check_overlap: bool = False, queue_path:
         if overlaps:
             errors.append(f"Topic overlaps existing queue.json entries: {overlaps[:3]}")
 
-    # 2. Multi-Character Storytelling check (Ban solo-stickman scenes!)
+    # 2. Custom Scene Module check (FACTECK v8.0) or legacy cast check
     scenes = script.get("scenes", [])
     if not scenes:
         errors.append("Script has zero scenes")
-    for idx, sc in enumerate(scenes, 1):
-        cast = sc.get("cast")
-        interaction = sc.get("interaction")
-        if isinstance(cast, list):
-            total_chars = sum(c.get("count", 1) if c.get("type") == "crowd" else 1 for c in cast)
-            if total_chars < 2:
-                errors.append(f"Scene {idx} has solo stickman (cast count={total_chars} < 2); multi-character cast required!")
-        elif interaction in VALID_INTERACTIONS:
-            pass
-        elif sc.get("prop") == "split_vs_visual":
-            pass
-        else:
-            errors.append(
-                f"Scene {idx} missing multi-character `interaction` ({sorted(VALID_INTERACTIONS)}) or `cast` (>= 2 characters)"
-            )
+    scene_mod = script.get("scene_module")
+    if scene_mod:
+        mod_candidates = [
+            Path(scene_mod),
+            Path("/home/antigravity/daily-youtube") / scene_mod,
+            Path("/home/antigravity/faceless-shorts") / scene_mod,
+        ]
+        if not any(p.exists() for p in mod_candidates):
+            errors.append(f"scene_module not found on disk: {scene_mod}")
+    else:
+        errors.append("FACTECK v8.0 requires a dedicated per-video 'scene_module' (generic widget switcher is retired)")
     return errors
 
 
