@@ -1,104 +1,79 @@
-# FACTECK Stickman Visual Style Guide (v5.0 — 10 Point-to-Point Templates)
+# FACTECK Stickman Visual Style Guide (v7.0 — Stickadox-Grade Dark Studio)
 
-> **PERMANENTLY LOCKED:** The legacy single dark-neon wireframe template is **retired and blocked** in code (`renderer/scene.html` & `scripts/tts.py`). Every FACTECK Short MUST use one of the **10 distinct point-to-point Stickman templates (`T01`–`T10`)** in strict round-robin order (`T01 → T10 → T01`) so **no template repeats within 10 consecutive scheduled days**.
+> **PERMANENTLY LOCKED:** The legacy single dark-neon wireframe template is **retired and blocked** in code (`renderer/scene.html` & `scripts/tts.py`). Every FACTECK Short MUST use one of the **10 Designer Dark-Theme Studio Palettes (`T01`–`T10`)** in strict round-robin order (`T01 → T10 → T01`) — **ZERO flat `#000000` voids** and **zero template repeats within 10 consecutive scheduled days**.
 
 ---
 
-## Non-Negotiable Visual Laws (v6.0 Stickadox-Level Precision — All 10 Templates)
+## Non-Negotiable Studio Laws (v7.0 — Apply to ALL 10 Dark Worlds)
 
-1. **Custom Per-Video Precision Motion Graphics (≥ 3–4 Bespoke Modules per Short):**
-   - Built into `renderer/cinema_fx.js`: `speedometer_gauge` (sweeping needle + redline shatter cracks), `dual_crossing_graph` (opposing curves + glowing crossover ring), `dual_bar_compare`, `stability_meter`, `phone_notification_ui`, `world_radar_map` (pulsing radar + trajectory arc), `topdown_server_grid`, `neural_circuit_net`, `flip_calendar`, plus authentic `cctv` (`● REC` + live timecode) overlays and tactile `impact_stamp` / `shatter_cracks` / `particle_burst` micro-effects.
-2. **Rim-Lit Multi-Character Acting & 4 Static Shot Framings (Solo-Stickman BANNED):**
-   - Every scene features **2 to 5+ role-coded characters** (glasses/hoodie founders, tied/crowned CEOs with briefcases, lab-coat/headset scientists, smartphone crowds) with a crisp **directional rim-light edge** (`warm_gold`, `cool_cyan`, `tense_red`, `emerald_win`) and **synced expressive face library** (talking smile, shocked `'O'` mouth + sweat drop, worried wavy squiggle mouth, skeptical smirk, glowing breakthrough eyes).
-   - **4 Cinematic Static-Per-Cut Shot Types (never repeat back-to-back):** `wide` (establishing multi-character cast), `closeup` (`2.05×` rim-lit reaction over blurred DOF background), `topdown` (bird's-eye grid/map), and `pov` (first-person hands pressing buttons/kill-switches/props).
-3. **Cinematic 2D Lighting & Atmosphere (Bitrate-Safe `< 3.8 MB`):**
-   - Soft volumetric light shafts, subtle background depth-of-field blur (`blur(7px)`) on `closeup`/`pov` shots, and 12 gentle floating dust motes — zero heavy film grain.
-4. **100% Rock-Solid Static Camera:**
-   - **Zero** full-frame zooming, **zero** `zoompan`, **zero** camera pan or sine-wave wobble. Motion lives strictly on animated elements, characters, and clean shot cuts.
-5. **Strict Technical Envelope:**
+1. **Stickadox-Grade Rim-Lit Styled Characters (Solo-Stickman BANNED):**
+   - Every scene stages **2 to 5+ interacting characters** (or crowds) wearing distinct styled outfits: hoodies, lab coats + headsets, tailored suits + ties + crowns + briefcases, baseball caps (`has_cap`), backpacks (`has_backpack`), glasses, laptops, clipboards, and smartphones.
+   - **Glowing Directional Rim-Light:** Crisp `2–5px` bright contour + soft outer halo on every character's head, shoulder, and limbs, shifting dynamically with scene mood (`warm_gold`, `cool_cyan`, `tense_red`, `emerald_win`).
+   - **Animated Facial Acting:** Sync expressive eyes, brows, and mouths to narration beats (`confident`, `shocked` + sweat drop, `worried`/`overwhelmed` squiggle mouth, `crying` animated tears, `smirk`, `focused`, `breakthrough` glowing golden eyes).
+2. **5 Cinematic Static-Per-Cut Shot Framings (Never Repeat Back-to-Back):**
+   - `wide` — 3-layer dark environment (`office_skyline`, `trading_floor`, `datacenter`, `lab`) + interacting multi-character cast + bespoke prop/diagram.
+   - `closeup` — `2.05×` rim-lit reaction close-up (clipped cleanly above captions) over cached blurred DOF backdrop (`blur(7px)`).
+   - `topdown` — Bird's-eye strategic view (`topdown_server_grid`, `world_radar_map`, overhead crowds/grids).
+   - `pov` — First-person hands-on insert over blurred DOF backdrop (pressing deploy/kill-switch console or holding phone).
+   - `ui_cutaway` — Full-stage elevated dark frosted-glass motion-graphic / telemetry cutaway (`dual_crossing_graph`, `speedometer_gauge`, `neural_circuit_net`, etc.).
+3. **Custom Per-Video Precision Motion Graphics (≥ 3–4 Bespoke Modules per Short):**
+   - Built into `renderer/cinema_fx.js`: `speedometer_gauge` (sweeping needle + redline shatter cracks), `dual_crossing_graph`, `dual_bar_compare`, `stability_meter`, `phone_notification_ui`, `world_radar_map`, `topdown_server_grid`, `neural_circuit_net`, `flip_calendar`, authentic `cctv` (`● REC` + timecode) overlays, and tactile `impact_stamp` / `shatter_cracks` / `particle_burst` FX.
+4. **100% Rock-Solid Static Camera & Bitrate-Safe Dark Atmosphere:**
+   - **Zero** full-frame zooming, **zero** `zoompan`, **zero** camera pan or sine-wave wobble.
+   - Soft volumetric light shafts + cached DOF blur + 12 gentle floating dust motes (zero heavy noise grain).
+5. **Cinema-Grade Audio & Strict `< 3.8 MB` Compression:**
+   - Natural human voiceover (`+4%` to `+8%`, `+0Hz`, `silenceremove >150ms`) + 10 beat-synced cinema micro-SFX (`whoosh`, `digital_tick`, `pop`, `sub_drop`, `tension_riser`, `glass_crack`, `alarm_pulse`, `phone_buzz`, `typing_click`, `cash_chime`) + `-23 dB` sidechain-ducked `dark_cinema_bgm.wav` + **`-14 LUFS / TP=-1.0`** broadcast master.
    - `1080×1920`, `30 fps`, `H.264 (yuv420p)` + `AAC 96k / 48 kHz`, `28–38s`, strictly **`< 3.8 MB`** per `.mp4`.
 
 ---
 
-## Detailed Specification of All 10 Templates
+## Detailed Specification of All 10 Designer Dark-Theme Palettes
 
-### `T01_editorial_paper` — Clean Editorial Daylight
-- **Canvas:** Warm cream/off-white subtle grid paper (`#F7F3EA`), crimson/navy geometric paper block, top magazine rule (`FACTECK · REPORT`), solid parchment ground band.
-- **Stickman:** Bold matte-black ink silhouette (`#111827`) with crisp white eyes and crimson tie accent.
-- **Typography:** `Roboto Slab` serif headlines + `Inter` clean body/captions.
-- **Callout & Captions:** Crisp white editorial card (`border-top: 10px solid accent`, hard offset shadow); matte-black editorial caption bar with gold active highlight.
+### `T01_editorial_paper` — Obsidian & Burnished Gold
+- **Palette:** `#0D0F14` deep obsidian base, `#181C24` elevated surfaces, `#F5B942` burnished gold + `#FFF5E1` ivory accents.
+- **Identity:** Subtle gold architectural grid, gold top masthead rule (`FACTECK · REPORT`), 3-layer dark skyline/datacenter backdrop, obsidian editorial KPI card, gold-bordered captions. `Roboto Slab` + `Inter`.
 
-### `T02_chalkboard_academy` — Chalkboard Explainer
-- **Canvas:** Deep matte classroom green slate (`#18342B`), deterministic soft chalk-dust smudges & speckles, realistic wooden chalk tray with white/yellow chalk sticks and felt eraser.
-- **Stickman:** Double-pass sketchy white & pastel-yellow chalk strokes (`#F8FAFC` / `#FEF08A`), hollow slate head, and hand-drawn curved chalk arrow pointing directly at the prop.
-- **Typography:** `Humor Sans` hand-drawn chalk lettering.
-- **Callout & Captions:** Hand-drawn dashed yellow chalk oval (`= LESSON X =`) and dashed chalk-bordered slate captions with pastel-yellow active highlight.
+### `T02_chalkboard_academy` — Deep Forest Slate & Amber
+- **Palette:** `#0C1814` dark emerald slate, `#152922` depth, `#FBBF24` warm amber + `#D1FAE5` mint-chalk accents.
+- **Identity:** Soft deterministic chalk dust, dark walnut chalk tray with chalk & eraser, rim-lit sketchy chalk characters, dashed amber chalk oval (`= LESSON X =`). `Humor Sans`.
 
-### `T03_blueprint_schematic` — Engineering Blueprint
-- **Canvas:** Deep Prussian CAD navy (`#0A2548`), minor `24px` + major `96px` engineering grids, corner registration crosshairs, left-edge scale ruler ticks, and bottom-right CAD title block (`FIG 0X · SCALE 1:1 · CAD`).
-- **Stickman:** Precision thin-to-medium white/cyan CAD vector lines, hollow geometric compass-circle joints (shoulders, hips, feet), and dashed technical height measurement bracket.
-- **Typography:** `JetBrains Mono` monospace everywhere.
-- **Callout & Captions:** Dashed cyan CAD datum box (`|<-- DATUM_0X -->|`) + dashed `[ SPEC_0X // CAD ]` prop frame; crisp cyan-bordered monospace captions.
+### `T03_blueprint_schematic` — Midnight Blueprint Navy
+- **Palette:** `#0A1628` midnight navy, `#132642` technical surface, `#38BDF8` electric cyan + `#E2E8F0` crisp white accents.
+- **Identity:** Major/minor CAD grids, corner registration crosshairs, left-edge ruler ticks, CAD title block, hollow compass joints on characters, dashed `[ SPEC_0X // CAD ]` frames. `JetBrains Mono`.
 
-### `T04_comic_halftone` — Comic / Pop-Panel
-- **Canvas:** Warm yellow/cream comic panel (`#FFF7D6`) with Ben-Day halftone dot gradients in corners and thick `11px` matte-black comic panel gutter borders.
-- **Stickman:** Heavy thick-ink comic stickman (`#111827`) with white comic specular shine line, oversized expressive head, and jagged 14-point yellow/black comic starburst behind the prop.
-- **Typography:** `Comic Neue` bold comic lettering.
-- **Callout & Captions:** Slightly tilted yellow comic banner with thick `7px` black border and hard `12px` drop shadow; classic yellow-and-black comic narration box captions with crimson active highlight.
+### `T04_comic_halftone` — Charcoal & Editorial Crimson
+- **Palette:** `#141416` matte charcoal, `#222226` comic panel cards, `#EF4444` editorial crimson + `#F8FAFC` / `#FACC15` highlights.
+- **Identity:** Dark graphic-novel crimson panel border, crimson & gold Ben-Day halftone dot sweeps, dark crimson jagged starburst backplate, tilted charcoal-crimson stat banner. `Comic Neue`.
 
-### `T05_notebook_doodle` — Ballpoint Notebook
-- **Canvas:** College-ruled loose-leaf paper (`#FAF9F3`), pale-blue horizontal rules every `44px`, vertical crimson double-margin line, and 3 punched binder holes along the left edge.
-- **Stickman:** Authentic double-traced blue Bic ballpoint-pen stickman (`#1D4ED8`) with hollow notebook-paper head and red/blue pen accents.
-- **Typography:** `Humor Sans` handwritten notes + `Inter`.
-- **Callout & Captions:** Slightly tilted pinned yellow sticky-note (`📌 NOTE #X`) with a fluorescent yellow highlighter stroke behind the stat; crisp white index-card captions with fluorescent yellow highlighter pill behind the active spoken word.
+### `T05_notebook_doodle` — Espresso & Copper
+- **Palette:** `#16110E` warm dark espresso, `#241C17` ledger cards, `#EA8C55` burnished copper + `#FEF3C7` cream accents.
+- **Identity:** Warm copper ruled ledger lines, double copper margin & recessed metallic binder rings, copper-rim sketched characters, dark espresso `FIELD NOTE` card & copper-highlighted active caption word. `Humor Sans` + `Inter`.
 
-### `T06_swiss_split` — Bold Swiss Split-Screen
-- **Canvas:** High-contrast 50/50 split-color architectural poster canvas alternating between Top/Bottom (bold crimson/cobalt top + cream bottom) and Left/Right 50/50 vertical splits with razor-sharp Swiss grid hairlines.
-- **Stickman:** Minimalist Bauhaus/Swiss geometric monochrome stickman with sharp unrounded (`butt`) line caps automatically inverting contrast against light or dark halves.
-- **Typography:** Giant oversized `Bebas Neue` (`216px`!) filling 35–40% of the top slab + `Inter`.
-- **Callout & Captions:** Borderless giant Swiss poster typography with golden accent rule; zero-radius stark black/gold Swiss captions.
+### `T06_swiss_split` — Graphite & Cobalt
+- **Palette:** `#13161C` deep graphite + `#1D4ED8` architectural cobalt 50/50 split, `#F8FAFC` pure white + `#FACC15` sharp yellow accents.
+- **Identity:** High-contrast Top/Bottom or Left/Right split poster, giant `210px` `Bebas Neue` poster typography, unrounded Bauhaus geometric characters, zero-radius cobalt-bordered captions. `Bebas Neue` + `Inter`.
 
-### `T07_pitch_deck` — Modern Corporate Infographic
-- **Canvas:** Clean light-gray studio slide canvas (`#F1F5F9`) with crisp top briefing bar (`FACTECK BRIEFING | SLIDE 0X OF 08`) and elevated white shadow slide card (`border-radius: 28px`, subtle chart grid).
-- **Stickman:** Sleek corporate navy stickman (`#0F294A`) wearing a crisp business necktie and sleek round sky-blue glasses, paired with a `VISUAL EXHIBIT · DATA MODEL` sub-panel behind the prop.
-- **Typography:** `Space Grotesk` executive geometric sans.
-- **Callout & Captions:** Elevated white Executive KPI Metric Card (`▲ KEY METRIC · VERIFIED`, left color stripe); frosted dark-navy corporate pill captions with sky-blue active word.
+### `T07_pitch_deck` — Carbon & Electric Teal
+- **Palette:** `#0F1419` deep carbon base, `#1B242D` frosted dark-glass slide panels, `#14B8A6` electric teal + `#F97316` vibrant orange accents.
+- **Identity:** Frosted executive briefing slide card with glowing teal top bar, subtle dark telemetry grid, `▲ KEY METRIC · VERIFIED` dark-glass KPI card, rim-lit suited/hoodie characters. `Space Grotesk`.
 
-### `T08_noir_spotlight` — Dramatic Story Spotlight
-- **Canvas:** Velvety deep matte charcoal stage (`#101217`) illuminated by a clean warm-amber overhead volumetric spotlight cone casting an elliptical golden light pool onto the stage floor.
-- **Stickman:** High-contrast warm-ivory stage silhouette stickman (`#FAF5E8`) with subtle warm-gold rim-light highlight and elongated dramatic stage shadow.
-- **Typography:** `Roboto Slab` metallic gold (`#F5B041`) + `Inter`.
-- **Callout & Captions:** Borderless cinematic gold stat typography floating inside the upper amber beam; sleek translucent black cinema subtitle bar with thin gold border.
+### `T08_noir_spotlight` — Gunmetal Noir & Spotlight Ivory
+- **Palette:** `#111318` velvet gunmetal, `#1C1F28` shadow depth, `#F5B942` metallic gold + `#FAF5E8` spotlight ivory.
+- **Identity:** Overhead warm-gold volumetric spotlight beam casting an elliptical floor pool, high-contrast ivory silhouettes with warm gold rim-lighting, borderless cinematic gold stat titles. `Roboto Slab` + `Inter`.
 
-### `T09_retro_terminal` — Tech Terminal / Hacker UI
-- **Canvas:** Matte obsidian CRT console (`#070D0A`) with macOS/Unix terminal window bar (`● ● ●  facteck@sys:~/briefing — bash`), ultra-subtle static scanlines, crisp emerald border, and bottom `SYS::OK | MEM: 64TB` bar.
-- **Stickman:** Emerald-green phosphor vector stickman (`#22C55E`) with dark obsidian core, square amber pixel/visor eyes (`#F59E0B`), and `[ACTOR::LIVE]` status readout.
-- **Typography:** `JetBrains Mono` monospace everywhere.
-- **Callout & Captions:** `> STEP_0X :: EXEC` command header with live-filling ASCII block meter (`[████████░░] 82%`) + `> RENDER_MODULE.BIN` prop frame; `>` prompt obsidian terminal captions with amber active word.
+### `T09_retro_terminal` — Deep Indigo & Mint
+- **Palette:** `#0C0F24` deep indigo CRT console, `#161B3B` window chrome, `#34D399` crisp mint + `#FBBF24` amber accents.
+- **Identity:** Unix/macOS phosphor terminal bar, subtle mint scanlines, live-filling amber ASCII progress meter (`[████████░░]`), `>` prompt terminal captions. `JetBrains Mono`.
 
-### `T10_flat_pop_studio` — Vibrant Flat Vector Pop
-- **Canvas:** Rich matte saturated studio backdrops (`#0D6E6E` Teal, `#C84630` Coral, `#3730A3` Royal Indigo, `#B45309` Ochre, `#6D28D9` Plum, `#047857` Emerald) that snap-change every scene cut, paired with flat geometric cyclorama arches & deeper studio floor.
-- **Stickman:** Bold matte-black smooth-stroke stickman wrapped in a thick `14px` crisp white studio sticker cutout contour so it pops explosively off every saturated backdrop.
-- **Typography:** `Montserrat` ExtraBold/Black geometric display.
-- **Callout & Captions:** Chunky rounded white studio pill-badge counter (`border-radius: 999px`) and rounded white pill captions with solid studio-color highlight pill on the active word.
+### `T10_flat_pop_studio` — Dark Plum & Warm Peach
+- **Palette:** `#140F1C` dark plum base, `#221930` cyclorama studio arch, `#FB923C` warm peach + `#F3E8FF` lilac accents.
+- **Identity:** Moody plum studio backdrop with glowing peach rim cyclorama, rim-lit expressive characters, rounded plum/peach studio pill callout & pill captions. `Montserrat`.
 
 ---
 
-## Automatic 45-Day Style Season Refresh & Reserve Catalog (`S1 → S2 → S3 …`)
+## Automatic 45-Day Style Season Refresh & Reserve Dark Catalog (`S1 → S2 → S3 …`)
 
-Tracked automatically in `weekly-batch/style_state.json` and executed by `scripts/style_evolution.py` at the start of every new batch whenever `(current_date - last_refresh_date) >= 45 days`:
-- **Swap Out 4–5 Most-Used Templates:** Retires the top 4–5 highest-usage templates into `retired_templates` so they do not immediately repeat.
-- **Activate 4–5 Brand-New Next-Season Templates (`T11`–`T20`):**
-  - `T11_vintage_newspaper` — Broadsheet newsprint columns, double editorial masthead, classic serif headlines
-  - `T12_risograph_print` — Dual-ink teal/coral Risograph art print overprint & grain
-  - `T13_bauhaus_grid` — Bold primary red/blue/yellow Bauhaus architectural blocks & geometric stickman
-  - `T14_craft_cardboard` — Warm kraft-paper cardboard texture, bold black marker & taped note cards
-  - `T15_isometric_lab` — Crisp cobalt-on-white 30° isometric laboratory grid & technical readouts
-  - `T16_minimal_monochrome` — Stark black-and-white editorial minimalism with single electric vermilion accent
-  - `T17_pastel_magazine` — Soft sage/peach/lavender editorial digest spread & rounded pull-quote cards
-  - `T18_cyber_amber_hud` — Matte warm-charcoal avionics cockpit telemetry (NOT legacy dark-neon)
-  - `T19_whiteboard_marker` — Bright glossy dry-erase whiteboard with aluminum tray & chisel-tip marker stickman
-  - `T20_museum_plaque` — Deep matte gallery wall with warm brass molding & gallery exhibition plaques
-- **Evolve Remaining 5–6 Templates:** Writes fresh seasonal `season_overrides` (evolved accent colors, caption highlights, and cut-transition tints) rendered live by `renderer/scene.html`.
-- **Guardrails Locked Forever:** Every auto-refreshed template enforces 100% rock-solid static camera, literal story-matched props, natural voiceover + `-24 dB` ducked audio, and `< 3.8 MB` file-size cap.
-
+Tracked automatically in `weekly-batch/style_state.json` and executed by `scripts/style_evolution.py` whenever `(current_date - last_refresh_date) >= 45 days`:
+- **Swap Out 4–5 Most-Used Templates:** Retires the top 4–5 highest-usage active templates into `retired_templates` so they do not repeat immediately.
+- **Activate 4–5 Brand-New Designer Dark Reserve Templates (`T11`–`T20`):** All 10 reserve templates (`T11_vintage_newspaper` through `T20_museum_plaque`) are tuned to rich designer dark palettes (`#171512` broadsheet noir, `#0E1A1E` dark risograph, `#15161A` dark bauhaus, `#1B1510` dark kraft, `#0C1424` isometric indigo lab, `#121214` obsidian monochrome, `#141A1C` slate editorial, `#161513` amber avionics HUD, `#12171E` dark slate marker board, `#1B2A24` deep gallery green & brass).
+- **Evolve Remaining 5–6 Templates:** Generates fresh seasonal `season_overrides` applied live by `renderer/scene.html` while keeping all rock-solid camera, dark-studio lighting, `-14 LUFS` cinema audio, and `< 3.8 MB` guardrails locked forever.

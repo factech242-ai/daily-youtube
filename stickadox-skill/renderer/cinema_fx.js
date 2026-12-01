@@ -35,89 +35,148 @@
     return th.isLight ? th.accent : '#38BDF8';
   }
 
+  // ── 0. 3-Layer Moody Dark Environment Scenery (Baked into Cached Canvas -> Auto-Blurs in Close-Ups!) ──
+  function drawDarkEnvironmentLayer(c, setting, th, scIdx) {
+    const W = 1080, H = 1920;
+    const mode = setting || (scIdx % 3 === 0 ? 'office_skyline' : scIdx % 3 === 1 ? 'datacenter' : 'lab');
+    const accent = th.accent || '#38BDF8';
+
+    c.save();
+    if (mode === 'office_skyline' || mode === 'trading_floor') {
+      // Distant nocturnal city skyline silhouettes through tall executive windows
+      c.fillStyle = 'rgba(255,255,255,0.035)';
+      const bldgs = [
+        [70, 560, 110, 710], [195, 440, 130, 830], [345, 610, 95, 660],
+        [465, 390, 145, 880], [635, 510, 120, 760], [775, 420, 135, 850], [925, 580, 95, 690]
+      ];
+      for (const [bx, by, bw, bh] of bldgs) {
+        c.fillRect(bx, by, bw, bh);
+        // Soft distant glowing skyscraper window specks
+        c.fillStyle = 'rgba(255,245,220,0.08)';
+        for (let wy = by + 24; wy < 1220; wy += 36) {
+          for (let wx = bx + 16; wx < bx + bw - 20; wx += 28) {
+            if (((wx * 7 + wy * 3 + scIdx) % 5) === 0) {
+              c.fillRect(wx, wy, 12, 16);
+            }
+          }
+        }
+        c.fillStyle = 'rgba(255,255,255,0.035)';
+      }
+      // Subtle architectural window mullions
+      c.strokeStyle = 'rgba(255,255,255,0.06)';
+      c.lineWidth = 4;
+      for (const mx of [360, 720]) {
+        c.beginPath(); c.moveTo(mx, 96); c.lineTo(mx, 1265); c.stroke();
+      }
+    } else if (mode === 'datacenter') {
+      // Silhouetted server aisle racks receding cleanly with subtle glowing status LEDs
+      for (let i = 0; i < 6; i++) {
+        const rx = 75 + i * 162;
+        c.fillStyle = 'rgba(255,255,255,0.035)';
+        c.fillRect(rx, 320, 118, 940);
+        c.strokeStyle = 'rgba(255,255,255,0.06)';
+        c.lineWidth = 2;
+        c.strokeRect(rx, 320, 118, 940);
+        for (let ry = 360; ry < 1210; ry += 64) {
+          c.fillStyle = (i + ry) % 3 === 0 ? accent : 'rgba(255,255,255,0.14)';
+          c.globalAlpha = 0.25;
+          c.fillRect(rx + 18, ry, 10, 10);
+          c.fillRect(rx + 38, ry + 3, 62, 4);
+          c.globalAlpha = 1.0;
+        }
+      }
+    } else {
+      // Moody dark research lab / studio bay with glowing overhead light fixture
+      const lg = c.createRadialGradient(540, 220, 30, 540, 420, 620);
+      lg.addColorStop(0, 'rgba(255,255,255,0.065)');
+      lg.addColorStop(1, 'rgba(255,255,255,0)');
+      c.fillStyle = lg;
+      c.fillRect(0, 96, W, 1180);
+      c.strokeStyle = 'rgba(255,255,255,0.055)';
+      c.lineWidth = 3;
+      c.strokeRect(92, 340, W - 184, 520);
+    }
+
+    // Subtle glowing floor reflection sheen along horizon
+    const fg = c.createLinearGradient(0, 1260, 0, 1440);
+    fg.addColorStop(0, 'rgba(255,255,255,0.07)');
+    fg.addColorStop(1, 'rgba(0,0,0,0)');
+    c.fillStyle = fg;
+    c.fillRect(0, 1260, W, 180);
+    c.restore();
+  }
+
   // ── 1. Cinematic Volumetric Light Shafts & Gentle Ambient Dust Particles ──
   function drawAtmosphere(backG, fgG, th, tpl, sc, t, sceneT) {
     const moodCol = getRimColor(sc, th);
 
-    // A. Soft Volumetric Light Shafts (clean vector gradients — zero bitrate bloat!)
+    // A. Soft Volumetric Light Shafts (overhead spotlight cones or angled window beams — zero bitrate bloat!)
     if (tpl !== 'T08_noir_spotlight') {
-      const shaftOp = th.isLight ? 0.10 : 0.14;
       const defs = el('defs', {}, backG);
       const gid = `vol_shaft_${Math.floor(t * 10)}`;
       const lg = el('linearGradient', { id: gid, x1: '0%', y1: '0%', x2: '0%', y2: '100%' }, defs);
-      el('stop', { offset: '0%', 'stop-color': moodCol, 'stop-opacity': shaftOp * 1.4 }, lg);
-      el('stop', { offset: '70%', 'stop-color': moodCol, 'stop-opacity': shaftOp * 0.45 }, lg);
-      el('stop', { offset: '100%', 'stop-color': moodCol, 'stop-opacity': 0 }, lg);
+      el('stop', { offset: '0%', 'stop-color': moodCol, 'stop-opacity': '0.22' }, lg);
+      el('stop', { offset: '62%', 'stop-color': moodCol, 'stop-opacity': '0.07' }, lg);
+      el('stop', { offset: '100%', 'stop-color': moodCol, 'stop-opacity': '0' }, lg);
 
-      if (th.isLight) {
-        // Diagonal window sunlight shafts sweeping top-left -> lower-right
-        el('polygon', { points: '120,0 380,0 780,1360 440,1360', fill: `url(#${gid})` }, backG);
-        el('polygon', { points: '480,0 680,0 1050,1360 820,1360', fill: `url(#${gid})`, opacity: 0.7 }, backG);
+      if (tpl === 'T01_editorial_paper' || tpl === 'T05_notebook_doodle' || tpl === 'T07_pitch_deck') {
+        // Angled architectural window light beams sweeping across dark studio
+        el('polygon', { points: '110,0 385,0 795,1340 420,1340', fill: `url(#${gid})` }, backG);
+        el('polygon', { points: '520,0 730,0 1060,1340 835,1340', fill: `url(#${gid})`, opacity: 0.65 }, backG);
       } else {
         // Overhead volumetric stage beam cone
-        el('polygon', { points: '340,0 740,0 990,1340 90,1340', fill: `url(#${gid})` }, backG);
+        el('polygon', { points: '340,0 740,0 1000,1340 80,1340', fill: `url(#${gid})` }, backG);
       }
     }
 
     // B. Gentle Floating Ambient Dust Motes / Subtle Sparks (12 crisp low-opacity circles)
-    const particleCol = th.isLight ? th.ink : moodCol;
-    const baseOp = th.isLight ? 0.14 : 0.28;
+    const particleCol = moodCol;
     for (let i = 0; i < 12; i++) {
       const seedX = ((i * 197 + 83) % 940) + 70;
       const seedY = ((i * 263 + 120) % 1160) + 120;
       const driftY = (seedY - (t * (14 + (i % 4) * 5))) % 1180;
       const py = driftY < 100 ? driftY + 1180 : driftY;
       const px = seedX + Math.sin(t * 0.8 + i * 1.7) * 14;
-      const r = 2.5 + (i % 3) * 1.4;
-      const op = baseOp * (0.55 + 0.45 * Math.sin(t * 1.6 + i));
+      const r = 2.4 + (i % 3) * 1.4;
+      const op = 0.30 * (0.55 + 0.45 * Math.sin(t * 1.6 + i));
       el('circle', { cx: px.toFixed(1), cy: py.toFixed(1), r: r.toFixed(1), fill: particleCol, opacity: op.toFixed(3) }, fgG);
     }
   }
 
-  // ── 2. Expressive Face Library (Synced Mouth, Sweat Drop, Glowing Eyes, Rim Light!) ──
+  // ── 2. Expressive Face Library (Glowing Directional Rim-Light, Talking Mouth, Tears, Sweat, Glowing Eyes!) ──
   function drawExpressiveFaceOverlay(hGroup, opts, th, t, sceneT, headR, isDarkFace) {
     const { emotion = 'confident', mood_light = null, isTalking = true, phase = 0 } = opts;
-    const rimCol = MOOD_RIM[mood_light] || (emotion === 'shocked' || emotion === 'worried' || emotion === 'overwhelmed' ? '#FB7185' : emotion === 'breakthrough' ? '#FBBF24' : '#38BDF8');
+    const rimCol = MOOD_RIM[mood_light] || (emotion === 'shocked' || emotion === 'worried' || emotion === 'overwhelmed' || emotion === 'crying' ? '#EF4444' : emotion === 'breakthrough' ? '#F5B942' : th.accent || '#38BDF8');
 
-    // A. Crisp Directional Rim-Light Crescent around Top-Right Edge of Head!
-    el('path', {
-      d: `M ${(headR * 0.15).toFixed(1)} ${(-headR + 3).toFixed(1)} A ${headR - 2} ${headR - 2} 0 0 1 ${(headR - 3).toFixed(1)} ${(headR * 0.25).toFixed(1)}`,
-      stroke: rimCol, 'stroke-width': 7, fill: 'none', 'stroke-linecap': 'round', opacity: 0.92
-    }, hGroup);
+    // A. Crisp Glowing Directional Rim-Light Contour (outer soft glow + razor-sharp 3px inner edge!)
+    const rimArc = `M ${(headR * 0.05).toFixed(1)} ${(-headR + 2).toFixed(1)} A ${headR - 1} ${headR - 1} 0 0 1 ${(headR - 2).toFixed(1)} ${(headR * 0.38).toFixed(1)}`;
+    el('path', { d: rimArc, stroke: rimCol, 'stroke-width': 13, fill: 'none', 'stroke-linecap': 'round', opacity: 0.28 }, hGroup);
+    el('path', { d: rimArc, stroke: rimCol, 'stroke-width': 5.5, fill: 'none', 'stroke-linecap': 'round', opacity: 0.96 }, hGroup);
 
     // B. Glowing Eyes Halo for 'breakthrough' emotion!
     if (emotion === 'breakthrough') {
       for (const s of [-1, 1]) {
-        el('circle', { cx: s * 25, cy: -4, r: 22, fill: '#FBBF24', opacity: 0.38 }, hGroup);
+        el('circle', { cx: s * 25, cy: -4, r: 24, fill: '#F5B942', opacity: 0.42 }, hGroup);
         el('circle', { cx: s * 25, cy: -4, r: 14, fill: '#FEF08A' }, hGroup);
       }
-      // Subtle breakthrough spark star beside temple
-      const sp = 0.75 + 0.25 * Math.sin(t * 8);
+      const sp = 0.78 + 0.22 * Math.sin(t * 8);
       const sg = el('g', { transform: `translate(${headR + 18}, ${-headR + 18}) scale(${sp.toFixed(2)})` }, hGroup);
-      el('path', { d: 'M 0 -22 L 5 -5 L 22 0 L 5 5 L 0 22 L -5 5 L -22 0 L -5 -5 Z', fill: '#FBBF24', stroke: '#111827', 'stroke-width': 2.5 }, sg);
+      el('path', { d: 'M 0 -22 L 5 -5 L 22 0 L 5 5 L 0 22 L -5 5 L -22 0 L -5 -5 Z', fill: '#F5B942', stroke: '#0D0F14', 'stroke-width': 2.5 }, sg);
     }
 
     // C. Crisp Animated Mouth Synced to Emotion & Speech!
-    const mouthCol = isDarkFace ? '#FFFFFF' : '#111827';
+    const mouthCol = isDarkFace ? '#F8FAFC' : '#111827';
     const talkOpen = isTalking ? (0.45 + 0.55 * Math.abs(Math.sin(sceneT * 11.5 + phase))) : 0.15;
 
     if (emotion === 'shocked') {
-      // Dramatic 'O' shock mouth!
-      el('ellipse', { cx: 0, cy: 36, rx: 14, ry: 18 * (0.85 + talkOpen * 0.2), fill: '#E11D48', stroke: mouthCol, 'stroke-width': 4.5 }, hGroup);
-    } else if (emotion === 'worried' || emotion === 'overwhelmed') {
-      // Expressive wavy squiggle mouth!
-      el('path', {
-        d: 'M -24 38 Q -12 28 0 38 Q 12 48 24 38',
-        stroke: mouthCol, 'stroke-width': 6, fill: 'none', 'stroke-linecap': 'round'
-      }, hGroup);
-    } else if (emotion === 'focused' || emotion === 'intense' || emotion === 'skeptical') {
-      // Tight determined / skeptical smirk line
-      el('path', {
-        d: emotion === 'skeptical' ? 'M -20 38 Q 4 36 22 28' : 'M -18 36 L 18 36',
-        stroke: mouthCol, 'stroke-width': 6, fill: 'none', 'stroke-linecap': 'round'
-      }, hGroup);
+      el('ellipse', { cx: 0, cy: 36, rx: 14, ry: 18 * (0.85 + talkOpen * 0.2), fill: '#EF4444', stroke: mouthCol, 'stroke-width': 4.5 }, hGroup);
+    } else if (emotion === 'worried' || emotion === 'overwhelmed' || emotion === 'crying') {
+      el('path', { d: 'M -24 38 Q -12 28 0 38 Q 12 48 24 38', stroke: mouthCol, 'stroke-width': 6, fill: 'none', 'stroke-linecap': 'round' }, hGroup);
+    } else if (emotion === 'smirk' || emotion === 'skeptical') {
+      el('path', { d: 'M -18 38 Q 6 38 24 24', stroke: mouthCol, 'stroke-width': 6, fill: 'none', 'stroke-linecap': 'round' }, hGroup);
+    } else if (emotion === 'focused' || emotion === 'intense') {
+      el('path', { d: 'M -18 36 L 18 36', stroke: mouthCol, 'stroke-width': 6, fill: 'none', 'stroke-linecap': 'round' }, hGroup);
     } else {
-      // Confident / breakthrough smile (gently animates while speaking!)
       const drop = 44 + talkOpen * 12;
       el('path', {
         d: `M -24 30 Q 0 ${drop.toFixed(1)} 24 30`,
@@ -125,7 +184,18 @@
       }, hGroup);
     }
 
-    // D. Animated Blue Sweat Drop on shocked / worried / overwhelmed emotions!
+    // D. Animated Glistening Tears for 'crying' emotion!
+    if (emotion === 'crying') {
+      for (const s of [-1, 1]) {
+        const ty = 12 + ((sceneT * 34 + (s > 0 ? 12 : 0)) % 34);
+        el('path', {
+          d: `M ${s * 24} ${ty} Q ${s * 24 + 8} ${ty + 14} ${s * 24} ${ty + 20} Q ${s * 24 - 8} ${ty + 14} ${s * 24} ${ty} Z`,
+          fill: '#38BDF8', stroke: '#0A1628', 'stroke-width': 2.5
+        }, hGroup);
+      }
+    }
+
+    // E. Animated Sweat Drop on shocked / worried / overwhelmed emotions!
     if (emotion === 'shocked' || emotion === 'worried' || emotion === 'overwhelmed') {
       const dropY = -28 + ((sceneT * 18) % 28);
       el('path', {
@@ -526,6 +596,7 @@
 
   window.FACTECK_CINEMA = {
     getRimColor,
+    drawDarkEnvironmentLayer,
     drawAtmosphere,
     drawExpressiveFaceOverlay,
     drawPrecisionWidget,

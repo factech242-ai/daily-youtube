@@ -1,0 +1,218 @@
+{
+  "title": "How One Forgotten Server Cost $440 Million In 45 Minutes #shorts",
+  "description": "In August 2012, Wall Street giant Knight Capital forgot to update just 1 of 8 servers — burning $440 million in 45 minutes. #shorts #tech #finance #facts",
+  "category": "journey",
+  "template_id": "T07",
+  "template_name": "T07_pitch_deck",
+  "style_season": "S1",
+  "art_style": "T07_pitch_deck",
+  "tags": [
+    "shorts",
+    "tech",
+    "facts",
+    "coding",
+    "wallstreet"
+  ],
+  "research_brief": {
+    "pillar": "journey",
+    "source_angle": "Verified August 1, 2012 Knight Capital Group trading software deployment failure: 7 of 8 SMARS servers updated; 1 missed server reactivated dormant 2003 Power Peg code, executing 4 million trades in 45 minutes and causing a $440M loss (-75% stock crash).",
+    "hook_2s": "In 2012, one missed server burned four hundred forty million dollars in forty-five minutes.",
+    "verified_facts": [
+      "Date: August 1, 2012 at 9:30 AM EDT market open",
+      "Firm: Knight Capital Group (largest US retail market maker)",
+      "Root cause: Manual deployment updated 7 of 8 SMARS servers; server #8 kept old 2003 'Power Peg' flag",
+      "Impact: 4 million erroneous trades across 154 stocks in 45 minutes",
+      "Loss: $440 million ($10 million per minute); stock crashed 75% in 48 hours"
+    ],
+    "candidates_evaluated": [
+      {
+        "angle": "Knight Capital 2012: 1 missed server burned $440M in 45 minutes",
+        "hook_score": 9.8,
+        "visual_story_score": 9.7,
+        "novelty_score": 9.5,
+        "selected": true
+      },
+      {
+        "angle": "NASA Mars Climate Orbiter metric vs imperial unit bug ($125M)",
+        "hook_score": 8.9,
+        "visual_story_score": 8.6,
+        "novelty_score": 7.8,
+        "selected": false
+      },
+      {
+        "angle": "Ariane 5 rocket integer overflow crash ($370M)",
+        "hook_score": 8.7,
+        "visual_story_score": 8.4,
+        "novelty_score": 8.0,
+        "selected": false
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "narration": "In 2012, one missed server burned four hundred forty million dollars in forty-five minutes.",
+      "shot": "wide",
+      "setting": "trading_floor",
+      "prop": "speedometer_gauge",
+      "prop_label": "$10M / MIN",
+      "crack_at_max": true,
+      "mood_light": "tense_red",
+      "interaction": "pitch_to_ceo",
+      "left_label": "ENGINEERS",
+      "right_label": "KNIGHT CEO",
+      "callout": {
+        "big": "$440M",
+        "sub": "LOST IN 45 MINUTES · 2012"
+      }
+    },
+    {
+      "narration": "Knight Capital was Wall Street's biggest market maker, updating trading code across eight servers.",
+      "shot": "pov",
+      "setting": "datacenter",
+      "pov_header": "SMARS DEPLOYMENT · 8 SERVERS",
+      "pov_button_label": "DEPLOY",
+      "pov_button_color": "#14B8A6",
+      "pov_bad_led": 7,
+      "mood_light": "cool_cyan",
+      "interaction": "engineers_collab",
+      "callout": {
+        "big": "7 OF 8",
+        "sub": "SERVERS UPDATED MANUALLY"
+      }
+    },
+    {
+      "narration": "An engineer manually copied the update to seven machines — and skipped server eight.",
+      "shot": "topdown",
+      "setting": "datacenter",
+      "prop": "topdown_server_grid",
+      "rogue_idx": 7,
+      "mood_light": "tense_red",
+      "interaction": "engineers_collab",
+      "callout": {
+        "big": "SERVER #8",
+        "sub": "STILL RUNNING 2003 CODE"
+      }
+    },
+    {
+      "narration": "At nine thirty A.M., server eight woke dormant code and fired four million wild trades.",
+      "shot": "closeup",
+      "setting": "trading_floor",
+      "closeup_role": "engineer",
+      "closeup_color": "#38BDF8",
+      "emotion": "shocked",
+      "gesture": "shock",
+      "mood_light": "tense_red",
+      "prop": "phone_notification_ui",
+      "phone_time": "09:38",
+      "alert_badge": "CRITICAL",
+      "alert_title": "-$170M",
+      "alert_body": "4M ROGUE TRADES",
+      "phone_cta": "HALT SYSTEM",
+      "interaction": "engineers_collab",
+      "callout": {
+        "big": "4,000,000",
+        "sub": "ERRONEOUS ORDERS FIRED"
+      }
+    },
+    {
+      "narration": "It bought high and sold low every millisecond while Knight's stock crashed seventy-five percent.",
+      "shot": "ui_cutaway",
+      "setting": "trading_floor",
+      "cutaway_title": "NYSE ORDER BOOK · LIVE TELEMETRY",
+      "overlay": "cctv",
+      "cctv_label": "CAM-04 · NYSE",
+      "prop": "dual_crossing_graph",
+      "line_a_label": "ROGUE TRADES",
+      "line_b_label": "STOCK -75%",
+      "mood_light": "tense_red",
+      "interaction": "david_vs_goliath",
+      "callout": {
+        "big": "-75%",
+        "sub": "STOCK CRASHED IN 48 HOURS"
+      }
+    },
+    {
+      "narration": "With no instant kill switch, it took forty-five agonizing minutes to pull the plug.",
+      "shot": "pov",
+      "setting": "datacenter",
+      "pov_header": "EMERGENCY KILL SWITCH",
+      "pov_button_label": "SHUTDOWN",
+      "pov_button_color": "#EF4444",
+      "pov_bad_led": 7,
+      "mood_light": "tense_red",
+      "interaction": "engineers_collab",
+      "callout": {
+        "big": "45 MIN",
+        "sub": "TO STOP THE BLEEDING"
+      }
+    },
+    {
+      "narration": "By lunch, a four hundred million dollar giant was completely wiped out.",
+      "shot": "closeup",
+      "setting": "trading_floor",
+      "closeup_role": "giant_ceo",
+      "closeup_color": "#EF4444",
+      "emotion": "crying",
+      "gesture": "shock",
+      "mood_light": "tense_red",
+      "prop": "none",
+      "impact_stamp": "WIPEOUT",
+      "stamp_color": "#EF4444",
+      "shatter_cracks": true,
+      "interaction": "david_vs_goliath",
+      "callout": {
+        "big": "-$440M",
+        "sub": "WIPED OUT BEFORE LUNCH"
+      }
+    },
+    {
+      "narration": "Today, automated deploys rule tech because one skipped file destroyed a Wall Street giant.",
+      "shot": "wide",
+      "setting": "datacenter",
+      "prop": "dual_bar_compare",
+      "bar_left": {
+        "label": "AUTOMATED",
+        "val": "8 / 8 SAFE",
+        "pct": 0.92,
+        "color": "#14B8A6"
+      },
+      "bar_right": {
+        "label": "MANUAL",
+        "val": "1 MISSED",
+        "pct": 0.25,
+        "color": "#EF4444"
+      },
+      "mood_light": "emerald_win",
+      "particle_burst": true,
+      "cast": [
+        {
+          "cx": 205,
+          "scale": 0.78,
+          "gesture": "celebrate",
+          "emotion": "breakthrough",
+          "flip": 1,
+          "role": "engineer",
+          "side_color": "#14B8A6",
+          "has_cap": true,
+          "mood_light": "warm_gold",
+          "label": "DEVOPS"
+        },
+        {
+          "cx": 865,
+          "scale": 0.78,
+          "gesture": "explain",
+          "emotion": "smirk",
+          "flip": -1,
+          "role": "scientist",
+          "side_color": "#38BDF8",
+          "mood_light": "cool_cyan",
+          "label": "AUTOMATION"
+        }
+      ],
+      "callout": {
+        "big": "1 FILE",
+        "sub": "CHANGED SOFTWARE FOREVER"
+      }
+    }
+  ]
+}

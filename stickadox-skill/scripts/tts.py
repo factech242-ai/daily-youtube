@@ -272,8 +272,8 @@ async def build_narration(script_path: Path, work_dir: Path, voice: str, rate: s
         "highpass=f=70,"
         "acompressor=threshold=-20dB:ratio=2.8:attack=12:release=140:makeup=2,"
         "equalizer=f=180:t=q:w=1.1:g=1.8,"
-        "equalizer=f=3400:t=q:w=1.2:g=1.6,"
-        "loudnorm=I=-16:TP=-1.5:LRA=11"
+        "equalizer=f=3400:t=q:w=1.2:g=1.8,"
+        "loudnorm=I=-14:TP=-1.0:LRA=9"
     )
     subprocess.run(
         [

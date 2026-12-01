@@ -354,48 +354,49 @@
 
   // ── 10 Completely Distinct Template Palettes, Fonts, and Layouts ──────
   const STUDIO_BACKDROPS = [
-    { bg: '#0D6E6E', band: '#128585', floor: '#074848', accent: '#FDE047', accent2: '#FB7185' }, // Rich Matte Teal
-    { bg: '#C84630', band: '#DF5A42', floor: '#8A2B1C', accent: '#FEF08A', accent2: '#38BDF8' }, // Warm Coral
-    { bg: '#3730A3', band: '#4F46E5', floor: '#231D70', accent: '#FDE047', accent2: '#34D399' }, // Royal Indigo
-    { bg: '#B45309', band: '#D97706', floor: '#78350F', accent: '#FEF08A', accent2: '#F8FAFC' }, // Deep Ochre
-    { bg: '#6D28D9', band: '#7C3AED', floor: '#4C1D95', accent: '#FDE047', accent2: '#38BDF8' }, // Lush Plum
-    { bg: '#047857', band: '#059669', floor: '#064E3B', accent: '#FEF08A', accent2: '#FB7185' }, // Studio Emerald
+    // T10_flat_pop_studio: Dark Plum & Warm Peach
+    { bg: '#140F1C', band: '#221930', floor: '#0D0A13', accent: '#FB923C', accent2: '#F3E8FF' },
+    { bg: '#191024', band: '#281A3B', floor: '#100A17', accent: '#FB923C', accent2: '#FDE68A' },
   ];
 
   const SWISS_SPLITS = [
-    { topBg: '#DC2626', botBg: '#F8F7F2', topInk: '#FFFFFF', botInk: '#111827', accent: '#DC2626', accentAlt: '#FACC15', mode: 'top_bot' },
-    { topBg: '#111827', botBg: '#FACC15', topInk: '#FACC15', botInk: '#111827', accent: '#111827', accentAlt: '#DC2626', mode: 'left_right' },
-    { topBg: '#1D4ED8', botBg: '#F8F7F2', topInk: '#FFFFFF', botInk: '#0F172A', accent: '#1D4ED8', accentAlt: '#FACC15', mode: 'top_bot' },
-    { topBg: '#065F46', botBg: '#FAF5EC', topInk: '#FDE047', botInk: '#111827', accent: '#065F46', accentAlt: '#FDE047', mode: 'left_right' },
+    // T06_swiss_split: Graphite & Cobalt
+    { topBg: '#1D4ED8', botBg: '#13161C', topInk: '#F8FAFC', botInk: '#F8FAFC', accent: '#3B82F6', accentAlt: '#FACC15', mode: 'top_bot' },
+    { topBg: '#1E3A8A', botBg: '#161A22', topInk: '#FACC15', botInk: '#F8FAFC', accent: '#60A5FA', accentAlt: '#FACC15', mode: 'left_right' },
   ];
 
   function getTemplateTheme(tpl, scIdx, sc) {
+    // 1. T01 — Obsidian & Burnished Gold
     if (tpl === 'T01_editorial_paper') {
-      const variants = [
-        { bg: '#F7F3EA', band: '#FBE4E6', floor: '#EAE3D3', ink: '#111827', accent: '#C81E3A', accent2: '#1D4ED8', muted: '#475569', card: '#FFFFFF', shadow: 'rgba(17,24,39,0.14)', isLight: true },
-        { bg: '#F4F6FA', band: '#DCEAFE', floor: '#E1E7F0', ink: '#0F172A', accent: '#1E40AF', accent2: '#C81E3A', muted: '#475569', card: '#FFFFFF', shadow: 'rgba(15,23,42,0.14)', isLight: true },
-      ];
-      const base = variants[scIdx % variants.length];
       return {
-        ...base,
+        bg: '#0D0F14',
+        band: '#181C24',
+        floor: '#090B0F',
+        ink: '#FFF5E1',
+        accent: '#F5B942',
+        accent2: '#FFF5E1',
+        muted: '#D6CFC0',
+        card: '#181C24',
+        shadow: 'rgba(0,0,0,0.58)',
+        isLight: false,
         headFont: "'Roboto Slab', 'Liberation Serif', Georgia, serif",
         bodyFont: "'Inter', 'DejaVu Sans', sans-serif",
         floorY: 1265,
       };
     }
 
+    // 2. T02 — Deep Forest Slate & Amber (Chalkboard Academy)
     if (tpl === 'T02_chalkboard_academy') {
-      const boards = ['#18342B', '#1C3830', '#162F28'];
       return {
-        bg: boards[scIdx % boards.length],
-        band: '#23493E',
-        floor: '#11251F',
-        ink: '#F8FAFC',
-        accent: '#FEF08A',
-        accent2: '#FDBA74',
-        muted: '#D1FAE5',
-        card: '#132B23',
-        shadow: 'rgba(0,0,0,0.42)',
+        bg: '#0C1814',
+        band: '#152922',
+        floor: '#08110E',
+        ink: '#D1FAE5',
+        accent: '#FBBF24',
+        accent2: '#D1FAE5',
+        muted: '#A7F3D0',
+        card: '#12241E',
+        shadow: 'rgba(0,0,0,0.55)',
         isLight: false,
         headFont: "'Humor Sans', 'Comic Neue', cursive",
         bodyFont: "'Humor Sans', 'Comic Neue', cursive",
@@ -403,17 +404,18 @@
       };
     }
 
+    // 3. T03 — Midnight Blueprint Navy
     if (tpl === 'T03_blueprint_schematic') {
       return {
-        bg: '#0A2548',
-        band: '#123A6E',
-        floor: '#071B36',
-        ink: '#F8FAFC',
+        bg: '#0A1628',
+        band: '#132642',
+        floor: '#06101E',
+        ink: '#E2E8F0',
         accent: '#38BDF8',
         accent2: '#FDE047',
         muted: '#BAE6FD',
-        card: '#081D3A',
-        shadow: 'rgba(0,0,0,0.45)',
+        card: '#0F1F38',
+        shadow: 'rgba(0,0,0,0.58)',
         isLight: false,
         headFont: "'JetBrains Mono', 'DejaVu Sans Mono', monospace",
         bodyFont: "'JetBrains Mono', 'DejaVu Sans Mono', monospace",
@@ -421,46 +423,46 @@
       };
     }
 
+    // 4. T04 — Charcoal & Editorial Crimson (Noir Comic Halftone)
     if (tpl === 'T04_comic_halftone') {
-      const panels = [
-        { bg: '#FFF7D6', band: '#FDE047', accent: '#DC2626', accent2: '#2563EB' },
-        { bg: '#FEF2F2', band: '#FCA5A5', accent: '#1D4ED8', accent2: '#FACC15' },
-        { bg: '#EFF6FF', band: '#93C5FD', accent: '#DC2626', accent2: '#FACC15' },
-      ];
-      const p = panels[scIdx % panels.length];
       return {
-        ...p,
-        floor: '#FDE68A',
-        ink: '#111827',
-        muted: '#374151',
-        card: '#FFFFFF',
-        shadow: 'rgba(17,24,39,0.22)',
-        isLight: true,
+        bg: '#141416',
+        band: '#222226',
+        floor: '#0E0E10',
+        ink: '#F8FAFC',
+        accent: '#EF4444',
+        accent2: '#FACC15',
+        muted: '#D4D4D8',
+        card: '#222226',
+        shadow: 'rgba(0,0,0,0.62)',
+        isLight: false,
         headFont: "'Comic Neue', 'Bebas Neue', sans-serif",
         bodyFont: "'Comic Neue', 'Inter', sans-serif",
         floorY: 1275,
       };
     }
 
+    // 5. T05 — Espresso & Copper (Dark Ledger Notebook)
     if (tpl === 'T05_notebook_doodle') {
       return {
-        bg: '#FAF9F3',
-        band: '#FEF08A',
-        floor: '#F0EFE6',
-        ink: '#1E3A8A',
-        accent: '#1D4ED8',
-        accent2: '#DC2626',
-        highlight: '#FEF08A',
-        muted: '#475569',
-        card: '#FEF9C3',
-        shadow: 'rgba(30,58,138,0.14)',
-        isLight: true,
+        bg: '#16110E',
+        band: '#241C17',
+        floor: '#100C0A',
+        ink: '#FEF3C7',
+        accent: '#EA8C55',
+        accent2: '#FBBF24',
+        highlight: '#92400E',
+        muted: '#D6C3B3',
+        card: '#241C17',
+        shadow: 'rgba(0,0,0,0.58)',
+        isLight: false,
         headFont: "'Humor Sans', 'Comic Neue', cursive",
         bodyFont: "'Humor Sans', 'Inter', sans-serif",
         floorY: 1270,
       };
     }
 
+    // 6. T06 — Graphite & Cobalt (Swiss Split)
     if (tpl === 'T06_swiss_split') {
       const sw = SWISS_SPLITS[scIdx % SWISS_SPLITS.length];
       return {
@@ -471,50 +473,51 @@
         botInk: sw.botInk,
         splitMode: sw.mode,
         band: sw.topBg,
-        floor: sw.botBg,
+        floor: '#0C0E12',
         ink: sw.botInk,
         accent: sw.accent,
         accent2: sw.accentAlt,
-        muted: '#475569',
-        card: '#FFFFFF',
-        shadow: 'rgba(0,0,0,0.20)',
-        isLight: sw.botBg !== '#111827',
+        muted: '#CBD5E1',
+        card: '#1B202A',
+        shadow: 'rgba(0,0,0,0.56)',
+        isLight: false,
         headFont: "'Bebas Neue', 'Inter Display', sans-serif",
         bodyFont: "'Inter', 'DejaVu Sans', sans-serif",
         floorY: 1320,
       };
     }
 
+    // 7. T07 — Carbon & Electric Teal (Modern Dark Pitch Deck)
     if (tpl === 'T07_pitch_deck') {
-      const accents = ['#2563EB', '#059669', '#7C3AED', '#DC2626'];
       return {
-        bg: '#F1F5F9',
-        band: '#E2E8F0',
-        floor: '#E2E8F0',
-        ink: '#0F294A',
-        accent: accents[scIdx % accents.length],
-        accent2: '#0EA5E9',
-        muted: '#64748B',
-        card: '#FFFFFF',
-        shadow: 'rgba(15,23,42,0.10)',
-        isLight: true,
+        bg: '#0F1419',
+        band: '#1B242D',
+        floor: '#0A0E12',
+        ink: '#F8FAFC',
+        accent: '#14B8A6',
+        accent2: '#F97316',
+        muted: '#94A3B8',
+        card: '#1B242D',
+        shadow: 'rgba(0,0,0,0.62)',
+        isLight: false,
         headFont: "'Space Grotesk', 'Inter', sans-serif",
         bodyFont: "'Space Grotesk', 'Inter', sans-serif",
         floorY: 1295,
       };
     }
 
+    // 8. T08 — Gunmetal Noir & Spotlight Ivory
     if (tpl === 'T08_noir_spotlight') {
       return {
-        bg: '#101217',
-        band: '#2A2214',
-        floor: '#0B0C10',
+        bg: '#111318',
+        band: '#1C1F28',
+        floor: '#0B0D11',
         ink: '#FAF5E8',
-        accent: '#F5B041',
-        accent2: '#FDE68A',
+        accent: '#F5B942',
+        accent2: '#FFF5E1',
         muted: '#C8BFA8',
-        card: '#191B22',
-        shadow: 'rgba(0,0,0,0.68)',
+        card: '#1C1F28',
+        shadow: 'rgba(0,0,0,0.70)',
         isLight: false,
         headFont: "'Roboto Slab', 'Bebas Neue', Georgia, serif",
         bodyFont: "'Inter', 'DejaVu Sans', sans-serif",
@@ -522,17 +525,18 @@
       };
     }
 
+    // 9. T09 — Deep Indigo & Mint (Retro Tech Terminal)
     if (tpl === 'T09_retro_terminal') {
       return {
-        bg: '#070D0A',
-        band: '#0E1F16',
-        floor: '#040907',
-        ink: '#22C55E',
-        accent: '#22C55E',
-        accent2: '#F59E0B',
-        muted: '#86EFAC',
-        card: '#08140E',
-        shadow: 'rgba(0,0,0,0.72)',
+        bg: '#0C0F24',
+        band: '#161B3B',
+        floor: '#080A18',
+        ink: '#34D399',
+        accent: '#34D399',
+        accent2: '#FBBF24',
+        muted: '#A7F3D0',
+        card: '#121633',
+        shadow: 'rgba(0,0,0,0.70)',
         isLight: false,
         headFont: "'JetBrains Mono', 'DejaVu Sans Mono', monospace",
         bodyFont: "'JetBrains Mono', 'DejaVu Sans Mono', monospace",
@@ -540,17 +544,17 @@
       };
     }
 
-    // T11..T20 Automatic Next-Season Refresh Presets
+    // T11..T20 Automatic Next-Season Refresh Presets (All Designer Dark!)
     const RESERVE_THEMES = {
-      T11_vintage_newspaper: { bg: '#EFE8D8', band: '#E5DBC5', floor: '#DFD4BC', ink: '#1C1917', accent: '#991B1B', accent2: '#1E3A8A', muted: '#57534E', card: '#F7F2E6', shadow: 'rgba(28,25,23,0.16)', isLight: true, headFont: "'Roboto Slab', Georgia, serif", bodyFont: "'Liberation Serif', Georgia, serif", floorY: 1270 },
-      T12_risograph_print:   { bg: '#FDF6EC', band: '#CCFBF1', floor: '#F5E8D7', ink: '#0F4C5C', accent: '#E36414', accent2: '#0F766E', muted: '#334155', card: '#FFFFFF', shadow: 'rgba(15,76,92,0.16)', isLight: true, headFont: "'Montserrat', sans-serif", bodyFont: "'Space Grotesk', sans-serif", floorY: 1270 },
-      T13_bauhaus_grid:      { bg: '#F7F4EB', band: '#FACC15', floor: '#E8E3D5', ink: '#111827', accent: '#DC2626', accent2: '#1D4ED8', muted: '#374151', card: '#FFFFFF', shadow: 'rgba(17,24,39,0.18)', isLight: true, headFont: "'Bebas Neue', sans-serif", bodyFont: "'Inter', sans-serif", floorY: 1280 },
-      T14_craft_cardboard:   { bg: '#D6B88D', band: '#C8A575', floor: '#B99260', ink: '#1C1917', accent: '#991B1B', accent2: '#FFFFFF', muted: '#44403C', card: '#FBF7EE', shadow: 'rgba(28,25,23,0.24)', isLight: true, headFont: "'Humor Sans', cursive", bodyFont: "'Inter', sans-serif", floorY: 1270 },
-      T15_isometric_lab:     { bg: '#F8FAFC', band: '#DBEAFE', floor: '#E2E8F0', ink: '#1E3A8A', accent: '#2563EB', accent2: '#0EA5E9', muted: '#475569', card: '#FFFFFF', shadow: 'rgba(30,58,138,0.12)', isLight: true, headFont: "'JetBrains Mono', monospace", bodyFont: "'Space Grotesk', sans-serif", floorY: 1275 },
-      T16_minimal_monochrome:{ bg: '#FAFAFA', band: '#E5E7EB', floor: '#F3F4F6', ink: '#09090B', accent: '#FF3B30', accent2: '#09090B', muted: '#52525B', card: '#FFFFFF', shadow: 'rgba(9,9,11,0.14)', isLight: true, headFont: "'Bebas Neue', sans-serif", bodyFont: "'Inter', sans-serif", floorY: 1280 },
-      T17_pastel_magazine:   { bg: '#F2F7F4', band: '#FCE7F3', floor: '#E4EFE8', ink: '#1F2937', accent: '#BE185D', accent2: '#0D9488', muted: '#4B5563', card: '#FFFFFF', shadow: 'rgba(31,41,55,0.10)', isLight: true, headFont: "'Roboto Slab', serif", bodyFont: "'Montserrat', sans-serif", floorY: 1275 },
+      T11_vintage_newspaper: { bg: '#171512', band: '#24201B', floor: '#100E0C', ink: '#F5EFE0', accent: '#E07A5F', accent2: '#F2CC8F', muted: '#C8BFA8', card: '#24201B', shadow: 'rgba(0,0,0,0.6)', isLight: false, headFont: "'Roboto Slab', Georgia, serif", bodyFont: "'Liberation Serif', Georgia, serif", floorY: 1270 },
+      T12_risograph_print:   { bg: '#0E1A1E', band: '#162930', floor: '#091215', ink: '#F8FAFC', accent: '#F97316', accent2: '#2DD4BF', muted: '#CBD5E1', card: '#162930', shadow: 'rgba(0,0,0,0.6)', isLight: false, headFont: "'Montserrat', sans-serif", bodyFont: "'Space Grotesk', sans-serif", floorY: 1270 },
+      T13_bauhaus_grid:      { bg: '#15161A', band: '#22242C', floor: '#0E0F12', ink: '#F8FAFC', accent: '#EF4444', accent2: '#FACC15', muted: '#CBD5E1', card: '#22242C', shadow: 'rgba(0,0,0,0.6)', isLight: false, headFont: "'Bebas Neue', sans-serif", bodyFont: "'Inter', sans-serif", floorY: 1280 },
+      T14_craft_cardboard:   { bg: '#1B1510', band: '#2A2018', floor: '#120E0A', ink: '#FEF3C7', accent: '#F59E0B', accent2: '#FDE68A', muted: '#D6C3B3', card: '#2A2018', shadow: 'rgba(0,0,0,0.6)', isLight: false, headFont: "'Humor Sans', cursive", bodyFont: "'Inter', sans-serif", floorY: 1270 },
+      T15_isometric_lab:     { bg: '#0C1424', band: '#15233D', floor: '#080D18', ink: '#F8FAFC', accent: '#60A5FA', accent2: '#34D399', muted: '#BFDBFE', card: '#15233D', shadow: 'rgba(0,0,0,0.6)', isLight: false, headFont: "'JetBrains Mono', monospace", bodyFont: "'Space Grotesk', sans-serif", floorY: 1275 },
+      T16_minimal_monochrome:{ bg: '#121214', band: '#1E1E22', floor: '#0A0A0C', ink: '#FAFAFA', accent: '#FF3B30', accent2: '#FAFAFA', muted: '#A1A1AA', card: '#1E1E22', shadow: 'rgba(0,0,0,0.6)', isLight: false, headFont: "'Bebas Neue', sans-serif", bodyFont: "'Inter', sans-serif", floorY: 1280 },
+      T17_pastel_magazine:   { bg: '#141A1C', band: '#202A2E', floor: '#0D1113', ink: '#F8FAFC', accent: '#F472B6', accent2: '#5EEAD4', muted: '#CBD5E1', card: '#202A2E', shadow: 'rgba(0,0,0,0.6)', isLight: false, headFont: "'Roboto Slab', serif", bodyFont: "'Montserrat', sans-serif", floorY: 1275 },
       T18_cyber_amber_hud:   { bg: '#161513', band: '#26221C', floor: '#0E0D0B', ink: '#FDE68A', accent: '#F59E0B', accent2: '#FAF5E8', muted: '#D6C7A9', card: '#1E1B16', shadow: 'rgba(0,0,0,0.65)', isLight: false, headFont: "'JetBrains Mono', monospace", bodyFont: "'JetBrains Mono', monospace", floorY: 1270 },
-      T19_whiteboard_marker: { bg: '#FFFFFF', band: '#F1F5F9', floor: '#E2E8F0', ink: '#111827', accent: '#DC2626', accent2: '#2563EB', muted: '#475569', card: '#F8FAFC', shadow: 'rgba(15,23,42,0.12)', isLight: true, headFont: "'Humor Sans', cursive", bodyFont: "'Comic Neue', sans-serif", floorY: 1265 },
+      T19_whiteboard_marker: { bg: '#12171E', band: '#1E2733', floor: '#0B0F14', ink: '#F8FAFC', accent: '#FB7185', accent2: '#38BDF8', muted: '#CBD5E1', card: '#1E2733', shadow: 'rgba(0,0,0,0.6)', isLight: false, headFont: "'Humor Sans', cursive", bodyFont: "'Comic Neue', sans-serif", floorY: 1265 },
       T20_museum_plaque:     { bg: '#1B2A24', band: '#263B33', floor: '#121D19', ink: '#FAF5E8', accent: '#D4AF37', accent2: '#E5D3B3', muted: '#CBD5C0', card: '#14201C', shadow: 'rgba(0,0,0,0.62)', isLight: false, headFont: "'Roboto Slab', Georgia, serif", bodyFont: "'Inter', sans-serif", floorY: 1275 },
     };
 
@@ -558,14 +562,14 @@
       return { ...RESERVE_THEMES[tpl] };
     }
 
-    // T10_flat_pop_studio
+    // 10. T10 — Dark Plum & Warm Peach (Flat Pop Studio)
     const st = STUDIO_BACKDROPS[scIdx % STUDIO_BACKDROPS.length];
     return {
       ...st,
-      ink: '#FFFFFF',
-      muted: '#F8FAFC',
-      card: '#FFFFFF',
-      shadow: 'rgba(0,0,0,0.28)',
+      ink: '#F3E8FF',
+      muted: '#E9D5FF',
+      card: '#221930',
+      shadow: 'rgba(0,0,0,0.58)',
       isLight: false,
       headFont: "'Montserrat', 'Inter Display', sans-serif",
       bodyFont: "'Montserrat', 'Inter', sans-serif",
@@ -608,9 +612,10 @@
     return () => (s = (s * 16807) % 2147483647) / 2147483647;
   }
 
-  // ── Cached Per-Scene Template Canvas Backdrop (100% Static, Zero Wobble!) ──
+  // ── Cached Per-Scene Template Canvas Backdrop (100% Static, 10 Designer Dark Worlds + 3-Layer Scenery!) ──
   function getBgCanvas(tpl, scIdx, sc, th) {
-    const key = `${tpl}_${scIdx}_${sc.prop || ''}_${th.bg}_${th.accent}`;
+    const settingKey = sc.setting || '';
+    const key = `${tpl}_${scIdx}_${sc.prop || ''}_${settingKey}_${th.bg}_${th.accent}`;
     if (BG_CACHE.has(key)) return BG_CACHE.get(key);
 
     const off = document.createElement('canvas');
@@ -619,13 +624,13 @@
     const c = off.getContext('2d');
 
     if (sc.prop === 'split_vs_visual') {
-      c.fillStyle = th.isLight ? '#DBEAFE' : '#0C2D48';
+      c.fillStyle = '#0C2440';
       c.fillRect(0, 0, 540, H);
-      c.fillStyle = th.isLight ? '#FFE4E6' : '#4C0D19';
+      c.fillStyle = '#3B0D18';
       c.fillRect(540, 0, 540, H);
-      c.fillStyle = th.isLight ? 'rgba(15,23,42,0.06)' : 'rgba(0,0,0,0.28)';
+      c.fillStyle = 'rgba(0,0,0,0.34)';
       c.fillRect(0, 1270, W, H - 1270);
-      c.fillStyle = th.isLight ? '#111827' : '#FFFFFF';
+      c.fillStyle = '#F8FAFC';
       c.fillRect(536, 0, 8, H);
       BG_CACHE.set(key, off);
       return off;
@@ -634,7 +639,14 @@
     c.fillStyle = th.bg;
     c.fillRect(0, 0, W, H);
 
-    // 1. T01 — Clean Editorial Daylight (Vox cream paper, editorial rules, subtle dot grid)
+    // Subtle rich radial depth gradient (NEVER flat #000000 void!)
+    const baseDepth = c.createRadialGradient(540, 660, 80, 540, 860, 1180);
+    baseDepth.addColorStop(0, 'rgba(255,255,255,0.045)');
+    baseDepth.addColorStop(1, 'rgba(0,0,0,0.36)');
+    c.fillStyle = baseDepth;
+    c.fillRect(0, 0, W, H);
+
+    // 1. T01 — Obsidian & Burnished Gold (Editorial dark obsidian surface + warm gold rules & architectural grid)
     if (tpl === 'T01_editorial_paper') {
       c.fillStyle = th.band;
       if (scIdx % 2 === 0) {
@@ -642,106 +654,97 @@
       } else {
         c.beginPath(); c.arc(760, 680, 410, 0, Math.PI * 2); c.fill();
       }
-      // Subtle editorial paper grid
-      c.strokeStyle = 'rgba(17,24,39,0.055)';
+      if (window.FACTECK_CINEMA) window.FACTECK_CINEMA.drawDarkEnvironmentLayer(c, sc.setting, th, scIdx);
+      c.strokeStyle = 'rgba(245,185,66,0.08)';
       c.lineWidth = 1.5;
       for (let x = 52; x <= W - 52; x += 54) { c.beginPath(); c.moveTo(x, 96); c.lineTo(x, 1265); c.stroke(); }
       for (let y = 96; y <= 1265; y += 54) { c.beginPath(); c.moveTo(52, y); c.lineTo(W - 52, y); c.stroke(); }
-      // Top magazine rule under masthead
-      c.fillStyle = th.ink;
-      c.fillRect(52, 88, W - 104, 4);
+      // Top burnished gold masthead rule
+      c.fillStyle = 'rgba(255,245,225,0.22)';
+      c.fillRect(52, 88, W - 104, 3);
       c.fillStyle = th.accent;
-      c.fillRect(52, 88, 220, 4);
-      // Warm matte parchment ground
+      c.fillRect(52, 88, 250, 4);
+      // Deep obsidian ground
       c.fillStyle = th.floor;
       c.fillRect(0, 1265, W, H - 1265);
-      c.fillStyle = th.ink;
-      c.fillRect(0, 1263, W, 5);
+      c.fillStyle = th.accent;
+      c.fillRect(0, 1263, W, 4);
     }
 
-    // 2. T02 — Chalkboard Academy (Slate classroom green, chalk-dust texture, wood chalk tray!)
+    // 2. T02 — Deep Forest Slate & Amber (Dark emerald chalkboard + chalk dust + amber tray)
     else if (tpl === 'T02_chalkboard_academy') {
-      // Soft chalk-eraser dust smudges (deterministic)
+      if (window.FACTECK_CINEMA) window.FACTECK_CINEMA.drawDarkEnvironmentLayer(c, sc.setting, th, scIdx);
       const rng = seeded(101 + scIdx * 17);
-      for (let i = 0; i < 18; i++) {
+      for (let i = 0; i < 16; i++) {
         const gx = rng() * W, gy = 140 + rng() * 1120, gr = 120 + rng() * 220;
         const grad = c.createRadialGradient(gx, gy, 10, gx, gy, gr);
-        grad.addColorStop(0, 'rgba(255,255,255,0.038)');
-        grad.addColorStop(1, 'rgba(255,255,255,0)');
+        grad.addColorStop(0, 'rgba(209,250,229,0.04)');
+        grad.addColorStop(1, 'rgba(209,250,229,0)');
         c.fillStyle = grad;
         c.fillRect(gx - gr, gy - gr, gr * 2, gr * 2);
       }
-      // Subtle faint chalk grain speckles
-      c.fillStyle = 'rgba(255,255,255,0.045)';
-      for (let i = 0; i < 450; i++) {
+      c.fillStyle = 'rgba(209,250,229,0.05)';
+      for (let i = 0; i < 380; i++) {
         c.fillRect(rng() * W, rng() * 1350, 2, 2);
       }
-      // Faint hand-drawn chalk equation doodles in background corners
-      c.strokeStyle = 'rgba(255,255,255,0.12)';
+      c.strokeStyle = 'rgba(209,250,229,0.16)';
       c.lineWidth = 3;
       c.strokeRect(36, 94, W - 72, 1220);
-      // Chalk dashed floor line
-      c.strokeStyle = 'rgba(254,240,138,0.55)';
+      c.strokeStyle = 'rgba(251,191,36,0.65)';
       c.lineWidth = 5;
       c.setLineDash([18, 12]);
       c.beginPath(); c.moveTo(60, 1260); c.lineTo(W - 60, 1260); c.stroke();
       c.setLineDash([]);
-      // Realistic wooden classroom chalk tray ledge!
-      c.fillStyle = '#5C3A21';
+      // Dark walnut classroom chalk tray
+      c.fillStyle = '#4A2E1B';
       c.fillRect(0, 1318, W, 38);
-      c.fillStyle = '#7C5131';
-      c.fillRect(0, 1318, W, 12);
-      c.fillStyle = '#3B2313';
+      c.fillStyle = '#6D4529';
+      c.fillRect(0, 1318, W, 10);
+      c.fillStyle = '#2B190E';
       c.fillRect(0, 1352, W, 8);
-      // Chalk sticks & felt eraser resting on the wood tray!
-      c.fillStyle = '#F8FAFC';
+      c.fillStyle = '#D1FAE5';
       c.fillRect(140, 1306, 78, 13);
-      c.fillStyle = '#FEF08A';
+      c.fillStyle = '#FBBF24';
       c.fillRect(240, 1308, 62, 11);
       c.fillStyle = '#1E293B';
       c.fillRect(790, 1292, 135, 28);
       c.fillStyle = '#92400E';
       c.fillRect(790, 1284, 135, 12);
-      // Dark floor below tray
       c.fillStyle = th.floor;
       c.fillRect(0, 1360, W, H - 1360);
     }
 
-    // 3. T03 — Blueprint Schematic (Deep CAD navy, major/minor engineering grid, rulers & registration marks)
+    // 3. T03 — Midnight Blueprint Navy (Technical cyan CAD grid + registration crosshairs)
     else if (tpl === 'T03_blueprint_schematic') {
-      // Minor 24px grid
+      if (window.FACTECK_CINEMA) window.FACTECK_CINEMA.drawDarkEnvironmentLayer(c, sc.setting, th, scIdx);
       c.strokeStyle = 'rgba(56,189,248,0.10)';
       c.lineWidth = 1;
       for (let x = 0; x <= W; x += 24) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke(); }
       for (let y = 0; y <= H; y += 24) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
-      // Major 96px CAD grid
-      c.strokeStyle = 'rgba(186,230,253,0.22)';
+      c.strokeStyle = 'rgba(56,189,248,0.22)';
       c.lineWidth = 2;
       for (let x = 0; x <= W; x += 96) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke(); }
       for (let y = 0; y <= H; y += 96) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
-      // Outer architectural CAD border + corner registration crosshairs
-      c.strokeStyle = 'rgba(248,250,252,0.55)';
+      c.strokeStyle = 'rgba(226,232,240,0.48)';
       c.lineWidth = 3;
       c.strokeRect(36, 92, W - 72, 1265);
-      c.strokeStyle = 'rgba(56,189,248,0.75)';
+      c.strokeStyle = 'rgba(56,189,248,0.82)';
       for (const [rx, ry] of [[56, 112], [W - 56, 112], [56, 1335], [W - 56, 1335]]) {
         c.beginPath(); c.moveTo(rx - 14, ry); c.lineTo(rx + 14, ry); c.stroke();
         c.beginPath(); c.moveTo(rx, ry - 14); c.lineTo(rx, ry + 14); c.stroke();
       }
-      // Left-edge CAD scale ruler ticks
       c.strokeStyle = 'rgba(186,230,253,0.45)';
       c.lineWidth = 2;
       for (let y = 140; y <= 1300; y += 20) {
         const len = (y % 100 === 0) ? 18 : 9;
         c.beginPath(); c.moveTo(36, y); c.lineTo(36 + len, y); c.stroke();
       }
-      // Technical floor baseline + CAD title block
       c.fillStyle = th.floor;
       c.fillRect(0, 1357, W, H - 1357);
       c.strokeStyle = th.accent;
       c.lineWidth = 4;
       c.beginPath(); c.moveTo(36, 1260); c.lineTo(W - 36, 1260); c.stroke();
-      c.strokeStyle = 'rgba(255,255,255,0.42)';
+      c.strokeStyle = 'rgba(226,232,240,0.42)';
       c.lineWidth = 2;
       c.strokeRect(690, 1280, 340, 62);
       c.fillStyle = 'rgba(186,230,253,0.85)';
@@ -749,149 +752,156 @@
       c.fillText(`FIG 0${scIdx + 1} · SCALE 1:1 · CAD`, 712, 1317);
     }
 
-    // 4. T04 — Comic Halftone (Ben-Day dots + thick black multi-panel comic borders!)
+    // 4. T04 — Charcoal & Editorial Crimson (Matte charcoal graphic-novel panel + crimson halftone dots!)
     else if (tpl === 'T04_comic_halftone') {
-      // Sunburst subtle diagonal rays in main panel
       c.fillStyle = th.band;
       c.fillRect(36, 96, W - 72, 1255);
       c.fillStyle = th.bg;
       c.fillRect(46, 106, W - 92, 1235);
-      // Crisp Ben-Day halftone dots sweeping top-left & bottom-right corners
-      c.fillStyle = 'rgba(220,38,38,0.16)';
+      if (window.FACTECK_CINEMA) window.FACTECK_CINEMA.drawDarkEnvironmentLayer(c, sc.setting, th, scIdx);
+      // Crimson Ben-Day halftone sweep top-left & subtle amber sweep bottom-right
+      c.fillStyle = 'rgba(239,68,68,0.22)';
       for (let x = 58; x < W - 58; x += 26) {
-        for (let y = 118; y < 560; y += 26) {
+        for (let y = 118; y < 540; y += 26) {
           const dist = Math.hypot(x - 100, y - 140);
           const r = clamp(9 - dist * 0.011, 0, 8.5);
           if (r > 1.2) { c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); }
         }
       }
-      c.fillStyle = 'rgba(37,99,235,0.14)';
-      for (let x = 420; x < W - 58; x += 26) {
-        for (let y = 820; y < 1330; y += 26) {
+      c.fillStyle = 'rgba(250,204,21,0.14)';
+      for (let x = 440; x < W - 58; x += 26) {
+        for (let y = 840; y < 1320; y += 26) {
           const dist = Math.hypot(x - 980, y - 1280);
           const r = clamp(9 - dist * 0.011, 0, 8.5);
           if (r > 1.2) { c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); }
         }
       }
-      // Comic floor ground strip inside panel
       c.fillStyle = th.floor;
       c.fillRect(46, 1275, W - 92, 66);
-      c.fillStyle = '#111827';
-      c.fillRect(46, 1272, W - 92, 6);
-      // Thick matte-black comic panel gutter frame!
-      c.strokeStyle = '#111827';
-      c.lineWidth = 11;
+      c.fillStyle = '#EF4444';
+      c.fillRect(46, 1272, W - 92, 5);
+      // Bold matte graphic-novel crimson/steel frame
+      c.strokeStyle = '#EF4444';
+      c.lineWidth = 7;
       c.strokeRect(40, 100, W - 80, 1246);
-      // Lower comic caption gutter background
-      c.fillStyle = '#FFFFFF';
+      c.strokeStyle = 'rgba(248,250,252,0.16)';
+      c.lineWidth = 2;
+      c.strokeRect(52, 112, W - 104, 1222);
+      // Dark matte charcoal caption gutter
+      c.fillStyle = '#0E0E10';
       c.fillRect(0, 1368, W, H - 1368);
     }
 
-    // 5. T05 — Notebook Doodle (College-ruled lined notebook paper, crimson margin, 3 binder holes!)
+    // 5. T05 — Espresso & Copper (Warm dark espresso leather ledger + copper ruled lines & rings!)
     else if (tpl === 'T05_notebook_doodle') {
-      // College-ruled horizontal pale-blue lines
-      c.strokeStyle = 'rgba(59,130,246,0.24)';
-      c.lineWidth = 2;
+      if (window.FACTECK_CINEMA) window.FACTECK_CINEMA.drawDarkEnvironmentLayer(c, sc.setting, th, scIdx);
+      c.strokeStyle = 'rgba(234,140,85,0.14)';
+      c.lineWidth = 1.8;
       for (let y = 132; y < H; y += 44) {
         c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke();
       }
-      // Classic crimson vertical double margin line
-      c.strokeStyle = 'rgba(220,38,38,0.45)';
+      // Warm copper vertical double margin line
+      c.strokeStyle = 'rgba(234,140,85,0.52)';
       c.lineWidth = 3;
       c.beginPath(); c.moveTo(118, 0); c.lineTo(118, H); c.stroke();
       c.lineWidth = 1.5;
       c.beginPath(); c.moveTo(126, 0); c.lineTo(126, H); c.stroke();
-      // Three punched 3-ring binder holes on left margin
+      // Recessed metallic ledger binder holes
       for (const hy of [340, 960, 1580]) {
-        c.fillStyle = '#D6D3C9';
-        c.beginPath(); c.arc(54, hy, 26, 0, Math.PI * 2); c.fill();
-        c.strokeStyle = 'rgba(17,24,39,0.25)';
+        c.fillStyle = '#0B0807';
+        c.beginPath(); c.arc(54, hy, 25, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = 'rgba(234,140,85,0.55)';
         c.lineWidth = 3;
         c.stroke();
       }
-      // Sketchy blue ballpoint ground line
-      c.strokeStyle = '#1E3A8A';
+      // Copper drafted floor line
+      c.fillStyle = th.floor;
+      c.fillRect(0, 1272, W, H - 1272);
+      c.strokeStyle = '#EA8C55';
       c.lineWidth = 5;
       c.beginPath(); c.moveTo(136, 1270); c.lineTo(W - 44, 1270); c.stroke();
-      c.lineWidth = 2.5;
-      c.beginPath(); c.moveTo(148, 1277); c.lineTo(W - 60, 1275); c.stroke();
+      c.strokeStyle = 'rgba(254,243,199,0.45)';
+      c.lineWidth = 2;
+      c.beginPath(); c.moveTo(148, 1278); c.lineTo(W - 60, 1278); c.stroke();
     }
 
-    // 6. T06 — Swiss Split (High-contrast 50/50 split-color architectural poster!)
+    // 6. T06 — Graphite & Cobalt (Architectural dark Swiss split poster!)
     else if (tpl === 'T06_swiss_split') {
       if (th.splitMode === 'left_right') {
         c.fillStyle = th.topBg;
         c.fillRect(0, 0, 540, H);
         c.fillStyle = th.botBg;
         c.fillRect(540, 0, 540, H);
-        // Razor-sharp Swiss vertical divider
+        if (window.FACTECK_CINEMA) window.FACTECK_CINEMA.drawDarkEnvironmentLayer(c, sc.setting, th, scIdx);
         c.fillStyle = th.accent2;
         c.fillRect(536, 0, 8, H);
-        // Bottom caption anchor band
-        c.fillStyle = '#111827';
+        c.fillStyle = '#0C0E12';
         c.fillRect(0, 1445, W, H - 1445);
       } else {
-        // Bold 50/50 Top/Bottom Swiss split!
         c.fillStyle = th.topBg;
         c.fillRect(0, 0, W, 620);
         c.fillStyle = th.botBg;
         c.fillRect(0, 620, W, H - 620);
-        c.fillStyle = '#111827';
-        c.fillRect(0, 616, W, 8);
-        c.fillRect(0, 1320, W, 6);
+        if (window.FACTECK_CINEMA) window.FACTECK_CINEMA.drawDarkEnvironmentLayer(c, sc.setting, th, scIdx);
+        c.fillStyle = '#FACC15';
+        c.fillRect(0, 616, W, 6);
+        c.fillStyle = 'rgba(248,250,252,0.28)';
+        c.fillRect(0, 1320, W, 4);
       }
-      // Crisp Swiss architectural hairlines
-      c.strokeStyle = 'rgba(17,24,39,0.12)';
+      c.strokeStyle = 'rgba(248,250,252,0.12)';
       c.lineWidth = 1.5;
       c.beginPath(); c.moveTo(52, 0); c.lineTo(52, H); c.stroke();
       c.beginPath(); c.moveTo(W - 52, 0); c.lineTo(W - 52, H); c.stroke();
     }
 
-    // 7. T07 — Pitch Deck (Modern Corporate Infographic, elevated white slide canvas & subtle KPI grid)
+    // 7. T07 — Carbon & Electric Teal (Dark Glass Pitch Deck — ZERO white slide!)
     else if (tpl === 'T07_pitch_deck') {
-      // Top executive slide header bar
-      c.fillStyle = '#FFFFFF';
+      if (window.FACTECK_CINEMA) window.FACTECK_CINEMA.drawDarkEnvironmentLayer(c, sc.setting, th, scIdx);
+      // Top dark frosted executive header bar
+      c.fillStyle = 'rgba(21,28,36,0.92)';
       c.fillRect(0, 0, W, 98);
-      c.fillStyle = '#CBD5E1';
+      c.fillStyle = 'rgba(20,184,166,0.35)';
       c.fillRect(0, 97, W, 2);
-      // Main elevated white slide stage card!
-      c.shadowColor = 'rgba(15,23,42,0.09)';
+      // Elevated dark frosted-glass slide stage card!
+      c.shadowColor = 'rgba(0,0,0,0.48)';
       c.shadowBlur = 36;
       c.shadowOffsetY = 14;
-      c.fillStyle = '#FFFFFF';
+      c.fillStyle = 'rgba(27,36,45,0.86)';
       c.beginPath();
       c.roundRect(44, 365, W - 88, 1000, 28);
       c.fill();
       c.shadowColor = 'transparent';
-      // Thin colored top accent bar on main deck card
+      c.strokeStyle = 'rgba(20,184,166,0.32)';
+      c.lineWidth = 2.5;
+      c.stroke();
+      // Electric teal top accent bar on glass deck card
       c.fillStyle = th.accent;
       c.beginPath();
-      c.roundRect(44, 365, W - 88, 12, [28, 28, 0, 0]);
+      c.roundRect(44, 365, W - 88, 10, [28, 28, 0, 0]);
       c.fill();
-      // Subtle presentation chart grid lines inside card
-      c.strokeStyle = '#F1F5F9';
+      // Subtle presentation telemetry grid inside dark glass card
+      c.strokeStyle = 'rgba(248,250,252,0.055)';
       c.lineWidth = 2;
       for (let y = 480; y <= 1260; y += 110) {
         c.beginPath(); c.moveTo(88, y); c.lineTo(W - 88, y); c.stroke();
       }
-      // Floor line inside deck card
-      c.fillStyle = '#CBD5E1';
+      // Floor horizon inside dark glass deck
+      c.fillStyle = 'rgba(20,184,166,0.48)';
       c.fillRect(88, 1295, W - 176, 4);
     }
 
-    // 8. T08 — Noir Spotlight (Deep charcoal stage + warm amber overhead volumetric spotlight cone!)
+    // 8. T08 — Gunmetal Noir & Spotlight Ivory (Velvet gunmetal stage + warm gold overhead spotlight cone!)
     else if (tpl === 'T08_noir_spotlight') {
-      // Subtle velvet vignette
       const vig = c.createRadialGradient(540, 740, 120, 540, 820, 1050);
-      vig.addColorStop(0, '#1D1C1A');
-      vig.addColorStop(1, '#08090C');
+      vig.addColorStop(0, '#1D202A');
+      vig.addColorStop(1, '#090B0E');
       c.fillStyle = vig;
       c.fillRect(0, 0, W, H);
-      // Dramatic warm-amber overhead volumetric spotlight cone!
+      if (window.FACTECK_CINEMA) window.FACTECK_CINEMA.drawDarkEnvironmentLayer(c, sc.setting, th, scIdx);
       const beamGrad = c.createLinearGradient(540, 0, 540, 1340);
-      beamGrad.addColorStop(0, 'rgba(245,176,65,0.34)');
-      beamGrad.addColorStop(0.55, 'rgba(245,176,65,0.14)');
-      beamGrad.addColorStop(1, 'rgba(245,176,65,0.02)');
+      beamGrad.addColorStop(0, 'rgba(245,185,66,0.34)');
+      beamGrad.addColorStop(0.55, 'rgba(245,185,66,0.14)');
+      beamGrad.addColorStop(1, 'rgba(245,185,66,0.02)');
       c.fillStyle = beamGrad;
       c.beginPath();
       c.moveTo(395, 0);
@@ -900,117 +910,112 @@
       c.lineTo(65, 1340);
       c.closePath();
       c.fill();
-      // Stage floor + warm golden spotlight pool ellipse
-      c.fillStyle = '#090A0D';
+      c.fillStyle = '#0B0D11';
       c.fillRect(0, 1275, W, H - 1275);
       const poolGrad = c.createRadialGradient(540, 1285, 20, 540, 1285, 440);
-      poolGrad.addColorStop(0, 'rgba(245,176,65,0.34)');
-      poolGrad.addColorStop(0.6, 'rgba(245,176,65,0.10)');
-      poolGrad.addColorStop(1, 'rgba(245,176,65,0)');
+      poolGrad.addColorStop(0, 'rgba(245,185,66,0.34)');
+      poolGrad.addColorStop(0.6, 'rgba(245,185,66,0.10)');
+      poolGrad.addColorStop(1, 'rgba(245,185,66,0)');
       c.fillStyle = poolGrad;
       c.beginPath();
       c.ellipse(540, 1288, 460, 78, 0, 0, Math.PI * 2);
       c.fill();
-      // Sleek gold stage horizon rule
-      c.strokeStyle = 'rgba(245,176,65,0.38)';
+      c.strokeStyle = 'rgba(245,185,66,0.42)';
       c.lineWidth = 2;
       c.beginPath(); c.moveTo(80, 1275); c.lineTo(W - 80, 1275); c.stroke();
     }
 
-    // 9. T09 — Retro Terminal (Obsidian CRT screen, window dots, subtle scanlines, emerald frame!)
+    // 9. T09 — Deep Indigo & Mint (Retro Tech Terminal — deep indigo CRT + mint & amber accents!)
     else if (tpl === 'T09_retro_terminal') {
-      // Terminal window outer chrome
-      c.fillStyle = '#0B1710';
+      if (window.FACTECK_CINEMA) window.FACTECK_CINEMA.drawDarkEnvironmentLayer(c, sc.setting, th, scIdx);
+      c.fillStyle = '#161B3B';
       c.fillRect(36, 42, W - 72, 54);
-      // Traffic-light phosphor dots
-      for (const [dx, col] of [[68, '#EF4444'], [98, '#F59E0B'], [128, '#22C55E']]) {
+      for (const [dx, col] of [[68, '#EF4444'], [98, '#FBBF24'], [128, '#34D399']]) {
         c.fillStyle = col;
         c.beginPath(); c.arc(dx, 69, 9, 0, Math.PI * 2); c.fill();
       }
-      // Subtle CRT horizontal scanlines (static, ultra-clean)
-      c.fillStyle = 'rgba(34,197,94,0.045)';
+      c.fillStyle = 'rgba(52,211,153,0.045)';
       for (let y = 100; y < H; y += 6) {
         c.fillRect(36, y, W - 72, 2);
       }
-      // Main emerald terminal console border
-      c.strokeStyle = '#22C55E';
+      c.strokeStyle = '#34D399';
       c.lineWidth = 3;
       c.strokeRect(36, 42, W - 72, 1345);
       c.beginPath(); c.moveTo(36, 96); c.lineTo(W - 36, 96); c.stroke();
-      // Dashed emerald floor prompt line
-      c.strokeStyle = 'rgba(34,197,94,0.6)';
+      c.strokeStyle = 'rgba(52,211,153,0.62)';
       c.lineWidth = 3;
       c.setLineDash([12, 8]);
       c.beginPath(); c.moveTo(56, 1270); c.lineTo(W - 56, 1270); c.stroke();
       c.setLineDash([]);
-      // Terminal bottom status bar inside frame
-      c.fillStyle = '#0A1A11';
+      c.fillStyle = '#121633';
       c.fillRect(38, 1325, W - 76, 60);
-      c.fillStyle = '#22C55E';
+      c.fillStyle = '#34D399';
       c.font = '700 20px "JetBrains Mono", monospace';
       c.fillText(`SYS::OK  |  MEM: 64TB  |  SCENE_0${scIdx + 1}`, 66, 1362);
     }
 
-    // 11..20: Automatic 45-Day Next-Season Refresh Canvas Textures (T11..T20)
+    // 11..20: Automatic 45-Day Next-Season Refresh Dark Canvas Textures (T11..T20)
     else if (tpl === 'T11_vintage_newspaper') {
-      // Classic broadsheet newsprint column rules + double masthead header
-      c.fillStyle = '#1C1917';
-      c.fillRect(48, 86, W - 96, 6);
+      if (window.FACTECK_CINEMA) window.FACTECK_CINEMA.drawDarkEnvironmentLayer(c, sc.setting, th, scIdx);
+      c.fillStyle = th.accent2;
+      c.fillRect(48, 86, W - 96, 5);
       c.fillRect(48, 96, W - 96, 2);
-      c.strokeStyle = 'rgba(28,25,23,0.16)';
+      c.strokeStyle = 'rgba(245,239,224,0.12)';
       c.lineWidth = 2;
       for (const cx of [360, 720]) { c.beginPath(); c.moveTo(cx, 110); c.lineTo(cx, 1270); c.stroke(); }
       c.fillStyle = th.floor;
       c.fillRect(0, 1270, W, H - 1270);
-      c.fillStyle = '#1C1917';
-      c.fillRect(48, 1268, W - 96, 5);
+      c.fillStyle = th.accent;
+      c.fillRect(48, 1268, W - 96, 4);
     } else if (tpl === 'T12_risograph_print') {
-      // Dual-ink Risograph offset geometric overprint shapes + registration marks
-      c.fillStyle = 'rgba(15,118,110,0.18)';
+      if (window.FACTECK_CINEMA) window.FACTECK_CINEMA.drawDarkEnvironmentLayer(c, sc.setting, th, scIdx);
+      c.fillStyle = 'rgba(45,212,191,0.12)';
       c.fillRect(80, 290, 640, 760);
-      c.fillStyle = 'rgba(227,100,20,0.16)';
+      c.fillStyle = 'rgba(249,115,22,0.12)';
       c.beginPath(); c.arc(720, 720, 340, 0, Math.PI * 2); c.fill();
       c.fillStyle = th.floor;
       c.fillRect(0, 1270, W, H - 1270);
-      c.fillStyle = '#0F4C5C';
-      c.fillRect(0, 1268, W, 6);
+      c.fillStyle = th.accent2;
+      c.fillRect(0, 1268, W, 5);
     } else if (tpl === 'T13_bauhaus_grid') {
-      // Bold primary Bauhaus architectural blocks
-      c.fillStyle = '#FACC15'; c.fillRect(0, 0, 340, 520);
-      c.fillStyle = '#1D4ED8'; c.fillRect(W - 180, 520, 180, 760);
-      c.fillStyle = '#111827';
-      c.fillRect(340, 0, 6, 1280);
-      c.fillRect(0, 520, W, 6);
+      if (window.FACTECK_CINEMA) window.FACTECK_CINEMA.drawDarkEnvironmentLayer(c, sc.setting, th, scIdx);
+      c.fillStyle = 'rgba(250,204,21,0.16)'; c.fillRect(0, 0, 340, 520);
+      c.fillStyle = 'rgba(29,78,216,0.22)'; c.fillRect(W - 180, 520, 180, 760);
+      c.fillStyle = 'rgba(248,250,252,0.24)';
+      c.fillRect(340, 0, 4, 1280);
+      c.fillRect(0, 520, W, 4);
       c.fillStyle = th.floor; c.fillRect(0, 1280, W, H - 1280);
-      c.fillStyle = '#111827'; c.fillRect(0, 1278, W, 6);
+      c.fillStyle = th.accent; c.fillRect(0, 1278, W, 5);
     } else if (tpl === 'T14_craft_cardboard') {
-      // Warm kraft paper grain + subtle diagonal corrugated weave
+      if (window.FACTECK_CINEMA) window.FACTECK_CINEMA.drawDarkEnvironmentLayer(c, sc.setting, th, scIdx);
       const rng = seeded(404 + scIdx * 13);
-      c.fillStyle = 'rgba(28,25,23,0.06)';
+      c.fillStyle = 'rgba(254,243,199,0.05)';
       for (let i = 0; i < 650; i++) c.fillRect(rng() * W, rng() * H, 4, 2);
       c.fillStyle = th.floor; c.fillRect(0, 1270, W, H - 1270);
-      c.strokeStyle = '#1C1917'; c.lineWidth = 5;
+      c.strokeStyle = th.accent; c.lineWidth = 4;
       c.beginPath(); c.moveTo(44, 1270); c.lineTo(W - 44, 1270); c.stroke();
     } else if (tpl === 'T15_isometric_lab') {
-      // Crisp cobalt isometric 30-degree laboratory grid
-      c.strokeStyle = 'rgba(37,99,235,0.12)'; c.lineWidth = 1.5;
+      if (window.FACTECK_CINEMA) window.FACTECK_CINEMA.drawDarkEnvironmentLayer(c, sc.setting, th, scIdx);
+      c.strokeStyle = 'rgba(96,165,250,0.12)'; c.lineWidth = 1.5;
       for (let k = -H; k < W + H; k += 64) {
         c.beginPath(); c.moveTo(k, 0); c.lineTo(k + H * 1.732, H); c.stroke();
         c.beginPath(); c.moveTo(k, 0); c.lineTo(k - H * 1.732, H); c.stroke();
       }
       c.fillStyle = th.floor; c.fillRect(0, 1275, W, H - 1275);
-      c.fillStyle = '#2563EB'; c.fillRect(48, 1273, W - 96, 5);
+      c.fillStyle = th.accent; c.fillRect(48, 1273, W - 96, 4);
     } else if (tpl === 'T16_minimal_monochrome') {
-      c.fillStyle = '#FF3B30'; c.fillRect(52, 92, 160, 8);
-      c.fillStyle = '#09090B'; c.fillRect(212, 96, W - 264, 2);
+      if (window.FACTECK_CINEMA) window.FACTECK_CINEMA.drawDarkEnvironmentLayer(c, sc.setting, th, scIdx);
+      c.fillStyle = '#FF3B30'; c.fillRect(52, 92, 160, 7);
+      c.fillStyle = 'rgba(250,250,250,0.28)'; c.fillRect(212, 95, W - 264, 2);
       c.fillStyle = th.floor; c.fillRect(0, 1280, W, H - 1280);
-      c.fillStyle = '#09090B'; c.fillRect(0, 1278, W, 6);
+      c.fillStyle = 'rgba(250,250,250,0.45)'; c.fillRect(0, 1278, W, 4);
     } else if (tpl === 'T17_pastel_magazine') {
+      if (window.FACTECK_CINEMA) window.FACTECK_CINEMA.drawDarkEnvironmentLayer(c, sc.setting, th, scIdx);
       c.fillStyle = th.band;
       c.beginPath(); c.roundRect(64, 290, W - 128, 920, 48); c.fill();
       c.fillStyle = th.floor; c.fillRect(0, 1275, W, H - 1275);
     } else if (tpl === 'T18_cyber_amber_hud') {
-      // Matte warm-charcoal avionics telemetry grid (zero neon!)
+      if (window.FACTECK_CINEMA) window.FACTECK_CINEMA.drawDarkEnvironmentLayer(c, sc.setting, th, scIdx);
       c.strokeStyle = 'rgba(245,158,11,0.12)'; c.lineWidth = 1.5;
       for (let x = 48; x < W - 48; x += 72) { c.beginPath(); c.moveTo(x, 96); c.lineTo(x, 1270); c.stroke(); }
       c.strokeStyle = 'rgba(245,158,11,0.55)'; c.lineWidth = 3;
@@ -1018,19 +1023,17 @@
       c.fillStyle = th.floor; c.fillRect(0, 1270, W, H - 1270);
       c.fillStyle = '#F59E0B'; c.fillRect(42, 1268, W - 84, 4);
     } else if (tpl === 'T19_whiteboard_marker') {
-      // Bright glossy dry-erase whiteboard + aluminum marker tray!
-      c.strokeStyle = '#CBD5E1'; c.lineWidth = 8;
+      if (window.FACTECK_CINEMA) window.FACTECK_CINEMA.drawDarkEnvironmentLayer(c, sc.setting, th, scIdx);
+      c.strokeStyle = 'rgba(56,189,248,0.28)'; c.lineWidth = 6;
       c.strokeRect(24, 92, W - 48, 1220);
-      c.fillStyle = '#94A3B8'; c.fillRect(0, 1312, W, 32);
-      c.fillStyle = '#CBD5E1'; c.fillRect(0, 1312, W, 10);
-      // Red & blue dry-erase markers resting on tray
-      c.fillStyle = '#DC2626'; c.fillRect(150, 1296, 92, 16);
-      c.fillStyle = '#2563EB'; c.fillRect(264, 1296, 92, 16);
+      c.fillStyle = '#1E2733'; c.fillRect(0, 1312, W, 32);
+      c.fillStyle = '#FB7185'; c.fillRect(150, 1296, 92, 16);
+      c.fillStyle = '#38BDF8'; c.fillRect(264, 1296, 92, 16);
       c.fillStyle = th.floor; c.fillRect(0, 1344, W, H - 1344);
     } else if (tpl === 'T20_museum_plaque') {
-      // Deep matte gallery wall + warm gallery overhead wash + brass molding
+      if (window.FACTECK_CINEMA) window.FACTECK_CINEMA.drawDarkEnvironmentLayer(c, sc.setting, th, scIdx);
       const g = c.createRadialGradient(540, 420, 40, 540, 620, 820);
-      g.addColorStop(0, 'rgba(212,175,55,0.18)');
+      g.addColorStop(0, 'rgba(212,175,55,0.20)');
       g.addColorStop(1, 'rgba(0,0,0,0)');
       c.fillStyle = g; c.fillRect(0, 0, W, 1275);
       c.strokeStyle = '#D4AF37'; c.lineWidth = 3;
@@ -1039,29 +1042,31 @@
       c.fillStyle = '#D4AF37'; c.fillRect(48, 1273, W - 96, 4);
     }
 
-    // 10. T10 — Flat Pop Studio (Rich saturated matte backdrops snap-changing per scene + cyclorama arch!)
+    // 10. T10 — Dark Plum & Warm Peach (Flat Pop Studio — moody plum cyclorama + warm peach rim!)
     else {
-      // Bold flat geometric studio arch / circle behind action
+      if (window.FACTECK_CINEMA) window.FACTECK_CINEMA.drawDarkEnvironmentLayer(c, sc.setting, th, scIdx);
       c.fillStyle = th.band;
       if (scIdx % 2 === 0) {
-        c.beginPath(); c.arc(540, 740, 460, 0, Math.PI * 2); c.fill();
+        c.beginPath(); c.arc(540, 740, 450, 0, Math.PI * 2); c.fill();
       } else {
         c.beginPath();
         c.roundRect(70, 320, W - 140, 960, [470, 470, 0, 0]);
         c.fill();
       }
-      // Clean deeper-tone studio cyclorama floor
+      c.strokeStyle = 'rgba(251,146,60,0.26)';
+      c.lineWidth = 4;
+      c.stroke();
       c.fillStyle = th.floor;
       c.fillRect(0, 1275, W, H - 1275);
-      c.fillStyle = 'rgba(255,255,255,0.28)';
-      c.fillRect(0, 1272, W, 6);
+      c.fillStyle = '#FB923C';
+      c.fillRect(0, 1272, W, 5);
     }
 
     BG_CACHE.set(key, off);
     return off;
   }
 
-  // ── 10+ Bespoke Multi-Character Role-Coded Stickman Engine (ZERO Wobble, ZERO Solo-Stickman!) ──
+  // ── 10+ Bespoke Multi-Character Role-Coded Stickman Engine (Stickadox Dark Studio + Colored Rim-Light!) ──
   function drawCharacter(g, opts, th, tpl, t, sceneT = 1.0, propX = 735) {
     const {
       cx = 275,
@@ -1074,7 +1079,10 @@
       side_color = null,
       label = '',
       has_crown = false,
+      has_cap = false,
+      has_backpack = false,
       prop_hand = null,
+      mood_light = null,
       phase = 0,
     } = opts;
 
@@ -1089,11 +1097,11 @@
       opacity: clamp(enter * 1.4, 0, 1).toFixed(3),
     }, g);
 
-    // Template-specific ground shadow
+    // Template-specific grounded dark-studio floor shadow
     if (tpl === 'T08_noir_spotlight') {
       el('ellipse', { cx: -28, cy: 10, rx: 132, ry: 20, fill: 'rgba(0,0,0,0.72)' }, root);
-    } else if (tpl !== 'T05_notebook_doodle') {
-      el('ellipse', { cx: 0, cy: 5, rx: 98, ry: 15, fill: th.shadow }, root);
+    } else {
+      el('ellipse', { cx: 0, cy: 6, rx: 102, ry: 16, fill: 'rgba(0,0,0,0.58)' }, root);
     }
 
     const isChalk = tpl === 'T02_chalkboard_academy';
@@ -1106,77 +1114,83 @@
     const isTerminal = tpl === 'T09_retro_terminal';
     const isPopStudio = tpl === 'T10_flat_pop_studio';
 
-    const swissDarkSide = isSwiss && th.splitMode === 'left_right' && cx < 540;
-
     // Color-coded accent per role/opposing side so viewers instantly tell who is who!
     const roleAccent = side_color || (
-      (role === 'ceo' || role === 'rival' || role === 'giant_ceo') ? '#E11D48'
-      : (role === 'founder' || role === 'engineer') ? '#2563EB'
-      : role === 'scientist' ? '#7C3AED'
+      (role === 'ceo' || role === 'rival' || role === 'giant_ceo') ? '#EF4444'
+      : (role === 'founder' || role === 'engineer') ? '#38BDF8'
+      : role === 'scientist' ? '#A78BFA'
       : role === 'challenger' ? '#10B981'
       : th.accent
     );
 
-    const bodyStroke = isChalk ? '#F8FAFC'
-      : isBlueprint ? '#FFFFFF'
-      : isNotebook ? '#1D4ED8'
-      : isSwiss ? (swissDarkSide ? '#FFFFFF' : '#111827')
-      : isPitch ? '#0F294A'
-      : isNoir ? '#FAF5E8'
-      : isTerminal ? '#070D0A'
-      : '#111827';
+    const MOOD_RIM_LOCAL = { warm_gold: '#F5B942', cool_cyan: '#38BDF8', tense_red: '#EF4444', emerald_win: '#34D399' };
+    const rimCol = MOOD_RIM_LOCAL[mood_light] || (
+      (emotion === 'shocked' || emotion === 'overwhelmed' || emotion === 'worried' || emotion === 'crying') ? '#EF4444'
+      : emotion === 'breakthrough' ? '#F5B942'
+      : th.accent || '#38BDF8'
+    );
 
-    const headFill = isChalk ? '#18342B'
-      : isBlueprint ? '#0A2548'
-      : isNotebook ? '#FAF9F3'
-      : isSwiss ? (swissDarkSide ? '#FFFFFF' : '#111827')
-      : isPitch ? '#0F294A'
+    const bodyCore = isChalk ? '#D1FAE5'
+      : isBlueprint ? '#E2E8F0'
       : isNoir ? '#FAF5E8'
-      : isTerminal ? '#070D0A'
-      : '#111827';
+      : isTerminal ? '#0C0F24'
+      : '#161B26';
 
-    const headStroke = isChalk ? '#FEF08A'
+    const headFill = isChalk ? '#12241E'
+      : isBlueprint ? '#0A1628'
+      : isNoir ? '#FAF5E8'
+      : isTerminal ? '#0C0F24'
+      : '#161B26';
+
+    const headStroke = isChalk ? '#FBBF24'
       : isBlueprint ? '#38BDF8'
-      : isComic ? '#111827'
-      : isNotebook ? '#1D4ED8'
-      : isNoir ? '#F5B041'
-      : isTerminal ? '#22C55E'
-      : isPopStudio ? '#FFFFFF'
-      : bodyStroke;
+      : isComic ? '#F8FAFC'
+      : isNotebook ? '#EA8C55'
+      : isNoir ? '#F5B942'
+      : isTerminal ? '#34D399'
+      : isPopStudio ? '#FB923C'
+      : '#E2E8F0';
 
     const lineCap = isSwiss ? 'butt' : 'round';
 
     function limb(x1, y1, mx, my, x2, y2, w) {
       const d = `M ${x1} ${y1} Q ${mx} ${my} ${x2} ${y2}`;
+      const dRim = `M ${x1 + 4} ${y1 - 2} Q ${mx + 4} ${my - 2} ${x2 + 4} ${y2 - 2}`;
       if (isChalk) {
-        el('path', { d, stroke: 'rgba(248,250,252,0.22)', 'stroke-width': w + 9, fill: 'none', 'stroke-linecap': 'round', 'stroke-dasharray': '14 4' }, root);
-        el('path', { d, stroke: '#F8FAFC', 'stroke-width': w - 4, fill: 'none', 'stroke-linecap': 'round' }, root);
-        el('path', { d: `M ${x1 + 2} ${y1 + 1} Q ${mx - 2} ${my + 2} ${x2 + 1} ${y2 - 1}`, stroke: 'rgba(254,240,138,0.45)', 'stroke-width': 3, fill: 'none', 'stroke-linecap': 'round' }, root);
+        el('path', { d, stroke: 'rgba(209,250,229,0.22)', 'stroke-width': w + 9, fill: 'none', 'stroke-linecap': 'round', 'stroke-dasharray': '14 4' }, root);
+        el('path', { d, stroke: '#D1FAE5', 'stroke-width': w - 4, fill: 'none', 'stroke-linecap': 'round' }, root);
+        el('path', { d: dRim, stroke: rimCol, 'stroke-width': 4, opacity: 0.65, fill: 'none', 'stroke-linecap': 'round' }, root);
       } else if (isBlueprint) {
-        el('path', { d, stroke: '#38BDF8', 'stroke-width': w + 4, opacity: 0.35, fill: 'none', 'stroke-linecap': 'round' }, root);
-        el('path', { d, stroke: '#FFFFFF', 'stroke-width': Math.max(8, w - 12), fill: 'none', 'stroke-linecap': 'round' }, root);
-      } else if (isComic) {
-        el('path', { d, stroke: '#111827', 'stroke-width': w + 10, fill: 'none', 'stroke-linecap': 'round' }, root);
-        el('path', { d: `M ${x1 - 4} ${y1 - 3} Q ${mx - 4} ${my - 3} ${x2 - 4} ${y2 - 3}`, stroke: '#FFFFFF', 'stroke-width': 4, opacity: 0.65, fill: 'none', 'stroke-linecap': 'round' }, root);
-      } else if (isNotebook) {
-        el('path', { d, stroke: '#1D4ED8', 'stroke-width': Math.max(10, w - 12), fill: 'none', 'stroke-linecap': 'round' }, root);
-        el('path', { d: `M ${x1 + 4} ${y1 - 2} Q ${mx - 3} ${my + 3} ${x2 + 3} ${y2 + 2}`, stroke: '#2563EB', 'stroke-width': 5, opacity: 0.72, fill: 'none', 'stroke-linecap': 'round' }, root);
+        el('path', { d, stroke: '#38BDF8', 'stroke-width': w + 5, opacity: 0.36, fill: 'none', 'stroke-linecap': 'round' }, root);
+        el('path', { d, stroke: '#E2E8F0', 'stroke-width': Math.max(8, w - 12), fill: 'none', 'stroke-linecap': 'round' }, root);
       } else if (isTerminal) {
-        el('path', { d, stroke: '#22C55E', 'stroke-width': w + 6, fill: 'none', 'stroke-linecap': 'square' }, root);
-        el('path', { d, stroke: '#070D0A', 'stroke-width': Math.max(8, w - 8), fill: 'none', 'stroke-linecap': 'square' }, root);
-      } else if (isPopStudio) {
-        el('path', { d, stroke: '#FFFFFF', 'stroke-width': w + 14, fill: 'none', 'stroke-linecap': 'round' }, root);
-        el('path', { d, stroke: '#111827', 'stroke-width': w, fill: 'none', 'stroke-linecap': 'round' }, root);
+        el('path', { d, stroke: '#34D399', 'stroke-width': w + 6, fill: 'none', 'stroke-linecap': 'square' }, root);
+        el('path', { d, stroke: '#0C0F24', 'stroke-width': Math.max(8, w - 8), fill: 'none', 'stroke-linecap': 'square' }, root);
       } else if (isNoir) {
-        el('path', { d: `M ${x1 + 3} ${y1 - 3} Q ${mx + 3} ${my - 3} ${x2 + 3} ${y2 - 3}`, stroke: '#F5B041', 'stroke-width': w + 3, opacity: 0.55, fill: 'none', 'stroke-linecap': 'round' }, root);
+        el('path', { d: dRim, stroke: rimCol, 'stroke-width': w + 4, opacity: 0.65, fill: 'none', 'stroke-linecap': 'round' }, root);
         el('path', { d, stroke: '#FAF5E8', 'stroke-width': w, fill: 'none', 'stroke-linecap': 'round' }, root);
+      } else if (isNotebook) {
+        el('path', { d: dRim, stroke: '#EA8C55', 'stroke-width': Math.max(10, w - 8), opacity: 0.65, fill: 'none', 'stroke-linecap': 'round' }, root);
+        el('path', { d, stroke: '#FEF3C7', 'stroke-width': Math.max(10, w - 12), fill: 'none', 'stroke-linecap': 'round' }, root);
       } else {
-        el('path', { d, stroke: bodyStroke, 'stroke-width': w, fill: 'none', 'stroke-linecap': lineCap }, root);
+        // Stickadox Dark-Studio Silhouette: glowing colored directional rim + crisp keyline + deep slate body!
+        el('path', { d: dRim, stroke: rimCol, 'stroke-width': w + 7, opacity: 0.42, fill: 'none', 'stroke-linecap': lineCap }, root);
+        el('path', { d, stroke: 'rgba(248,250,252,0.72)', 'stroke-width': w + 5, fill: 'none', 'stroke-linecap': lineCap }, root);
+        el('path', { d, stroke: bodyCore, 'stroke-width': w - 1, fill: 'none', 'stroke-linecap': lineCap }, root);
       }
     }
 
     const hipY = -230;
     const shoulderY = -435;
+    const leanX = (gesture === 'point_prop' || gesture === 'pitch') ? 14 : gesture === 'kneel' ? 22 : 0;
+    const torsoTopY = gesture === 'kneel' ? shoulderY + 85 : shoulderY;
+    const torsoBotY = gesture === 'kneel' ? hipY + 75 : hipY;
+
+    // Optional Backpack drawn behind torso for founder/challenger/user roles!
+    if (has_backpack || role === 'challenger') {
+      el('rect', { x: leanX - 66, y: torsoTopY + 18, width: 46, height: 112, rx: 16, fill: '#334155', stroke: rimCol, 'stroke-width': 5 }, root);
+      el('line', { x1: leanX - 58, y1: torsoTopY + 56, x2: leanX - 28, y2: torsoTopY + 56, stroke: '#F8FAFC', 'stroke-width': 4, 'stroke-linecap': 'round' }, root);
+    }
 
     // Legs
     if (gesture === 'kneel') {
@@ -1188,44 +1202,46 @@
     }
 
     // Torso
-    const leanX = (gesture === 'point_prop' || gesture === 'pitch') ? 14 : gesture === 'kneel' ? 22 : 0;
-    const torsoTopY = gesture === 'kneel' ? shoulderY + 85 : shoulderY;
-    const torsoBotY = gesture === 'kneel' ? hipY + 75 : hipY;
     limb(leanX, torsoTopY, leanX * 0.5, (torsoTopY + torsoBotY) / 2, 0, torsoBotY, 34);
 
-    // ── ROLE VISUAL MARKERS ON TORSO (Instantly Distinguishable Roles!) ──
+    // ── STYLED ROLE OUTFITS WITH RIM-LIT SHOULDER CONTOUR ──
     if (role === 'scientist' || role === 'specialist') {
-      // Crisp Lab Coat silhouette over torso!
       el('path', {
-        d: `M ${leanX - 36} ${torsoTopY + 14} L ${leanX + 38} ${torsoTopY + 14} L ${48} ${torsoBotY + 34} L ${-48} ${torsoBotY + 34} Z`,
-        fill: '#F8FAFC', stroke: roleAccent, 'stroke-width': 6, 'stroke-linejoin': 'round'
+        d: `M ${leanX - 38} ${torsoTopY + 12} L ${leanX + 40} ${torsoTopY + 12} L ${50} ${torsoBotY + 34} L ${-50} ${torsoBotY + 34} Z`,
+        fill: '#E2E8F0', stroke: rimCol, 'stroke-width': 5.5, 'stroke-linejoin': 'round'
       }, root);
-      el('line', { x1: leanX, y1: torsoTopY + 18, x2: 0, y2: torsoBotY + 32, stroke: '#94A3B8', 'stroke-width': 4 }, root);
-      // Pocket pen badge
+      el('line', { x1: leanX, y1: torsoTopY + 16, x2: 0, y2: torsoBotY + 32, stroke: '#64748B', 'stroke-width': 4 }, root);
       el('rect', { x: 10, y: torsoTopY + 62, width: 22, height: 14, rx: 3, fill: roleAccent }, root);
     } else if (role === 'founder' || role === 'engineer' || role === 'challenger') {
-      // Modern Startup Hoodie collar & pocket accent in side_color!
       el('path', {
-        d: `M ${leanX - 34} ${torsoTopY + 16} Q ${leanX} ${torsoTopY + 46} ${leanX + 36} ${torsoTopY + 16} L ${34} ${torsoBotY - 12} L ${-34} ${torsoBotY - 12} Z`,
-        fill: roleAccent, stroke: th.isLight ? '#111827' : '#FFFFFF', 'stroke-width': 5, 'stroke-linejoin': 'round'
+        d: `M ${leanX - 36} ${torsoTopY + 14} Q ${leanX} ${torsoTopY + 46} ${leanX + 38} ${torsoTopY + 14} L ${36} ${torsoBotY - 10} L ${-36} ${torsoBotY - 10} Z`,
+        fill: roleAccent, stroke: rimCol, 'stroke-width': 5.5, 'stroke-linejoin': 'round'
       }, root);
-      // Hoodie drawstrings
-      el('line', { x1: leanX - 8, y1: torsoTopY + 30, x2: leanX - 10, y2: torsoTopY + 74, stroke: '#FFFFFF', 'stroke-width': 4, 'stroke-linecap': 'round' }, root);
-      el('line', { x1: leanX + 8, y1: torsoTopY + 30, x2: leanX + 10, y2: torsoTopY + 74, stroke: '#FFFFFF', 'stroke-width': 4, 'stroke-linecap': 'round' }, root);
+      el('line', { x1: leanX - 8, y1: torsoTopY + 30, x2: leanX - 10, y2: torsoTopY + 74, stroke: '#F8FAFC', 'stroke-width': 4, 'stroke-linecap': 'round' }, root);
+      el('line', { x1: leanX + 8, y1: torsoTopY + 30, x2: leanX + 10, y2: torsoTopY + 74, stroke: '#F8FAFC', 'stroke-width': 4, 'stroke-linecap': 'round' }, root);
     } else if (role === 'ceo' || role === 'rival' || role === 'giant_ceo' || role === 'executive' || isPitch) {
-      // Executive Tie in roleAccent (crimson for rival, corporate blue/gold for exec)!
+      // Crisp tailored suit jacket + tie in roleAccent!
+      el('path', {
+        d: `M ${leanX - 38} ${torsoTopY + 12} L ${leanX + 38} ${torsoTopY + 12} L ${34} ${torsoBotY - 8} L ${-34} ${torsoBotY - 8} Z`,
+        fill: '#1E293B', stroke: rimCol, 'stroke-width': 4.5, 'stroke-linejoin': 'round'
+      }, root);
       el('polygon', {
-        points: `${leanX - 8},${torsoTopY + 10} ${leanX + 12},${torsoTopY + 10} ${leanX + 20},${torsoTopY + 114} ${leanX + 2},${torsoTopY + 144} ${leanX - 14},${torsoTopY + 114}`,
-        fill: roleAccent, stroke: '#FFFFFF', 'stroke-width': 4
+        points: `${leanX - 8},${torsoTopY + 10} ${leanX + 12},${torsoTopY + 10} ${leanX + 18},${torsoTopY + 114} ${leanX + 2},${torsoTopY + 144} ${leanX - 14},${torsoTopY + 114}`,
+        fill: roleAccent, stroke: '#F8FAFC', 'stroke-width': 3.5
       }, root);
     }
+
+    // Glowing directional rim-light edge along leading shoulder!
+    el('path', {
+      d: `M ${leanX + 28} ${torsoTopY + 12} Q ${leanX + 42} ${torsoTopY + 46} ${34} ${torsoBotY - 14}`,
+      stroke: rimCol, 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round', opacity: 0.92
+    }, root);
 
     // ── INTERACTIVE ARMS + HANDHELD ROLE PROPS ──
     if (gesture === 'point_prop' || gesture === 'pitch') {
       limb(leanX - 12, torsoTopY + 26, -72, torsoTopY + 110, -42 + talkCycle * 10, torsoTopY + 162, 22);
       limb(leanX + 14, torsoTopY + 24, 112, torsoTopY + 12 + talkCycle * 14, 192, torsoTopY - 34 + talkCycle * 20, 22);
     } else if (gesture === 'dismiss') {
-      // Skeptical executive waving offer away + briefcase in other hand!
       limb(leanX - 14, torsoTopY + 28, -68, torsoTopY + 118, -56, torsoTopY + 185, 22);
       limb(leanX + 14, torsoTopY + 26, 98, torsoTopY + 32, 165, torsoTopY + 10 + talkCycle * 14, 22);
     } else if (gesture === 'arms_crossed') {
@@ -1245,33 +1261,29 @@
       limb(leanX + 14, torsoTopY + 26, 102, torsoTopY + 85 - talkCycle * 16, 144, torsoTopY + 18 - talkCycle * 22, 22);
     }
 
-    // Handheld Role Props (Briefcase, Laptop, Phone, Clipboard, Wrench!)
+    // Handheld Role Props (Briefcase, Laptop, Phone, Clipboard!)
     if ((role === 'ceo' || role === 'rival' || role === 'giant_ceo' || prop_hand === 'briefcase') && gesture !== 'celebrate' && gesture !== 'shock') {
-      // Executive leather briefcase in off-hand
       const bx = -98, by = torsoTopY + 164;
-      el('rect', { x: bx, y: by, width: 88, height: 64, rx: 10, fill: '#78350F', stroke: '#111827', 'stroke-width': 5 }, root);
-      el('path', { d: `M ${bx + 26} ${by} L ${bx + 26} ${by - 16} L ${bx + 62} ${by - 16} L ${bx + 62} ${by}`, stroke: '#111827', 'stroke-width': 6, fill: 'none' }, root);
+      el('rect', { x: bx, y: by, width: 88, height: 64, rx: 10, fill: '#92400E', stroke: '#F8FAFC', 'stroke-width': 4 }, root);
+      el('path', { d: `M ${bx + 26} ${by} L ${bx + 26} ${by - 16} L ${bx + 62} ${by - 16} L ${bx + 62} ${by}`, stroke: '#F8FAFC', 'stroke-width': 5, fill: 'none' }, root);
       el('rect', { x: bx + 36, y: by + 22, width: 16, height: 12, rx: 2, fill: '#FACC15' }, root);
     } else if (prop_hand === 'laptop' || role === 'engineer') {
-      // Sleek silver startup laptop held forward!
-      el('polygon', { points: `82,${torsoTopY + 82} 174,${torsoTopY + 82} 198,${torsoTopY + 22} 106,${torsoTopY + 22}`, fill: '#E2E8F0', stroke: '#111827', 'stroke-width': 5 }, root);
-      el('line', { x1: 66, y1: torsoTopY + 86, x2: 178, y2: torsoTopY + 86, stroke: '#111827', 'stroke-width': 9, 'stroke-linecap': 'round' }, root);
+      el('polygon', { points: `82,${torsoTopY + 82} 174,${torsoTopY + 82} 198,${torsoTopY + 22} 106,${torsoTopY + 22}`, fill: '#E2E8F0', stroke: rimCol, 'stroke-width': 4.5 }, root);
+      el('line', { x1: 66, y1: torsoTopY + 86, x2: 178, y2: torsoTopY + 86, stroke: '#F8FAFC', 'stroke-width': 8, 'stroke-linecap': 'round' }, root);
       el('circle', { cx: 142, cy: torsoTopY + 52, r: 9, fill: roleAccent }, root);
     } else if (prop_hand === 'clipboard' || role === 'scientist') {
-      el('rect', { x: 96, y: torsoTopY + 34, width: 62, height: 84, rx: 8, fill: '#FEF3C7', stroke: '#111827', 'stroke-width': 5 }, root);
+      el('rect', { x: 96, y: torsoTopY + 34, width: 62, height: 84, rx: 8, fill: '#FEF3C7', stroke: '#F8FAFC', 'stroke-width': 4 }, root);
       el('rect', { x: 114, y: torsoTopY + 26, width: 26, height: 14, rx: 4, fill: '#64748B' }, root);
       el('line', { x1: 108, y1: torsoTopY + 58, x2: 146, y2: torsoTopY + 58, stroke: roleAccent, 'stroke-width': 5 }, root);
       el('line', { x1: 108, y1: torsoTopY + 78, x2: 146, y2: torsoTopY + 78, stroke: '#475569', 'stroke-width': 5 }, root);
     } else if (prop_hand === 'phone' || role === 'user') {
-      // Glowing smartphone held up!
-      el('rect', { x: 122, y: torsoTopY - 26, width: 42, height: 72, rx: 8, fill: '#0F172A', stroke: '#FFFFFF', 'stroke-width': 4 }, root);
+      el('rect', { x: 122, y: torsoTopY - 26, width: 42, height: 72, rx: 8, fill: '#0F172A', stroke: '#F8FAFC', 'stroke-width': 4 }, root);
       el('rect', { x: 128, y: torsoTopY - 18, width: 30, height: 54, rx: 4, fill: '#38BDF8' }, root);
     }
 
-    // Blueprint CAD hollow compass joints
     if (isBlueprint) {
       for (const [jx, jy] of [[leanX, torsoTopY + 22], [0, torsoBotY], [-58, -6], [58, -6]]) {
-        el('circle', { cx: jx, cy: jy, r: 9, fill: '#0A2548', stroke: '#38BDF8', 'stroke-width': 4 }, root);
+        el('circle', { cx: jx, cy: jy, r: 9, fill: '#0A1628', stroke: '#38BDF8', 'stroke-width': 4 }, root);
       }
     }
 
@@ -1280,50 +1292,50 @@
     const hGroup = el('g', { transform: `translate(${leanX}, ${headY}) rotate(${nodDeg.toFixed(2)})` }, root);
     const headR = isComic ? 82 : 76;
 
-    if (isPopStudio) {
-      el('circle', { cx: 0, cy: 0, r: headR + 10, fill: '#FFFFFF' }, hGroup);
-    } else if (isNoir) {
-      el('circle', { cx: 4, cy: -4, r: headR + 4, fill: '#F5B041', opacity: 0.6 }, hGroup);
+    if (isNoir) {
+      el('circle', { cx: 4, cy: -4, r: headR + 4, fill: '#F5B942', opacity: 0.6 }, hGroup);
     } else if (isChalk) {
-      el('circle', { cx: 0, cy: 0, r: headR + 4, fill: 'none', stroke: 'rgba(248,250,252,0.28)', 'stroke-width': 10, 'stroke-dasharray': '18 6' }, hGroup);
+      el('circle', { cx: 0, cy: 0, r: headR + 4, fill: 'none', stroke: 'rgba(209,250,229,0.28)', 'stroke-width': 10, 'stroke-dasharray': '18 6' }, hGroup);
     }
 
     el('circle', {
       cx: 0, cy: 0, r: headR,
       fill: headFill,
       stroke: headStroke,
-      'stroke-width': (isChalk || isBlueprint || isNotebook || isTerminal) ? 9 : isComic ? 7 : isNoir ? 3 : 0
+      'stroke-width': (isChalk || isBlueprint || isTerminal) ? 8 : isNoir ? 3.5 : 5.5
     }, hGroup);
 
-    if (isNotebook) {
-      el('circle', { cx: 3, cy: -2, r: headR - 3, fill: 'none', stroke: '#2563EB', 'stroke-width': 3.5, opacity: 0.65 }, hGroup);
+    // Optional Baseball Cap for Engineer / Challenger / User roles!
+    if (has_cap) {
+      el('path', { d: `M -70 -26 A 72 68 0 0 1 70 -26 Z`, fill: roleAccent, stroke: '#F8FAFC', 'stroke-width': 4.5 }, hGroup);
+      el('path', { d: `M -10 -28 L 96 -22 L 88 -12 L -10 -16 Z`, fill: roleAccent, stroke: '#F8FAFC', 'stroke-width': 4 }, hGroup);
     }
 
     // Golden Crown for giant/incumbent CEO roles!
     if (has_crown || role === 'giant_ceo' || role === 'ceo') {
       el('polygon', {
         points: `-48,-72 -58,-132 -18,-102 0,-142 18,-102 58,-132 48,-72`,
-        fill: '#FACC15', stroke: '#111827', 'stroke-width': 6, 'stroke-linejoin': 'round'
+        fill: '#FACC15', stroke: '#0F172A', 'stroke-width': 5.5, 'stroke-linejoin': 'round'
       }, hGroup);
     }
 
     // Tech Headset for Scientist / Specialist roles!
     if (role === 'scientist' || role === 'specialist') {
       el('path', { d: `M -78 -4 A 78 78 0 0 1 78 -4`, stroke: roleAccent, 'stroke-width': 10, fill: 'none' }, hGroup);
-      el('rect', { x: -88, y: -18, width: 18, height: 38, rx: 8, fill: roleAccent, stroke: '#111827', 'stroke-width': 4 }, hGroup);
+      el('rect', { x: -88, y: -18, width: 18, height: 38, rx: 8, fill: roleAccent, stroke: '#F8FAFC', 'stroke-width': 3.5 }, hGroup);
       el('path', { d: `M -78 12 Q -46 42 4 38`, stroke: roleAccent, 'stroke-width': 6, fill: 'none', 'stroke-linecap': 'round' }, hGroup);
     }
 
     // Eyes & eyebrows
     const blink = ((t * 0.9 + 0.4 + phase) % 3.4) > 3.26 ? 0.16 : 1.0;
     const eyeRy = (emotion === 'shocked' ? 17 : 14) * blink;
-    const eyeFill = (isNoir || isNotebook || (isSwiss && swissDarkSide)) ? '#111827' : isTerminal ? '#F59E0B' : '#FFFFFF';
-    const pupilFill = (isNoir || isNotebook || (isSwiss && swissDarkSide)) ? '#FFFFFF' : isTerminal ? '#070D0A' : '#0F172A';
+    const eyeFill = isNoir ? '#111827' : isTerminal ? '#FBBF24' : '#FFFFFF';
+    const pupilFill = isNoir ? '#FFFFFF' : isTerminal ? '#0C0F24' : '#0F172A';
 
     for (const s of [-1, 1]) {
       const ex = s * 25;
       if (isTerminal) {
-        el('rect', { x: ex - 12, y: -14, width: 24, height: Math.max(4, eyeRy * 1.5), rx: 3, fill: '#F59E0B' }, hGroup);
+        el('rect', { x: ex - 12, y: -14, width: 24, height: Math.max(4, eyeRy * 1.5), rx: 3, fill: '#FBBF24' }, hGroup);
       } else {
         el('ellipse', { cx: ex, cy: -4, rx: 12, ry: eyeRy, fill: eyeFill }, hGroup);
         if (blink > 0.4) {
@@ -1332,19 +1344,19 @@
       }
     }
 
-    // Glasses for Founder / Engineer / Pitch Deck roles!
+    // Glasses for Founder / Engineer / Host / Pitch Deck roles!
     if (role === 'founder' || role === 'engineer' || role === 'host' || isPitch) {
       const gStroke = (role === 'founder' || role === 'engineer') ? roleAccent : '#38BDF8';
-      el('circle', { cx: -25, cy: -4, r: 22, fill: 'none', stroke: gStroke, 'stroke-width': 6 }, hGroup);
-      el('circle', { cx: 25, cy: -4, r: 22, fill: 'none', stroke: gStroke, 'stroke-width': 6 }, hGroup);
-      el('line', { x1: -3, y1: -4, x2: 3, y2: -4, stroke: gStroke, 'stroke-width': 6 }, hGroup);
+      el('circle', { cx: -25, cy: -4, r: 22, fill: 'none', stroke: gStroke, 'stroke-width': 5.5 }, hGroup);
+      el('circle', { cx: 25, cy: -4, r: 22, fill: 'none', stroke: gStroke, 'stroke-width': 5.5 }, hGroup);
+      el('line', { x1: -3, y1: -4, x2: 3, y2: -4, stroke: gStroke, 'stroke-width': 5.5 }, hGroup);
     }
 
     const browCol = roleAccent;
     if (emotion === 'intense' || emotion === 'focused' || emotion === 'skeptical') {
       el('line', { x1: -40, y1: -28, x2: -12, y2: -18, stroke: browCol, 'stroke-width': 7, 'stroke-linecap': 'round' }, hGroup);
       el('line', { x1: 12, y1: -18, x2: 40, y2: -28, stroke: browCol, 'stroke-width': 7, 'stroke-linecap': 'round' }, hGroup);
-    } else if (emotion === 'shocked' || emotion === 'overwhelmed') {
+    } else if (emotion === 'shocked' || emotion === 'overwhelmed' || emotion === 'crying') {
       el('path', { d: 'M -40 -24 Q -25 -38 -12 -24', stroke: browCol, 'stroke-width': 7, fill: 'none', 'stroke-linecap': 'round' }, hGroup);
       el('path', { d: 'M 12 -24 Q 25 -38 40 -24', stroke: browCol, 'stroke-width': 7, fill: 'none', 'stroke-linecap': 'round' }, hGroup);
     } else {
@@ -1353,10 +1365,10 @@
     }
 
     if (window.FACTECK_CINEMA) {
-      const isDarkFace = !(isNoir || isNotebook || (isSwiss && swissDarkSide));
+      const isDarkFace = !isNoir;
       window.FACTECK_CINEMA.drawExpressiveFaceOverlay(hGroup, {
         emotion,
-        mood_light: opts.mood_light || null,
+        mood_light: mood_light || null,
         isTalking: opts.isTalking !== false,
         phase,
       }, th, t, sceneT, headR, isDarkFace);
@@ -1366,7 +1378,7 @@
     if (label) {
       const lg = el('g', { transform: `translate(0, 46) scale(${flip}, 1)` }, root);
       const pillW = Math.max(138, label.length * 18 + 38);
-      el('rect', { x: -pillW / 2, y: -24, width: pillW, height: 42, rx: 12, fill: roleAccent, stroke: th.isLight ? '#111827' : '#FFFFFF', 'stroke-width': 4 }, lg);
+      el('rect', { x: -pillW / 2, y: -24, width: pillW, height: 42, rx: 12, fill: roleAccent, stroke: '#F8FAFC', 'stroke-width': 3.5 }, lg);
       const lt = el('text', { x: 0, y: 6, 'text-anchor': 'middle', fill: '#FFFFFF', 'font-family': th.bodyFont, 'font-size': 24, 'font-weight': 900, 'letter-spacing': 2 }, lg);
       lt.textContent = label;
     }
@@ -1381,6 +1393,7 @@
       mood = 'cheer',
       flip = -1,
       side_color = '#10B981',
+      mood_light = null,
       label = 'USERS',
     } = opts;
     const spacing = 84;
@@ -1399,6 +1412,8 @@
         flip,
         role: 'user',
         side_color,
+        mood_light,
+        has_cap: i % 2 === 1,
         prop_hand: mood === 'phones' ? 'phone' : null,
         phase: i + 1,
       }, th, tpl, t, sceneT);
@@ -1406,7 +1421,7 @@
     if (label) {
       const lg = el('g', { transform: `translate(${cx}, ${floorY + 38})` }, g);
       const pillW = Math.max(132, label.length * 16 + 38);
-      el('rect', { x: -pillW / 2, y: -22, width: pillW, height: 40, rx: 12, fill: side_color, stroke: th.isLight ? '#111827' : '#FFFFFF', 'stroke-width': 4 }, lg);
+      el('rect', { x: -pillW / 2, y: -22, width: pillW, height: 40, rx: 12, fill: side_color, stroke: '#F8FAFC', 'stroke-width': 3.5 }, lg);
       const lt = el('text', { x: 0, y: 6, 'text-anchor': 'middle', fill: '#FFFFFF', 'font-family': th.bodyFont, 'font-size': 22, 'font-weight': 900, 'letter-spacing': 2 }, lg);
       lt.textContent = label;
     }
@@ -1424,14 +1439,15 @@
   }
 
   function renderMultiCharacterCast(actorG, sc, propName, category, scIdx, th, tpl, t, sceneT, floorY) {
+    const ml = sc.mood_light || null;
     // 1. Custom explicit cast array (must have >= 2 characters or a crowd!)
     if (Array.isArray(sc.cast) && sc.cast.length > 0) {
       for (let i = 0; i < sc.cast.length; i++) {
         const c = sc.cast[i];
         if (c.type === 'crowd') {
-          drawCrowd(actorG, { ...c, floorY: c.floorY || floorY }, th, tpl, t, sceneT);
+          drawCrowd(actorG, { mood_light: ml, ...c, floorY: c.floorY || floorY }, th, tpl, t, sceneT);
         } else {
-          drawCharacter(actorG, { ...c, floorY: c.floorY || floorY, phase: i }, th, tpl, t, sceneT);
+          drawCharacter(actorG, { mood_light: ml, ...c, floorY: c.floorY || floorY, phase: i }, th, tpl, t, sceneT);
         }
       }
       return;
@@ -1443,66 +1459,60 @@
     const R = sc.right_label || '';
 
     if (mode === 'pitch_to_ceo') {
-      // 2 startup Founders (glasses + laptop) pitching toward 1 taller skeptical Rival CEO (tie + briefcase + crown)
-      drawCharacter(actorG, { cx: 145, floorY, scale: 0.68, gesture: 'hold_prop', emotion: 'confident', flip: 1, role: 'engineer', side_color: '#0EA5E9', prop_hand: 'laptop', phase: 0 }, th, tpl, t, sceneT);
-      drawCharacter(actorG, { cx: 315, floorY, scale: 0.74, gesture: 'pitch', emotion: 'confident', flip: 1, role: 'founder', side_color: '#2563EB', label: L || 'FOUNDERS', phase: 1 }, th, tpl, t, sceneT);
-      drawCharacter(actorG, { cx: 860, floorY, scale: 0.86, gesture: 'dismiss', emotion: 'skeptical', flip: -1, role: 'ceo', side_color: '#E11D48', has_crown: true, label: R || 'RIVAL CEO', phase: 2 }, th, tpl, t, sceneT);
+      drawCharacter(actorG, { cx: 145, floorY, scale: 0.68, gesture: 'hold_prop', emotion: 'confident', flip: 1, role: 'engineer', side_color: '#0EA5E9', prop_hand: 'laptop', has_cap: true, mood_light: ml, phase: 0 }, th, tpl, t, sceneT);
+      drawCharacter(actorG, { cx: 315, floorY, scale: 0.74, gesture: 'pitch', emotion: 'confident', flip: 1, role: 'founder', side_color: '#2563EB', has_backpack: true, mood_light: ml, label: L || 'FOUNDERS', phase: 1 }, th, tpl, t, sceneT);
+      drawCharacter(actorG, { cx: 860, floorY, scale: 0.86, gesture: 'dismiss', emotion: 'skeptical', flip: -1, role: 'ceo', side_color: '#EF4444', has_crown: true, mood_light: ml, label: R || 'RIVAL CEO', phase: 2 }, th, tpl, t, sceneT);
     } else if (mode === 'david_vs_goliath') {
-      // Nimble smaller Challenger outsmarting a towering Giant Incumbent Corporate CEO!
-      drawCharacter(actorG, { cx: 215, floorY, scale: 0.68, gesture: 'celebrate', emotion: 'confident', flip: 1, role: 'challenger', side_color: '#10B981', label: L || 'CHALLENGER', phase: 0 }, th, tpl, t, sceneT);
-      drawCharacter(actorG, { cx: 835, floorY, scale: 0.92, gesture: 'shock', emotion: 'overwhelmed', flip: -1, role: 'giant_ceo', side_color: '#E11D48', has_crown: true, label: R || 'GIANT', phase: 1 }, th, tpl, t, sceneT);
+      drawCharacter(actorG, { cx: 215, floorY, scale: 0.68, gesture: 'celebrate', emotion: 'confident', flip: 1, role: 'challenger', side_color: '#10B981', has_backpack: true, mood_light: ml, label: L || 'CHALLENGER', phase: 0 }, th, tpl, t, sceneT);
+      drawCharacter(actorG, { cx: 835, floorY, scale: 0.92, gesture: 'shock', emotion: 'overwhelmed', flip: -1, role: 'giant_ceo', side_color: '#EF4444', has_crown: true, mood_light: ml, label: R || 'GIANT', phase: 1 }, th, tpl, t, sceneT);
     } else if (mode === 'engineers_collab') {
-      // Scientist (lab coat + headset + clipboard) & Engineer (glasses + laptop) collaborating around tech!
-      drawCharacter(actorG, { cx: 195, floorY, scale: 0.76, gesture: 'explain', emotion: 'focused', flip: 1, role: 'scientist', side_color: '#7C3AED', prop_hand: 'clipboard', label: L || 'SCIENTIST', phase: 0 }, th, tpl, t, sceneT);
-      drawCharacter(actorG, { cx: 880, floorY, scale: 0.76, gesture: 'point_prop', emotion: 'confident', flip: -1, role: 'engineer', side_color: '#2563EB', prop_hand: 'laptop', label: R || 'ENGINEER', phase: 1 }, th, tpl, t, sceneT);
+      drawCharacter(actorG, { cx: 195, floorY, scale: 0.76, gesture: 'explain', emotion: 'focused', flip: 1, role: 'scientist', side_color: '#8B5CF6', prop_hand: 'clipboard', mood_light: ml, label: L || 'SCIENTIST', phase: 0 }, th, tpl, t, sceneT);
+      drawCharacter(actorG, { cx: 880, floorY, scale: 0.76, gesture: 'point_prop', emotion: 'confident', flip: -1, role: 'engineer', side_color: '#38BDF8', prop_hand: 'laptop', has_cap: true, mood_light: ml, label: R || 'ENGINEER', phase: 1 }, th, tpl, t, sceneT);
     } else if (mode === 'crowd_migration') {
-      // Founder/Innovator on left + Crowd of 4 cheering smartphone Users on right!
-      drawCharacter(actorG, { cx: 205, floorY, scale: 0.78, gesture: 'point_prop', emotion: 'confident', flip: 1, role: 'founder', side_color: '#2563EB', label: L || 'CREATOR', phase: 0 }, th, tpl, t, sceneT);
-      drawCrowd(actorG, { cx: 790, floorY, count: 4, mood: scIdx % 2 === 0 ? 'phones' : 'cheer', flip: -1, side_color: '#10B981', label: R || 'USERS' }, th, tpl, t, sceneT);
+      drawCharacter(actorG, { cx: 205, floorY, scale: 0.78, gesture: 'point_prop', emotion: 'confident', flip: 1, role: 'founder', side_color: '#38BDF8', mood_light: ml, label: L || 'CREATOR', phase: 0 }, th, tpl, t, sceneT);
+      drawCrowd(actorG, { cx: 790, floorY, count: 4, mood: scIdx % 2 === 0 ? 'phones' : 'cheer', flip: -1, side_color: '#10B981', mood_light: ml, label: R || 'USERS' }, th, tpl, t, sceneT);
     } else if (mode === 'facts_crew') {
-      // Lead Explainer Host + 2 reacting Audience/Specialist characters (shocked/amazed)!
-      drawCharacter(actorG, { cx: 195, floorY, scale: 0.78, gesture: 'point_prop', emotion: 'confident', flip: 1, role: 'host', side_color: '#2563EB', label: L || 'EXPLAINER', phase: 0 }, th, tpl, t, sceneT);
-      drawCharacter(actorG, { cx: 760, floorY, scale: 0.70, gesture: 'shock', emotion: 'shocked', flip: -1, role: 'user', side_color: '#10B981', prop_hand: 'phone', phase: 1 }, th, tpl, t, sceneT);
-      drawCharacter(actorG, { cx: 925, floorY, scale: 0.74, gesture: 'explain', emotion: 'curious', flip: -1, role: 'scientist', side_color: '#7C3AED', label: R || 'REACTING', phase: 2 }, th, tpl, t, sceneT);
+      drawCharacter(actorG, { cx: 195, floorY, scale: 0.78, gesture: 'point_prop', emotion: 'confident', flip: 1, role: 'host', side_color: '#38BDF8', mood_light: ml, label: L || 'EXPLAINER', phase: 0 }, th, tpl, t, sceneT);
+      drawCharacter(actorG, { cx: 760, floorY, scale: 0.70, gesture: 'shock', emotion: 'shocked', flip: -1, role: 'user', side_color: '#10B981', prop_hand: 'phone', has_cap: true, mood_light: ml, phase: 1 }, th, tpl, t, sceneT);
+      drawCharacter(actorG, { cx: 925, floorY, scale: 0.74, gesture: 'explain', emotion: 'curious', flip: -1, role: 'scientist', side_color: '#8B5CF6', mood_light: ml, label: R || 'REACTING', phase: 2 }, th, tpl, t, sceneT);
     } else {
-      // rivalry_clash: Founder (blue) vs Rival Executive (crimson) facing off across the center prop!
-      drawCharacter(actorG, { cx: 205, floorY, scale: 0.78, gesture: 'point_prop', emotion: 'focused', flip: 1, role: 'founder', side_color: '#2563EB', label: L || 'FOUNDER', phase: 0 }, th, tpl, t, sceneT);
-      drawCharacter(actorG, { cx: 870, floorY, scale: 0.82, gesture: 'arms_crossed', emotion: 'skeptical', flip: -1, role: 'rival', side_color: '#E11D48', label: R || 'RIVAL', phase: 1 }, th, tpl, t, sceneT);
+      drawCharacter(actorG, { cx: 205, floorY, scale: 0.78, gesture: 'point_prop', emotion: 'focused', flip: 1, role: 'founder', side_color: '#38BDF8', mood_light: ml, label: L || 'FOUNDER', phase: 0 }, th, tpl, t, sceneT);
+      drawCharacter(actorG, { cx: 870, floorY, scale: 0.82, gesture: 'arms_crossed', emotion: 'skeptical', flip: -1, role: 'rival', side_color: '#EF4444', mood_light: ml, label: R || 'RIVAL', phase: 1 }, th, tpl, t, sceneT);
     }
   }
 
-  // ── Template-Specific Stage Decoration Behind Props (Enhances Visual Distinctiveness!) ──
+  // ── Template-Specific Dark-Studio Stage Backplates Behind Props ──
   function drawTemplatePropBackplate(g, cx, cy, th, tpl, scIdx) {
     if (tpl === 'T04_comic_halftone') {
-      // Jagged 14-point Comic Action Starburst behind prop!
+      // Dramatic dark crimson-and-gold graphic-novel starburst!
       let pts = '';
       for (let i = 0; i < 28; i++) {
         const ang = (i / 28) * Math.PI * 2;
         const r = i % 2 === 0 ? 268 : 198;
         pts += `${(cx + Math.cos(ang) * r).toFixed(1)},${(cy + Math.sin(ang) * r).toFixed(1)} `;
       }
-      el('polygon', { points: pts.trim(), fill: '#FEF08A', stroke: '#111827', 'stroke-width': 8, 'stroke-linejoin': 'miter' }, g);
+      el('polygon', { points: pts.trim(), fill: '#2B1418', stroke: '#EF4444', 'stroke-width': 7, 'stroke-linejoin': 'miter' }, g);
     } else if (tpl === 'T03_blueprint_schematic') {
-      // Technical CAD schematic bounding frame + corner measurement ticks
-      el('rect', { x: cx - 255, y: cy - 205, width: 510, height: 410, rx: 4, fill: 'rgba(18,58,110,0.35)', stroke: '#38BDF8', 'stroke-width': 3, 'stroke-dasharray': '12 8' }, g);
+      el('rect', { x: cx - 255, y: cy - 205, width: 510, height: 410, rx: 4, fill: 'rgba(19,38,66,0.52)', stroke: '#38BDF8', 'stroke-width': 3, 'stroke-dasharray': '12 8' }, g);
       const fig = el('text', { x: cx - 238, y: cy - 174, fill: '#38BDF8', 'font-family': "'JetBrains Mono', monospace", 'font-size': 20, 'font-weight': 800 }, g);
       fig.textContent = `[ SPEC_0${scIdx + 1} // CAD ]`;
     } else if (tpl === 'T05_notebook_doodle') {
-      // Hand-sketched yellow highlighter wash & doodle stars around prop
-      el('rect', { x: cx - 235, y: cy - 195, width: 470, height: 390, rx: 14, fill: 'rgba(254,240,138,0.45)', stroke: '#1D4ED8', 'stroke-width': 3, 'stroke-dasharray': '10 8' }, g);
+      // Warm dark espresso ledger frame with copper dashed outline
+      el('rect', { x: cx - 240, y: cy - 195, width: 480, height: 390, rx: 14, fill: 'rgba(36,28,23,0.82)', stroke: '#EA8C55', 'stroke-width': 3, 'stroke-dasharray': '10 8' }, g);
     } else if (tpl === 'T07_pitch_deck') {
-      // Sleek corporate infographic sub-panel card
-      el('rect', { x: cx - 250, y: cy - 205, width: 500, height: 410, rx: 24, fill: '#F8FAFC', stroke: '#CBD5E1', 'stroke-width': 3 }, g);
-      const lbl = el('text', { x: cx - 222, y: cy - 170, fill: '#64748B', 'font-family': "'Space Grotesk', sans-serif", 'font-size': 19, 'font-weight': 700, 'letter-spacing': 2 }, g);
-      lbl.textContent = 'VISUAL EXHIBIT · DATA MODEL';
+      // Dark carbon frosted glass data-model exhibit panel
+      el('rect', { x: cx - 255, y: cy - 205, width: 510, height: 410, rx: 24, fill: 'rgba(15,20,25,0.82)', stroke: 'rgba(20,184,166,0.55)', 'stroke-width': 2.5 }, g);
+      const lbl = el('text', { x: cx - 224, y: cy - 170, fill: '#14B8A6', 'font-family': "'Space Grotesk', sans-serif", 'font-size': 18, 'font-weight': 800, 'letter-spacing': 2.5 }, g);
+      lbl.textContent = 'VISUAL EXHIBIT · LIVE TELEMETRY';
     } else if (tpl === 'T09_retro_terminal') {
-      // Hacker terminal dashed ASCII box around prop
-      el('rect', { x: cx - 255, y: cy - 205, width: 510, height: 410, rx: 6, fill: 'rgba(14,31,22,0.72)', stroke: '#22C55E', 'stroke-width': 3 }, g);
-      const hdr = el('text', { x: cx - 236, y: cy - 174, fill: '#F59E0B', 'font-family': "'JetBrains Mono', monospace", 'font-size': 19, 'font-weight': 800 }, g);
+      // Deep indigo & mint hacker terminal box
+      el('rect', { x: cx - 255, y: cy - 205, width: 510, height: 410, rx: 6, fill: 'rgba(18,22,51,0.84)', stroke: '#34D399', 'stroke-width': 3 }, g);
+      const hdr = el('text', { x: cx - 236, y: cy - 174, fill: '#FBBF24', 'font-family': "'JetBrains Mono', monospace", 'font-size': 19, 'font-weight': 800 }, g);
       hdr.textContent = `> RENDER_MODULE_0${scIdx + 1}.BIN`;
     } else if (tpl === 'T10_flat_pop_studio') {
-      // Bold flat pop pedestal halo behind prop
-      el('circle', { cx, cy, r: 235, fill: 'rgba(255,255,255,0.16)' }, g);
+      el('circle', { cx, cy, r: 235, fill: 'rgba(251,146,60,0.12)', stroke: 'rgba(251,146,60,0.38)', 'stroke-width': 3 }, g);
+    } else if (tpl === 'T01_editorial_paper') {
+      el('rect', { x: cx - 248, y: cy - 198, width: 496, height: 396, rx: 14, fill: 'rgba(24,28,36,0.78)', stroke: 'rgba(245,185,66,0.38)', 'stroke-width': 2.5 }, g);
     }
   }
 
@@ -1782,7 +1792,7 @@
     ft.textContent = sc.prop_label || 'FACT';
   }
 
-  // ── 10 Template-Specific Callout & Kinetic Number Systems ─────────────
+  // ── 10 Designer Dark-Theme Callout & Kinetic Number Systems ─────────────
   function renderCallout(sc, th, tpl, scIdx, sceneT, p) {
     const co = sc.callout || sc.hud_callout;
     if (!co) {
@@ -1799,46 +1809,52 @@
 
     const enter = easeOutCubic(clamp(sceneT / 0.22, 0, 1));
     kineticCallout.style.opacity = clamp(enter * 1.4, 0, 1).toFixed(3);
-    const baseTilt = tpl === 'T05_notebook_doodle' ? ' rotate(-1.8deg)' : tpl === 'T04_comic_halftone' ? ' rotate(-1.2deg)' : '';
+    const baseTilt = tpl === 'T05_notebook_doodle' ? ' rotate(-1.6deg)' : tpl === 'T04_comic_halftone' ? ' rotate(-1.2deg)' : '';
     kineticCallout.style.transform = `translateX(-50%) translateY(${((1 - enter) * -14).toFixed(2)}px)${baseTilt}`;
 
     // Reset defaults
     kcKicker.style.display = 'none';
     kcMeter.style.display = 'none';
     kcBar.style.display = 'block';
+    kcBar.style.width = '180px';
     kcBig.style.fontSize = '94px';
     kcBig.style.background = 'transparent';
     kcBig.style.padding = '0';
     kcBig.style.borderRadius = '0';
     kcBig.style.fontFamily = th.headFont;
     kcSub.style.fontFamily = th.bodyFont;
+    kcSub.style.fontSize = '29px';
 
     const accent = th.accent;
 
     if (tpl === 'T01_editorial_paper') {
-      kineticCallout.style.background = '#FFFFFF';
-      kineticCallout.style.border = '4px solid #111827';
-      kineticCallout.style.borderTop = `10px solid ${accent}`;
-      kineticCallout.style.borderRadius = '6px';
-      kineticCallout.style.boxShadow = `10px 10px 0 ${accent}`;
-      kcBig.style.color = '#111827';
+      // Obsidian & Burnished Gold elevated glass editorial card
+      kineticCallout.style.background = 'rgba(24,28,36,0.95)';
+      kineticCallout.style.border = '2px solid rgba(245,185,66,0.55)';
+      kineticCallout.style.borderTop = `8px solid ${accent}`;
+      kineticCallout.style.borderRadius = '8px';
+      kineticCallout.style.boxShadow = '0 16px 36px rgba(0,0,0,0.55)';
+      kcKicker.style.display = 'block';
+      kcKicker.style.color = '#F5B942';
+      kcKicker.textContent = `FACTECK REPORT · 0${scIdx + 1}`;
+      kcBig.style.color = '#FFF5E1';
       kcBar.style.background = accent;
-      kcSub.style.color = '#475569';
+      kcSub.style.color = '#D6CFC0';
     } else if (tpl === 'T02_chalkboard_academy') {
-      // Hand-drawn chalk oval / equation box with generous horizontal breathing room!
-      kineticCallout.style.background = 'rgba(17,41,33,0.72)';
-      kineticCallout.style.border = '5px dashed #FEF08A';
+      // Deep Forest Slate & Warm Amber chalk oval
+      kineticCallout.style.background = 'rgba(18,36,30,0.86)';
+      kineticCallout.style.border = '5px dashed #FBBF24';
       kineticCallout.style.borderRadius = '999px';
       kineticCallout.style.padding = '22px 84px 26px';
       kineticCallout.style.boxShadow = 'none';
       kcKicker.style.display = 'block';
-      kcKicker.style.color = '#FDBA74';
+      kcKicker.style.color = '#FBBF24';
       kcKicker.textContent = `= LESSON ${scIdx + 1} =`;
-      kcBig.style.color = '#FEF08A';
-      kcBar.style.background = '#F8FAFC';
-      kcSub.style.color = '#F8FAFC';
+      kcBig.style.color = '#FBBF24';
+      kcBar.style.background = '#D1FAE5';
+      kcSub.style.color = '#D1FAE5';
     } else if (tpl === 'T03_blueprint_schematic') {
-      kineticCallout.style.background = 'rgba(7,27,54,0.92)';
+      kineticCallout.style.background = 'rgba(10,22,40,0.92)';
       kineticCallout.style.border = '3px dashed #38BDF8';
       kineticCallout.style.borderRadius = '4px';
       kineticCallout.style.boxShadow = '0 0 0 6px rgba(56,189,248,0.12)';
@@ -1847,101 +1863,100 @@
       kcKicker.textContent = `|<-- DATUM_0${scIdx + 1} -->|`;
       kcBig.style.color = '#FDE047';
       kcBar.style.background = '#38BDF8';
-      kcSub.style.color = '#FFFFFF';
+      kcSub.style.color = '#E2E8F0';
     } else if (tpl === 'T04_comic_halftone') {
-      // Bold pop comic stat banner!
-      kineticCallout.style.background = '#FEF08A';
-      kineticCallout.style.border = '7px solid #111827';
-      kineticCallout.style.borderRadius = '14px';
-      kineticCallout.style.boxShadow = '12px 12px 0 #111827';
-      kcBig.style.color = '#DC2626';
-      kcBig.style.fontSize = '102px';
-      kcBar.style.background = '#111827';
-      kcSub.style.color = '#111827';
+      // Charcoal & Editorial Crimson graphic-novel stat banner
+      kineticCallout.style.background = '#222226';
+      kineticCallout.style.border = '6px solid #EF4444';
+      kineticCallout.style.borderRadius = '12px';
+      kineticCallout.style.boxShadow = '10px 10px 0 #09090B';
+      kcBig.style.color = '#F8FAFC';
+      kcBig.style.fontSize = '100px';
+      kcBar.style.background = '#EF4444';
+      kcSub.style.color = '#FACC15';
     } else if (tpl === 'T05_notebook_doodle') {
-      // Pinned yellow sticky-note card + fluorescent yellow highlighter behind stat!
-      kineticCallout.style.background = '#FEF9C3';
-      kineticCallout.style.border = '4px solid #1E3A8A';
-      kineticCallout.style.borderRadius = '4px';
-      kineticCallout.style.boxShadow = '8px 12px 18px rgba(30,58,138,0.18)';
+      // Espresso & Copper dark ledger note card
+      kineticCallout.style.background = '#241C17';
+      kineticCallout.style.border = '3px solid #EA8C55';
+      kineticCallout.style.borderRadius = '6px';
+      kineticCallout.style.boxShadow = '8px 12px 24px rgba(0,0,0,0.52)';
       kcKicker.style.display = 'block';
-      kcKicker.style.color = '#DC2626';
-      kcKicker.textContent = '📌 NOTE #' + (scIdx + 1);
-      kcBig.style.color = '#1E3A8A';
-      kcBig.style.background = '#FDE047';
+      kcKicker.style.color = '#EA8C55';
+      kcKicker.textContent = 'FIELD NOTE #' + (scIdx + 1);
+      kcBig.style.color = '#FEF3C7';
+      kcBig.style.background = 'rgba(234,140,85,0.20)';
       kcBig.style.padding = '2px 22px';
       kcBig.style.borderRadius = '8px';
-      kcBar.style.background = '#1D4ED8';
-      kcSub.style.color = '#1E3A8A';
+      kcBar.style.background = '#EA8C55';
+      kcSub.style.color = '#D6C3B3';
     } else if (tpl === 'T06_swiss_split') {
-      // GIANT oversized architectural Swiss poster typography (210px, filling 35-40% of frame!)
+      // GIANT oversized architectural Graphite & Cobalt Swiss poster typography
       kineticCallout.style.background = 'transparent';
       kineticCallout.style.border = 'none';
       kineticCallout.style.boxShadow = 'none';
       kineticCallout.style.padding = '8px 20px';
-      kcBig.style.fontSize = hasFactNum ? '156px' : '216px';
+      kcBig.style.fontSize = hasFactNum ? '156px' : '210px';
       kcBig.style.letterSpacing = '0.02em';
-      kcBig.style.color = th.splitMode === 'top_bot' ? th.topInk : '#111827';
+      kcBig.style.color = '#F8FAFC';
       if (th.splitMode === 'left_right') {
-        kineticCallout.style.background = '#FFFFFF';
-        kineticCallout.style.border = '6px solid #111827';
+        kineticCallout.style.background = 'rgba(19,22,28,0.94)';
+        kineticCallout.style.border = '5px solid #FACC15';
         kineticCallout.style.padding = '16px 40px';
       }
-      kcBar.style.background = th.splitMode === 'top_bot' ? th.accent2 : '#DC2626';
+      kcBar.style.background = '#FACC15';
       kcBar.style.width = '300px';
-      kcSub.style.color = th.splitMode === 'top_bot' ? th.topInk : '#111827';
+      kcSub.style.color = '#F8FAFC';
       kcSub.style.fontSize = '34px';
     } else if (tpl === 'T07_pitch_deck') {
-      // Modern Corporate Executive KPI Card
-      kineticCallout.style.background = '#FFFFFF';
-      kineticCallout.style.border = '2px solid #E2E8F0';
+      // Carbon & Electric Teal frosted-glass executive KPI card
+      kineticCallout.style.background = 'rgba(27,36,45,0.94)';
+      kineticCallout.style.border = '2px solid rgba(20,184,166,0.45)';
       kineticCallout.style.borderLeft = `12px solid ${accent}`;
       kineticCallout.style.borderRadius = '18px';
-      kineticCallout.style.boxShadow = '0 14px 36px rgba(15,23,42,0.10)';
+      kineticCallout.style.boxShadow = '0 18px 40px rgba(0,0,0,0.52)';
       kcKicker.style.display = 'block';
-      kcKicker.style.color = '#059669';
+      kcKicker.style.color = '#14B8A6';
       kcKicker.textContent = '▲ KEY METRIC · VERIFIED';
-      kcBig.style.color = '#0F294A';
-      kcBar.style.background = '#E2E8F0';
-      kcSub.style.color = '#64748B';
+      kcBig.style.color = '#F8FAFC';
+      kcBar.style.background = '#F97316';
+      kcSub.style.color = '#CBD5E1';
     } else if (tpl === 'T08_noir_spotlight') {
-      // Borderless cinematic gold spotlight headline
       kineticCallout.style.background = 'transparent';
       kineticCallout.style.border = 'none';
       kineticCallout.style.boxShadow = 'none';
-      kcBig.style.color = '#F5B041';
+      kcBig.style.color = '#F5B942';
       kcBig.style.fontSize = '106px';
-      kcBar.style.background = '#F5B041';
+      kcBar.style.background = '#F5B942';
       kcBar.style.width = '220px';
       kcSub.style.color = '#FAF5E8';
     } else if (tpl === 'T09_retro_terminal') {
-      // Hacker terminal command header + live ASCII progress bar meter!
-      kineticCallout.style.background = 'rgba(4,12,8,0.94)';
-      kineticCallout.style.border = '3px solid #22C55E';
+      // Deep Indigo & Mint terminal command header + live amber ASCII progress meter
+      kineticCallout.style.background = 'rgba(12,15,36,0.95)';
+      kineticCallout.style.border = '3px solid #34D399';
       kineticCallout.style.borderRadius = '6px';
       kineticCallout.style.boxShadow = 'none';
       kcKicker.style.display = 'block';
-      kcKicker.style.color = '#F59E0B';
+      kcKicker.style.color = '#FBBF24';
       kcKicker.textContent = `> STEP_0${scIdx + 1} :: EXEC`;
-      kcBig.style.color = '#22C55E';
+      kcBig.style.color = '#34D399';
       kcBig.style.fontSize = '84px';
       kcBar.style.display = 'none';
-      kcSub.style.color = '#86EFAC';
+      kcSub.style.color = '#A7F3D0';
       kcMeter.style.display = 'block';
-      kcMeter.style.color = '#F59E0B';
+      kcMeter.style.color = '#FBBF24';
       const pct = Math.round(easeOutCubic(clamp(p / 0.65, 0.12, 1)) * 100);
       const filled = Math.round(pct / 10);
       kcMeter.textContent = `[${'█'.repeat(filled)}${'░'.repeat(10 - filled)}] ${pct}%`;
     } else {
-      // T10_flat_pop_studio — Chunky white studio pill card!
-      kineticCallout.style.background = '#FFFFFF';
-      kineticCallout.style.border = '6px solid #111827';
+      // T10_flat_pop_studio — Dark Plum & Warm Peach studio pill card!
+      kineticCallout.style.background = '#221930';
+      kineticCallout.style.border = '5px solid #FB923C';
       kineticCallout.style.borderRadius = '999px';
       kineticCallout.style.padding = '20px 56px 22px';
-      kineticCallout.style.boxShadow = '0 16px 0 rgba(0,0,0,0.22)';
-      kcBig.style.color = th.bg;
-      kcBar.style.background = th.accent;
-      kcSub.style.color = '#111827';
+      kineticCallout.style.boxShadow = '0 14px 32px rgba(0,0,0,0.52)';
+      kcBig.style.color = '#F3E8FF';
+      kcBar.style.background = '#FB923C';
+      kcSub.style.color = '#FDBA74';
     }
 
     if (typeof co.count_to === 'number') {
@@ -1953,7 +1968,7 @@
     kcSub.textContent = co.sub || co.label || '';
   }
 
-  // ── 10 Template-Specific Caption Styles (100% Locked Position, Zero Jitter!) ──
+  // ── 10 Designer Dark-Theme Caption Styles (100% Locked Position, Zero Jitter!) ──
   function renderCaptions(sc, t, th, tpl) {
     const words = sc.words || [];
     if (!words.length) {
@@ -1969,80 +1984,85 @@
     const start = Math.floor(activeIdx / chunkSize) * chunkSize;
     const slice = words.slice(start, start + chunkSize);
 
-    // Style caption box per template
     captionBox.style.fontFamily = th.bodyFont;
-    let inactiveColor = '#FFFFFF';
+    let inactiveColor = '#F8FAFC';
     let activeColor = th.accent;
     let activeBg = 'transparent';
 
     if (tpl === 'T01_editorial_paper') {
-      captionBox.style.background = '#111827';
-      captionBox.style.border = '4px solid #111827';
-      captionBox.style.borderRadius = '8px';
-      captionBox.style.boxShadow = '0 14px 30px rgba(17,24,39,0.24)';
-      activeColor = '#FDE047';
+      captionBox.style.background = 'rgba(24,28,36,0.95)';
+      captionBox.style.border = '3px solid rgba(245,185,66,0.65)';
+      captionBox.style.borderRadius = '10px';
+      captionBox.style.boxShadow = '0 14px 32px rgba(0,0,0,0.55)';
+      inactiveColor = '#FFF5E1';
+      activeColor = '#F5B942';
     } else if (tpl === 'T02_chalkboard_academy') {
-      captionBox.style.background = 'rgba(17,37,31,0.92)';
-      captionBox.style.border = '4px dashed rgba(248,250,252,0.45)';
+      captionBox.style.background = 'rgba(18,36,30,0.94)';
+      captionBox.style.border = '4px dashed rgba(209,250,229,0.48)';
       captionBox.style.borderRadius = '18px';
       captionBox.style.boxShadow = 'none';
-      activeColor = '#FEF08A';
+      inactiveColor = '#D1FAE5';
+      activeColor = '#FBBF24';
     } else if (tpl === 'T03_blueprint_schematic') {
-      captionBox.style.background = 'rgba(6,22,46,0.94)';
+      captionBox.style.background = 'rgba(10,22,40,0.95)';
       captionBox.style.border = '3px solid #38BDF8';
       captionBox.style.borderRadius = '4px';
       captionBox.style.boxShadow = 'none';
+      inactiveColor = '#E2E8F0';
       activeColor = '#FDE047';
     } else if (tpl === 'T04_comic_halftone') {
-      captionBox.style.background = '#FEF08A';
-      captionBox.style.border = '6px solid #111827';
+      captionBox.style.background = '#222226';
+      captionBox.style.border = '5px solid #EF4444';
       captionBox.style.borderRadius = '12px';
-      captionBox.style.boxShadow = '10px 10px 0 #111827';
-      inactiveColor = '#111827';
-      activeColor = '#DC2626';
+      captionBox.style.boxShadow = '8px 8px 0 #09090B';
+      inactiveColor = '#F8FAFC';
+      activeColor = '#FACC15';
+      activeBg = '#EF4444';
     } else if (tpl === 'T05_notebook_doodle') {
-      captionBox.style.background = '#FFFFFF';
-      captionBox.style.border = '4px solid #1E3A8A';
+      captionBox.style.background = '#241C17';
+      captionBox.style.border = '3.5px solid #EA8C55';
       captionBox.style.borderRadius = '10px';
-      captionBox.style.boxShadow = '6px 8px 0 rgba(30,58,138,0.18)';
-      inactiveColor = '#1E3A8A';
-      activeColor = '#111827';
-      activeBg = '#FDE047'; // Fluorescent highlighter stroke behind spoken word!
+      captionBox.style.boxShadow = '0 12px 26px rgba(0,0,0,0.5)';
+      inactiveColor = '#FEF3C7';
+      activeColor = '#16110E';
+      activeBg = '#EA8C55';
     } else if (tpl === 'T06_swiss_split') {
-      captionBox.style.background = '#111827';
-      captionBox.style.border = 'none';
+      captionBox.style.background = '#1B202A';
+      captionBox.style.border = '3px solid #1D4ED8';
       captionBox.style.borderRadius = '0px';
       captionBox.style.boxShadow = 'none';
+      inactiveColor = '#F8FAFC';
       activeColor = '#FACC15';
     } else if (tpl === 'T07_pitch_deck') {
-      captionBox.style.background = '#0F294A';
-      captionBox.style.border = `3px solid ${th.accent}`;
+      captionBox.style.background = 'rgba(27,36,45,0.95)';
+      captionBox.style.border = '3px solid #14B8A6';
       captionBox.style.borderRadius = '18px';
-      captionBox.style.boxShadow = '0 14px 32px rgba(15,41,74,0.22)';
-      activeColor = '#38BDF8';
+      captionBox.style.boxShadow = '0 14px 36px rgba(0,0,0,0.52)';
+      inactiveColor = '#F8FAFC';
+      activeColor = '#14B8A6';
     } else if (tpl === 'T08_noir_spotlight') {
-      captionBox.style.background = 'rgba(10,11,15,0.86)';
-      captionBox.style.border = '2px solid rgba(245,176,65,0.45)';
+      captionBox.style.background = 'rgba(17,19,24,0.92)';
+      captionBox.style.border = '2px solid rgba(245,185,66,0.52)';
       captionBox.style.borderRadius = '10px';
       captionBox.style.boxShadow = '0 16px 36px rgba(0,0,0,0.65)';
       inactiveColor = '#FAF5E8';
-      activeColor = '#F5B041';
+      activeColor = '#F5B942';
     } else if (tpl === 'T09_retro_terminal') {
-      captionBox.style.background = '#040B07';
-      captionBox.style.border = '3px solid #22C55E';
+      captionBox.style.background = '#121633';
+      captionBox.style.border = '3px solid #34D399';
       captionBox.style.borderRadius = '4px';
       captionBox.style.boxShadow = 'none';
-      inactiveColor = '#86EFAC';
-      activeColor = '#F59E0B';
+      inactiveColor = '#A7F3D0';
+      activeColor = '#FBBF24';
     } else {
-      // T10_flat_pop_studio — Chunky white studio pill!
-      captionBox.style.background = '#FFFFFF';
-      captionBox.style.border = '5px solid #111827';
+      // T10_flat_pop_studio — Dark Plum & Warm Peach pill!
+      captionBox.style.background = '#221930';
+      captionBox.style.border = '4px solid #FB923C';
       captionBox.style.borderRadius = '999px';
-      captionBox.style.boxShadow = '0 12px 0 rgba(0,0,0,0.22)';
-      inactiveColor = '#111827';
-      activeColor = '#FFFFFF';
-      activeBg = th.bg;
+      captionBox.style.boxShadow = '0 12px 28px rgba(0,0,0,0.52)';
+      inactiveColor = '#F3E8FF';
+      activeColor = '#140F1C';
+      activeBg = '#FB923C';
     }
 
     captionBox.innerHTML = '';
@@ -2051,7 +2071,7 @@
       prompt.className = 'cap-word';
       prompt.style.fontFamily = th.bodyFont;
       prompt.style.fontSize = '50px';
-      prompt.style.color = '#22C55E';
+      prompt.style.color = '#34D399';
       prompt.textContent = '>';
       captionBox.appendChild(prompt);
     }
@@ -2095,12 +2115,12 @@
     const th = applySeasonOverride(getTemplateTheme(tpl, scIdx, sc), MANIFEST);
 
     // 1. Locked Progress Bar, Top Meta & Watermark
-    progressTrack.style.background = tpl === 'T06_swiss_split' ? 'rgba(255,255,255,0.28)' : th.isLight ? 'rgba(17,24,39,0.14)' : 'rgba(255,255,255,0.18)';
+    progressTrack.style.background = 'rgba(255,255,255,0.16)';
     progressFill.style.width = `${clamp((t / duration) * 100, 0, 100).toFixed(2)}%`;
     progressFill.style.background = tpl === 'T06_swiss_split' ? th.accent2 : th.accent;
 
     topMeta.style.fontFamily = th.bodyFont;
-    topMeta.style.color = tpl === 'T06_swiss_split' ? th.topInk : th.isLight ? th.ink : th.muted;
+    topMeta.style.color = tpl === 'T06_swiss_split' ? th.topInk : th.muted;
     const seasonTag = MANIFEST.style_season ? ` · ${MANIFEST.style_season}` : '';
     const metaLabels = {
       T01_editorial_paper: [`FACTECK · REPORT${seasonTag}`, `PART 0${scIdx + 1} / 0${scenes.length}`],
@@ -2131,18 +2151,18 @@
     topMeta.style.right = tpl === 'T09_retro_terminal' ? '56px' : '52px';
 
     watermark.style.fontFamily = th.bodyFont;
-    watermark.style.color = th.isLight ? 'rgba(17,24,39,0.42)' : 'rgba(255,255,255,0.46)';
+    watermark.style.color = 'rgba(255,255,255,0.46)';
     watermark.textContent = `FACTECK`;
 
     // 2. Rock-solid Captions
     renderCaptions(sc, t, th, tpl);
 
-    // 3. 100% Static Cached Canvas Backdrop (with cached Depth-of-Field blur on closeup/pov for 2x render speed!)
+    // 3. 100% Static Cached Canvas Backdrop (with cached Depth-of-Field blur on closeup/pov/ui_cutaway!)
     const shot = sc.shot || 'wide';
-    const wantBlur = (shot === 'closeup' || shot === 'pov');
+    const wantBlur = (shot === 'closeup' || shot === 'pov' || shot === 'ui_cutaway');
     bgCanvas.style.filter = 'none';
     const bgOff = getBgCanvas(tpl, scIdx, sc, th);
-    const blurKey = wantBlur ? `blur_${tpl}_${scIdx}_${sc.prop || ''}_${th.bg}_${th.accent}` : null;
+    const blurKey = wantBlur ? `blur_${tpl}_${scIdx}_${sc.prop || ''}_${sc.setting || ''}_${th.bg}_${th.accent}` : null;
     let drawSrc = bgOff;
     if (wantBlur) {
       if (BG_CACHE.has(blurKey)) {
@@ -2182,19 +2202,19 @@
       drawCharacter(actorLayer, { cx: 185, floorY, scale: 0.70, gesture: 'celebrate', emotion: 'confident', flip: 1, role: 'founder', side_color: '#10B981', mood_light: sc.mood_light, label: sc.split_left?.label || 'WINNER', phase: 0 }, th, tpl, t, sceneT);
       drawCharacter(actorLayer, { cx: 365, floorY, scale: 0.60, gesture: 'hold_prop', emotion: 'confident', flip: -1, role: 'user', side_color: '#2563EB', mood_light: sc.mood_light, prop_hand: 'phone', phase: 1 }, th, tpl, t, sceneT);
       drawLiteralProp(propLayer, sc.right_prop || 'blockbuster_store', 810, 585, 0.68, th, tpl, t, p, sc, sceneT);
-      drawCharacter(actorLayer, { cx: 810, floorY, scale: 0.82, gesture: 'shock', emotion: 'overwhelmed', flip: -1, role: 'giant_ceo', side_color: '#E11D48', mood_light: 'tense_red', has_crown: true, label: sc.split_right?.label || 'RIVAL', phase: 2 }, th, tpl, t, sceneT);
+      drawCharacter(actorLayer, { cx: 810, floorY, scale: 0.82, gesture: 'shock', emotion: 'overwhelmed', flip: -1, role: 'giant_ceo', side_color: '#EF4444', mood_light: 'tense_red', has_crown: true, label: sc.split_right?.label || 'RIVAL', phase: 2 }, th, tpl, t, sceneT);
 
       splitHeaders.style.display = 'grid';
       splitLTitle.textContent = sc.split_left?.label || 'NEW ERA';
       splitLSub.textContent = sc.split_left?.sub || 'WINNER';
       splitRTitle.textContent = sc.split_right?.label || 'OLD WAY';
       splitRSub.textContent = sc.split_right?.sub || 'OBSOLETE';
-      for (const [hdr, col] of [[splitHdrL, '#1D4ED8'], [splitHdrR, '#E11D48']]) {
+      for (const [hdr, col] of [[splitHdrL, '#38BDF8'], [splitHdrR, '#EF4444']]) {
         hdr.style.fontFamily = th.headFont;
-        hdr.style.background = th.isLight ? '#FFFFFF' : 'rgba(10,14,24,0.88)';
+        hdr.style.background = 'rgba(10,14,24,0.92)';
         hdr.style.border = `4px solid ${col}`;
         hdr.querySelector('.split-hdr-title').style.color = col;
-        hdr.querySelector('.split-hdr-sub').style.color = th.isLight ? '#111827' : '#E2E8F0';
+        hdr.querySelector('.split-hdr-sub').style.color = '#E2E8F0';
       }
       kineticCallout.style.display = 'none';
     } else if (shot === 'closeup') {
@@ -2206,7 +2226,7 @@
       const cuWrap = el('g', { 'clip-path': 'url(#closeup-stage-clip)' }, actorLayer);
 
       const cuRole = sc.closeup_role || 'founder';
-      const cuSide = sc.closeup_color || (cuRole === 'giant_ceo' || cuRole === 'ceo' ? '#E11D48' : '#2563EB');
+      const cuSide = sc.closeup_color || (cuRole === 'giant_ceo' || cuRole === 'ceo' ? '#EF4444' : '#38BDF8');
       const cuEmotion = sc.emotion || 'shocked';
       const cuX = sc.prop && sc.prop !== 'none' ? 320 : 540;
       drawCharacter(cuWrap, {
@@ -2235,6 +2255,30 @@
         window.FACTECK_CINEMA.drawPovHandsShot(povWrap, sc, th, tpl, t, p, sceneT);
       }
       renderCallout(sc, th, tpl, scIdx, sceneT, p);
+    } else if (shot === 'ui_cutaway') {
+      // Shot Type 5: Full-Screen Motion Graphic / Custom UI Cutaway (hero diagram fills center stage!)
+      splitHeaders.style.display = 'none';
+      const cutEnter = easeOutCubic(clamp(sceneT / 0.24, 0, 1));
+      const cutFrame = el('g', { opacity: clamp(cutEnter * 1.4, 0, 1).toFixed(3) }, backLayer);
+      el('rect', {
+        x: 68, y: 392, width: 944, height: 936, rx: 28,
+        fill: 'rgba(12,16,24,0.88)', stroke: th.accent, 'stroke-width': 3.5
+      }, cutFrame);
+      el('rect', { x: 68, y: 392, width: 944, height: 54, rx: 28, fill: 'rgba(255,255,255,0.04)' }, cutFrame);
+      const isCctvCut = sc.overlay === 'cctv';
+      const cutLbl = el('text', {
+        x: isCctvCut ? 540 : 104,
+        y: isCctvCut ? 444 : 428,
+        'text-anchor': isCctvCut ? 'middle' : 'start',
+        fill: th.accent,
+        'font-family': "'JetBrains Mono', monospace",
+        'font-size': isCctvCut ? 16 : 22,
+        'font-weight': 800,
+        'letter-spacing': isCctvCut ? 1.5 : 3
+      }, cutFrame);
+      cutLbl.textContent = sc.cutaway_title || 'LIVE SYSTEM TELEMETRY · CUTAWAY';
+      drawLiteralProp(propLayer, propName, 540, 875, 1.24, th, tpl, t, p, sc, sceneT);
+      renderCallout(sc, th, tpl, scIdx, sceneT, p);
     } else {
       // Shot Type 1: Wide Establishing Scene (3-layer grounded scenery + interacting 2-5 character cast!)
       splitHeaders.style.display = 'none';
@@ -2249,14 +2293,14 @@
       window.FACTECK_CINEMA.drawInWorldOverlayAndFX(fgLayer, sc, th, t, p, sceneT);
     }
 
-    // 5. Fact Number Stamp (Quick Facts pillar — template-styled!)
+    // 5. Fact Number Stamp (Quick Facts pillar — dark-theme styled!)
     if (sc.fact_number !== undefined && sc.fact_number !== null && sc.fact_number !== '') {
       factBadge.style.display = 'flex';
       factBadge.textContent = `#${sc.fact_number}`;
       factBadge.style.fontFamily = th.headFont;
-      factBadge.style.background = tpl === 'T04_comic_halftone' ? '#DC2626' : tpl === 'T10_flat_pop_studio' ? '#FFFFFF' : th.accent;
-      factBadge.style.color = tpl === 'T10_flat_pop_studio' ? th.bg : (th.isLight || tpl === 'T04_comic_halftone' ? '#FFFFFF' : '#111827');
-      factBadge.style.border = `5px solid ${th.isLight ? '#111827' : '#FFFFFF'}`;
+      factBadge.style.background = tpl === 'T04_comic_halftone' ? '#EF4444' : th.accent;
+      factBadge.style.color = (tpl === 'T04_comic_halftone' || tpl === 'T06_swiss_split') ? '#FFFFFF' : '#0D0F14';
+      factBadge.style.border = '4px solid #F8FAFC';
       factBadge.style.borderRadius = tpl === 'T10_flat_pop_studio' ? '999px' : tpl === 'T06_swiss_split' ? '0px' : '18px';
       const fEnter = easeOutCubic(clamp(sceneT / 0.22, 0, 1));
       factBadge.style.opacity = clamp(fEnter * 1.4, 0, 1).toFixed(3);

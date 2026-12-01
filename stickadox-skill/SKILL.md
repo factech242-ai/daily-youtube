@@ -1,11 +1,11 @@
 ---
 name: faceless-shorts
-description: Make monetization-ready, high-retention FACTECK YouTube Shorts / TikToks / Reels strictly focused on real-world Facts & Tech across 3 rotating pillars — Tech & Company Journeys (journey), Rapid-Fire Quick Facts (quick_facts), and How Real Tech & Hidden Systems Work (tech_explainer) — NEVER weird or sci-fi "What If" hypotheticals. Permanently retires the legacy dark-neon wireframe template and enforces strict 10-template point-to-point Stickman round-robin rotation (T01_editorial_paper through T10_flat_pop_studio — ZERO repeats within 10 consecutive scheduled days). Every 28-38s Short (85-110 conversational spoken words, 8-10 rapid scenes) uses a 100% rock-solid static camera (ZERO zoom, pan, zoompan, or wobble), 18 literal story-matched vector props, natural creator voiceover (en-US-AndrewNeural / en-US-BrianNeural at +4% to +8% rate, +0Hz, FFmpeg silenceremove >150ms), subtle sidechain-ducked music (-24 dB) + crisp SFX, strict <3.8 MB H.264/AAC compression (Make.com 512 MB/month cap), and gap-free 8/day scheduling in weekly-batch/queue.json. Automatically triggers a batch when the user asks to generate videos.
+description: Make monetization-ready, Stickadox-grade FACTECK YouTube Shorts / TikToks / Reels strictly focused on real-world Facts & Tech across 3 rotating pillars — Tech & Company Journeys (journey), Rapid-Fire Quick Facts (quick_facts), and How Real Tech & Hidden Systems Work (tech_explainer) — NEVER weird or sci-fi "What If" hypotheticals. Permanently retires the legacy dark-neon wireframe template and enforces strict 10-template Designer Dark-Theme round-robin rotation (T01 Obsidian & Burnished Gold through T10 Dark Plum & Warm Peach — ZERO flat #000000 voids, ZERO repeats within 10 consecutive scheduled days, automatic 45-day seasonal evolution). Every 28-38s Short (85-110 conversational spoken words, 8-10 rapid scenes) uses a 100% rock-solid static camera (ZERO zoom, pan, zoompan, or wobble), 5 static-per-cut cinematic shot framings (wide, closeup, topdown, pov, ui_cutaway), rim-lit multi-character casts in distinct outfits (hoodies, lab coats, suits, caps, backpacks, glasses) with animated facial acting, 3-4 bespoke precision visual modules, 3-layer dark scenery, natural creator voiceover (en-US-AndrewNeural / en-US-BrianNeural at +4% to +8% rate, +0Hz, FFmpeg silenceremove >150ms, -14 LUFS broadcast master), 10 beat-synced cinema micro-SFX + subtle sidechain-ducked dark cinema pulse (-23 dB), strict <3.8 MB H.264/AAC compression (Make.com 512 MB/month cap), and gap-free 8/day scheduling in weekly-batch/queue.json. Automatically triggers a batch when the user asks to generate videos.
 ---
 
-# FACTECK Faceless Shorts Engine (v5.0 — 10-Template Point-to-Point Stickman System)
+# FACTECK Faceless Shorts Engine (v7.0 — Stickadox-Grade Dark Studio System)
 
-Build monetization-ready, documentary-grade vertical Shorts (`1080×1920`, `30 fps`, `28–38s`, strictly `< 3.8 MB` each) for **FACTECK** using **10 completely distinct, point-to-point Stickman templates** (`T01` through `T10`) — with the old single-template dark-neon wireframe permanently retired and blocked.
+Build monetization-ready, Stickadox-grade vertical Shorts (`1080×1920`, `30 fps`, `28–38s`, strictly `< 3.8 MB` each) for **FACTECK** using **10 Designer Dark-Theme Studio Palettes** (`T01` through `T10`, with zero flat `#000000` voids and the legacy wireframe template permanently retired and blocked).
 
 ---
 
@@ -16,7 +16,7 @@ Build monetization-ready, documentary-grade vertical Shorts (`1080×1920`, `30 f
 - Every script must be **100% real-world, verified Facts & Tech**.
 
 ### Approved 3 Rotating FACTECK Pillars (Rotate Evenly — Zero Back-to-Back Pillar Repeats)
-1. **Pillar A — Tech & Company Journeys (`journey`):** Fast-paced 30–38s origin stories, pivots, and rivalries of real tech/business icons (*NVIDIA from Denny's booth to $3T, How TSMC controls 90% of advanced chips, How Netflix destroyed Blockbuster, How YouTube started as a dating site, Samsung from noodles to smartphones*).
+1. **Pillar A — Tech & Company Journeys (`journey`):** Fast-paced 30–38s origin stories, pivots, disasters, and rivalries of real tech/business icons (*Knight Capital $440M in 45 Minutes, NVIDIA from Denny's booth to $3T, How TSMC controls 90% of advanced chips, How Netflix destroyed Blockbuster, How YouTube started as a dating site, Samsung from noodles to smartphones*).
 2. **Pillar B — Rapid-Fire Quick Facts (`quick_facts`):** Ultra-snappy numbered countdowns (`7 Wild Tech Facts`, `7 Crazy AI Facts`, `7 Engineering Facts`) with animated `#1..#7` badges and 1 punchy verified sentence per fact (~3.5s/fact).
 3. **Pillar C — How Real Tech & Hidden Systems Work (`tech_explainer`):** Crystal-clear visual explainers of everyday & hidden infrastructure (*Undersea internet cables, GPS with zero internet, Noise-canceling headphones, Microchips from sand, Face ID infrared dots, Encryption*).
 
@@ -28,69 +28,69 @@ Build monetization-ready, documentary-grade vertical Shorts (`1080×1920`, `30 f
 
 ---
 
-## 2. Non-Negotiable Core Visual & Technical Quality Rules (v6.0 Stickadox-Level Precision — Apply to ALL 10 Templates)
+## 2. Non-Negotiable Core Visual & Technical Quality Rules (v7.0 Stickadox-Grade Dark Studio)
 
-1. **Custom Per-Video Precision Motion Graphics (`renderer/cinema_fx.js` — ≥ 3–4 Bespoke Modules per Video):**
-   - Never reuse the same generic box/card layout across videos. Every Short MUST include **3–4 bespoke story-matched visual modules**:
-     - **Precision Gauges & Meters:** `speedometer_gauge` (animated sweeping needle + redline shatter cracks), `stability_meter` (vertical segmented health/power bar), `dual_bar_compare` (side-by-side animated comparison bars), ticking numeric counters.
-     - **Bespoke Technical & Story Diagrams:** `dual_crossing_graph` (two opposing curves crossing at a glowing milestone ring), `world_radar_map` (vector landmass + pulsing radar rings + animated trajectory arc), `topdown_server_grid` (overhead datacenter/grid with pulsing rogue node), `neural_circuit_net` (multi-layer firing pulses), `flip_calendar` (mechanical split-flap date/time flipper).
-     - **Authentic In-World UI Overlays:** `overlay: "cctv"` (`● REC` blinking indicator + live `HH:MM:SS:FF` timecode + viewfinder brackets), `phone_notification_ui` (screen-accurate smartphone with sliding critical push alert), `pov_hands_action` (interactive server/kill-switch console).
-     - **Tactile Micro-Effects:** `impact_stamp` (`SOLVED`, `REJECTED`, `THREAT`, `BANKRUPT`, `WIPEOUT`), `shatter_cracks: true` (crisp radiating fracture vectors), afterimage motion trails, and `particle_burst: true`.
-2. **Rim-Lit Multi-Character Acting & 4 Cinematic Shot Framings (Solo-Stickman Permanently BANNED):**
-   - **Directional Rim-Light & Expressive Face Library:** Every stickman gets a crisp directional rim-light edge (`mood_light`: `warm_gold`, `cool_cyan`, `tense_red`, `emerald_win`), distinct outfits (hoodies, lab coats, ties, glasses, crowns, briefcases, headsets, laptops, smartphones), and synced expressive faces (shocked `'O'` mouth + animated sweat drop, worried wavy squiggle mouth, confident talking smile, skeptical smirk, furrowed focus, glowing breakthrough eyes).
-   - **4 Static-Per-Cut Shot Framings (Cycle So No Two Consecutive Scenes Match):**
-     1. **`wide`** — Full 3-layer grounded scene with interacting 2–5 character cast (`pitch_to_ceo`, `david_vs_goliath`, `engineers_collab`, `crowd_migration`, `rivalry_clash`, `facts_crew`) + central bespoke diagram/prop.
-     2. **`closeup`** — Heroic rim-lit reaction close-up (`2.05×` head & shoulders) over a **softly blurred depth-of-field background** (`blur(7px)`) + UI card or slamming impact stamp.
-     3. **`topdown`** — Bird's-eye strategic view (`topdown_server_grid`, `world_radar_map`, overhead crowds/grids).
-     4. **`pov`** — First-person hands-on insert with blurred DOF background and rim-lit stickman hands pressing buttons/kill-switches or interacting with props.
-3. **Cinematic 2D Lighting & Atmosphere (Bitrate-Safe):**
-   - Soft diagonal volumetric light shafts (light templates) / overhead spotlight cones (dark templates), subtle background DOF blur on `closeup`/`pov`, and 12 gentle slow-drifting ambient dust motes (ZERO noisy film grain so H.264 stays `< 3.8 MB`).
-4. **100% Rock-Solid Static Camera:**
+1. **Stickadox-Grade Rim-Lit Multi-Character Acting (Solo-Stickman Permanently BANNED):**
+   - **Styled Silhouettes (Not Bare Stick Figures):** Every scene features **2 to 5+ role-coded characters** (or crowds) in crisp outfits: hoodies (`founder`/`engineer`/`challenger`), lab coats + headsets (`scientist`/`specialist`), tailored suits + ties + crowns + briefcases (`ceo`/`rival`/`giant_ceo`), baseball caps (`has_cap`), backpacks (`has_backpack`), glasses, laptops, clipboards, and smartphones.
+   - **Glowing Directional Rim-Lighting:** Every character head, shoulder, and limb carries a luminous colored rim-light contour (`2–5px` bright edge + soft outer halo) shifting dynamically by scene mood (`mood_light`: `warm_gold`, `cool_cyan`, `tense_red`, `emerald_win`).
+   - **Animated Facial Expressions & Micro-Acting:** Never freeze a blank face. Sync expressive eyes, eyebrows, and mouths to narration beats: `confident` talking smile, `shocked` (`O`-mouth + animated sweat drop), `worried`/`overwhelmed` (wavy squiggle mouth), `crying` (animated cascading tears!), `smirk` (cocky angled smirk), `focused` (furrowed concentration), and `breakthrough` (glowing golden eyes + burst).
+2. **5 Cinematic Static-Per-Cut Shot Framings (Cycle So No Two Consecutive Scenes Match):**
+   1. **`wide`** — 3-layer grounded dark scenery (`setting`: `office_skyline`, `trading_floor`, `datacenter`, `lab` with distant silhouettes + glowing floor sheen) + interacting 2–5 character cast + central bespoke diagram/prop.
+   2. **`closeup`** — Dramatic rim-lit reaction close-up (`2.05×` head & shoulders, cleanly clipped above captions) over a **cached softly blurred DOF background** (`blur(7px)`) + UI alert or slamming impact stamp.
+   3. **`topdown`** — Bird's-eye strategic view (`topdown_server_grid`, `world_radar_map`, overhead maps/grids/crowds).
+   4. **`pov`** — First-person hands-on insert over blurred DOF backdrop with rim-lit hands slamming a deploy/kill-switch button, console, or smartphone.
+   5. **`ui_cutaway`** — Full-stage elevated dark frosted-glass motion-graphic / telemetry cutaway (`dual_crossing_graph`, `speedometer_gauge`, `neural_circuit_net`, `world_radar_map`, etc.) filling the center canvas with zero clutter.
+3. **Custom Per-Video Precision Motion Graphics (`renderer/cinema_fx.js` — ≥ 3–4 Bespoke Modules per Video):**
+   - **Precision Gauges & Meters:** `speedometer_gauge` (sweeping needle + redline shatter cracks), `stability_meter`, `dual_bar_compare`, ticking numeric counters.
+   - **Bespoke Technical & Story Diagrams:** `dual_crossing_graph` (crossing curves + glowing milestone ring), `world_radar_map` (vector landmasses + radar rings + trajectory arc), `topdown_server_grid` (8-node grid w/ pulsing rogue server), `neural_circuit_net`, `flip_calendar`.
+   - **Authentic In-World UI Overlays & Tactile Micro-Effects:** `overlay: "cctv"` (`● REC` + `CAM-04` + live `HH:MM:SS:FF` timecode + viewfinder brackets), `phone_notification_ui`, `impact_stamp` (`WIPEOUT`, `REJECTED`, `BANKRUPT`, `SOLVED`, `THREAT`), `shatter_cracks: true`, and `particle_burst: true`.
+4. **Cinematic 2D Dark Lighting & Atmosphere (Bitrate-Safe):**
+   - Rich radial depth gradients (NEVER flat `#000000` voids), soft volumetric window/overhead light shafts, cached background DOF blur (`blur(7px)`) on `closeup`/`pov`/`ui_cutaway`, and 12 slow-drifting ambient dust motes (ZERO noisy film grain).
+5. **100% Rock-Solid Static Camera:**
    - **ZERO** full-frame zooming, **ZERO** FFmpeg `zoompan`, **ZERO** panning, **ZERO** sine-wave camera wobble or pixel jitter (`#camera-rig { transform: none !important; }`). Dynamism comes strictly from clean shot cuts and smoothly eased scene elements.
-5. **Literal Story-Matched Vector Props (18 Classic + 9 Precision Modules = 27 Props) & Zero Legacy Dark-Neon Fallback:**
-   - Legacy `dark_neon` / `dark_neon_grid` / `holo_card` is permanently deleted and rejected in code.
 6. **Strict `< 3.8 MB` File-Size Cap (Make.com 512 MB/month Limit):**
    - `1080×1920`, `30 fps`, `libx264` (`-crf 26 -maxrate 680k -bufsize 1360k -pix_fmt yuv420p`) + `aac` `96k` `48 kHz` + `-movflags +faststart`. Every `.mp4` must pass `scripts/verify.py` (`28–38s`, strictly `< 3.8 MB`).
 
 ---
 
-## 3. The 10 Point-to-Point Stickman Templates (Strict Round-Robin `T01 → T10 → T01`)
+## 3. The 10 Designer Dark-Theme Palettes (Strict Round-Robin `T01 → T10 → T01`)
 
-Every template has its own unique **background texture/canvas, stickman drawing style, typography, callout/badge layout, caption bar design, and scene framing** (NOT color swaps):
+Every template has a completely distinct **designer dark color world, surface texture, typography, callout card, and caption bar design** — ZERO flat black voids, ZERO light/white glare:
 
-| ID | Template Name | Canvas & Texture | Stickman Drawing Style | Typography | Callout & Captions |
+| ID | Template Name | Designer Dark Color World | Base / Surface / Accents | Typography | Signature Visual Identity |
 | --- | --- | --- | --- | --- | --- |
-| **`T01`** | `T01_editorial_paper` | Cream/off-white subtle grid paper, crimson/navy editorial block & top magazine rule | Bold matte-black ink silhouette + crimson tie accent | `Roboto Slab` + `Inter` | Hard-shadow editorial stat card; dark ink caption bar w/ gold highlight |
-| **`T02`** | `T02_chalkboard_academy` | Matte classroom green chalkboard, chalk-dust smudges, wooden tray w/ chalk & eraser | Sketchy white/pastel-yellow chalk strokes + hand-drawn chalk arrow | `Humor Sans` | Dashed chalk oval/equation callout; chalk-bordered slate captions |
-| **`T03`** | `T03_blueprint_schematic` | Deep CAD navy, 24px/96px technical grid, crosshairs, margin rulers & title block | Precision white/cyan CAD drafting lines, hollow compass joints & height bracket | `JetBrains Mono` | Dashed CAD bracket readout + `[ SPEC_0X // CAD ]` prop frame; cyan-bordered captions |
-| **`T04`** | `T04_comic_halftone` | Warm yellow/cream Ben-Day halftone dots + thick `11px` black comic panel borders | Heavy matte-black comic ink w/ white specular shine + jagged action starburst | `Comic Neue` | Tilted comic banner w/ hard black drop shadow; yellow comic narration captions |
-| **`T05`** | `T05_notebook_doodle` | College-ruled notebook paper, red double margin line & 3 punched binder holes | Double-traced blue Bic ballpoint-pen stickman w/ hollow paper head | `Humor Sans` + `Inter` | Tilted pinned yellow sticky-note + fluorescent highlighter behind stat & active caption word |
-| **`T06`** | `T06_swiss_split` | High-contrast 50/50 split-color canvas (alternating Top/Bottom & Left/Right splits) | Minimalist Bauhaus/Swiss geometric monochrome stickman (sharp unrounded caps) | `Bebas Neue` (`216px`!) | Giant oversized kinetic poster typography filling 35–40% of frame; zero-radius Swiss captions |
-| **`T07`** | `T07_pitch_deck` | Clean light-gray executive canvas w/ elevated white Keynote shadow slide cards | Sleek corporate navy stickman w/ colored necktie & round glasses | `Space Grotesk` | Executive KPI metric card (`▲ KEY METRIC`); frosted navy corporate pill captions |
-| **`T08`** | `T08_noir_spotlight` | Deep matte charcoal stage + warm-amber overhead volumetric spotlight cone & floor pool | High-contrast warm-ivory silhouette stickman w/ gold rim-light & stage shadow | `Roboto Slab` + `Inter` | Borderless cinematic metallic-gold typography; sleek gold-hairline subtitle bar |
-| **`T09`** | `T09_retro_terminal` | Matte obsidian CRT screen, traffic-light terminal chrome, subtle static scanlines | Crisp emerald-green phosphor outline stickman w/ amber visor eyes & `[ACTOR::LIVE]` | `JetBrains Mono` | `> STEP_0X :: EXEC` command box + live `[████████░░]` ASCII meter; `>` prompt captions |
-| **`T10`** | `T10_flat_pop_studio` | Rich matte Teal, Coral, Indigo, Ochre, Plum studio backdrops snap-changing per scene | Matte-black smooth stickman wrapped in thick `14px` crisp white studio sticker cutout | `Montserrat` | Chunky rounded white studio pill-badge counter & rounded white pill captions |
+| **`T01`** | `T01_editorial_paper` | **Obsidian & Burnished Gold** | `#0D0F14` / `#181C24` / `#F5B942` + `#FFF5E1` | `Roboto Slab` + `Inter` | Architectural gold grid, gold masthead rule, obsidian editorial KPI card & gold-bordered captions |
+| **`T02`** | `T02_chalkboard_academy` | **Deep Forest Slate & Amber** | `#0C1814` / `#152922` / `#FBBF24` + `#D1FAE5` | `Humor Sans` | Emerald chalkboard dust, walnut chalk tray, dashed amber chalk oval & chalk-mint captions |
+| **`T03`** | `T03_blueprint_schematic` | **Midnight Blueprint Navy** | `#0A1628` / `#132642` / `#38BDF8` + `#E2E8F0` | `JetBrains Mono` | Major/minor CAD grid, registration crosshairs, scale rulers, `[ SPEC_0X // CAD ]` frames |
+| **`T04`** | `T04_comic_halftone` | **Charcoal & Editorial Crimson** | `#141416` / `#222226` / `#EF4444` + `#F8FAFC` | `Comic Neue` | Matte charcoal graphic-novel panel, crimson Ben-Day halftone dots, dark crimson starburst |
+| **`T05`** | `T05_notebook_doodle` | **Espresso & Copper** | `#16110E` / `#241C17` / `#EA8C55` + `#FEF3C7` | `Humor Sans` + `Inter` | Warm dark espresso ledger lines, copper double-margin & binder rings, copper-highlighted captions |
+| **`T06`** | `T06_swiss_split` | **Graphite & Cobalt** | `#13161C` / `#1D4ED8` split / `#F8FAFC` + `#FACC15` | `Bebas Neue` (`210px`!) | Bold 50/50 cobalt/graphite split poster, giant architectural typography, zero-radius captions |
+| **`T07`** | `T07_pitch_deck` | **Carbon & Electric Teal** | `#0F1419` / `#1B242D` glass / `#14B8A6` + `#F97316` | `Space Grotesk` | Elevated frosted dark-glass slide deck, electric teal accent bar, telemetry KPI card |
+| **`T08`** | `T08_noir_spotlight` | **Gunmetal Noir & Spotlight Ivory** | `#111318` / `#1C1F28` / `#F5B942` + `#FAF5E8` | `Roboto Slab` + `Inter` | Velvet gunmetal stage, warm gold overhead volumetric spotlight cone, ivory rim-lit cast |
+| **`T09`** | `T09_retro_terminal` | **Deep Indigo & Mint** | `#0C0F24` / `#161B3B` / `#34D399` + `#FBBF24` | `JetBrains Mono` | Deep indigo CRT console, mint scanlines, live amber `[████████░░]` ASCII progress meter |
+| **`T10`** | `T10_flat_pop_studio` | **Dark Plum & Warm Peach** | `#140F1C` / `#221930` / `#FB923C` + `#F3E8FF` | `Montserrat` | Moody plum cyclorama arch, warm peach rim accents, rounded plum/peach studio pill captions |
 
-### Strict 10-Day Rotation & Queue Enforcement
-- Every script JSON and every entry in `weekly-batch/queue.json` MUST include `template_id` (`"T01"`–`"T20"`), `template_name`, and `style_season` (`"S1"`, `"S2"`, etc.).
-- Assign strictly round-robin across the 10 `active_templates` in `weekly-batch/style_state.json`.
-- `weekly-batch/upload_drip.py` `validate_queue()` rejects any queue where a `template_id` repeats within **10 consecutive pending days**!
-
-### Automatic 45-Day Template Refresh & Evolution System (`weekly-batch/style_state.json`)
-- State file `weekly-batch/style_state.json` tracks: `current_season` (starting at `S1`), `last_refresh_date`, `refresh_interval_days: 45`, `active_templates` (10 active IDs), `template_usage_counts`, `retired_templates`, `season_overrides`, and `season_history`.
-- **Mandatory Batch Start Check:** At the start of every new batch (`scripts/style_evolution.py`, called automatically by `assign_visual_dna.py`, `build_batch56_scripts.py`, and `render_batch56_wave.py`), evaluate `(current_date - last_refresh_date) >= 45 days`.
-- **Automatic Style Season Upgrade (`S1 → S2 → S3 …`):** Whenever `>= 45` days have passed, automatically:
-  1. **Swap Out 4–5 Most-Used Templates:** Move the 4–5 highest-usage active templates into `retired_templates` (so they are never immediately repeated) and activate 4–5 brand-new Stickman templates from the `T11`–`T20` next-season catalog (`T11_vintage_newspaper`, `T12_risograph_print`, `T13_bauhaus_grid`, `T14_craft_cardboard`, `T15_isometric_lab`, `T16_minimal_monochrome`, `T17_pastel_magazine`, `T18_cyber_amber_hud`, `T19_whiteboard_marker`, `T20_museum_plaque`).
-  2. **Evolve Remaining 5–6 Templates:** Generate fresh `season_overrides` (evolved accent colors, caption highlight tints, and cut-transition accents) applied live by `renderer/scene.html` so the channel visibly levels up every 45–60 days.
-  3. **Preserve All Core Quality Guardrails:** Every auto-refreshed template strictly obeys (a) 100% rock-solid static camera (zero zoom/pan/wobble), (b) literal story-matched props, (c) natural human voiceover + subtle `-24 dB` music/SFX, and (d) `< 3.8 MB` file-size cap.
-  4. **Update State & Queue Logs:** Increment `current_season`, update `last_refresh_date` in `weekly-batch/style_state.json`, and log `style_season` on every entry in `weekly-batch/queue.json`.
+### Strict 10-Day Rotation & Automatic 45-Day Template Refresh (`weekly-batch/style_state.json`)
+- Every script JSON and `weekly-batch/queue.json` entry MUST include `template_id`, `template_name`, and `style_season` (`"S1"`, `"S2"`, etc.) rotating strictly across the 10 `active_templates` (zero repeats in 10 consecutive days, enforced by `validate_queue()`).
+- At the start of every batch (`scripts/style_evolution.py`), check `(current_date - last_refresh_date) >= 45 days`. When triggered, automatically swap 4–5 most-used templates into `retired_templates`, activate 4–5 designer dark reserve templates from `T11`–`T20`, evolve `season_overrides` for the remaining 5–6, increment `current_season`, and keep all core quality & `< 3.8 MB` guardrails locked.
 
 ---
 
-## 4. Natural Human Voiceover & Cinema Audio Mix
-- **Voice:** `en-US-AndrewNeural` (primary) / `en-US-BrianNeural` (fallback) at natural **`+4%` to `+8%`** rate, **`+0Hz`** pitch (NEVER robotic `+18%`).
-- **Pacing & Mastering (`scripts/tts.py`):** FFmpeg `silenceremove` trimming dead-air pauses `> 150ms` + gentle `acompressor` + warm clarity EQ + `loudnorm I=-16 TP=-1.5`.
-- **3-Layer Mix (`scripts/sfx.py`):** Voiceover `0 dB` + subtle copyright-free music bed at **`-24 dB`** sidechain-ducked under narration (`dark_ambient_bgm.wav` for moody templates `T08`/`T09`/`T18`/`T20`; `editorial_beat_bgm.wav` for all others) + crisp transition/reveal SFX at `-13 dB`.
+## 4. Natural Human Voiceover & Cinema-Grade Layered Sound Design (v7.0)
+- **Voice (`scripts/tts.py`):** `en-US-AndrewNeural` (primary) / `en-US-BrianNeural` (fallback) at natural **`+4%` to `+8%`** rate, **`+0Hz`** pitch (NEVER robotic `+18%`).
+- **Voice Mastering:** FFmpeg `silenceremove` trimming dead-air pauses `> 150ms` + high-pass filter (`85 Hz`) + gentle `acompressor` + vocal presence EQ + **`loudnorm I=-14 TP=-1.0`** broadcast loudness.
+- **10 Beat-Synced Cinema Micro-SFX (`scripts/generate_assets.py` & `scripts/sfx.py`):**
+  1. `whoosh.wav` (scene cuts & prop entrances)
+  2. `digital_tick.wav` (KPI counters & metric reveals)
+  3. `pop.wav` (speech badges & UI pop-ins)
+  4. `sub_drop.wav` (dramatic twists & shock close-ups)
+  5. `tension_riser.wav` (build-up into climax/failure beats)
+  6. `glass_crack.wav` (speedometer redline crack & `shatter_cracks`)
+  7. `alarm_pulse.wav` (rogue server / critical error / CCTV alert)
+  8. `phone_buzz.wav` (smartphone push alert / incoming call UI)
+  9. `typing_click.wav` (code deploy / POV console button press)
+  10. `cash_chime.wav` (financial figures, breakthroughs & resolutions)
+- **Atmospheric Dark Cinema Pulse Bed:** `dark_cinema_bgm.wav` (`104 BPM` dark atmospheric pulse) mixed at **`-23 dB`** and **sidechain-ducked** under narration (`sidechaincompress`), followed by final **`-14 LUFS, TP=-1.0`** broadcast mastering.
 
 ---
 
@@ -98,8 +98,8 @@ Every template has its own unique **background texture/canvas, stickman drawing 
 - **`weekly-batch/upload_drip.py`:** `BATCH_SIZE = 8`, `time.sleep(240)` between POSTs (skipped after 8th), chronological sorting of `uploaded: false`, `now_utc + 2 hours` safety buffer (reassigns to earliest unused future `11:30:00Z` slot — never jumps to end of queue), `"privacy_status": "private"`, and pre/post `validate_queue()` (zero duplicate dates, strict `YYYY-MM-DDT11:30:00Z`, zero unintentional gaps, zero `template_id` repeats in any 10 consecutive days).
 - **`.github/workflows/daily-drip.yml`:** `timeout-minutes: 45`.
 - **Commands:**
-  - Check / auto-refresh 45-day style season: `python3 scripts/style_evolution.py` (test future season: `--simulate-date YYYY-MM-DD --dry-run`)
-  - Assign active seasonal 10-template rotation: `python3 scripts/assign_visual_dna.py weekly_scripts_v4 0`
-  - Render 10-template PNG showcase: `node scripts/render_10_template_preview.mjs`
-  - Render single Short: `node scripts/render.mjs <script.json> <output.mp4> --workers 2 --rate +8%`
+  - Synthesize all 10 cinema SFX + dark cinema pulse BGM: `python3 scripts/generate_assets.py`
+  - Check / auto-refresh 45-day style season: `python3 scripts/style_evolution.py`
+  - Render 10-dark-palette showcase sheet: `node scripts/render_10_template_preview.mjs`
+  - Render single Short: `node scripts/render.mjs <script.json> <output.mp4> --workers 2 --rate +8% --contact-sheet <qa.jpg>`
   - Verify strict compliance: `python3 scripts/verify.py <output.mp4>`
