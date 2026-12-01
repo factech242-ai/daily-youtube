@@ -4,20 +4,18 @@
 
 ---
 
-## Non-Negotiable Visual Laws (All 10 Templates)
+## Non-Negotiable Visual Laws (v6.0 Stickadox-Level Precision — All 10 Templates)
 
-1. **Multi-Character Visual Storytelling (Solo-Stickman Scenes BANNED):**
-   - Every scene features **2 to 5+ distinct role-coded characters (or crowds of 3–6 users)** interacting with each other and the central literal prop.
-   - **Role Markers:** Founder/Engineer (glasses, startup hoodie, laptop), Executive/Rival CEO (business tie, briefcase, optional golden crown, taller silhouette), Scientist/Specialist (white lab coat, comms headset, clipboard), Crowd/Users (3–5 smaller stickmen cheering or holding smartphones).
-   - **Color-Coded Sides & Role Pills:** Distinct side accent colors (blue/emerald for founders/challengers vs. crimson for rival CEOs) + crisp unflipped role pills under characters.
-   - **Interaction Presets:** `pitch_to_ceo`, `david_vs_goliath`, `engineers_collab`, `crowd_migration`, `rivalry_clash`, `facts_crew`, plus team `split_vs_visual`.
-2. **100% Rock-Solid Static Camera:**
-   - **Zero** full-frame zooming, **zero** FFmpeg `zoompan`, **zero** camera pan, **zero** sine-wave wobble or jitter.
-   - Background canvas, top progress bar, masthead, callout anchor, caption box, and watermark stay 100% locked pixel-for-pixel.
-   - Motion lives **strictly on scene elements**: smooth `easeOutCubic` entrances, purposeful multi-character arm/head gestures, live-drawing charts, animated pulse waves, and ticking kinetic counters.
-3. **Literal Story-Matched Vector Props (18 Props):**
-   - Every scene pairs the interacting cast with a crisp, recognizable vector prop matching the spoken beat (`rejected_check`, `blockbuster_store`, `red_dvd_envelope`, `cash_late_fees`, `couch_tv_play`, `falling_chart`, `rising_rocket_chart`, `gpu_chip`, `undersea_cable`, `satellite_orbit`, `sound_waves_cancel`, `dennys_booth`, `server_rack`, `sand_to_silicon`, `youtube_heart_video`, `noodle_to_phone`, `playing_card_console`, `split_vs_visual`).
-4. **Strict Technical Envelope:**
+1. **Custom Per-Video Precision Motion Graphics (≥ 3–4 Bespoke Modules per Short):**
+   - Built into `renderer/cinema_fx.js`: `speedometer_gauge` (sweeping needle + redline shatter cracks), `dual_crossing_graph` (opposing curves + glowing crossover ring), `dual_bar_compare`, `stability_meter`, `phone_notification_ui`, `world_radar_map` (pulsing radar + trajectory arc), `topdown_server_grid`, `neural_circuit_net`, `flip_calendar`, plus authentic `cctv` (`● REC` + live timecode) overlays and tactile `impact_stamp` / `shatter_cracks` / `particle_burst` micro-effects.
+2. **Rim-Lit Multi-Character Acting & 4 Static Shot Framings (Solo-Stickman BANNED):**
+   - Every scene features **2 to 5+ role-coded characters** (glasses/hoodie founders, tied/crowned CEOs with briefcases, lab-coat/headset scientists, smartphone crowds) with a crisp **directional rim-light edge** (`warm_gold`, `cool_cyan`, `tense_red`, `emerald_win`) and **synced expressive face library** (talking smile, shocked `'O'` mouth + sweat drop, worried wavy squiggle mouth, skeptical smirk, glowing breakthrough eyes).
+   - **4 Cinematic Static-Per-Cut Shot Types (never repeat back-to-back):** `wide` (establishing multi-character cast), `closeup` (`2.05×` rim-lit reaction over blurred DOF background), `topdown` (bird's-eye grid/map), and `pov` (first-person hands pressing buttons/kill-switches/props).
+3. **Cinematic 2D Lighting & Atmosphere (Bitrate-Safe `< 3.8 MB`):**
+   - Soft volumetric light shafts, subtle background depth-of-field blur (`blur(7px)`) on `closeup`/`pov` shots, and 12 gentle floating dust motes — zero heavy film grain.
+4. **100% Rock-Solid Static Camera:**
+   - **Zero** full-frame zooming, **zero** `zoompan`, **zero** camera pan or sine-wave wobble. Motion lives strictly on animated elements, characters, and clean shot cuts.
+5. **Strict Technical Envelope:**
    - `1080×1920`, `30 fps`, `H.264 (yuv420p)` + `AAC 96k / 48 kHz`, `28–38s`, strictly **`< 3.8 MB`** per `.mp4`.
 
 ---

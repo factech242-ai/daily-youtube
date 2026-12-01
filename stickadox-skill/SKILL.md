@@ -28,28 +28,29 @@ Build monetization-ready, documentary-grade vertical Shorts (`1080×1920`, `30 f
 
 ---
 
-## 2. Non-Negotiable Core Visual & Technical Quality Rules (Apply to ALL 10 Templates)
+## 2. Non-Negotiable Core Visual & Technical Quality Rules (v6.0 Stickadox-Level Precision — Apply to ALL 10 Templates)
 
-1. **Multi-Character Cast & Interactions (Solo-Stickman Videos Permanently BANNED):**
-   - **ZERO solo-stickman scenes.** Every scene MUST feature **2 to 5+ distinct role-coded characters (or crowds of 3–6 users)** actively interacting with each other and the central literal prop (`renderer/scene.html` + `topic_research.py` enforce this in code).
-   - **Clear Role Visual Markers:**
-     - **Founder / Engineer (`founder`, `engineer`, `challenger`):** Glasses, startup hoodie accent, laptop/wrench prop.
-     - **Executive / Rival CEO (`ceo`, `rival`, `giant_ceo`):** Business tie, leather briefcase, optional golden crown, taller/larger silhouette.
-     - **Scientist / Tech Specialist (`scientist`, `specialist`):** White lab coat, comms headset, clipboard.
-     - **Users / Customers / Crowd (`crowd` / `user`):** Groups of 3–5 smaller stickmen cheering, holding glowing smartphones, or migrating together.
-     - **Color-Coded Sides:** Distinct accent colors & crisp unflipped role pills (e.g., Founder/Challenger in blue/emerald vs. Rival CEO in crimson) so viewers instantly follow opposing sides.
-   - **6 Built-In Multi-Character Interaction Presets (`sc.interaction` or explicit `sc.cast`):** `pitch_to_ceo`, `david_vs_goliath`, `engineers_collab`, `crowd_migration`, `rivalry_clash`, `facts_crew` (plus role-coded team `split_vs_visual`).
-2. **100% Rock-Solid Static Camera:**
-   - **ZERO** full-frame zooming, **ZERO** FFmpeg `zoompan`, **ZERO** panning, **ZERO** sine-wave camera wobble or pixel jitter.
-   - Lock the background canvas, top masthead/progress bar, headers, captions, and watermark 100% steady (`#camera-rig { transform: none !important; }`).
-   - Animate **ONLY** scene elements (multi-character gestures/entrances, literal props, live-drawing charts, ticking kinetic numbers) using smooth anti-aliased ease-out float-coordinate motion (`easeOutCubic` / `easeOutBack`).
-3. **Literal Story-Matched Vector Props (18 Bespoke Props):**
-   - Draw recognizable visual props matching the exact words spoken: `rejected_check`, `blockbuster_store`, `red_dvd_envelope`, `cash_late_fees`, `couch_tv_play`, `falling_chart`, `rising_rocket_chart`, `gpu_chip`, `undersea_cable`, `satellite_orbit`, `sound_waves_cancel`, `dennys_booth`, `server_rack`, `sand_to_silicon`, `youtube_heart_video`, `noodle_to_phone`, `playing_card_console`, `split_vs_visual`. Never substitute generic boxes or squiggly lines.
-4. **Zero Legacy Dark-Neon Fallback:**
-   - The legacy `dark_neon` / `dark_neon_grid` / `holo_card` renderer is permanently deleted and rejected. Both `scripts/tts.py` and `renderer/scene.html` throw an immediate hard error if any legacy or invalid template is passed.
-5. **Strict `< 3.8 MB` File-Size Cap (Make.com 512 MB/month Limit):**
-   - `1080×1920`, `30 fps`, `libx264` (`-crf 26 -maxrate 680k -bufsize 1360k -pix_fmt yuv420p`) + `aac` `96k` `48 kHz` + `-movflags +faststart`.
-   - Every `.mp4` must pass `scripts/verify.py` (`ffprobe` valid video/audio, `28–38s`, strictly `< 3.8 MB` — typical output `1.4–2.1 MB`).
+1. **Custom Per-Video Precision Motion Graphics (`renderer/cinema_fx.js` — ≥ 3–4 Bespoke Modules per Video):**
+   - Never reuse the same generic box/card layout across videos. Every Short MUST include **3–4 bespoke story-matched visual modules**:
+     - **Precision Gauges & Meters:** `speedometer_gauge` (animated sweeping needle + redline shatter cracks), `stability_meter` (vertical segmented health/power bar), `dual_bar_compare` (side-by-side animated comparison bars), ticking numeric counters.
+     - **Bespoke Technical & Story Diagrams:** `dual_crossing_graph` (two opposing curves crossing at a glowing milestone ring), `world_radar_map` (vector landmass + pulsing radar rings + animated trajectory arc), `topdown_server_grid` (overhead datacenter/grid with pulsing rogue node), `neural_circuit_net` (multi-layer firing pulses), `flip_calendar` (mechanical split-flap date/time flipper).
+     - **Authentic In-World UI Overlays:** `overlay: "cctv"` (`● REC` blinking indicator + live `HH:MM:SS:FF` timecode + viewfinder brackets), `phone_notification_ui` (screen-accurate smartphone with sliding critical push alert), `pov_hands_action` (interactive server/kill-switch console).
+     - **Tactile Micro-Effects:** `impact_stamp` (`SOLVED`, `REJECTED`, `THREAT`, `BANKRUPT`, `WIPEOUT`), `shatter_cracks: true` (crisp radiating fracture vectors), afterimage motion trails, and `particle_burst: true`.
+2. **Rim-Lit Multi-Character Acting & 4 Cinematic Shot Framings (Solo-Stickman Permanently BANNED):**
+   - **Directional Rim-Light & Expressive Face Library:** Every stickman gets a crisp directional rim-light edge (`mood_light`: `warm_gold`, `cool_cyan`, `tense_red`, `emerald_win`), distinct outfits (hoodies, lab coats, ties, glasses, crowns, briefcases, headsets, laptops, smartphones), and synced expressive faces (shocked `'O'` mouth + animated sweat drop, worried wavy squiggle mouth, confident talking smile, skeptical smirk, furrowed focus, glowing breakthrough eyes).
+   - **4 Static-Per-Cut Shot Framings (Cycle So No Two Consecutive Scenes Match):**
+     1. **`wide`** — Full 3-layer grounded scene with interacting 2–5 character cast (`pitch_to_ceo`, `david_vs_goliath`, `engineers_collab`, `crowd_migration`, `rivalry_clash`, `facts_crew`) + central bespoke diagram/prop.
+     2. **`closeup`** — Heroic rim-lit reaction close-up (`2.05×` head & shoulders) over a **softly blurred depth-of-field background** (`blur(7px)`) + UI card or slamming impact stamp.
+     3. **`topdown`** — Bird's-eye strategic view (`topdown_server_grid`, `world_radar_map`, overhead crowds/grids).
+     4. **`pov`** — First-person hands-on insert with blurred DOF background and rim-lit stickman hands pressing buttons/kill-switches or interacting with props.
+3. **Cinematic 2D Lighting & Atmosphere (Bitrate-Safe):**
+   - Soft diagonal volumetric light shafts (light templates) / overhead spotlight cones (dark templates), subtle background DOF blur on `closeup`/`pov`, and 12 gentle slow-drifting ambient dust motes (ZERO noisy film grain so H.264 stays `< 3.8 MB`).
+4. **100% Rock-Solid Static Camera:**
+   - **ZERO** full-frame zooming, **ZERO** FFmpeg `zoompan`, **ZERO** panning, **ZERO** sine-wave camera wobble or pixel jitter (`#camera-rig { transform: none !important; }`). Dynamism comes strictly from clean shot cuts and smoothly eased scene elements.
+5. **Literal Story-Matched Vector Props (18 Classic + 9 Precision Modules = 27 Props) & Zero Legacy Dark-Neon Fallback:**
+   - Legacy `dark_neon` / `dark_neon_grid` / `holo_card` is permanently deleted and rejected in code.
+6. **Strict `< 3.8 MB` File-Size Cap (Make.com 512 MB/month Limit):**
+   - `1080×1920`, `30 fps`, `libx264` (`-crf 26 -maxrate 680k -bufsize 1360k -pix_fmt yuv420p`) + `aac` `96k` `48 kHz` + `-movflags +faststart`. Every `.mp4` must pass `scripts/verify.py` (`28–38s`, strictly `< 3.8 MB`).
 
 ---
 

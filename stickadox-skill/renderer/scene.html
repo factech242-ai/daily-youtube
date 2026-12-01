@@ -280,6 +280,7 @@
   <div id="transition-wipe"></div>
 </div>
 
+<script src="./cinema_fx.js"></script>
 <script>
 (() => {
   const W = 1080, H = 1920;
@@ -1351,6 +1352,16 @@
       el('path', { d: 'M 12 -26 Q 26 -35 40 -24', stroke: browCol, 'stroke-width': 7, fill: 'none', 'stroke-linecap': 'round' }, hGroup);
     }
 
+    if (window.FACTECK_CINEMA) {
+      const isDarkFace = !(isNoir || isNotebook || (isSwiss && swissDarkSide));
+      window.FACTECK_CINEMA.drawExpressiveFaceOverlay(hGroup, {
+        emotion,
+        mood_light: opts.mood_light || null,
+        isTalking: opts.isTalking !== false,
+        phase,
+      }, th, t, sceneT, headR, isDarkFace);
+    }
+
     // Crisp Unflipped Role Label Pill under character feet!
     if (label) {
       const lg = el('g', { transform: `translate(0, 46) scale(${flip}, 1)` }, root);
@@ -1497,6 +1508,9 @@
 
   // ── 18 Literal Story-Matched Vector Props (Clean Ease-Out Entrance, Zero Wobble!) ──
   function drawLiteralProp(g, propName, cx, cy, scale, th, tpl, t, p, sc, sceneT = 1.0) {
+    if (window.FACTECK_CINEMA && window.FACTECK_CINEMA.drawPrecisionWidget(g, propName, cx, cy, scale, th, tpl, t, p, sc, sceneT)) {
+      return;
+    }
     const enter = easeOutCubic(clamp(sceneT / 0.28, 0, 1));
     const slideY = (1 - enter) * 34;
     const enterScale = scale * (0.92 + enter * 0.08);
@@ -2123,10 +2137,28 @@
     // 2. Rock-solid Captions
     renderCaptions(sc, t, th, tpl);
 
-    // 3. 100% Static Cached Canvas Backdrop
+    // 3. 100% Static Cached Canvas Backdrop (with cached Depth-of-Field blur on closeup/pov for 2x render speed!)
+    const shot = sc.shot || 'wide';
+    const wantBlur = (shot === 'closeup' || shot === 'pov');
+    bgCanvas.style.filter = 'none';
     const bgOff = getBgCanvas(tpl, scIdx, sc, th);
+    const blurKey = wantBlur ? `blur_${tpl}_${scIdx}_${sc.prop || ''}_${th.bg}_${th.accent}` : null;
+    let drawSrc = bgOff;
+    if (wantBlur) {
+      if (BG_CACHE.has(blurKey)) {
+        drawSrc = BG_CACHE.get(blurKey);
+      } else {
+        const boff = document.createElement('canvas');
+        boff.width = W; boff.height = H;
+        const bc = boff.getContext('2d');
+        bc.filter = 'blur(7px)';
+        bc.drawImage(bgOff, 0, 0);
+        BG_CACHE.set(blurKey, boff);
+        drawSrc = boff;
+      }
+    }
     bctx.clearRect(0, 0, W, H);
-    bctx.drawImage(bgOff, 0, 0);
+    bctx.drawImage(drawSrc, 0, 0);
 
     // 4. Clear SVG stage & draw crisp anti-aliased scene elements
     backLayer.innerHTML = '';
@@ -2140,12 +2172,17 @@
     const propCenterY = tpl === 'T06_swiss_split' ? 765 : 595;
     const propScale = tpl === 'T06_swiss_split' ? 0.72 : 0.80;
 
+    // Volumetric light shafts + gentle floating ambient dust particles across all templates
+    if (window.FACTECK_CINEMA) {
+      window.FACTECK_CINEMA.drawAtmosphere(backLayer, fgLayer, th, tpl, sc, t, sceneT);
+    }
+
     if (propName === 'split_vs_visual') {
       drawLiteralProp(propLayer, sc.left_prop || 'couch_tv_play', 270, 585, 0.68, th, tpl, t, p, sc, sceneT);
-      drawCharacter(actorLayer, { cx: 185, floorY, scale: 0.70, gesture: 'celebrate', emotion: 'confident', flip: 1, role: 'founder', side_color: '#10B981', label: sc.split_left?.label || 'WINNER', phase: 0 }, th, tpl, t, sceneT);
-      drawCharacter(actorLayer, { cx: 365, floorY, scale: 0.60, gesture: 'hold_prop', emotion: 'confident', flip: -1, role: 'user', side_color: '#2563EB', prop_hand: 'phone', phase: 1 }, th, tpl, t, sceneT);
+      drawCharacter(actorLayer, { cx: 185, floorY, scale: 0.70, gesture: 'celebrate', emotion: 'confident', flip: 1, role: 'founder', side_color: '#10B981', mood_light: sc.mood_light, label: sc.split_left?.label || 'WINNER', phase: 0 }, th, tpl, t, sceneT);
+      drawCharacter(actorLayer, { cx: 365, floorY, scale: 0.60, gesture: 'hold_prop', emotion: 'confident', flip: -1, role: 'user', side_color: '#2563EB', mood_light: sc.mood_light, prop_hand: 'phone', phase: 1 }, th, tpl, t, sceneT);
       drawLiteralProp(propLayer, sc.right_prop || 'blockbuster_store', 810, 585, 0.68, th, tpl, t, p, sc, sceneT);
-      drawCharacter(actorLayer, { cx: 810, floorY, scale: 0.82, gesture: 'shock', emotion: 'overwhelmed', flip: -1, role: 'giant_ceo', side_color: '#E11D48', has_crown: true, label: sc.split_right?.label || 'RIVAL', phase: 2 }, th, tpl, t, sceneT);
+      drawCharacter(actorLayer, { cx: 810, floorY, scale: 0.82, gesture: 'shock', emotion: 'overwhelmed', flip: -1, role: 'giant_ceo', side_color: '#E11D48', mood_light: 'tense_red', has_crown: true, label: sc.split_right?.label || 'RIVAL', phase: 2 }, th, tpl, t, sceneT);
 
       splitHeaders.style.display = 'grid';
       splitLTitle.textContent = sc.split_left?.label || 'NEW ERA';
@@ -2160,13 +2197,56 @@
         hdr.querySelector('.split-hdr-sub').style.color = th.isLight ? '#111827' : '#E2E8F0';
       }
       kineticCallout.style.display = 'none';
-    } else {
+    } else if (shot === 'closeup') {
+      // Shot Type 2: Dramatic Rim-Lit Reaction Close-Up clipped cleanly above captions!
       splitHeaders.style.display = 'none';
-      // Literal story-matched prop centered in clean upper stage above multi-character interaction!
+      const cuDefs = el('defs', {}, actorLayer);
+      const cp = el('clipPath', { id: 'closeup-stage-clip' }, cuDefs);
+      el('rect', { x: 0, y: 340, width: W, height: 1020 }, cp);
+      const cuWrap = el('g', { 'clip-path': 'url(#closeup-stage-clip)' }, actorLayer);
+
+      const cuRole = sc.closeup_role || 'founder';
+      const cuSide = sc.closeup_color || (cuRole === 'giant_ceo' || cuRole === 'ceo' ? '#E11D48' : '#2563EB');
+      const cuEmotion = sc.emotion || 'shocked';
+      const cuX = sc.prop && sc.prop !== 'none' ? 320 : 540;
+      drawCharacter(cuWrap, {
+        cx: cuX, floorY: 2040, scale: 2.05,
+        gesture: sc.gesture || 'shock', emotion: cuEmotion, flip: 1,
+        role: cuRole === 'engineer' ? 'founder' : cuRole, side_color: cuSide, mood_light: sc.mood_light || 'tense_red',
+        has_crown: cuRole === 'giant_ceo' || cuRole === 'ceo', phase: 0,
+      }, th, tpl, t, sceneT);
+      if (sc.prop && sc.prop !== 'none') {
+        drawLiteralProp(propLayer, propName, 760, 745, 0.88, th, tpl, t, p, sc, sceneT);
+      }
+      renderCallout(sc, th, tpl, scIdx, sceneT, p);
+    } else if (shot === 'topdown') {
+      // Shot Type 3: Top-Down / Bird's-Eye Strategic View (grids, maps, overhead crowds!)
+      splitHeaders.style.display = 'none';
+      drawLiteralProp(propLayer, propName, 540, 825, 1.16, th, tpl, t, p, sc, sceneT);
+      renderCallout(sc, th, tpl, scIdx, sceneT, p);
+    } else if (shot === 'pov') {
+      // Shot Type 4: First-Person POV Hands-On Insert (pressing button / console with rim-lit hands!)
+      splitHeaders.style.display = 'none';
+      const povDefs = el('defs', {}, actorLayer);
+      const pcp = el('clipPath', { id: 'pov-stage-clip' }, povDefs);
+      el('rect', { x: 0, y: 340, width: W, height: 1025 }, pcp);
+      const povWrap = el('g', { 'clip-path': 'url(#pov-stage-clip)' }, actorLayer);
+      if (window.FACTECK_CINEMA) {
+        window.FACTECK_CINEMA.drawPovHandsShot(povWrap, sc, th, tpl, t, p, sceneT);
+      }
+      renderCallout(sc, th, tpl, scIdx, sceneT, p);
+    } else {
+      // Shot Type 1: Wide Establishing Scene (3-layer grounded scenery + interacting 2-5 character cast!)
+      splitHeaders.style.display = 'none';
       drawTemplatePropBackplate(backLayer, 540, propCenterY, th, tpl, scIdx);
       drawLiteralProp(propLayer, propName, 540, propCenterY, propScale, th, tpl, t, p, sc, sceneT);
       renderMultiCharacterCast(actorLayer, sc, propName, category, scIdx, th, tpl, t, sceneT, floorY);
       renderCallout(sc, th, tpl, scIdx, sceneT, p);
+    }
+
+    // Authentic In-World Overlays (CCTV ● REC) + Tactile Micro-Effects (impact stamps, cracks, bursts!)
+    if (window.FACTECK_CINEMA) {
+      window.FACTECK_CINEMA.drawInWorldOverlayAndFX(fgLayer, sc, th, t, p, sceneT);
     }
 
     // 5. Fact Number Stamp (Quick Facts pillar — template-styled!)
