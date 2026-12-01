@@ -46,6 +46,7 @@ function parseArgs(argv) {
     contactSheet: null,
     keepWork: false,
     maxSec: null,
+    sceneModule: null,
   };
   const positional = [];
   for (let i = 0; i < argv.length; i++) {
@@ -59,15 +60,35 @@ function parseArgs(argv) {
     else if (a === '--contact-sheet') opts.contactSheet = argv[++i];
     else if (a === '--keep-work') opts.keepWork = true;
     else if (a === '--max-sec') opts.maxSec = Number(argv[++i]);
+    else if (a === '--scene-module') opts.sceneModule = argv[++i];
     else positional.push(a);
   }
   opts.script = positional[0];
   opts.output = positional[1];
   if (!opts.script || !opts.output) {
-    console.error('Usage: node scripts/render.mjs <script.json> <output.mp4> [--fps 30] [--workers 2] [--voice en-US-BrianMultilingualNeural] [--rate +18%] [--pitch -2Hz] [--format jpeg|png] [--contact-sheet qa.jpg]');
+    console.error('Usage: node scripts/render.mjs <script.json> <output.mp4> [--scene-module scenes/<slug>.js] [--fps 30] [--workers 2] [--rate +8%] [--contact-sheet qa.jpg]');
     process.exit(1);
   }
   return opts;
+}
+
+function resolveSceneModule(scriptPath, rawModule) {
+  if (!rawModule) {
+    throw new Error(
+      '[FACTECK v8.0] Generic widget slideshow renderer is permanently retired. ' +
+      'Every script JSON MUST specify a dedicated custom "scene_module" (or pass --scene-module <path.js>) drawing literal full-bleed 1080x1920 scenes.'
+    );
+  }
+  const candidates = [
+    path.isAbsolute(rawModule) ? rawModule : null,
+    path.resolve(path.dirname(scriptPath), rawModule),
+    path.resolve(SKILL_ROOT, rawModule),
+    path.resolve('/home/antigravity/daily-youtube', rawModule),
+  ].filter(Boolean);
+  for (const c of candidates) {
+    if (fs.existsSync(c)) return c;
+  }
+  throw new Error(`[FACTECK v8.0] Custom scene_module not found: ${rawModule} (checked: ${candidates.join(', ')})`);
 }
 
 function makeContactSheet(framePaths, outPath) {
@@ -92,7 +113,7 @@ function makeContactSheet(framePaths, outPath) {
   console.log(`[qa] Saved contact sheet (${cols}x${rows}): ${outPath}`);
 }
 
-async function launchWorker(chromePath, sceneUrl, timeline) {
+async function launchWorker(chromePath, sceneUrl, sceneModulePath, timeline) {
   const browser = await puppeteer.launch({
     executablePath: chromePath,
     headless: true,
@@ -108,6 +129,7 @@ async function launchWorker(chromePath, sceneUrl, timeline) {
   const page = await browser.newPage();
   await page.setViewport({ width: 1080, height: 1920, deviceScaleFactor: 1 });
   await page.goto(sceneUrl, { waitUntil: 'load' });
+  await page.addScriptTag({ path: sceneModulePath });
   await page.evaluate((manifest) => window.loadManifest(manifest), timeline);
   const client = await page.createCDPSession();
   return { browser, page, client };
@@ -117,6 +139,8 @@ async function main() {
   const opts = parseArgs(process.argv.slice(2));
   const scriptPath = path.resolve(opts.script);
   const outputPath = path.resolve(opts.output);
+  const scriptJson = JSON.parse(fs.readFileSync(scriptPath, 'utf8'));
+  const sceneModulePath = resolveSceneModule(scriptPath, opts.sceneModule || scriptJson.scene_module);
   fs.mkdirSync(path.dirname(outputPath), { recursive: true });
 
   const slug = path.basename(outputPath, path.extname(outputPath));
@@ -125,6 +149,7 @@ async function main() {
 
   const t0 = Date.now();
   console.log(`[render] Script: ${scriptPath}`);
+  console.log(`[render] Custom Scene Module: ${sceneModulePath}`);
   console.log(`[render] Output: ${outputPath} (1080x1920 @ ${opts.fps}fps, workers=${opts.workers})`);
 
   // 1. Voiceover + dead-air removal + studio mic mastering + pause-aware word timings
@@ -155,11 +180,11 @@ async function main() {
   const totalFrames = Math.max(1, Math.ceil(renderDuration * opts.fps));
   console.log(`[render] Duration: ${renderDuration.toFixed(2)}s -> ${totalFrames} frames`);
 
-  // 3. Launch independent Headless Chromium browser instances
+  // 3. Launch independent Headless Chromium browser instances with per-video custom scene module
   const chromePath = findChrome();
   const sceneUrl = pathToFileURL(path.join(SKILL_ROOT, 'renderer', 'scene.html')).href;
   const workers = await Promise.all(
-    Array.from({ length: opts.workers }, () => launchWorker(chromePath, sceneUrl, timeline))
+    Array.from({ length: opts.workers }, () => launchWorker(chromePath, sceneUrl, sceneModulePath, timeline))
   );
 
   // 4. Spawn FFmpeg receiver (lightweight CRF 23 + AAC 128k + faststart -> ~4-8 MB per Short)

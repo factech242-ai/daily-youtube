@@ -94,11 +94,23 @@ def build_mix(work_dir: Path) -> None:
         mood = sc.get("mood_light", "")
         emotion = sc.get("emotion", "")
 
-        # 1. Soft silky whoosh on every scene cut (and opening UI entrance)
-        mix_clip(sfx_bus, clips["whoosh"], max(0.0, st - 0.05), gain=0.42 if idx > 0 else 0.30)
+        # 1. Soft silky whoosh on every scene cut
+        mix_clip(sfx_bus, clips["whoosh"], max(0.0, st - 0.05), gain=0.40 if idx > 0 else 0.28)
         sfx_count += 1
 
-        # 2. Tactile pop on top callout / fact badge entrance
+        # 2. Explicit custom scene beat-accurate SFX cues (FACTECK v8.0 full-bleed scenes)
+        custom_cues = sc.get("sfx_cues") or []
+        if custom_cues:
+            for cue in custom_cues:
+                cname = cue.get("name", "")
+                if cname in clips:
+                    frac = float(cue.get("at", 0.25))
+                    gain = float(cue.get("gain", 0.55))
+                    mix_clip(sfx_bus, clips[cname], st + sc_dur * frac, gain=gain)
+                    sfx_count += 1
+            continue
+
+        # Legacy fallback pop (only if no explicit sfx_cues)
         mix_clip(sfx_bus, clips["pop"], st + 0.08, gain=0.34)
         sfx_count += 1
 

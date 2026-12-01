@@ -1,0 +1,109 @@
+{
+  "title": "How Traffic Lights Know Your Car Is Waiting At Night #shorts",
+  "description": "Traffic lights don't use weight scales under the road — they use buried copper inductive loops that detect your car's metal via magnetic eddy currents! #shorts #tech #engineering #facts",
+  "category": "tech_explainer",
+  "template_id": "T03",
+  "template_name": "T03_blueprint_schematic",
+  "style_season": "S1",
+  "scene_module": "weekly-batch/scenes/traffic_light_magnets.js",
+  "tags": [
+    "shorts",
+    "tech",
+    "engineering",
+    "science",
+    "facts"
+  ],
+  "research_brief": {
+    "pillar": "tech_explainer",
+    "source_angle": "Verified inductive-loop traffic detector engineering: saw-cut asphalt rectangles contain buried copper wire coils carrying 10-200 kHz AC current; metallic vehicle frames induce eddy currents that lower loop inductance by 1-5% and spike resonant frequency, triggering the roadside NEMA signal controller — NOT weight sensors.",
+    "hook_2s": "Traffic lights at night don't weigh your car — they sense it with an invisible metal detector under the road.",
+    "verified_facts": [
+      "Myth busted: Traffic intersections do NOT use underground pressure plates or weight scales",
+      "Hardware: Saw-cut octagons or rectangles in asphalt hide 3-5 turns of insulated copper wire",
+      "Physics: Loop carries alternating current up to 200 kHz, projecting an invisible magnetic field",
+      "Detection: A car's metal chassis induces eddy currents, shrinking inductance and spiking frequency",
+      "Real-world quirk: Carbon-fiber bikes can fail to trigger loops unless the metal wheel rim parks right over the wire groove"
+    ],
+    "candidates_evaluated": [
+      {
+        "angle": "How traffic lights detect cars using buried inductive magnetic loops (not weight scales)",
+        "hook_score": 9.7,
+        "visual_story_score": 9.8,
+        "novelty_score": 9.5,
+        "selected": true
+      },
+      {
+        "angle": "How barcodes read white spaces instead of black bars",
+        "hook_score": 9.1,
+        "visual_story_score": 8.9,
+        "novelty_score": 8.8,
+        "selected": false
+      },
+      {
+        "angle": "How microwave ovens heat food without melting glass",
+        "hook_score": 8.8,
+        "visual_story_score": 8.7,
+        "novelty_score": 8.2,
+        "selected": false
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "narration": "Traffic lights at night don't weigh your car — they sense it with an invisible metal detector under the road.",
+      "sfx_cues": [
+        { "name": "sub_drop", "at": 0.10, "gain": 0.55 },
+        { "name": "digital_tick", "at": 0.58, "gain": 0.36 }
+      ]
+    },
+    {
+      "narration": "See those black cuts sealed behind the white stop line? Hidden two inches down is coiled copper wire.",
+      "sfx_cues": [
+        { "name": "pop", "at": 0.16, "gain": 0.42 },
+        { "name": "digital_tick", "at": 0.45, "gain": 0.36 }
+      ]
+    },
+    {
+      "narration": "Electricity pulses through that loop two hundred thousand times a second, projecting an invisible magnetic field.",
+      "sfx_cues": [
+        { "name": "tension_riser", "at": 0.18, "gain": 0.34 },
+        { "name": "digital_tick", "at": 0.55, "gain": 0.32 }
+      ]
+    },
+    {
+      "narration": "When your steel car rolls on top, swirling eddy currents shrink the coil's inductance and spike its frequency.",
+      "sfx_cues": [
+        { "name": "whoosh", "at": 0.12, "gain": 0.36 },
+        { "name": "digital_tick", "at": 0.48, "gain": 0.44 },
+        { "name": "pop", "at": 0.56, "gain": 0.52 }
+      ]
+    },
+    {
+      "narration": "A roadside controller box catches that jump in milliseconds and flips your light green.",
+      "sfx_cues": [
+        { "name": "typing_click", "at": 0.40, "gain": 0.72 },
+        { "name": "cash_chime", "at": 0.46, "gain": 0.62 }
+      ]
+    },
+    {
+      "narration": "That's why carbon-fiber bicycles can sit trapped at an empty red light forever.",
+      "sfx_cues": [
+        { "name": "sub_drop", "at": 0.12, "gain": 0.65 },
+        { "name": "alarm_pulse", "at": 0.38, "gain": 0.38 }
+      ]
+    },
+    {
+      "narration": "Pro tip: park your metal wheel rim right on the black saw-cut groove to trigger it.",
+      "sfx_cues": [
+        { "name": "typing_click", "at": 0.42, "gain": 0.65 },
+        { "name": "cash_chime", "at": 0.48, "gain": 0.66 }
+      ]
+    },
+    {
+      "narration": "Every midnight green light is pure electromagnetism silently reading the steel beneath your tires.",
+      "sfx_cues": [
+        { "name": "cash_chime", "at": 0.25, "gain": 0.58 }
+      ]
+    }
+  ]
+}
