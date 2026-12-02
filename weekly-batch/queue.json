@@ -576,14 +576,16 @@
     "visual_signature": "editorial_daylight + quick_facts + 7_mind_blowing_money_tech_facts",
     "filename": "b56_17_7_Mind_Blowing_Money_Tech_Facts.mp4",
     "publish_at": "2026-12-21T11:30:00Z",
-    "uploaded": false,
+    "uploaded": true,
     "size_mb": 2.13,
     "duration_sec": 35.49,
     "template_id": "T09",
     "template_name": "T09_retro_terminal",
     "style_season": "S1",
     "hook_structure": "rapid_countdown",
-    "runtime_band": "31-44s"
+    "runtime_band": "31-44s",
+    "uploaded_at": "2026-12-02T13:29:32Z",
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/096aef1f051958cec8feaeb75bffb28072ff5a20/weekly-batch/videos/b56_17_7_Mind_Blowing_Money_Tech_Facts.mp4"
   },
   {
     "index": 32,
@@ -594,14 +596,16 @@
     "visual_signature": "blueprint_sketch + tech_explainer + how_lithium_batteries_actually_store_power",
     "filename": "b56_18_How_Lithium_Batteries_Actually_Store_Power.mp4",
     "publish_at": "2026-12-22T11:30:00Z",
-    "uploaded": false,
+    "uploaded": true,
     "size_mb": 2.29,
     "duration_sec": 32.4,
     "template_id": "T10",
     "template_name": "T10_flat_pop_studio",
     "style_season": "S1",
     "hook_structure": "myth_buster",
-    "runtime_band": "22-30s"
+    "runtime_band": "22-30s",
+    "uploaded_at": "2026-12-02T13:33:32Z",
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/096aef1f051958cec8feaeb75bffb28072ff5a20/weekly-batch/videos/b56_18_How_Lithium_Batteries_Actually_Store_Power.mp4"
   },
   {
     "index": 33,
@@ -612,14 +616,16 @@
     "visual_signature": "color_pop + journey + how_apple_went_from_90_days_from_bankruptcy_to_3_trillio",
     "filename": "b56_19_How_Apple_Went_From_90_Days_From_Bankruptcy_To_3_Trillio.mp4",
     "publish_at": "2026-12-23T11:30:00Z",
-    "uploaded": false,
+    "uploaded": true,
     "size_mb": 2.12,
     "duration_sec": 34.13,
     "template_id": "T01",
     "template_name": "T01_editorial_paper",
     "style_season": "S1",
     "hook_structure": "shock_number",
-    "runtime_band": "31-44s"
+    "runtime_band": "31-44s",
+    "uploaded_at": "2026-12-02T13:37:33Z",
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/096aef1f051958cec8feaeb75bffb28072ff5a20/weekly-batch/videos/b56_19_How_Apple_Went_From_90_Days_From_Bankruptcy_To_3_Trillio.mp4"
   },
   {
     "index": 34,
@@ -630,14 +636,16 @@
     "visual_signature": "dark_neon + quick_facts + 7_mind_blowing_engineering_facts",
     "filename": "b56_20_7_Mind_Blowing_Engineering_Facts.mp4",
     "publish_at": "2026-12-24T11:30:00Z",
-    "uploaded": false,
+    "uploaded": true,
     "size_mb": 2.53,
     "duration_sec": 34.66,
     "template_id": "T02",
     "template_name": "T02_chalkboard_academy",
     "style_season": "S1",
     "hook_structure": "rapid_countdown",
-    "runtime_band": "31-44s"
+    "runtime_band": "31-44s",
+    "uploaded_at": "2026-12-02T13:41:33Z",
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/096aef1f051958cec8feaeb75bffb28072ff5a20/weekly-batch/videos/b56_20_7_Mind_Blowing_Engineering_Facts.mp4"
   },
   {
     "index": 35,
@@ -648,14 +656,16 @@
     "visual_signature": "editorial_daylight + tech_explainer + how_touchscreens_know_where_your_finger_is",
     "filename": "b56_21_How_Touchscreens_Know_Where_Your_Finger_Is.mp4",
     "publish_at": "2026-12-25T11:30:00Z",
-    "uploaded": false,
+    "uploaded": true,
     "size_mb": 2.09,
     "duration_sec": 30.59,
     "template_id": "T03",
     "template_name": "T03_blueprint_schematic",
     "style_season": "S1",
     "hook_structure": "myth_buster",
-    "runtime_band": "22-30s"
+    "runtime_band": "22-30s",
+    "uploaded_at": "2026-12-02T13:45:34Z",
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/096aef1f051958cec8feaeb75bffb28072ff5a20/weekly-batch/videos/b56_21_How_Touchscreens_Know_Where_Your_Finger_Is.mp4"
   },
   {
     "index": 36,
@@ -666,14 +676,16 @@
     "visual_signature": "blueprint_sketch + journey + how_amazon_quietly_built_aws_into_a_cash_machine",
     "filename": "b56_22_How_Amazon_Quietly_Built_AWS_Into_A_Cash_Machine.mp4",
     "publish_at": "2026-12-26T11:30:00Z",
-    "uploaded": false,
+    "uploaded": true,
     "size_mb": 2.02,
     "duration_sec": 30.63,
     "template_id": "T04",
     "template_name": "T04_comic_halftone",
     "style_season": "S1",
     "hook_structure": "myth_buster",
-    "runtime_band": "22-30s"
+    "runtime_band": "22-30s",
+    "uploaded_at": "2026-12-02T13:49:34Z",
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/096aef1f051958cec8feaeb75bffb28072ff5a20/weekly-batch/videos/b56_22_How_Amazon_Quietly_Built_AWS_Into_A_Cash_Machine.mp4"
   },
   {
     "index": 37,
@@ -684,14 +696,16 @@
     "visual_signature": "color_pop + quick_facts + 7_crazy_science_facts_that_sound_fake",
     "filename": "b56_23_7_Crazy_Science_Facts_That_Sound_Fake.mp4",
     "publish_at": "2026-12-27T11:30:00Z",
-    "uploaded": false,
+    "uploaded": true,
     "size_mb": 2.15,
     "duration_sec": 33.05,
     "template_id": "T05",
     "template_name": "T05_notebook_doodle",
     "style_season": "S1",
     "hook_structure": "rapid_countdown",
-    "runtime_band": "31-44s"
+    "runtime_band": "31-44s",
+    "uploaded_at": "2026-12-02T13:53:35Z",
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/096aef1f051958cec8feaeb75bffb28072ff5a20/weekly-batch/videos/b56_23_7_Crazy_Science_Facts_That_Sound_Fake.mp4"
   },
   {
     "index": 38,
@@ -702,14 +716,16 @@
     "visual_signature": "dark_neon + tech_explainer + how_fiber_optics_move_data_at_light_speed",
     "filename": "b56_24_How_Fiber_Optics_Move_Data_At_Light_Speed.mp4",
     "publish_at": "2026-12-28T11:30:00Z",
-    "uploaded": false,
+    "uploaded": true,
     "size_mb": 1.96,
     "duration_sec": 30.43,
     "template_id": "T06",
     "template_name": "T06_swiss_split",
     "style_season": "S1",
     "hook_structure": "myth_buster",
-    "runtime_band": "22-30s"
+    "runtime_band": "22-30s",
+    "uploaded_at": "2026-12-02T13:57:36Z",
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/096aef1f051958cec8feaeb75bffb28072ff5a20/weekly-batch/videos/b56_24_How_Fiber_Optics_Move_Data_At_Light_Speed.mp4"
   },
   {
     "index": 39,
