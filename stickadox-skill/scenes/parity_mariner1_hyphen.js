@@ -733,24 +733,33 @@ export function createThreeScene({ THREE, renderer, width, height, helpers }) {
     bigScreenMat.map = scIdx === 2 ? scrTexSignal : scIdx === 9 ? scrTexCost : scrTexOffCourse;
     bigScreenMat.needsUpdate = true;
 
-    // Gentle character breathing/talking bounce inside 3D world!
-    const bob = Math.sin(t * 5.2) * 0.035;
-    dirShocked.position.y = bob;
-    dirConfident.position.y = bob;
-    dirDeadpan.position.y = bob;
-    safetyOfficer.position.y = bob;
-    progPanic.position.y = bob;
+    // Reset dynamic button dome height before per-shot acting
+    redDome.position.y = 0.14;
 
-    // ── Shot-Director 10-Cut Camera Choreography (2.5–3.5s beats, subtle 3D parallax, ZERO 2D zoompan!) ──
+    // ── Shot-Director 10-Cut Camera + LIVE Character Acting Choreography! ──
     if (scIdx === 0) {
-      // Shot 0 (Poster Frame 0): Wide 3D NASA Mission Control ("OFF COURSE" + GUIDO desk + DESTRUCT button + 3 controllers + cyan ceiling)
+      // Shot 0: Wide NASA Mission Control — Flight Director steps forward gesturing & shouting in alarm while GUIDO crew hammers keyboards!
       scene.background.setHex(0x1b2640);
       camera.fov = 48;
-      camera.position.set(0.0, 2.75, 7.65 - p * 0.22);
+      camera.position.set(0.0, 2.75, 7.65 - p * 0.25);
       camera.lookAt(0.0, 3.05, -2.0);
       accentPt.color.setHex(0xef4444); accentPt.intensity = 9 + Math.sin(t * 8) * 3;
+
+      // Director steps slightly forward & rocks in alarm, gesturing wildly & glancing up at OFF COURSE screen!
+      dirShocked.position.set(-0.08 + Math.sin(t * 3.4) * 0.16, 0, 1.05 + helpers.easeOutCubic(Math.min(1, p * 1.4)) * 0.22);
+      dirShocked.animate(t, {
+        talk: true,
+        pose: p > 0.52 ? 'hands_up' : 'stand',
+        gestureAmp: 1.35,
+        panicShake: 0.45,
+        eyeLookX: Math.sin(t * 4.5) * 0.7,
+        eyeLookY: -0.45 + Math.sin(t * 3.0) * 0.35,
+      });
+      // Both seated GUIDO engineers actively hammering keyboards & glancing up in panic!
+      eng1.animate(t, { pose: 'sit_type', gestureAmp: 1.25, eyeLookX: 0.4, eyeLookY: -0.5, phaseOffset: 0.2 });
+      eng2.animate(t, { pose: 'sit_type', talk: true, gestureAmp: 1.35, panicShake: 0.35, eyeLookX: -0.3, eyeLookY: -0.6, phaseOffset: 1.4 });
     } else if (scIdx === 1) {
-      // Shot 1: Cape Canaveral Dawn Launch Pad Wide — Atlas-Agena rocket lifting off + BOTH hard-hat engineers!
+      // Shot 1: Cape Canaveral Dawn Launch Pad — Both hard-hat engineers bounce, step & track rocket lifting off!
       scene.background.setHex(0x3b82f6);
       camera.fov = 48;
       camera.position.set(0.0, 2.55, 8.9);
@@ -759,40 +768,113 @@ export function createThreeScene({ THREE, renderer, width, height, helpers }) {
       padRocket.userData.flameOuter.scale.set(1, 0.9 + Math.sin(t * 28) * 0.22, 1);
       smokeSpheres.forEach((s, i) => { s.scale.setScalar(1.0 + p * 0.45 + Math.sin(t * 6 + i) * 0.08); });
       accentPt.color.setHex(0xf97316); accentPt.intensity = 14;
+
+      // Engineer 1 steps right & vigorously points up tracking the climbing rocket!
+      padEng1.position.set(-1.24 + p * 0.24, 0, 2.5);
+      padEng1.animate(t, {
+        pose: 'point_right',
+        talk: true,
+        walkSpeed: 7.5,
+        gestureAmp: 1.35,
+        eyeLookX: 0.55,
+        eyeLookY: -0.2 - p * 0.75,
+        leanZ: -0.06 - p * 0.04,
+      });
+      // Engineer 2 cheers with raised arms & bounces excitedly!
+      padEng2.position.set(1.26 - p * 0.14, 0, 2.75);
+      padEng2.animate(t, {
+        pose: p > 0.35 ? 'cheer' : 'stand',
+        talk: true,
+        gestureAmp: 1.3,
+        eyeLookX: 0.35,
+        eyeLookY: -0.25 - p * 0.7,
+        phaseOffset: 0.9,
+      });
     } else if (scIdx === 2) {
-      // Shot 2: Medium Over-Desk 3D Shot — BOTH NASA engineers behind GUIDO console + full "SIGNAL LOST" screen!
+      // Shot 2: Medium Over-Desk GUIDO Console — Frantic typing erupts into throwing hands up when radar drops!
       scene.background.setHex(0x1b2640);
       camera.fov = 48;
       camera.position.set(-1.15, 2.60, 4.95);
       camera.lookAt(-0.95, 3.00, -2.8);
       accentPt.color.setHex(0xf59e0b); accentPt.intensity = 10;
+
+      // Left engineer types furiously then throws hands in the air in exasperation!
+      eng1.animate(t, {
+        pose: p > 0.50 ? 'hands_up' : 'sit_type',
+        emotion: p > 0.50 ? 'shocked' : 'nervous',
+        talk: true,
+        gestureAmp: 1.45,
+        panicShake: p > 0.50 ? 0.55 : 0.15,
+        eyeLookX: p > 0.50 ? 0.6 : Math.sin(t * 5) * 0.5,
+        eyeLookY: p > 0.50 ? -0.65 : 0.2,
+        phaseOffset: 0.1,
+      });
+      // Right engineer hammers keyboard then grabs his head in panic!
+      eng2.animate(t, {
+        pose: p > 0.62 ? 'panic_head' : 'sit_type',
+        emotion: 'shocked',
+        talk: true,
+        gestureAmp: 1.45,
+        panicShake: 0.5 + p * 0.4,
+        eyeLookX: -0.5 + Math.sin(t * 7) * 0.4,
+        eyeLookY: -0.55,
+        phaseOffset: 1.1,
+      });
     } else if (scIdx === 3) {
-      // Shot 3: Medium Close-Up on Flight Director's White Cartoon Face (breathing room on both edges!)
+      // Shot 3: Medium Close-Up — Confident Flight Director strides slightly, nods, talks & gestures reassuringly!
       scene.background.setHex(0x1b2640);
       camera.fov = 38;
       camera.position.set(-0.05, 2.42, 5.15 - p * 0.18);
       camera.lookAt(-0.05, 2.25, 1.05);
       accentPt.color.setHex(0x38bdf8); accentPt.intensity = 8;
+
+      dirConfident.position.set(-0.14 + helpers.easeOutCubic(p) * 0.20, 0, 1.05);
+      dirConfident.animate(t, {
+        pose: p > 0.45 ? 'point_right' : 'stand',
+        talk: true,
+        walkSpeed: p < 0.45 ? 6.5 : 0,
+        gestureAmp: 1.35,
+        eyeLookX: Math.sin(t * 3.5) * 0.35,
+        eyeLookY: -0.05,
+      });
+      eng2.animate(t, { pose: 'sit_type', gestureAmp: 1.1, eyeLookX: 0.5, phaseOffset: 0.7 });
     } else if (scIdx === 4) {
-      // Shot 4 (Midpoint Re-Hook): First-Person POV Insert — 100% uncropped 3D Fortran Clipboard held by stick hands!
+      // Shot 4 (Midpoint Re-Hook): First-Person POV Insert — 3D Fortran Clipboard tilted dynamically by moving stick hands!
       scene.background.setHex(0x1b2640);
       camera.fov = 44;
       camera.position.set(0, 2.68, 8.35);
       camera.lookAt(0, 2.68, 2.85);
-      povClipboard.rotation.z = Math.sin(t * 2.4) * 0.022;
+      povClipboard.rotation.z = Math.sin(t * 3.2) * 0.038;
+      povClipboard.position.y = 3.12 + Math.sin(t * 4.5) * 0.05;
       accentPt.color.setHex(0xfff5e4); accentPt.intensity = 10;
+      eng1.animate(t, { pose: 'sit_type', gestureAmp: 1.1 });
     } else if (scIdx === 5) {
-      // Shot 5: 1962 IBM 7090 Tape-Drive Mainframe Room — Spinning reels + IBM badges + panicked programmer!
+      // Shot 5: 1962 IBM 7090 Tape-Drive Mainframe Room — Panicked coder PACES back & forth shaking steaming NASA mug!
       scene.background.setHex(0x1e293b);
       camera.fov = 46;
       camera.position.set(0.05, 2.75, 7.25);
       camera.lookAt(0.0, 2.85, -1.8);
-      tapeReels.forEach((r, idx) => { r.rotation.z = t * (idx % 2 === 0 ? 7.5 : -6.2); });
-      const alarmFlash = 0.5 + 0.5 * Math.sin(t * 14);
+      tapeReels.forEach((r, idx) => { r.rotation.z = t * (idx % 2 === 0 ? 9.5 : -7.8); });
+      const alarmFlash = 0.5 + 0.5 * Math.sin(t * 16);
       beacon.material.color.setHex(alarmFlash > 0.5 ? 0xef4444 : 0x7f1d1d);
       accentPt.color.setHex(0xef4444); accentPt.intensity = 6 + alarmFlash * 12;
+
+      // Active pacing left & right with stepping stick legs + frantic mug shake + chattering teeth!
+      const paceX = Math.sin(p * Math.PI * 2.2) * 0.72;
+      const paceDir = Math.cos(p * Math.PI * 2.2) >= 0 ? 1 : -1;
+      progPanic.position.set(paceX, 0, 1.35 + Math.cos(p * Math.PI * 2) * 0.15);
+      progPanic.animate(t, {
+        pose: 'mug',
+        facing: paceDir,
+        talk: true,
+        walkSpeed: 13.0,
+        gestureAmp: 1.45,
+        panicShake: 0.90,
+        eyeLookX: paceDir * 0.55,
+        eyeLookY: -0.35 + Math.sin(t * 9) * 0.25,
+      });
     } else if (scIdx === 6) {
-      // Shot 6: Upper-Atmosphere Sky — Full Atlas Rocket veering sharply off green path over textured glowing Earth!
+      // Shot 6: Upper-Atmosphere Sky — Atlas Rocket violently fishtails & pitches wildly nose-down!
       scene.background.setHex(0x173062);
       fireballGroup.visible = false;
       obsGroup.visible = false;
@@ -801,27 +883,44 @@ export function createThreeScene({ THREE, renderer, width, height, helpers }) {
       camera.fov = 46;
       camera.position.set(0.0, 3.2, 9.2);
       camera.lookAt(0.0, 3.0, -1.5);
-      skyRocket.position.set(-0.6 + p * 1.6, 4.4 - p * 1.4, -1.5);
-      skyRocket.rotation.z = -0.30 - p * 1.45;
-      skyRocket.userData.flameOuter.scale.set(1, 0.9 + Math.sin(t * 24) * 0.2, 1);
+      skyRocket.position.set(-0.6 + p * 1.6, 4.4 - p * 1.4 + Math.sin(t * 14) * 0.14, -1.5);
+      skyRocket.rotation.z = -0.30 - p * 1.45 + Math.sin(t * 18) * 0.16;
+      skyRocket.userData.flameOuter.scale.set(1, 0.9 + Math.sin(t * 28) * 0.28, 1);
       accentPt.color.setHex(0xf97316); accentPt.intensity = 10;
     } else if (scIdx === 7) {
-      // Shot 7: Hero 3D Prop Shot — Panicked RSO cleanly framed left + full glowing "DESTRUCT" red button & yellow guard right!
+      // Shot 7: Hero 3D Prop Shot — Panicked RSO trembles over DESTRUCT button then PHYSICALLY SLAMS IT DOWN at p=0.58!
       scene.background.setHex(0x1b2640);
       camera.fov = 42;
-      camera.position.set(0.84, 2.30, 5.45);
+      const press = helpers.clamp((p - 0.55) / 0.18, 0, 1);
+      const impactRecoil = press > 0 && press < 1 ? Math.sin(press * Math.PI) * 0.10 : 0;
+      camera.position.set(0.84 + impactRecoil * 0.5, 2.30 - impactRecoil, 5.45 - p * 0.28);
       camera.lookAt(0.82, 2.00, 0.68);
-      redDome.material.emissiveIntensity = 0.7 + 0.5 * Math.sin(t * 12);
-      accentPt.color.setHex(0xef4444); accentPt.intensity = 12;
+      // Physical 3D button depresses when RSO slams it!
+      redDome.position.y = 0.14 - press * 0.11;
+      redDome.material.emissiveIntensity = press > 0.5 ? 1.8 : 0.7 + 0.5 * Math.sin(t * 12);
+      accentPt.color.setHex(0xef4444); accentPt.intensity = press > 0.5 ? 22 : 12;
+
+      safetyOfficer.position.set(0.42 + press * 0.16, 0, 0.96);
+      safetyOfficer.animate(t, {
+        pose: 'button_hover',
+        talk: true,
+        pressAmount: press,
+        panicShake: press > 0.5 ? 0.35 : 0.95,
+        gestureAmp: 1.4,
+        eyeLookX: 0.75,
+        eyeLookY: press > 0.5 ? 0.45 : -0.15 + Math.sin(t * 8) * 0.3,
+        leanZ: -press * 0.12,
+      });
     } else if (scIdx === 8) {
-      // Shot 8: Wide Twilight Sky Fireball Explosion + ALL 3 Shocked Controllers uncropped at bottom!
+      // Shot 8: Wide Twilight Sky Fireball Explosion — ALL 3 shocked controllers recoil, jump & wave arms wildly!
       scene.background.setHex(0x0f172a);
       skyRocket.visible = false;
       pathDots.forEach((d) => { d.visible = false; });
       fireballGroup.visible = true;
       obsGroup.visible = true;
       camera.fov = 46;
-      camera.position.set(0.0, 1.45, 8.65);
+      const shake = (1 - helpers.easeOutCubic(Math.min(1, p * 2.2))) * 0.16;
+      camera.position.set(Math.sin(t * 48) * shake, 1.45 + Math.cos(t * 42) * shake, 8.65);
       camera.lookAt(0.0, 2.05, -1.0);
       const exScale = 0.68 + helpers.easeOutCubic(p) * 0.58;
       fireballGroup.scale.setScalar(exScale);
@@ -831,34 +930,81 @@ export function createThreeScene({ THREE, renderer, width, height, helpers }) {
         sh.rotation.z = t * 6;
       });
       accentPt.color.setHex(0xf97316); accentPt.intensity = 18;
+
+      // Shockwave recoil + lively panicked arm waving across all 3 observers!
+      const recoil = Math.sin(Math.min(1, p * 3.5) * Math.PI) * -0.18;
+      obs1.position.set(-1.12 - p * 0.12, -1.10 + recoil, 2.65);
+      obs1.animate(t, { pose: 'hands_up', talk: true, gestureAmp: 1.55, panicShake: 0.75, eyeLookX: 0.3, eyeLookY: -0.75, phaseOffset: 0.0 });
+      obs2.position.set(0.0, -1.10 + recoil * 1.2, 2.80);
+      obs2.animate(t, { pose: 'panic_head', talk: true, gestureAmp: 1.6, panicShake: 0.95, eyeLookX: 0, eyeLookY: -0.8, phaseOffset: 0.6 });
+      obs3.position.set(1.12 + p * 0.12, -1.10 + recoil, 2.65);
+      obs3.animate(t, { pose: 'hands_up', talk: true, gestureAmp: 1.55, panicShake: 0.75, eyeLookX: 0.3, eyeLookY: -0.75, phaseOffset: 1.3 });
     } else {
-      // Shot 9 (Seamless Loop Epilogue): Mission Control Wide — Deadpan Flight Director w/ NASA mug + FULL "$18,500,000" screen + sticky note!
+      // Shot 9 (Seamless Loop Epilogue): Deadpan Director casually sips steaming NASA coffee mug while glancing at sticky note!
       scene.background.setHex(0x1b2640);
       camera.fov = 48;
       camera.position.set(0.0, 2.75, 7.65);
       camera.lookAt(0.0, 3.05, -2.0);
       accentPt.color.setHex(0x38bdf8); accentPt.intensity = 8;
+
+      // Smooth casual coffee sip curve (raises mug p=0.25..0.65, lowers p=0.70..0.95!)
+      const sip = p < 0.22 ? 0
+        : p < 0.45 ? helpers.easeOutCubic((p - 0.22) / 0.23)
+        : p < 0.70 ? 1
+        : Math.max(0, 1 - (p - 0.70) / 0.25);
+      dirDeadpan.position.set(-0.18, 0, 1.05);
+      dirDeadpan.animate(t, {
+        pose: 'mug',
+        talk: sip < 0.35,
+        sipAmount: sip,
+        gestureAmp: 0.75,
+        eyeLookX: sip > 0.3 ? 0.75 : Math.sin(t * 2.5) * 0.3,
+        eyeLookY: -0.05,
+        leanZ: sip * 0.04,
+      });
+      // Background GUIDO engineers shake heads / wave in disbelief behind desk!
+      eng1.animate(t, { pose: 'panic_head', emotion: 'deadpan', gestureAmp: 0.85, eyeLookX: 0.4, phaseOffset: 0.3 });
+      eng2.animate(t, { pose: 'sit_type', emotion: 'nervous', gestureAmp: 0.9, eyeLookX: 0.2, eyeLookY: -0.4, phaseOffset: 1.2 });
     }
 
     camera.updateProjectionMatrix();
     renderer.render(scene, camera);
   }
 
-  // First-person POV solid-black stick hands gripping the 3D Fortran clipboard on Shot 4 (homage to 03_astronauts_05.jpg!)
-  function renderOverlay({ ctx: c, scIdx, t }) {
+  // Animated First-Person POV solid-black stick hands on Shot 4:
+  // Left hand holds clipboard steady while RIGHT hand swings up and TAPS right beside the red MISSING HYPHEN circle!
+  function renderOverlay({ ctx: c, scIdx, t, p }) {
     if (scIdx !== 4) return;
-    const dy = Math.sin(t * 2.4) * 5;
+    const dy = Math.sin(t * 3.2) * 8;
     c.save();
     c.strokeStyle = '#111318';
     c.fillStyle = '#111318';
     c.lineWidth = 38;
     c.lineCap = 'round';
+
     // Left stick arm + circular cartoon hand gripping left edge of clipboard
     c.beginPath(); c.moveTo(-20, 1940); c.lineTo(222, 1130 + dy); c.stroke();
     c.beginPath(); c.arc(232, 1110 + dy, 42, 0, Math.PI * 2); c.fill();
-    // Right stick arm + circular cartoon hand gripping right edge of clipboard
-    c.beginPath(); c.moveTo(1100, 1940); c.lineTo(858, 1140 - dy); c.stroke();
-    c.beginPath(); c.arc(848, 1120 - dy, 42, 0, Math.PI * 2); c.fill();
+
+    // Right stick arm lifts off edge (p > 0.20) and taps right below the red MISSING HYPHEN circle (keeping text 100% readable!)
+    const reach = helpers.easeOutCubic(helpers.clamp((p - 0.20) / 0.28, 0, 1));
+    const tap = reach > 0.8 ? Math.sin(t * 18) * 18 : 0;
+    const rx = 858 + (370 - 858) * reach + tap * 0.4;
+    const ry = 1140 + (1015 - 1140) * reach - Math.abs(tap);
+    c.beginPath(); c.moveTo(1100, 1940); c.lineTo(rx, ry); c.stroke();
+    c.beginPath(); c.arc(rx - 10, ry - 10, 40, 0, Math.PI * 2); c.fill();
+
+    // Crisp cartoon tap-impact lines popping around the missing hyphen on each jab!
+    if (reach > 0.85 && Math.sin(t * 18) > 0.35) {
+      c.strokeStyle = '#EF4444';
+      c.lineWidth = 10;
+      for (const ang of [-2.4, -1.7, -0.9]) {
+        c.beginPath();
+        c.moveTo(295 + Math.cos(ang) * 75, 865 + Math.sin(ang) * 75);
+        c.lineTo(295 + Math.cos(ang) * 115, 865 + Math.sin(ang) * 115);
+        c.stroke();
+      }
+    }
     c.restore();
   }
 
