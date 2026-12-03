@@ -40,7 +40,7 @@ function findChrome() {
   throw new Error('Could not find Chrome/Chromium binary.');
 }
 
-function startStaticServer(sceneModuleAbs) {
+function startStaticServer(sceneModuleAbs, htmlFile = 'three_scene.html') {
   const mime = {
     '.html': 'text/html; charset=utf-8',
     '.js': 'application/javascript; charset=utf-8',
@@ -58,7 +58,7 @@ function startStaticServer(sceneModuleAbs) {
       }
       let filePath = null;
       if (urlPath === '/scene.html') {
-        filePath = path.join(SKILL_ROOT, 'renderer', 'three_scene.html');
+        filePath = path.join(SKILL_ROOT, 'renderer', htmlFile);
       } else if (urlPath === '/scene_module.js') {
         filePath = sceneModuleAbs;
       } else if (urlPath.startsWith('/three/')) {
@@ -121,7 +121,7 @@ async function launchWebGLWorker(chromePath, baseUrl, timeline) {
 async function main() {
   const args = process.argv.slice(2);
   if (args.length < 2) {
-    console.error('Usage: node scripts/render_three.mjs <script.json> <output.mp4> [--workers 2] [--rate +8%]');
+    console.error('Usage: node scripts/render_three.mjs <script.json> <output.mp4> [--workers 2] [--rate +8%] [--html ricks_engine.html]');
     process.exit(1);
   }
   const scriptPath = path.resolve(args[0]);
@@ -130,11 +130,13 @@ async function main() {
   let rate = '+8%';
   let voice = 'en-US-AndrewNeural';
   let pitch = '+0Hz';
+  let htmlFile = 'ricks_engine.html';
   const fps = 30;
   for (let i = 2; i < args.length; i++) {
     if (args[i] === '--workers') workersCount = Number(args[++i]);
     else if (args[i] === '--rate') rate = args[++i];
     else if (args[i] === '--voice') voice = args[++i];
+    else if (args[i] === '--html') htmlFile = args[++i];
   }
 
   const scriptJson = JSON.parse(fs.readFileSync(scriptPath, 'utf8'));
@@ -168,7 +170,7 @@ async function main() {
   console.log(`[three-render] Duration: ${Number(timeline.duration).toFixed(2)}s -> ${totalFrames} frames`);
 
   // 3. Start local zero-CORS server & launch WebGL Chromium workers
-  const { server, baseUrl } = await startStaticServer(sceneModuleAbs);
+  const { server, baseUrl } = await startStaticServer(sceneModuleAbs, htmlFile);
   const chromePath = findChrome();
   const workers = await Promise.all(
     Array.from({ length: workersCount }, () => launchWebGLWorker(chromePath, baseUrl, timeline))

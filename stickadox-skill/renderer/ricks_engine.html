@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>FACTECK v11.0 — Rick's Clips 1:1 3D-Set + Embedded 2D Cartoon-Stickman Engine</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px; height: 1920px; overflow: hidden;
+    background: #101828;
+    font-family: 'Montserrat', 'DejaVu Sans', system-ui, sans-serif;
+  }
+  canvas { display: block; position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  #webgl { z-index: 1; }
+  #composite { z-index: 2; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "/three/three.module.js"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="webgl" width="600" height="1066"></canvas>
+<canvas id="composite" width="1080" height="1920"></canvas>
+
+<script type="module">
+import * as THREE from 'three';
+
+const W = 1080, H = 1920;
+const GL_W = 600, GL_H = 1066;
+const webglCanvas = document.getElementById('webgl');
+const compCanvas = document.getElementById('composite');
+const ctx = compCanvas.getContext('2d', { alpha: false });
+
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+const easeOutCubic = (x) => 1 - Math.pow(1 - clamp(x, 0, 1), 3);
+
+// Real Three.js WebGL2 Renderer (fast 720x1280 3D pass blitted cleanly onto native 1080x1920)
+const renderer = new THREE.WebGLRenderer({
+  canvas: webglCanvas,
+  antialias: false,
+  alpha: false,
+  preserveDrawingBuffer: true,
+  powerPreference: 'high-performance',
+});
+renderer.setSize(GL_W, GL_H, false);
+renderer.setPixelRatio(1);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.16;
+renderer.shadowMap.enabled = false;
+
+// ── Rick's Clips 1:1 Character Sprite Generator (Embedded Physically Inside 3D Scene!) ──
+// Pure white round head (#FFFFFF) with subtle interior shade, thick #111318 ink outlines,
+// expressive cartoon eyes/brows/mouths/sweat drops, vibrant rounded capsule-shirt torso with
+// buttons/collar/tie/badge, thin solid-black stick arms & legs (NO neon outlines, NO dark silhouettes!).
+function makeRickCharacterTexture(opts = {}) {
+  const cw = 512, ch = 768;
+  const cv = document.createElement('canvas');
+  cv.width = cw; cv.height = ch;
+  const c = cv.getContext('2d');
+
+  const {
+    shirtColor = '#F8FAFC',
+    shirtShade = '#CBD5E1',
+    tieColor = '#1E3A8A',
+    hasTie = false,
+    hasButtons = true,
+    badgeText = '',
+    hairStyle = 'parted',    // parted | tuft | buzz | none
+    hairColor = '#3B281B',
+    headset = false,
+    hardHat = null,          // e.g. '#FACC15'
+    capColor = null,
+    glasses = false,
+    mustache = false,
+    emotion = 'shocked',     // shocked | deadpan | nervous | confident | panic | amazed
+    sweat = false,
+    pose = 'stand',          // stand | hands_up | point_right | mug | sit_type | button_hover | panic_head
+    facing = 1,              // 1 = right, -1 = left
+    seated = false,
+  } = opts;
+
+  c.save();
+  if (facing < 0) {
+    c.translate(cw, 0);
+    c.scale(-1, 1);
+  }
+
+  const cx = 256;
+  const headY = 218;
+  const headR = 112;
+  const torsoTop = 315;
+  const torsoH = 228;
+  const torsoW = 148;
+  const hipY = torsoTop + torsoH - 18;
+  const ink = '#12151C';
+
+  // Helper: clean thin solid-black stick limb (authentic Rick's Clips ink stroke!)
+  function stickLimb(x1, y1, qx, qy, x2, y2, w = 16) {
+    c.save();
+    c.strokeStyle = ink;
+    c.lineWidth = w;
+    c.lineCap = 'round';
+    c.lineJoin = 'round';
+    c.beginPath();
+    c.moveTo(x1, y1);
+    c.quadraticCurveTo(qx, qy, x2, y2);
+    c.stroke();
+    c.restore();
+  }
+
+  // 1. Legs (skip lower legs cleanly if seated behind a 3D desk, or draw crisp grounded legs!)
+  if (!seated) {
+    stickLimb(cx - 28, hipY, cx - 44, hipY + 95, cx - 38, 742, 17);
+    stickLimb(cx + 28, hipY, cx + 44, hipY + 95, cx + 38, 742, 17);
+    // Crisp small ink feet grounded at y=746
+    c.fillStyle = ink;
+    c.beginPath(); c.ellipse(cx - 32, 746, 18, 9, 0, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.ellipse(cx + 44, 746, 18, 9, 0, 0, Math.PI * 2); c.fill();
+  } else {
+    stickLimb(cx - 28, hipY, cx - 34, hipY + 70, cx - 30, 680, 17);
+    stickLimb(cx + 28, hipY, cx + 34, hipY + 70, cx + 30, 680, 17);
+  }
+
+  // 2. Back Arm
+  if (pose === 'hands_up' || pose === 'panic_head') {
+    stickLimb(cx - 64, torsoTop + 56, cx - 146, torsoTop - 16, cx - 118, headY - 12, 15);
+  } else if (pose === 'mug') {
+    stickLimb(cx - 64, torsoTop + 58, cx - 124, torsoTop + 90, cx - 122, torsoTop + 14, 15);
+    // Coffee mug in hand (classic Rick's Clips prop!)
+    c.save();
+    c.fillStyle = '#DC2626';
+    c.strokeStyle = ink;
+    c.lineWidth = 6;
+    c.beginPath(); c.roundRect(cx - 156, torsoTop - 42, 54, 62, 10); c.fill(); c.stroke();
+    c.strokeStyle = ink; c.lineWidth = 6;
+    c.beginPath(); c.arc(cx - 102, torsoTop - 12, 13, -Math.PI * 0.5, Math.PI * 0.5); c.stroke();
+    c.fillStyle = '#FFFFFF';
+    c.fillRect(cx - 148, torsoTop - 24, 38, 18);
+    c.fillStyle = '#111827';
+    c.font = '900 13px "DejaVu Sans",sans-serif';
+    c.textAlign = 'center';
+    c.fillText('NASA', cx - 129, torsoTop - 11);
+    c.restore();
+  } else if (pose === 'sit_type') {
+    stickLimb(cx - 64, torsoTop + 56, cx - 98, torsoTop + 125, cx - 44, torsoTop + 162, 15);
+  } else {
+    stickLimb(cx - 64, torsoTop + 56, cx - 112, torsoTop + 128, cx - 72, torsoTop + 188, 15);
+  }
+
+  // 3. Vibrant Rounded Capsule/Bean Torso Outfit with Bold Ink Outline!
+  c.save();
+  const tg = c.createLinearGradient(cx - torsoW / 2, torsoTop, cx + torsoW / 2, torsoTop + torsoH);
+  tg.addColorStop(0, shirtColor);
+  tg.addColorStop(0.72, shirtColor);
+  tg.addColorStop(1, shirtShade);
+  c.fillStyle = tg;
+  c.strokeStyle = ink;
+  c.lineWidth = 10;
+  c.beginPath();
+  c.roundRect(cx - torsoW / 2, torsoTop, torsoW, torsoH, [68, 68, 56, 56]);
+  c.fill();
+  c.stroke();
+
+  // Collar + Tie + Buttons + Pocket Badge (authentic Rick's Clips detail!)
+  if (hasTie) {
+    c.fillStyle = tieColor;
+    c.strokeStyle = ink;
+    c.lineWidth = 5;
+    c.beginPath();
+    c.moveTo(cx - 12, torsoTop + 14);
+    c.lineTo(cx + 12, torsoTop + 14);
+    c.lineTo(cx + 18, torsoTop + 120);
+    c.lineTo(cx, torsoTop + 148);
+    c.lineTo(cx - 18, torsoTop + 120);
+    c.closePath();
+    c.fill();
+    c.stroke();
+  }
+  if (hasButtons) {
+    c.strokeStyle = ink;
+    c.lineWidth = 4;
+    c.beginPath(); c.moveTo(cx, torsoTop + 20); c.lineTo(cx, torsoTop + torsoH - 12); c.stroke();
+    for (const by of [torsoTop + 58, torsoTop + 98, torsoTop + 138, torsoTop + 178]) {
+      c.fillStyle = '#FFFFFF';
+      c.strokeStyle = ink;
+      c.lineWidth = 3.5;
+      c.beginPath(); c.arc(cx + 14, by, 6, 0, Math.PI * 2); c.fill(); c.stroke();
+    }
+  }
+  if (badgeText) {
+    c.fillStyle = '#FEF08A';
+    c.strokeStyle = ink;
+    c.lineWidth = 4;
+    c.beginPath(); c.roundRect(cx + 16, torsoTop + 46, 52, 26, 6); c.fill(); c.stroke();
+    c.fillStyle = ink;
+    c.font = '900 13px "DejaVu Sans",sans-serif';
+    c.textAlign = 'center';
+    c.fillText(badgeText, cx + 42, torsoTop + 64);
+  }
+  c.restore();
+
+  // 4. Front Arm
+  if (pose === 'hands_up' || pose === 'panic_head') {
+    stickLimb(cx + 64, torsoTop + 56, cx + 146, torsoTop - 16, cx + 118, headY - 12, 15);
+  } else if (pose === 'point_right') {
+    stickLimb(cx + 64, torsoTop + 54, cx + 134, torsoTop + 26, cx + 196, torsoTop - 22, 15);
+    c.fillStyle = ink; c.beginPath(); c.arc(cx + 198, torsoTop - 24, 11, 0, Math.PI * 2); c.fill();
+  } else if (pose === 'button_hover') {
+    stickLimb(cx + 64, torsoTop + 56, cx + 138, torsoTop + 88, cx + 188, torsoTop + 52, 15);
+    c.fillStyle = ink; c.beginPath(); c.arc(cx + 190, torsoTop + 52, 11, 0, Math.PI * 2); c.fill();
+  } else if (pose === 'sit_type') {
+    stickLimb(cx + 64, torsoTop + 56, cx + 98, torsoTop + 125, cx + 44, torsoTop + 162, 15);
+  } else {
+    stickLimb(cx + 64, torsoTop + 56, cx + 122, torsoTop + 116, cx + 82, torsoTop + 182, 15);
+  }
+
+  // 5. Large Pure-White Round Head (#FFFFFF) with Soft Bottom-Right Rim Shading + Bold Ink Outline!
+  c.save();
+  const hg = c.createRadialGradient(cx - 28, headY - 34, 18, cx, headY, headR + 10);
+  hg.addColorStop(0, '#FFFFFF');
+  hg.addColorStop(0.76, '#FFFFFF');
+  hg.addColorStop(1, '#DCE3EE');
+  c.fillStyle = hg;
+  c.strokeStyle = ink;
+  c.lineWidth = 10;
+  c.beginPath();
+  c.arc(cx, headY, headR, 0, Math.PI * 2);
+  c.fill();
+  c.stroke();
+  c.restore();
+
+  // 6. Hair / Hats / Headsets
+  if (hairStyle === 'parted' && !hardHat && !capColor) {
+    c.save();
+    c.fillStyle = hairColor;
+    c.strokeStyle = ink;
+    c.lineWidth = 7;
+    c.beginPath();
+    c.arc(cx, headY - 6, headR + 2, Math.PI * 1.08, Math.PI * 1.94);
+    c.quadraticCurveTo(cx + 45, headY - 64, cx - 22, headY - 62);
+    c.quadraticCurveTo(cx - 72, headY - 62, cx - headR + 2, headY - 26);
+    c.closePath();
+    c.fill(); c.stroke();
+    c.restore();
+  } else if (hairStyle === 'tuft' && !hardHat && !capColor) {
+    c.save();
+    c.fillStyle = hairColor;
+    c.strokeStyle = ink;
+    c.lineWidth = 7;
+    c.beginPath();
+    c.arc(cx, headY - 4, headR + 1, Math.PI * 1.12, Math.PI * 1.88);
+    c.quadraticCurveTo(cx + 22, headY - 72, cx - 35, headY - 66);
+    c.closePath();
+    c.fill(); c.stroke();
+    // Playful top tuft
+    c.beginPath();
+    c.ellipse(cx - 6, headY - headR - 14, 16, 26, -0.25, 0, Math.PI * 2);
+    c.fill(); c.stroke();
+    c.restore();
+  }
+
+  if (hardHat) {
+    c.save();
+    c.fillStyle = hardHat;
+    c.strokeStyle = ink;
+    c.lineWidth = 8;
+    c.beginPath(); c.arc(cx, headY - 24, headR + 6, Math.PI, 0); c.closePath(); c.fill(); c.stroke();
+    c.beginPath(); c.roundRect(cx - headR - 18, headY - 32, (headR + 18) * 2, 22, 11); c.fill(); c.stroke();
+    c.restore();
+  }
+  if (capColor) {
+    c.save();
+    c.fillStyle = capColor;
+    c.strokeStyle = ink;
+    c.lineWidth = 8;
+    c.beginPath(); c.arc(cx, headY - 24, headR + 4, Math.PI, 0); c.closePath(); c.fill(); c.stroke();
+    c.beginPath(); c.roundRect(cx - 24, headY - 32, headR + 58, 20, 10); c.fill(); c.stroke();
+    c.restore();
+  }
+
+  // 7. Expressive Cartoon Eyes, Brows, Mouth (Rick's Clips Signature!)
+  const ex1 = cx - 24, ex2 = cx + 32, ey = headY - 6;
+  c.save();
+  if (emotion === 'shocked' || emotion === 'panic' || emotion === 'amazed') {
+    // Big wide round white eyes with crisp black outlines & pinpoint pupils!
+    for (const ex of [ex1, ex2]) {
+      c.fillStyle = '#FFFFFF';
+      c.strokeStyle = ink;
+      c.lineWidth = 6.5;
+      c.beginPath(); c.arc(ex, ey, 26, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.fillStyle = ink;
+      c.beginPath(); c.arc(ex + 2, ey, 6.5, 0, Math.PI * 2); c.fill();
+    }
+    // Raised worried eyebrows
+    c.strokeStyle = ink; c.lineWidth = 7; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(ex1 - 24, ey - 38); c.quadraticCurveTo(ex1, ey - 50, ex1 + 20, ey - 36); c.stroke();
+    c.beginPath(); c.moveTo(ex2 - 20, ey - 36); c.quadraticCurveTo(ex2, ey - 50, ex2 + 24, ey - 38); c.stroke();
+
+    if (emotion === 'panic') {
+      // Clenched nervous teeth grin (like 01_samurai_02.jpg!)
+      c.fillStyle = '#FFFFFF'; c.strokeStyle = ink; c.lineWidth = 6;
+      c.beginPath(); c.roundRect(cx - 28, headY + 38, 64, 30, 14); c.fill(); c.stroke();
+      c.lineWidth = 3.5;
+      c.beginPath(); c.moveTo(cx - 28, headY + 53); c.lineTo(cx + 36, headY + 53); c.stroke();
+      for (const tx of [cx - 12, cx + 4, cx + 20]) {
+        c.beginPath(); c.moveTo(tx, headY + 38); c.lineTo(tx, headY + 68); c.stroke();
+      }
+    } else if (emotion === 'amazed') {
+      c.fillStyle = '#7F1D1D'; c.strokeStyle = ink; c.lineWidth = 6;
+      c.beginPath(); c.ellipse(cx + 4, headY + 50, 22, 26, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+    } else {
+      // Small startled 'o' mouth (like 03_astronauts_02.jpg!)
+      c.fillStyle = ink;
+      c.beginPath(); c.ellipse(cx + 4, headY + 46, 16, 10, 0, 0, Math.PI * 2); c.fill();
+    }
+  } else if (emotion === 'deadpan' || emotion === 'nervous') {
+    // Half-lidded horizontal eyebrows + dot eyes (classic Rick's Clips deadpan!)
+    c.fillStyle = ink;
+    for (const ex of [ex1, ex2]) {
+      c.beginPath(); c.arc(ex, ey + 6, 8.5, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = ink; c.lineWidth = 8; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(ex - 20, ey - 10); c.lineTo(ex + 20, ey - 10); c.stroke();
+    }
+    c.strokeStyle = ink; c.lineWidth = 7; c.lineCap = 'round';
+    c.beginPath();
+    if (emotion === 'nervous') {
+      c.moveTo(cx - 18, headY + 48); c.quadraticCurveTo(cx + 4, headY + 38, cx + 26, headY + 48);
+    } else {
+      c.moveTo(cx - 16, headY + 46); c.lineTo(cx + 24, headY + 44);
+    }
+    c.stroke();
+  } else {
+    // Confident friendly eyes + bright smile
+    c.fillStyle = ink;
+    for (const ex of [ex1, ex2]) {
+      c.beginPath(); c.arc(ex, ey, 9.5, 0, Math.PI * 2); c.fill();
+    }
+    c.strokeStyle = ink; c.lineWidth = 7; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(ex1 - 18, ey - 24); c.lineTo(ex1 + 16, ey - 22); c.stroke();
+    c.beginPath(); c.moveTo(ex2 - 16, ey - 22); c.lineTo(ex2 + 18, ey - 24); c.stroke();
+    c.beginPath(); c.arc(cx + 4, headY + 32, 24, 0.15 * Math.PI, 0.85 * Math.PI); c.stroke();
+  }
+
+  if (glasses) {
+    c.strokeStyle = ink; c.lineWidth = 5.5;
+    c.beginPath(); c.arc(ex1, ey, 28, 0, Math.PI * 2); c.stroke();
+    c.beginPath(); c.arc(ex2, ey, 28, 0, Math.PI * 2); c.stroke();
+    c.beginPath(); c.moveTo(ex1 + 28, ey); c.lineTo(ex2 - 28, ey); c.stroke();
+  }
+  if (mustache) {
+    c.fillStyle = hairColor; c.strokeStyle = ink; c.lineWidth = 5;
+    c.beginPath();
+    c.moveTo(cx - 32, headY + 34); c.quadraticCurveTo(cx + 4, headY + 14, cx + 40, headY + 34);
+    c.quadraticCurveTo(cx + 4, headY + 42, cx - 32, headY + 34);
+    c.fill(); c.stroke();
+  }
+  if (sweat) {
+    // Iconic Rick's Clips blue anime sweat drop!
+    c.fillStyle = '#7DD3FC';
+    c.strokeStyle = ink;
+    c.lineWidth = 5;
+    c.beginPath();
+    c.moveTo(cx + 82, headY - 68);
+    c.quadraticCurveTo(cx + 104, headY - 26, cx + 82, headY - 18);
+    c.quadraticCurveTo(cx + 60, headY - 26, cx + 82, headY - 68);
+    c.closePath();
+    c.fill(); c.stroke();
+  }
+  if (headset) {
+    // Crisp NASA Mission Control Headset + Boom Mic (like 03_astronauts_02.jpg!)
+    c.strokeStyle = '#334155'; c.lineWidth = 12;
+    c.beginPath(); c.arc(cx, headY, headR + 10, Math.PI * 1.02, -0.02 * Math.PI); c.stroke();
+    c.strokeStyle = ink; c.lineWidth = 4;
+    c.beginPath(); c.arc(cx, headY, headR + 16, Math.PI * 1.02, -0.02 * Math.PI); c.stroke();
+    for (const sx of [cx - headR - 10, cx + headR + 10]) {
+      c.fillStyle = '#475569'; c.strokeStyle = ink; c.lineWidth = 5;
+      c.beginPath(); c.roundRect(sx - 12, headY - 26, 24, 52, 10); c.fill(); c.stroke();
+    }
+    // Boom mic curving to mouth
+    c.strokeStyle = ink; c.lineWidth = 6; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(cx + headR + 6, headY + 14); c.quadraticCurveTo(cx + 88, headY + 58, cx + 30, headY + 52); c.stroke();
+    c.fillStyle = '#1E293B';
+    c.beginPath(); c.ellipse(cx + 26, headY + 52, 11, 7, 0, 0, Math.PI * 2); c.fill();
+  }
+  c.restore();
+  c.restore();
+
+  const tex = new THREE.CanvasTexture(cv);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  return tex;
+}
+
+// Helper: mount a Rick's Clips 2D cartoon character physically inside the 3D world with grounded floor shadow!
+function createRickCharacterMesh(opts = {}, heightUnits = 3.15) {
+  const grp = new THREE.Group();
+  const tex = makeRickCharacterTexture(opts);
+  const w = heightUnits * (512 / 768);
+  const mat = new THREE.MeshBasicMaterial({
+    map: tex,
+    transparent: true,
+    alphaTest: 0.08,
+    side: THREE.DoubleSide,
+  });
+  const plane = new THREE.Mesh(new THREE.PlaneGeometry(w, heightUnits), mat);
+  plane.position.y = heightUnits / 2;
+  grp.add(plane);
+
+  // Soft grounded dark contact shadow directly on the 3D floor beneath character's feet
+  if (!opts.seated) {
+    const sc = document.createElement('canvas');
+    sc.width = 128; sc.height = 128;
+    const sctx = sc.getContext('2d');
+    const sg = sctx.createRadialGradient(64, 64, 8, 64, 64, 60);
+    sg.addColorStop(0, 'rgba(6, 10, 20, 0.56)');
+    sg.addColorStop(1, 'rgba(6, 10, 20, 0)');
+    sctx.fillStyle = sg;
+    sctx.fillRect(0, 0, 128, 128);
+    const stex = new THREE.CanvasTexture(sc);
+    const shadow = new THREE.Mesh(
+      new THREE.PlaneGeometry(w * 0.92, w * 0.45),
+      new THREE.MeshBasicMaterial({ map: stex, transparent: true, depthWrite: false })
+    );
+    shadow.rotation.x = -Math.PI / 2;
+    shadow.position.y = 0.02;
+    grp.add(shadow);
+  }
+  grp.userData.plane = plane;
+  return grp;
+}
+
+// Helper: create procedural CanvasTexture for 3D floors, walls, and in-world telemetry monitors!
+function makeCanvasTexture(w, h, drawFn) {
+  const cv = document.createElement('canvas');
+  cv.width = w; cv.height = h;
+  drawFn(cv.getContext('2d'), w, h);
+  const tex = new THREE.CanvasTexture(cv);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  return tex;
+}
+
+// ── Rick's Clips 1:1 Captions (Clean 1-3 Word Sentence Case, Pure White + Thick Black Outline, Centered at y=1325, ZERO Chrome!) ──
+function drawRicksCaptions(c, sc, t) {
+  const words = sc.words || [];
+  if (!words.length) return;
+
+  let activeIdx = 0;
+  for (let i = 0; i < words.length; i++) {
+    if (t >= words[i].start) activeIdx = i;
+  }
+
+  // 1-2 word punchy bursts just like Rick's Clips ("the vault", "the new guy", "You're", "Congrats.")!
+  const chunkSize = 2;
+  const start = Math.floor(activeIdx / chunkSize) * chunkSize;
+  const slice = words.slice(start, start + chunkSize);
+
+  c.save();
+  c.textBaseline = 'middle';
+  c.textAlign = 'left';
+  c.lineJoin = 'round';
+  const fontFamily = '"Montserrat","DejaVu Sans",sans-serif';
+  const baseSize = 76;
+  const wordGap = 24;
+  const maxLineW = 920;
+
+  const tokens = slice.map((w, i) => {
+    const txt = String(w.word || '').trim();
+    const isAct = (start + i) === activeIdx;
+    const sz = isAct ? baseSize + 4 : baseSize;
+    c.font = `900 ${sz}px ${fontFamily}`;
+    return { txt, isAct, width: c.measureText(txt).width, size: sz };
+  }).filter((x) => x.txt.length > 0);
+
+  if (!tokens.length) { c.restore(); return; }
+  const totalW = tokens.reduce((acc, tk, idx) => acc + tk.width + (idx > 0 ? wordGap : 0), 0);
+  const scaleX = totalW > maxLineW ? maxLineW / totalW : 1;
+  const cy = sc.captionY || 1335; // Authentic Rick's Clips ~69.5% height sweet spot (sits on torso below chin!)
+
+  c.translate(W / 2, cy);
+  c.scale(scaleX, scaleX);
+  let cx = -totalW / 2;
+  for (const tok of tokens) {
+    c.font = `900 ${tok.size}px ${fontFamily}`;
+    // Soft grounded drop shadow + crisp thick solid black outline + pure white fill!
+    c.save();
+    c.shadowColor = 'rgba(0, 0, 0, 0.88)';
+    c.shadowBlur = 14;
+    c.shadowOffsetY = 6;
+    c.lineWidth = 19;
+    c.strokeStyle = '#090B10';
+    c.strokeText(tok.txt, cx, 0);
+    c.restore();
+
+    c.lineWidth = 16;
+    c.strokeStyle = '#090B10';
+    c.strokeText(tok.txt, cx, 0);
+
+    c.fillStyle = '#FFFFFF';
+    c.fillText(tok.txt, cx, 0);
+    cx += tok.width + wordGap;
+  }
+  c.restore();
+}
+
+const HELPERS = {
+  clamp,
+  easeOutCubic,
+  makeRickCharacterTexture,
+  createRickCharacterMesh,
+  makeCanvasTexture,
+};
+
+let MANIFEST = null;
+let SCENE_MODULE = null;
+
+window.initThreeTimeline = async (manifest, moduleUrl) => {
+  MANIFEST = manifest;
+  const mod = await import(moduleUrl);
+  SCENE_MODULE = mod.createThreeScene({ THREE, renderer, width: W, height: H, helpers: HELPERS, manifest });
+  return {
+    ok: true,
+    webglVersion: renderer.capabilities.isWebGL2 ? 'WebGL2' : 'WebGL1',
+    maxTextureSize: renderer.capabilities.maxTextureSize,
+  };
+};
+
+window.renderThreeFrame = (frameIdx, totalFrames, fps = 30, quality = 0.90) => {
+  const t = frameIdx / fps;
+  const scenes = MANIFEST.scenes;
+  let scIdx = 0;
+  for (let i = 0; i < scenes.length; i++) {
+    if (t >= scenes[i].start) scIdx = i;
+  }
+  const sc = scenes[scIdx];
+  const sceneDur = Math.max(0.1, sc.end - sc.start);
+  const sceneT = clamp(t - sc.start, 0, sceneDur);
+  const p = clamp(sceneT / sceneDur, 0, 1);
+
+  // 1. Render real Three.js 3D architectural set + embedded 2D cartoon characters
+  SCENE_MODULE.render3D({ scIdx, t, sceneT, p });
+
+  // 2. Blit 3D WebGL frame cleanly onto native 1080x1920 composite
+  ctx.clearRect(0, 0, W, H);
+  ctx.drawImage(webglCanvas, 0, 0, W, H);
+
+  // 3. Optional 2D foreground POV stick hands / in-world insert overlay
+  if (typeof SCENE_MODULE.renderOverlay === 'function') {
+    SCENE_MODULE.renderOverlay({ ctx, scIdx, t, sceneT, p, helpers: HELPERS });
+  }
+
+  // 4. Clean Rick's Clips 1-2 word white/black-outlined captions (ZERO chrome clutter!)
+  drawRicksCaptions(ctx, sc, t);
+
+  return compCanvas.toDataURL('image/jpeg', quality);
+};
+</script>
+</body>
+</html>
