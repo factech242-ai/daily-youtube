@@ -1,71 +1,69 @@
 ---
 name: faceless-shorts
-description: "Make monetization-ready, Stickadox-grade FACTECK YouTube Shorts / TikToks / Reels strictly focused on real-world Facts & Tech across 3 rotating pillars — Tech & Company Journeys (journey), Rapid-Fire Quick Facts (quick_facts), and How Real Tech & Hidden Systems Work (tech_explainer) — NEVER weird or sci-fi What If hypotheticals. Permanently retires the old 2D Python widget renderer, generic 8-widget slideshow, 3-box chrome skeleton, disembodied floating heads, and armless capsules. Uses our installed video-production skills (skills/threejs-* + skills/shot-director + skills/rea-video + skills/watch + skills/webapp-testing) to render real 3D Three.js WebGL environments with 2D rim-lit Stickadox stickman/silhouette characters at 1080x1920, visually inspected frame-by-frame with watch + webapp-testing before saving. Keeps 100% unchanged: GitHub Actions workflows, Zero-Auth yt-dlp Channel Optimizer (weekly-batch/analytics_optimizer.py + performance_rules.json), weekly-batch/videos/ output path, consecutive publish_at queue.json scheduling + validate_queue(), natural human voiceover (+4% to +8%, +0Hz, silenceremove >150ms, 25s timeout) + layered cinema SFX (-14 LUFS), Viral Retention & Seamless-Loop rules (<50ms loop tail + comment trigger), and strict <4.5 MB H.264/AAC cap (4.6 MB hard ceiling, libx264 -preset slow -pix_fmt yuv420p)."
+description: "Studio-grade automated FACTECK YouTube Shorts pipeline matching Rick's Clips 1:1 visual parity (styles/ricks_clips.md) using our 5 installed skills (skills/threejs-* + skills/shot-director + skills/rea-video + skills/watch + skills/webapp-testing). Strictly real-world Facts & Tech across 3 rotating pillars (journey, quick_facts, tech_explainer) — NEVER weird or sci-fi What If hypotheticals. Permanently retires all legacy 2D widget-switcher rules, flat boxed slides, and unlit void backgrounds. Renders full-color, fully-dressed Three.js 3D architectural sets with expressive white-faced bold-ink-outlined 2D cartoon stickman characters placed physically INSIDE the 3D scene (grounded contact shadows, real 3D furniture occlusion, warm-vs-cool lighting, in-world 3D screens/props, 2.0-3.5s Shot-Director cuts, clean 1-3 word bold white/black-outlined captions, zero chrome clutter), verified side-by-side against refs/ricks_clips/frames/ with watch + webapp-testing. Keeps 100% unchanged: .github/workflows/, Zero-Auth yt-dlp Channel Optimizer (weekly-batch/analytics_optimizer.py + performance_rules.json), weekly-batch/videos/ output path, consecutive publish_at queue.json scheduling + validate_queue(), natural human neural voiceover (+6% to +8%, +0Hz, <50ms seamless-loop tail) + layered SFX (-14 LUFS), and strict <4.5 MB H.264/AAC cap (libx264 -preset slow -pix_fmt yuv420p, hard ceiling 4.6 MB)."
 ---
 
-# FACTECK Faceless Shorts Engine (v10.0 — Three.js 3D + Shot Director + 2D Stickman Hybrid + Watch QA)
+# FACTECK Faceless Shorts Engine (v11.0 — Rick's Clips 1:1 Parity: 3D Sets + Embedded 2D Cartoon Stickmen)
 
-Build monetization-ready, cinema-grade vertical Shorts (`1080×1920`, `30 fps`, strictly `< 4.5 MB` target / `4.6 MB` hard ceiling) for **FACTECK** by combining **real 3D Three.js WebGL environments** (`skills/threejs-*`) and **film-director shot planning** (`skills/shot-director`) with **expressive 2D rim-lit Stickadox silhouettes** and mandatory **frame-by-frame visual QA** (`skills/watch` + `skills/webapp-testing`).
+Build monetization-ready, studio-grade vertical Shorts (`1080×1920`, `30 fps`, `libx264 -preset slow -pix_fmt yuv420p`, strictly **`< 4.5 MB`** target / `4.6 MB` hard ceiling) for **FACTECK** following the exact reverse-engineered visual blueprint in **[`styles/ricks_clips.md`](../styles/ricks_clips.md)** and verified against `refs/ricks_clips/frames/`.
 
-> **PERMANENTLY RETIRED:** The legacy 2D Python widget renderer, generic 8-widget slideshow switcher, 3-box chrome skeleton, disembodied floating heads, and armless capsules are **permanently retired** and must NEVER be used again.
+> **#1 RULE (1:1 VISUAL PARITY):** Every generated video MUST match the 3D environment depth, rich color & warm-vs-cool atmospheric lighting, white-faced bold-ink 2D cartoon stickman characters embedded physically inside 3D space, dynamic 2.0–3.5s camera cuts, and clean caption style of **Rick's Clips** (`styles/ricks_clips.md`). All legacy 2D widget-switcher rules, flat boxed slides, neon-void silhouettes, and repetitive chrome banners are **permanently retired**.
 
 ---
 
 ## 1. Zero-Auth Public Channel Optimizer (100% UNCHANGED — MANDATORY Before Every New Batch)
 
-Runs automatically every **Sunday at 12:00 UTC** via `.github/workflows/weekly-analytics.yml` using **`yt-dlp` on `https://www.youtube.com/@facteck-o8p/shorts`** with **ZERO Google Cloud Console, ZERO OAuth tokens, ZERO API keys, and ZERO GitHub Secrets**. Before generating ANY new batch of Shorts, read **`weekly-batch/performance_rules.json`**:
+Runs automatically every **Sunday at 12:00 UTC** via `.github/workflows/weekly-analytics.yml` using **`yt-dlp` on `https://www.youtube.com/@facteck-o8p/shorts`** with **ZERO Google Cloud Console, ZERO OAuth tokens, ZERO API keys, and ZERO GitHub Secrets**. Read **`weekly-batch/performance_rules.json`** before every new batch:
 
-1. **50% / 30% / 20% Batch Allocation Law (PERMANENTLY LOCKED):**
-   - **50% Proven Winners & Spin-Offs:** Top-weighted pillar, template, hook structure, runtime band (`22-30s` vs `31-44s`), and sequel ideas from `performance_rules.json -> spinoff_queue` (auto-generated for `>= 2.0×` median view winners).
-   - **30% Standard Rotation:** Balanced coverage across all 3 real-world FACTECK pillars and active `T01`–`T10` dark palettes (zero template repeats within 10 consecutive scheduled days).
-   - **20% Wild-Card Experiments:** Test fresh hooks, shot choreography, and emerging real-world tech angles.
-2. **Composite Viral Score (`weekly-batch/analytics_optimizer.py`):**
-   - Scores mature published Shorts (`>= 5 days old`) on **Reach** (`view_count` vs median, 50%) + **Engagement** (`like_count / view_count` 30% + `comment_count / view_count` 20%).
-   - Boosts top 20% winners (`winning_patterns`), flags 3-strike bottom-20% templates/hooks (`flagged_for_retirement`), and queues 2–3 spin-offs for `2×+` winners.
+- **50% Proven Winners & Spin-Offs** (`winning_patterns` + `spinoff_queue` from `>= 2.0×` median view winners)
+- **30% Standard Rotation** (balanced coverage across `journey`, `quick_facts`, `tech_explainer` + varied sets/lighting/camera angles so consecutive Shorts never look identical)
+- **20% Wild-Card Experiments** (fresh hooks, angles, and framing beats)
+- Never reuse templates/hooks listed in `flagged_for_retirement` (3 consecutive bottom-20% finishes).
 
 ---
 
-## 2. Content, Topic & Viral Retention / Seamless-Loop Engine (100% UNCHANGED)
+## 2. Retention & Seamless-Loop Script Structure (100% LOCKED)
 
-- **ZERO weird, abstract, or sci-fi "What If" hypotheticals.** Every script must be **100% real-world, verified Facts & Tech**.
-- **3 Rotating Pillars:** Tech & Company Journeys (`journey`), Rapid-Fire Quick Facts (`quick_facts`), How Real Tech & Hidden Systems Work (`tech_explainer`).
-- **Deep Pre-Production Topic Research (`scripts/topic_research.py`):** Score 3–5 candidate angles, verify dates/dollar figures/names, guarantee **zero overlap** with `weekly-batch/queue.json`, and log `research_brief` + `hook_structure` + `runtime_band`.
-- **Viral Retention & Seamless-Loop Architecture (PERMANENTLY LOCKED):**
-  1. **2-Second Shock Hook (Ban Slow Intros):** NEVER start with dates, definitions, or slow context (*"In 1996..."*, *"Have you ever wondered..."*, *"Here's a wild fact..."*). Sentence 1 MUST hit within 2 seconds with a shocking outcome, massive dollar figure, or paradox paired with the poster-worthy Frame 0.
-  2. **Mid-Video Re-Hook (`12–18s` Mark):** Include a deliberate tension pivot halfway through flagged `is_rehook: true` and synced with a crisp **`sub_drop` SFX** (`scripts/sfx.py`) + dramatic camera/shot cut.
-  3. **True Seamless Loop (`< 50ms` Audio Tail):** Final line bridges grammatically straight into Sentence 1; `scripts/tts.py` trims final trailing silence to `30ms` (`< 50ms`), and `scripts/sfx.py` uses `40ms` loop-ready BGM edges.
-  4. **Built-In Comment Trigger:** Clean borderless debate prompt (`comment_trigger`) rendered above lower-third captions on the closing scene.
+- **100% Real-World Verified Facts & Tech** across 3 rotating pillars (`journey`, `quick_facts`, `tech_explainer`) — **ZERO weird or sci-fi "What If" hypotheticals**.
+- **0–2s Shock Hook:** Open immediately on Frame 0 (poster-worthy 3D frame) with a shocking outcome, paradox, or concrete number — NEVER slow background intros (*"In 1996..."*, *"Have you ever wondered..."*).
+- **12–18s Midpoint Re-Hook:** Sharp tension pivot (`is_rehook: true`) synced with a dramatic camera cut/close-up and a crisp **`sub_drop` SFX** hit.
+- **True Seamless Loop (`< 50ms` Tail):** Closing line bridges grammatically straight back into Sentence 1 (`scripts/tts.py` trims final trailing silence to `30ms`, `scripts/sfx.py` uses `40ms` loop-ready BGM edges).
 
 ---
 
-## 3. New Rendering Pipeline: Three.js 3D + Shot Director + 2D Stickman Hybrid + Watch QA
+## 3. Studio Rendering Pipeline (`threejs-skills` + `shot-director` + `styles/ricks_clips.md`)
 
-Installed project skills live in **`skills/`**:
-- `skills/threejs-*` (13 Three.js WebGL/PBR/lighting/geometry/shader/animation/postprocessing skills)
-- `skills/shot-director` & `skills/still-to-film` (cinematic shot planning, 9:16 vertical blocking, sealed camera specs, sequence review)
-- `skills/rea-video` (video production guidance)
-- `skills/watch` (frame-by-frame video inspection via `skills/watch/scripts/watch.py`)
-- `skills/webapp-testing` (automated headless Chromium/Playwright runtime & DOM/WebGL QA)
+Installed project skills live in **`skills/`** (`threejs-*`, `shot-director`, `still-to-film`, `rea-video`, `watch`, `webapp-testing`).
 
-### Mandatory Production Steps for Every Short (`1080×1920 @ 30 fps`)
-1. **Plan Shots Like a Director (`skills/shot-director`):**
-   - Build a scene-by-scene shot list before rendering: `Beat / Purpose`, `Size · Angle · Lens`, `3D Geography & Scale Reference`, `Camera Framing / Sealed Move`, `Holds`, and `Cut Cue`.
-   - Frame strictly for vertical `9:16` (`1080×1920`): Frame 0 is the poster; keep top title zone (`y: 110–270`) and lower-third caption/trigger safe zones (`y: 1390–1780`) completely unobstructed.
-   - Use clean editorial cuts across varied 3D camera angles (low-angle hero wide, multi-character ensemble, overhead 90° top-down, POV macro insert, shallow-DOF dramatic close-up) with physically grounded parallax—NEVER fake 2D `zoompan` or unmotivated wobble.
-2. **Render Real 3D Environments + 2D Rim-Lit Stickman Characters (`skills/threejs-*` + `renderer/three_scene.html`):**
-   - Render real **Three.js WebGL 3D environments** (perspective camera, exponential fog, 3-point + rim directional/point lighting, ACES Filmic tone mapping, PBR metallic/roughness hero 3D props, grounded reflective floors, volumetric light shafts, particle fields) strictly rotating across our **10 Designer Dark-Theme palettes (`T01`–`T10`, zero flat `#000000` voids)** or distinct per-video worlds.
-   - Composite crisp **2D full-body rim-lit Stickadox stickman/silhouette characters** (proportional head, neck, shoulders, distinct outfits, articulated arms/hands, expressive eyes/mouths, contact shadows—NEVER disembodied floating heads or armless capsules) plus borderless Canvas kinetic captions (`32px` word gap, zero merged words, zero caption box) cleanly over the WebGL 3D stage.
-3. **Mandatory Frame-by-Frame Visual QA (`skills/watch` + `skills/webapp-testing`):**
-   - Verify zero JS/WebGL console errors and clean Canvas/WebGL initialization via headless browser checks (`skills/webapp-testing`).
-   - Run `python3 skills/watch/scripts/watch.py "<rendered.mp4>" --engine local --no-whisper --detail balanced --resolution 768` and visually inspect EVERY extracted frame before saving or committing.
-   - Fix any broken geometry, black frames, overlapping labels/characters, merged captions, or repetitive shots BEFORE approving the `.mp4`.
+1. **Per-Video Custom 3D/2D Scene Module:**
+   - Build a dedicated Three.js scene module for every Short rendering **complete, brightly legible, fully-dressed 3D architectural sets** (real walls, textured floors via `CanvasTexture`, ceilings/skies, desks, machinery, in-world telemetry screens/signs, and warm-vs-cool 3-point lighting with `ACESFilmicToneMapping`).
+   - Rotate environments, lighting moods, and camera angles across consecutive videos so no two Shorts look identical.
+2. **2D Cartoon Stickman Characters Inside 3D Space:**
+   - Render expressive characters following `styles/ricks_clips.md` (**large pure-white round heads `#FFFFFF` with subtle rim shading, bold `#111318` ink outlines, vibrant story-specific outfits with buttons/ties/badges/hats/headsets, thin solid-black stick arms & legs, expressive faces/sweat drops**) onto high-res transparent `CanvasTexture` planes placed **physically at `(x, y, z)` coordinates INSIDE the Three.js 3D scene** — grounded with floor shadow discs and naturally occluded behind 3D desks, tables, and props.
+3. **Shot-Director Camera Grammar & Clean Captions:**
+   - Cut every **2.0–3.5s** across wide establishing 3D sets, over-desk/seated ensembles, tight expressive character close-ups, 3D cutaway/prop hero inserts, and first-person POV stick-hand inserts (e.g., holding a detailed 3D phone/screen).
+   - **Zero chrome clutter** (no permanent top title banners, no boxed frames, no progress bars). Render crisp **1–3 word bold white `#FFFFFF` sentence-case captions with thick solid black outlines** centered at `y ≈ 68%` (`y = 1320–1360` on `1080×1920`).
 
 ---
 
-## 4. Locked Audio, File Cap & Scheduling Guardrails (100% UNCHANGED)
+## 4. Mandatory Quality-Parity QA Gate (`watch` + `webapp-testing`)
 
-- **Voiceover & Cinema Audio:** Natural `en-US-AndrewNeural` (`+4%` to `+8%`, `+0Hz`, `silenceremove >150ms`, `25s` timeout) + beat-synced custom `sfx_cues` + `-23 dB` sidechain-ducked `dark_cinema_bgm.wav` + **`-14 LUFS`** broadcast master + `< 50ms` seamless loop tail.
-- **Strict File Cap & Encoding:** `1080×1920`, `30 fps`, **`-c:v libx264 -preset slow -pix_fmt yuv420p`** (CRF 21 / 2-pass slow clamp) + `AAC 96k / 48 kHz`, strictly **`< 4.5 MB`** target (**`4.6 MB` hard ceiling**) per `.mp4`, verified via `scripts/verify.py` (`ffprobe`) and `upload_drip.validate_queue()`.
-- **Protected Files & Queue Rules (DO NOT BREAK):**
-  - **NEVER modify** `.github/workflows/`, `weekly-batch/analytics_optimizer.py`, or any `"uploaded": true` entry in `weekly-batch/queue.json`.
-  - Output path remains **`weekly-batch/videos/`**, `publish_at` dates remain strictly consecutive (`YYYY-MM-DDT11:30:00Z`, zero gaps/duplicates), validated via `upload_drip.validate_queue()`, and pushed to `origin main` in `factech242-ai/daily-youtube`.
+NEVER approve or commit any rendered `.mp4` until BOTH checks pass:
+1. **`webapp-testing` Runtime Preflight:** Zero JS `pageerror`, zero `console.error`, active `WebGL2` context, non-black Frame 0.
+2. **`watch` Side-by-Side Parity Audit:** Run `python3 skills/watch/scripts/watch.py "<video.mp4>" --engine local --no-whisper --detail balanced --resolution 768` and visually inspect extracted frames side-by-side against `refs/ricks_clips/frames/` across all 5 criteria:
+   - **(1) 3D depth & warm-vs-cool lighting**
+   - **(2) Character grounding, white-face/ink design & acting**
+   - **(3) Shot-Director camera framing & variety**
+   - **(4) Literal story accuracy & in-world props/screens**
+   - **(5) Clean non-overlapping 1–3 word captions**
+   - If any check falls short, diagnose, fix the scene/lighting code, and re-render (up to 3 iterations) before saving.
+
+---
+
+## 5. Locked Audio, Encoding & GitHub Automation Guardrails (100% UNCHANGED)
+
+- **Audio:** Natural `en-US-AndrewNeural` (`+6%` to `+8%`, `+0Hz`, `silenceremove >150ms`, `25s` timeout, `< 50ms` final loop tail) + frame-accurate layered SFX + subtle ducked music bed mastered to **`-14 LUFS`**.
+- **Video & Size Cap:** `1080×1920 @ 30 fps`, **`-c:v libx264 -preset slow -pix_fmt yuv420p`** (CRF 21 / automatic 2-pass slow clamp) + `AAC 96k / 48 kHz`, strictly **`< 4.5 MB`** target (**`4.6 MB` hard ceiling**), verified via `scripts/verify.py` and `upload_drip.validate_queue()`.
+- **Protected Automation (DO NOT MODIFY):**
+  - NEVER touch `.github/workflows/`, `weekly-batch/analytics_optimizer.py`, or any `"uploaded": true` entries in `weekly-batch/queue.json`.
+  - Output path remains `weekly-batch/videos/`, strictly consecutive `publish_at` (`YYYY-MM-DDT11:30:00Z`), pushed to `origin main` in `factech242-ai/daily-youtube`.
