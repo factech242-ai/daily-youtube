@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>FACTECK v10.0 — Three.js 3D + 2D Stickadox Hybrid Renderer</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px; height: 1920px; overflow: hidden;
+    background: #0A1628;
+    font-family: 'Montserrat', 'DejaVu Sans', system-ui, sans-serif;
+  }
+  canvas { display: block; position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  #webgl { z-index: 1; }
+  #composite { z-index: 2; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "/three/three.module.js"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="webgl" width="1080" height="1920"></canvas>
+<canvas id="composite" width="1080" height="1920"></canvas>
+
+<script type="module">
+import * as THREE from 'three';
+
+const W = 1080, H = 1920;
+const GL_W = 720, GL_H = 1280;
+const webglCanvas = document.getElementById('webgl');
+webglCanvas.width = GL_W;
+webglCanvas.height = GL_H;
+const compCanvas = document.getElementById('composite');
+const ctx = compCanvas.getContext('2d', { alpha: false });
+
+const PALETTES = {
+  T01: { id: 'T01', titleStyle: 'editorial_gold', bgTop: '#0D0F14', bgMid: '#181C24', bgLow: '#232936', accent: '#F5B942', accent2: '#FFF5E1', secondary: '#38BDF8', ink: '#FFF5E1', bodyFont: '"Montserrat","DejaVu Sans",sans-serif', titleFont: '"Roboto Slab","DejaVu Serif",serif' },
+  T02: { id: 'T02', titleStyle: 'academy_amber', bgTop: '#0C1814', bgMid: '#152922', bgLow: '#1E3A30', accent: '#FBBF24', accent2: '#D1FAE5', secondary: '#34D399', ink: '#ECFDF5', bodyFont: '"Montserrat","DejaVu Sans",sans-serif', titleFont: '"Montserrat","DejaVu Sans",sans-serif' },
+  T03: { id: 'T03', titleStyle: 'blueprint_cyan', bgTop: '#0A1628', bgMid: '#132642', bgLow: '#1B365D', accent: '#38BDF8', accent2: '#F5B942', secondary: '#22D3EE', ink: '#E2E8F0', bodyFont: '"Montserrat","DejaVu Sans",sans-serif', titleFont: '"JetBrains Mono","DejaVu Sans Mono",monospace' },
+  T04: { id: 'T04', titleStyle: 'crimson_slash', bgTop: '#141416', bgMid: '#222226', bgLow: '#2E2E34', accent: '#EF4444', accent2: '#FDE047', secondary: '#FB7185', ink: '#F8FAFC', bodyFont: '"Montserrat","DejaVu Sans",sans-serif', titleFont: '"Oswald","DejaVu Sans",sans-serif' },
+  T05: { id: 'T05', titleStyle: 'copper_ledger', bgTop: '#16110E', bgMid: '#261D18', bgLow: '#362922', accent: '#E07A5F', accent2: '#F4D35E', secondary: '#F59E0B', ink: '#FDF6EC', bodyFont: '"Montserrat","DejaVu Sans",sans-serif', titleFont: '"Roboto Slab","DejaVu Serif",serif' },
+  T06: { id: 'T06', titleStyle: 'swiss_cobalt', bgTop: '#111318', bgMid: '#1E232E', bgLow: '#2B3242', accent: '#3B82F6', accent2: '#93C5FD', secondary: '#F59E0B', ink: '#F8FAFC', bodyFont: '"Montserrat","DejaVu Sans",sans-serif', titleFont: '"Montserrat","DejaVu Sans",sans-serif' },
+  T07: { id: 'T07', titleStyle: 'teal_briefing', bgTop: '#0F1419', bgMid: '#1B242D', bgLow: '#263340', accent: '#14B8A6', accent2: '#F97316', secondary: '#2DD4BF', ink: '#F1F5F9', bodyFont: '"Montserrat","DejaVu Sans",sans-serif', titleFont: '"Montserrat","DejaVu Sans",sans-serif' },
+  T08: { id: 'T08', titleStyle: 'noir_spotlight', bgTop: '#12151C', bgMid: '#1D222E', bgLow: '#283040', accent: '#F8FAFC', accent2: '#FACC15', secondary: '#94A3B8', ink: '#F8FAFC', bodyFont: '"Montserrat","DejaVu Sans",sans-serif', titleFont: '"Oswald","DejaVu Sans",sans-serif' },
+  T09: { id: 'T09', titleStyle: 'terminal_mint', bgTop: '#0B0E1A', bgMid: '#161B33', bgLow: '#222A4D', accent: '#34D399', accent2: '#FDE047', secondary: '#818CF8', ink: '#EEF2FF', bodyFont: '"Montserrat","DejaVu Sans",sans-serif', titleFont: '"JetBrains Mono","DejaVu Sans Mono",monospace' },
+  T10: { id: 'T10', titleStyle: 'pop_peach', bgTop: '#17101C', bgMid: '#261A2E', bgLow: '#362442', accent: '#FB923C', accent2: '#FDE68A', secondary: '#C084FC', ink: '#FAF5FF', bodyFont: '"Montserrat","DejaVu Sans",sans-serif', titleFont: '"Montserrat","DejaVu Sans",sans-serif' },
+};
+
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+const easeOutCubic = (x) => 1 - Math.pow(1 - clamp(x, 0, 1), 3);
+const lerp = (a, b, k) => a + (b - a) * k;
+
+// ── Real Three.js WebGLRenderer (Fast 720x1280 3D pass blitted to native 1080x1920 composite) ──
+const renderer = new THREE.WebGLRenderer({
+  canvas: webglCanvas,
+  antialias: false,
+  alpha: false,
+  preserveDrawingBuffer: true,
+  powerPreference: 'high-performance',
+});
+renderer.setSize(GL_W, GL_H, false);
+renderer.setPixelRatio(1);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.24;
+renderer.shadowMap.enabled = false;
+
+// ── Full-Body Rim-Lit 2D Stickadox Character Rig (ZERO Floating Heads / Armless Capsules) ──
+function drawStickadoxActor(c, x, footY, scale = 1, opts = {}) {
+  const {
+    flip = 1,
+    outfit = 'hoodie',
+    outfitColor = '#38BDF8',
+    rim = '#38BDF8',
+    gesture = 'explain',
+    emotion = 'confident',
+    glasses = false,
+    cap = null,
+    headset = false,
+    crown = false,
+    backpack = false,
+    t = 0,
+    phase = 0,
+    enter = 1,
+  } = opts;
+
+  const slideX = (1 - enter) * (flip > 0 ? -44 : 44);
+  const bob = Math.sin(t * 2.6 + phase * 1.4) * 2.4;
+  const talkWave = Math.sin(t * 4.2 + phase * 1.9);
+
+  c.save();
+  c.globalAlpha = clamp(enter * 1.4, 0, 1);
+  c.translate(x + slideX, footY);
+  c.scale(scale * flip, scale);
+
+  // Grounded contact shadow on 3D floor
+  const sh = c.createRadialGradient(0, 4, 8, 0, 4, 102);
+  sh.addColorStop(0, 'rgba(0, 0, 0, 0.78)');
+  sh.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  c.fillStyle = sh;
+  c.beginPath(); c.ellipse(0, 6, 102, 22, 0, 0, Math.PI * 2); c.fill();
+
+  const hipY = -196;
+  const shY = -362 + bob;
+
+  function drawLimb(x1, y1, cx, cy, x2, y2, w) {
+    c.lineCap = 'round';
+    c.lineJoin = 'round';
+    c.save();
+    c.strokeStyle = rim;
+    c.lineWidth = w + 7;
+    c.globalAlpha = 0.48;
+    c.beginPath(); c.moveTo(x1 + 4, y1 - 2); c.quadraticCurveTo(cx + 4, cy - 2, x2 + 4, y2 - 2); c.stroke();
+    c.restore();
+    c.strokeStyle = 'rgba(226, 232, 240, 0.78)';
+    c.lineWidth = w + 4;
+    c.beginPath(); c.moveTo(x1, y1); c.quadraticCurveTo(cx, cy, x2, y2); c.stroke();
+    c.strokeStyle = '#111827';
+    c.lineWidth = w - 2;
+    c.beginPath(); c.moveTo(x1, y1); c.quadraticCurveTo(cx, cy, x2, y2); c.stroke();
+  }
+
+  if (backpack) {
+    c.fillStyle = '#1E293B';
+    c.strokeStyle = rim;
+    c.lineWidth = 4;
+    c.beginPath(); c.roundRect(-64, shY + 12, 42, 108, 16); c.fill(); c.stroke();
+  }
+
+  // Grounded Legs + Shoes
+  drawLimb(-18, hipY, -40, -98, -46, -10, 22);
+  drawLimb(18, hipY, 40, -98, 46, -10, 22);
+  for (const sx of [-46, 46]) {
+    c.fillStyle = '#0F172A';
+    c.strokeStyle = 'rgba(226, 232, 240, 0.78)';
+    c.lineWidth = 3.5;
+    c.beginPath(); c.ellipse(sx + 10, -6, 24, 10, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+  }
+
+  // Back Arm
+  if (gesture === 'celebrate') {
+    drawLimb(-34, shY + 18, -96, shY - 38 + talkWave * 10, -112, shY - 108 + talkWave * 14, 18);
+  } else if (gesture === 'shock') {
+    drawLimb(-34, shY + 18, -106, shY - 26, -68, shY - 82, 18);
+  } else if (gesture === 'arms_crossed') {
+    drawLimb(-34, shY + 18, -76, shY + 86, 32, shY + 80, 18);
+  } else {
+    drawLimb(-34, shY + 18, -72, shY + 86, -54, shY + 142, 18);
+  }
+
+  // Tailored Proportional Torso + Outfit
+  c.save();
+  if (outfit === 'lab_coat' || outfit === 'cleanroom_suit') {
+    const coatG = c.createLinearGradient(-46, shY, 46, hipY + 34);
+    coatG.addColorStop(0, outfit === 'cleanroom_suit' ? '#BAE6FD' : '#F1F5F9');
+    coatG.addColorStop(1, outfit === 'cleanroom_suit' ? '#38BDF8' : '#CBD5E1');
+    c.fillStyle = coatG;
+    c.strokeStyle = rim;
+    c.lineWidth = 4.5;
+    c.beginPath();
+    c.moveTo(-44, shY + 14);
+    c.quadraticCurveTo(0, shY - 6, 44, shY + 14);
+    c.lineTo(54, hipY + 38);
+    c.lineTo(-54, hipY + 38);
+    c.closePath();
+    c.fill(); c.stroke();
+    c.strokeStyle = '#64748B';
+    c.lineWidth = 3.5;
+    c.beginPath(); c.moveTo(0, shY + 26); c.lineTo(0, hipY + 36); c.stroke();
+    c.fillStyle = outfitColor;
+    c.beginPath(); c.moveTo(-16, shY + 4); c.lineTo(0, shY + 46); c.lineTo(16, shY + 4); c.closePath(); c.fill();
+  } else if (outfit === 'suit') {
+    const suitG = c.createLinearGradient(-44, shY, 44, hipY + 14);
+    suitG.addColorStop(0, '#1E293B');
+    suitG.addColorStop(1, '#0F172A');
+    c.fillStyle = suitG;
+    c.strokeStyle = rim;
+    c.lineWidth = 4.5;
+    c.beginPath();
+    c.moveTo(-46, shY + 14);
+    c.quadraticCurveTo(0, shY - 6, 46, shY + 14);
+    c.lineTo(40, hipY + 10);
+    c.lineTo(-40, hipY + 10);
+    c.closePath();
+    c.fill(); c.stroke();
+    c.fillStyle = '#F8FAFC';
+    c.beginPath(); c.moveTo(-16, shY + 4); c.lineTo(0, shY + 58); c.lineTo(16, shY + 4); c.closePath(); c.fill();
+    c.fillStyle = outfitColor;
+    c.beginPath();
+    c.moveTo(-6, shY + 10); c.lineTo(6, shY + 10); c.lineTo(11, shY + 96); c.lineTo(0, shY + 118); c.lineTo(-11, shY + 96);
+    c.closePath(); c.fill();
+  } else {
+    const hoodG = c.createLinearGradient(-46, shY, 46, hipY + 12);
+    hoodG.addColorStop(0, outfitColor);
+    hoodG.addColorStop(1, '#111827');
+    c.fillStyle = hoodG;
+    c.strokeStyle = rim;
+    c.lineWidth = 4.5;
+    c.beginPath();
+    c.moveTo(-46, shY + 14);
+    c.quadraticCurveTo(0, shY - 8, 46, shY + 14);
+    c.lineTo(42, hipY + 14);
+    c.quadraticCurveTo(0, hipY + 24, -42, hipY + 14);
+    c.closePath();
+    c.fill(); c.stroke();
+    c.strokeStyle = 'rgba(255,255,255,0.65)';
+    c.lineWidth = 3;
+    c.beginPath(); c.moveTo(-10, shY + 14); c.lineTo(-12, shY + 56); c.stroke();
+    c.beginPath(); c.moveTo(10, shY + 14); c.lineTo(12, shY + 56); c.stroke();
+  }
+  c.restore();
+
+  // Neck
+  c.fillStyle = '#151B28';
+  c.strokeStyle = 'rgba(226, 232, 240, 0.72)';
+  c.lineWidth = 3.5;
+  c.beginPath(); c.roundRect(-12, shY - 26, 24, 30, 8); c.fill(); c.stroke();
+
+  // Head + Directional Rim Light
+  const headY = shY - 76;
+  const headR = 54;
+  c.save();
+  c.shadowColor = rim;
+  c.shadowBlur = 22;
+  c.fillStyle = '#0E131F';
+  c.strokeStyle = rim;
+  c.lineWidth = 5;
+  c.beginPath(); c.arc(0, headY, headR, 0, Math.PI * 2); c.fill(); c.stroke();
+  c.restore();
+
+  // Rim highlight crescent
+  c.strokeStyle = '#FFFFFF';
+  c.lineWidth = 3.2;
+  c.globalAlpha = 0.78;
+  c.beginPath(); c.arc(0, headY, headR - 4, -Math.PI * 0.42, Math.PI * 0.16); c.stroke();
+  c.globalAlpha = 1;
+
+  // Expressive Eyes & Mouth
+  const eyeX1 = -8, eyeX2 = 22, eyeY = headY - 6;
+  const blink = (Math.sin(t * 1.9 + phase * 3.1) > 0.96) ? 0.18 : 1;
+  c.fillStyle = emotion === 'breakthrough' ? rim : '#F8FAFC';
+  if (emotion === 'shocked') {
+    for (const ex of [eyeX1, eyeX2]) {
+      c.beginPath(); c.ellipse(ex, eyeY, 10, 13 * blink, 0, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#090D16';
+      c.beginPath(); c.arc(ex + 2, eyeY, 4.5, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#F8FAFC';
+    }
+    c.strokeStyle = '#F8FAFC'; c.lineWidth = 4;
+    c.beginPath(); c.ellipse(8, headY + 23, 10, 13, 0, 0, Math.PI * 2); c.stroke();
+  } else {
+    for (const ex of [eyeX1, eyeX2]) {
+      c.beginPath(); c.ellipse(ex, eyeY, 8.5, 10 * blink, 0, 0, Math.PI * 2); c.fill();
+      if (emotion !== 'breakthrough') {
+        c.fillStyle = '#090D16';
+        c.beginPath(); c.arc(ex + 2.5, eyeY, 3.8, 0, Math.PI * 2); c.fill();
+        c.fillStyle = '#F8FAFC';
+      }
+    }
+    c.strokeStyle = '#F8FAFC'; c.lineWidth = 4; c.lineCap = 'round';
+    c.beginPath();
+    if (emotion === 'focused') {
+      c.moveTo(-2, headY + 22); c.lineTo(18, headY + 20);
+    } else {
+      c.arc(8, headY + 14, 15, 0.15 * Math.PI, 0.85 * Math.PI);
+    }
+    c.stroke();
+  }
+
+  // Accessories
+  if (glasses) {
+    c.strokeStyle = '#E2E8F0'; c.lineWidth = 3.2;
+    c.beginPath(); c.arc(eyeX1, eyeY, 13, 0, Math.PI * 2); c.stroke();
+    c.beginPath(); c.arc(eyeX2, eyeY, 13, 0, Math.PI * 2); c.stroke();
+    c.beginPath(); c.moveTo(eyeX1 + 13, eyeY); c.lineTo(eyeX2 - 13, eyeY); c.stroke();
+  }
+  if (cap) {
+    c.fillStyle = cap; c.strokeStyle = '#0F172A'; c.lineWidth = 3;
+    c.beginPath(); c.arc(0, headY - 8, headR + 2, Math.PI, 0); c.fill(); c.stroke();
+    c.beginPath(); c.roundRect(8, headY - 14, 62, 12, 6); c.fill(); c.stroke();
+  }
+  if (headset) {
+    c.strokeStyle = '#94A3B8'; c.lineWidth = 5;
+    c.beginPath(); c.arc(0, headY, headR + 6, Math.PI * 1.05, -0.05 * Math.PI); c.stroke();
+    c.fillStyle = rim;
+    c.beginPath(); c.roundRect(-headR - 10, headY - 16, 14, 34, 7); c.fill();
+  }
+  if (crown) {
+    c.fillStyle = '#FACC15'; c.strokeStyle = '#78350F'; c.lineWidth = 3;
+    c.beginPath();
+    c.moveTo(-30, headY - headR + 4); c.lineTo(-22, headY - headR - 26); c.lineTo(-6, headY - headR - 6);
+    c.lineTo(0, headY - headR - 32); c.lineTo(6, headY - headR - 6); c.lineTo(22, headY - headR - 26);
+    c.lineTo(30, headY - headR + 4); c.closePath(); c.fill(); c.stroke();
+  }
+
+  // Front Arm + Expressive Hand
+  if (gesture === 'point_prop') {
+    drawLimb(34, shY + 18, 92, shY - 8, 152, shY - 46 + talkWave * 7, 19);
+  } else if (gesture === 'point_up') {
+    drawLimb(34, shY + 18, 86, shY - 32, 92, shY - 118 + talkWave * 8, 19);
+  } else if (gesture === 'celebrate') {
+    drawLimb(34, shY + 18, 96, shY - 38 - talkWave * 10, 114, shY - 112 - talkWave * 14, 19);
+  } else if (gesture === 'shock') {
+    drawLimb(34, shY + 18, 108, shY - 26, 70, shY - 82, 19);
+  } else if (gesture === 'hold_tablet') {
+    drawLimb(34, shY + 18, 72, shY + 62, 108, shY + 34, 19);
+    c.fillStyle = '#0F172A'; c.strokeStyle = rim; c.lineWidth = 3.5;
+    c.beginPath(); c.roundRect(96, shY - 6, 46, 56, 8); c.fill(); c.stroke();
+    c.fillStyle = rim; c.globalAlpha = 0.7;
+    c.fillRect(104, shY + 6, 30, 8); c.fillRect(104, shY + 20, 22, 6);
+    c.globalAlpha = 1;
+  } else {
+    drawLimb(34, shY + 18, 84, shY + 46, 128, shY + 18 + talkWave * 9, 19);
+  }
+
+  c.restore();
+}
+
+function drawFloatingHeadline(c, bigText, subText, y, pal, enter = 1) {
+  if (!bigText) return;
+  const alpha = clamp(enter * 1.4, 0, 1);
+  const dy = (1 - enter) * -22;
+  c.save();
+  c.globalAlpha = alpha;
+  c.translate(0, dy);
+  c.textAlign = 'center';
+  c.textBaseline = 'middle';
+  c.lineJoin = 'round';
+
+  const big = String(bigText).toUpperCase();
+  const st = pal.titleStyle || 'blueprint_cyan';
+  const col = pal.accent;
+  const displayBig = st === 'blueprint_cyan' ? `[ ${big} ]` : st === 'terminal_mint' ? `> ${big}` : big;
+  const fontSize = big.length > 16 ? 56 : 66;
+  c.font = `900 ${fontSize}px ${pal.titleFont}`;
+
+  if (st === 'blueprint_cyan') {
+    c.strokeStyle = col; c.lineWidth = 3.5;
+    c.beginPath(); c.moveTo(W / 2 - 220, y + 48); c.lineTo(W / 2 + 220, y + 48); c.stroke();
+  } else {
+    c.strokeStyle = col; c.lineWidth = 4;
+    c.beginPath(); c.moveTo(W / 2 - 170, y + 48); c.lineTo(W / 2 + 170, y + 48); c.stroke();
+  }
+
+  c.lineWidth = 14;
+  c.strokeStyle = 'rgba(4, 8, 16, 0.95)';
+  c.strokeText(displayBig, W / 2, y);
+  c.fillStyle = col;
+  c.fillText(displayBig, W / 2, y);
+
+  if (subText) {
+    c.font = `800 29px ${pal.bodyFont}`;
+    c.lineWidth = 8;
+    c.strokeStyle = 'rgba(4, 8, 16, 0.95)';
+    c.strokeText(String(subText).toUpperCase(), W / 2, y + 72);
+    c.fillStyle = '#F1F5F9';
+    c.fillText(String(subText).toUpperCase(), W / 2, y + 72);
+  }
+  c.restore();
+}
+
+function drawCanvasCaptions(c, sc, t, pal) {
+  const words = sc.words || [];
+  if (!words.length) return;
+
+  let activeIdx = 0;
+  for (let i = 0; i < words.length; i++) {
+    if (t >= words[i].start) activeIdx = i;
+  }
+
+  const chunkSize = 3;
+  const start = Math.floor(activeIdx / chunkSize) * chunkSize;
+  const slice = words.slice(start, start + chunkSize);
+
+  const scrim = c.createLinearGradient(0, 1445, 0, H);
+  scrim.addColorStop(0, 'rgba(4, 8, 16, 0)');
+  scrim.addColorStop(0.32, 'rgba(4, 8, 16, 0.60)');
+  scrim.addColorStop(1, 'rgba(4, 8, 16, 0.90)');
+  c.fillStyle = scrim;
+  c.fillRect(0, 1445, W, H - 1445);
+
+  c.save();
+  c.textBaseline = 'middle';
+  c.textAlign = 'left';
+  c.lineJoin = 'round';
+
+  const baseSize = 60;
+  const wordGap = 32;
+  const maxLineW = 940;
+
+  const tokens = slice.map((w, i) => {
+    const txt = String(w.word || '').toUpperCase().trim();
+    const isAct = (start + i) === activeIdx;
+    c.font = `900 ${isAct ? baseSize + 4 : baseSize}px ${pal.bodyFont}`;
+    return { txt, isAct, width: c.measureText(txt).width, size: isAct ? baseSize + 4 : baseSize };
+  }).filter((x) => x.txt.length > 0);
+
+  const lines = [];
+  let cur = [], curW = 0;
+  for (const tok of tokens) {
+    const addW = cur.length ? wordGap + tok.width : tok.width;
+    if (cur.length && curW + addW > maxLineW) {
+      lines.push({ items: cur, width: curW });
+      cur = [tok];
+      curW = tok.width;
+    } else {
+      cur.push(tok);
+      curW += addW;
+    }
+  }
+  if (cur.length) lines.push({ items: cur, width: curW });
+
+  const lineH = 78;
+  const startY = 1605 - ((lines.length - 1) * lineH) / 2;
+  lines.forEach((line, li) => {
+    const scaleX = line.width > maxLineW ? maxLineW / line.width : 1;
+    const cy = startY + li * lineH;
+    c.save();
+    c.translate(W / 2, cy);
+    c.scale(scaleX, scaleX);
+    let cx = -line.width / 2;
+    for (const tok of line.items) {
+      c.font = `900 ${tok.size}px ${pal.bodyFont}`;
+      c.lineWidth = 14;
+      c.strokeStyle = 'rgba(4, 8, 16, 0.96)';
+      c.strokeText(tok.txt, cx, 0);
+      if (tok.isAct) {
+        c.save();
+        c.shadowColor = pal.accent;
+        c.shadowBlur = 18;
+        c.fillStyle = pal.accent;
+        c.fillText(tok.txt, cx, 0);
+        c.restore();
+      } else {
+        c.fillStyle = '#FFFFFF';
+        c.fillText(tok.txt, cx, 0);
+      }
+      cx += tok.width + wordGap;
+    }
+    c.restore();
+  });
+  c.restore();
+}
+
+const HELPERS = {
+  clamp,
+  easeOutCubic,
+  lerp,
+  drawStickadoxActor,
+  drawFloatingHeadline,
+};
+
+let MANIFEST = null;
+let SCENE_MODULE = null;
+let ACTIVE_PALETTE = PALETTES.T03;
+
+window.initThreeTimeline = async (manifest, moduleUrl) => {
+  MANIFEST = manifest;
+  ACTIVE_PALETTE = PALETTES[manifest.template_id || 'T03'] || PALETTES.T03;
+  const mod = await import(moduleUrl);
+  SCENE_MODULE = mod.createThreeScene({ THREE, renderer, width: W, height: H, palette: ACTIVE_PALETTE, manifest });
+  return {
+    ok: true,
+    webglVersion: renderer.capabilities.isWebGL2 ? 'WebGL2' : 'WebGL1',
+    maxTextureSize: renderer.capabilities.maxTextureSize,
+  };
+};
+
+window.renderThreeFrame = (frameIdx, totalFrames, fps = 30, quality = 0.90) => {
+  const t = frameIdx / fps;
+  const scenes = MANIFEST.scenes;
+  let scIdx = 0;
+  for (let i = 0; i < scenes.length; i++) {
+    if (t >= scenes[i].start) scIdx = i;
+  }
+  const sc = scenes[scIdx];
+  const sceneDur = Math.max(0.1, sc.end - sc.start);
+  const sceneT = clamp(t - sc.start, 0, sceneDur);
+  const p = clamp(sceneT / sceneDur, 0, 1);
+
+  // 1. Render real 3D Three.js WebGL scene
+  SCENE_MODULE.render3D({ scIdx, t, sceneT, p, palette: ACTIVE_PALETTE });
+
+  // 2. Blit 3D WebGL canvas onto 2D composite canvas
+  ctx.clearRect(0, 0, W, H);
+  ctx.drawImage(webglCanvas, 0, 0, W, H);
+
+  // 3. Render 2D Stickadox actors + overlays + palette headline cleanly over the 3D world
+  if (typeof SCENE_MODULE.renderOverlay === 'function') {
+    SCENE_MODULE.renderOverlay({ ctx, scIdx, t, sceneT, p, palette: ACTIVE_PALETTE, helpers: HELPERS });
+  }
+
+  // 4. Direct Canvas borderless kinetic captions (32px crisp word gap)
+  drawCanvasCaptions(ctx, sc, t, ACTIVE_PALETTE);
+
+  // 5. Built-in Comment Trigger on closing scene (cleanly above captions!)
+  if (sc.comment_trigger) {
+    const trigAlpha = easeOutCubic(clamp((sceneT - 0.12) / 0.35, 0, 1));
+    ctx.save();
+    ctx.globalAlpha = trigAlpha;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = `900 27px ${ACTIVE_PALETTE.bodyFont}`;
+    ctx.lineWidth = 8;
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = 'rgba(4, 8, 16, 0.96)';
+    const trigTxt = `▸  ${String(sc.comment_trigger).toUpperCase()}`;
+    ctx.strokeText(trigTxt, W / 2, 1425, 940);
+    ctx.fillStyle = ACTIVE_PALETTE.accent2 || '#FDE047';
+    ctx.fillText(trigTxt, W / 2, 1425, 940);
+    ctx.restore();
+  }
+
+  // 6. Top 6px sleek progress hairline + subtle bottom brand mark
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+  ctx.fillRect(0, 0, W, 6);
+  ctx.fillStyle = ACTIVE_PALETTE.accent;
+  ctx.fillRect(0, 0, W * clamp(frameIdx / Math.max(1, totalFrames - 1), 0, 1), 6);
+
+  ctx.save();
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = `800 18px ${ACTIVE_PALETTE.bodyFont}`;
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.30)';
+  ctx.fillText('FACTECK', W / 2, 1848);
+  ctx.restore();
+
+  return compCanvas.toDataURL('image/jpeg', quality);
+};
+</script>
+</body>
+</html>

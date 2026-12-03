@@ -108,7 +108,7 @@ def main():
     parser = argparse.ArgumentParser(description="Verify Stickadox MP4 with ffprobe.")
     parser.add_argument("files", nargs="+", help="MP4 file(s) to verify")
     parser.add_argument("--min-bytes", type=int, default=300_000, help="Minimum file size in bytes")
-    parser.add_argument("--max-bytes", type=int, default=3_984_588, help="Strict max file size in bytes (default: 3.80 MB)")
+    parser.add_argument("--max-bytes", type=int, default=4_823_449, help="Strict max file size in bytes (default: 4.60 MB hard ceiling, target <= 4.50 MB)")
     parser.add_argument("--min-duration", type=float, default=10.0, help="Minimum duration in seconds")
     args = parser.parse_args()
 

@@ -42,8 +42,8 @@ def compress_under_cap(mp4_path: Path) -> dict:
     subprocess.run(
         [
             "ffmpeg", "-y", "-i", str(mp4_path),
-            "-c:v", "libx264", "-preset", "fast", "-crf", "28",
-            "-maxrate", "560k", "-bufsize", "1120k", "-pix_fmt", "yuv420p",
+            "-c:v", "libx264", "-preset", "slow", "-crf", "23",
+            "-maxrate", "850k", "-bufsize", "1700k", "-pix_fmt", "yuv420p",
             "-c:a", "aac", "-b:a", "96k", "-ar", "48000",
             "-movflags", "+faststart", str(tmp),
         ],
@@ -110,8 +110,8 @@ def main():
             shutil.rmtree(work_dir, ignore_errors=True)
 
         info = verify_mp4(out_mp4)
-        if info["size_mb"] >= 3.75:
-            print(f"[v9-batch]   -> {info['size_mb']} MB near cap, re-encoding tighter...", flush=True)
+        if info["size_mb"] >= 4.50:
+            print(f"[v9-batch]   -> {info['size_mb']} MB over 4.50 MB cap, re-encoding tighter...", flush=True)
             info = compress_under_cap(out_mp4)
 
         done_map[fname] = {

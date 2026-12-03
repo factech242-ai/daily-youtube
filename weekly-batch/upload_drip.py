@@ -92,6 +92,9 @@ def ensure_future_publish_at(item: dict, all_items: list[dict]) -> bool:
 
 
 VALID_TEMPLATE_IDS = {f"T{i:02d}" for i in range(1, 21)}
+MAX_FILE_SIZE_MB = 4.5
+HARD_CEILING_MB = 4.6
+HARD_CEILING_BYTES = int(HARD_CEILING_MB * 1024 * 1024)
 
 
 def validate_queue(all_items: list[dict]) -> None:
@@ -99,7 +102,8 @@ def validate_queue(all_items: list[dict]) -> None:
     (a) zero duplicate dates among pending entries,
     (b) valid ISO-8601 UTC format strictly matching YYYY-MM-DDT11:30:00Z,
     (c) zero unintentional gaps between pending dates (only skipping dates already scheduled/reserved),
-    (d) valid template_id (T01..T10) on every pending entry with ZERO repeats within any 10 consecutive days.
+    (d) valid template_id (T01..T10) on every pending entry with ZERO repeats within any 10 consecutive days,
+    (e) every pending MP4 obeys the 4.5 MB target / 4.6 MB hard file-size ceiling.
     """
     uploaded_dates = set(RESERVED_DATES)
     for entry in all_items:
@@ -130,6 +134,20 @@ def validate_queue(all_items: list[dict]) -> None:
                 f"validate_queue failed: invalid or missing template_id '{tpl_id}' for '{entry.get('title')}' "
                 f"(expected T01..T10)"
             )
+        size_mb = entry.get("size_mb")
+        if size_mb is not None and float(size_mb) > HARD_CEILING_MB:
+            raise ValueError(
+                f"validate_queue failed: size_mb={size_mb} MB exceeds {HARD_CEILING_MB} MB hard ceiling "
+                f"(target <= {MAX_FILE_SIZE_MB} MB) for '{entry.get('title')}'"
+            )
+        fname = (entry.get("filename") or "").strip()
+        if fname:
+            mp4_path = VIDEOS_DIR / fname
+            if mp4_path.exists() and mp4_path.stat().st_size > HARD_CEILING_BYTES:
+                actual_mb = mp4_path.stat().st_size / (1024 * 1024)
+                raise ValueError(
+                    f"validate_queue failed: {fname} is {actual_mb:.2f} MB > {HARD_CEILING_MB} MB hard ceiling"
+                )
         dt = parse_utc(ts)
         d_str = dt.strftime("%Y-%m-%d")
         if d_str in seen_pending_dates:
@@ -167,7 +185,7 @@ def validate_queue(all_items: list[dict]) -> None:
     print(
         f"[drip] validate_queue PASSED: {len(parsed)} pending entries "
         f"({parsed[0][1]} -> {parsed[-1][1]}), valid YYYY-MM-DDT11:30:00Z, zero duplicates, "
-        f"zero unintentional gaps, strict 10-template rotation (T01..T10).",
+        f"zero unintentional gaps, strict 10-template rotation (T01..T10), <= {MAX_FILE_SIZE_MB} MB cap (hard ceiling {HARD_CEILING_MB} MB).",
         flush=True,
     )
 

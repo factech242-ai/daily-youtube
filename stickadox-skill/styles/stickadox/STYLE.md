@@ -24,4 +24,4 @@
      - `T10` Dark Plum & Warm Peach (`Montserrat` warm peach display title)
 4. **Zero Overlap & Guaranteed Crisp Caption Word Spacing:**
    - Direct Canvas borderless floating kinetic captions (`60px` uppercase, `32px` explicit word spacing so strokes never merge, `11px` crisp dark outline + drop shadow, active word glowing in palette accent).
-5. **100% Rock-Solid Static Camera, Cinema Audio (`-14 LUFS`), and Strict `< 3.8 MB` Cap.**
+5. **100% Rock-Solid Static Camera, Cinema Audio (`-14 LUFS`), and Strict `< 4.5 MB` Cap (`4.6 MB` hard ceiling, `-c:v libx264 -preset slow -pix_fmt yuv420p`).**

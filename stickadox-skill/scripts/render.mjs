@@ -205,10 +205,10 @@ async function main() {
     '-map', '0:v:0',
     '-map', '1:a:0',
     '-c:v', 'libx264',
-    '-preset', 'fast',
-    '-crf', '26',
-    '-maxrate', '680k',
-    '-bufsize', '1360k',
+    '-preset', 'slow',
+    '-crf', '21',
+    '-maxrate', '950k',
+    '-bufsize', '1900k',
     '-r', String(opts.fps),
     '-pix_fmt', 'yuv420p',
     '-c:a', 'aac',
@@ -312,21 +312,32 @@ async function main() {
     await Promise.all(workers.map((w) => w.browser.close().catch(() => {})));
   }
 
-  // Strict <3.8 MB Make.com transfer safety clamp (target <= 3.55 MB if over 3.70 MB)
-  const MAX_SAFE_BYTES = Math.floor(3.70 * 1024 * 1024);
+  // Strict <= 4.50 MB target (hard ceiling 4.60 MB) 2-pass slow clamp
+  const MAX_SAFE_BYTES = Math.floor(4.50 * 1024 * 1024);
   if (fs.statSync(outputPath).size > MAX_SAFE_BYTES) {
     const tmpSmall = path.join(workDir, 'clamped.mp4');
-    const targetBits = 3.45 * 1024 * 1024 * 8;
+    const passLog = path.join(workDir, 'ff2pass');
+    const targetBits = 4.30 * 1024 * 1024 * 8;
     const audioBps = 96_000;
-    const videoKbps = Math.max(260, Math.floor((targetBits / Math.max(10, renderDuration) - audioBps) / 1000));
-    console.log(`[render] Clamping output below 3.8 MB (target video=${videoKbps}k)...`);
+    const videoKbps = Math.max(320, Math.floor((targetBits / Math.max(10, renderDuration) - audioBps) / 1000));
+    console.log(`[render] 2-pass libx264 slow clamp <= 4.5 MB (target video=${videoKbps}k)...`);
     execFileSync(
       'ffmpeg',
       [
         '-y', '-i', outputPath,
-        '-c:v', 'libx264', '-preset', 'medium',
+        '-c:v', 'libx264', '-preset', 'slow', '-pix_fmt', 'yuv420p',
         '-b:v', `${videoKbps}k`, '-maxrate', `${Math.round(videoKbps * 1.15)}k`, '-bufsize', `${videoKbps * 2}k`,
-        '-pix_fmt', 'yuv420p',
+        '-pass', '1', '-passlogfile', passLog, '-an', '-f', 'mp4', '/dev/null',
+      ],
+      { stdio: 'pipe' }
+    );
+    execFileSync(
+      'ffmpeg',
+      [
+        '-y', '-i', outputPath,
+        '-c:v', 'libx264', '-preset', 'slow', '-pix_fmt', 'yuv420p',
+        '-b:v', `${videoKbps}k`, '-maxrate', `${Math.round(videoKbps * 1.15)}k`, '-bufsize', `${videoKbps * 2}k`,
+        '-pass', '2', '-passlogfile', passLog,
         '-c:a', 'aac', '-b:a', '96k', '-ar', '48000',
         '-movflags', '+faststart',
         tmpSmall,
