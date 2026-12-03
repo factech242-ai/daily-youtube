@@ -154,18 +154,24 @@ async function main() {
   console.log(`[three-render] 3D Scene Module: ${sceneModuleAbs}`);
   console.log(`[three-render] Output: ${outputPath} (1080x1920 @ ${fps}fps, workers=${workersCount})`);
 
-  // 1. Voiceover + dead-air trim + <40ms loop tail
-  execFileSync('python3', [
-    path.join(SKILL_ROOT, 'scripts', 'tts.py'),
-    scriptPath, workDir,
-    `--voice=${voice}`, `--rate=${rate}`, `--pitch=${pitch}`,
-  ], { stdio: 'inherit' });
-
-  // 2. Cinema SFX + sidechain-ducked dark pulse (-14 LUFS)
-  execFileSync('python3', [path.join(SKILL_ROOT, 'scripts', 'sfx.py'), workDir], { stdio: 'inherit' });
-
-  const timeline = JSON.parse(fs.readFileSync(path.join(workDir, 'timeline.json'), 'utf8'));
+  // 1-2. Reuse existing timeline + audio if resuming, otherwise generate fresh TTS + SFX
+  const timelinePath = path.join(workDir, 'timeline.json');
   const mixWav = path.join(workDir, 'mix.wav');
+  const framesDir = path.join(workDir, 'frames');
+  fs.mkdirSync(framesDir, { recursive: true });
+  const hasResume = fs.existsSync(timelinePath) && fs.existsSync(mixWav);
+  if (!hasResume) {
+    execFileSync('python3', [
+      path.join(SKILL_ROOT, 'scripts', 'tts.py'),
+      scriptPath, workDir,
+      `--voice=${voice}`, `--rate=${rate}`, `--pitch=${pitch}`,
+    ], { stdio: 'inherit' });
+    execFileSync('python3', [path.join(SKILL_ROOT, 'scripts', 'sfx.py'), workDir], { stdio: 'inherit' });
+  } else {
+    console.log(`[three-render] Resuming with existing audio & timeline in ${workDir}`);
+  }
+
+  const timeline = JSON.parse(fs.readFileSync(timelinePath, 'utf8'));
   const totalFrames = Math.max(1, Math.ceil(Number(timeline.duration) * fps));
   console.log(`[three-render] Duration: ${Number(timeline.duration).toFixed(2)}s -> ${totalFrames} frames`);
 
@@ -177,49 +183,35 @@ async function main() {
   );
   console.log(`[webapp-qa] WebGL preflight PASS:`, JSON.stringify(workers[0].glInfo));
 
-  // 4. Spawn FFmpeg H.264/AAC encoder (-preset slow -pix_fmt yuv420p, razor-sharp <= 4.5 MB target / 4.6 MB hard ceiling)
-  const ffmpeg = spawn('ffmpeg', [
-    '-y', '-f', 'image2pipe', '-vcodec', 'mjpeg', '-framerate', String(fps), '-i', 'pipe:0',
-    '-i', mixWav, '-map', '0:v:0', '-map', '1:a:0',
-    '-c:v', 'libx264', '-preset', 'slow', '-crf', '21',
-    '-maxrate', '950k', '-bufsize', '1900k', '-r', String(fps), '-pix_fmt', 'yuv420p',
-    '-c:a', 'aac', '-b:a', '96k', '-ar', '48000',
-    '-movflags', '+faststart', '-shortest', outputPath,
-  ], { stdio: ['pipe', 'pipe', 'pipe'] });
-
-  let ffErr = '';
-  ffmpeg.stderr.on('data', (d) => { ffErr += d.toString(); });
-  const ffDone = new Promise((res, rej) => {
-    ffmpeg.on('error', rej);
-    ffmpeg.on('close', (code) => code === 0 ? res() : rej(new Error(`ffmpeg exit ${code}:\n${ffErr.slice(-1200)}`)));
-  });
-
-  // 5. Render frames in parallel worker batches
-  const r0 = Date.now();
-  for (let start = 0; start < totalFrames; start += workersCount) {
-    const batch = [];
-    for (let w = 0; w < workersCount && start + w < totalFrames; w++) {
-      const fIdx = start + w;
-      batch.push(
-        workers[w].page.evaluate((idx, tot, f) => window.renderThreeFrame(idx, tot, f, 0.90), fIdx, totalFrames, fps)
-          .then((dataUrl) => Buffer.from(dataUrl.slice(dataUrl.indexOf(',') + 1), 'base64'))
-      );
-    }
-    const buffers = await Promise.all(batch);
-    for (const buf of buffers) {
-      if (!ffmpeg.stdin.write(buf)) {
-        await new Promise((r) => ffmpeg.stdin.once('drain', r));
-      }
-    }
-    const doneCount = Math.min(start + workersCount, totalFrames);
-    if (doneCount % 90 === 0 || doneCount === totalFrames) {
-      const dt = (Date.now() - r0) / 1000;
-      console.log(`[three-render] Frame ${doneCount}/${totalFrames} (${Math.round((doneCount / totalFrames) * 100)}%) - ${dt.toFixed(1)}s (${(doneCount / dt).toFixed(1)} fps)`);
-    }
+  // 4. Render missing frames in parallel worker batches to disk (zero CPU contention with libx264 slow!)
+  const missing = [];
+  for (let i = 0; i < totalFrames; i++) {
+    const fp = path.join(framesDir, `f_${String(i).padStart(5, '0')}.jpg`);
+    if (!fs.existsSync(fp)) missing.push({ i, fp });
+  }
+  if (missing.length < totalFrames) {
+    console.log(`[three-render] Cached ${totalFrames - missing.length}/${totalFrames} frames; rendering ${missing.length} remaining...`);
   }
 
-  ffmpeg.stdin.end();
-  await ffDone;
+  const r0 = Date.now();
+  let rendered = 0;
+  for (let pos = 0; pos < missing.length; pos += workersCount) {
+    const batch = [];
+    for (let w = 0; w < workersCount && pos + w < missing.length; w++) {
+      const { i: fIdx, fp } = missing[pos + w];
+      batch.push(
+        workers[w].page.evaluate((idx, tot, f) => window.renderThreeFrame(idx, tot, f, 0.90), fIdx, totalFrames, fps)
+          .then((dataUrl) => fs.writeFileSync(fp, Buffer.from(dataUrl.slice(dataUrl.indexOf(',') + 1), 'base64')))
+      );
+    }
+    await Promise.all(batch);
+    rendered += batch.length;
+    if (rendered % 90 === 0 || pos + workersCount >= missing.length) {
+      const dt = (Date.now() - r0) / 1000;
+      const doneTotal = (totalFrames - missing.length) + rendered;
+      console.log(`[three-render] Frame ${doneTotal}/${totalFrames} (${Math.round((doneTotal / totalFrames) * 100)}%) - ${dt.toFixed(1)}s (${(rendered / Math.max(0.1, dt)).toFixed(1)} fps)`);
+    }
+  }
 
   // Verify zero console/page errors across all workers after full render!
   for (let w = 0; w < workers.length; w++) {
@@ -229,6 +221,17 @@ async function main() {
     await workers[w].browser.close();
   }
   server.close();
+
+  // 5. Encode final MP4 cleanly using 100% CPU with libx264 -preset slow (-pix_fmt yuv420p, <= 4.5 MB target)
+  console.log(`[three-render] Encoding H.264 (-preset slow) + AAC 48kHz...`);
+  execFileSync('ffmpeg', [
+    '-y', '-framerate', String(fps), '-i', path.join(framesDir, 'f_%05d.jpg'),
+    '-i', mixWav, '-map', '0:v:0', '-map', '1:a:0',
+    '-c:v', 'libx264', '-preset', 'slow', '-crf', '21',
+    '-maxrate', '950k', '-bufsize', '1900k', '-r', String(fps), '-pix_fmt', 'yuv420p',
+    '-c:a', 'aac', '-b:a', '96k', '-ar', '48000',
+    '-movflags', '+faststart', '-shortest', outputPath,
+  ], { stdio: 'pipe' });
 
   // Strict <= 4.50 MB target (hard ceiling 4.60 MB) 2-pass slow clamp
   const MAX_TARGET_BYTES = Math.floor(4.50 * 1024 * 1024);

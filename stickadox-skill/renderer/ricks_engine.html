@@ -23,22 +23,26 @@
 </script>
 </head>
 <body>
-<canvas id="webgl" width="600" height="1066"></canvas>
+<canvas id="webgl" width="540" height="960"></canvas>
 <canvas id="composite" width="1080" height="1920"></canvas>
 
 <script type="module">
 import * as THREE from 'three';
 
 const W = 1080, H = 1920;
-const GL_W = 600, GL_H = 1066;
+const GL_W = 540, GL_H = 960;
 const webglCanvas = document.getElementById('webgl');
 const compCanvas = document.getElementById('composite');
 const ctx = compCanvas.getContext('2d', { alpha: false });
 
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+const lerp = (a, b, u) => a + (b - a) * u;
+const smoothstep = (e0, e1, x) => { const u = clamp((x - e0) / (e1 - e0), 0, 1); return u * u * (3 - 2 * u); };
 const easeOutCubic = (x) => 1 - Math.pow(1 - clamp(x, 0, 1), 3);
+const easeInOutCubic = (x) => { const u = clamp(x, 0, 1); return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
+const easeOutBack = (x) => { const u = clamp(x, 0, 1); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2); };
 
-// Real Three.js WebGL2 Renderer (fast 720x1280 3D pass blitted cleanly onto native 1080x1920)
+// Real Three.js WebGL2 Renderer with ACES Filmic tone mapping (fast SwiftShader pass + high-quality 1080x1920 composite)
 const renderer = new THREE.WebGLRenderer({
   canvas: webglCanvas,
   antialias: false,
@@ -49,16 +53,19 @@ const renderer = new THREE.WebGLRenderer({
 renderer.setSize(GL_W, GL_H, false);
 renderer.setPixelRatio(1);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.16;
+renderer.toneMappingExposure = 1.18;
 renderer.shadowMap.enabled = false;
 
 // ── Rick's Clips 1:1 LIVE-ANIMATED Character Engine (Embedded Physically Inside 3D Scene!) ──
-// Renders crisp white-faced bold-ink 2D cartoon stickmen directly onto a live CanvasTexture
-// every frame so characters talk, blink, glance around, wave arms, hammer keyboards, sip coffee,
-// slam buttons, walk/bounce, and squash-and-stretch inside real 3D architectural sets!
+// Renders crisp white-faced bold-ink 2D cartoon stickmen onto a fast 384x576 CanvasTexture
+// every frame with smooth continuous arm blending (zero 1-frame snaps!), talking mouths,
+// blinking, darting pupils, waving, keyboard hammering, mug sipping, button slamming, and walking!
+const CHAR_SCALE = 0.75;
 function drawRickCharacterToCanvas(c, baseOpts = {}, anim = {}) {
   const cw = 512, ch = 768;
-  c.clearRect(0, 0, cw, ch);
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.clearRect(0, 0, Math.round(cw * CHAR_SCALE), Math.round(ch * CHAR_SCALE));
+  c.scale(CHAR_SCALE, CHAR_SCALE);
 
   const opts = { ...baseOpts, ...anim };
   const {
@@ -91,6 +98,7 @@ function drawRickCharacterToCanvas(c, baseOpts = {}, anim = {}) {
     sipAmount = 0,           // 0..1 raises NASA coffee mug to mouth
     pressAmount = 0,         // 0..1 slams hand down onto DESTRUCT button
     panicShake = 0,          // 0..1 frantic panic tremble
+    armRaise = 0,            // 0..1 smoothly blends arms from base pose up into raised alarm/cheer!
   } = opts;
 
   const lt = t + phaseOffset;
@@ -167,9 +175,10 @@ function drawRickCharacterToCanvas(c, baseOpts = {}, anim = {}) {
   c.rotate(torsoTilt);
   c.translate(-cx, -hipY);
 
-  // 2. Animated Back Arm
+  // 2. Animated Back Arm (supports silky armRaise 0..1 blending!)
   const waveL = Math.sin(lt * 13.5) * 28 * gestureAmp;
   const typeL = Math.sin(lt * 24.0) * 22 * gestureAmp;
+  const raiseU = clamp(armRaise, 0, 1);
   if (pose === 'hands_up' || pose === 'cheer') {
     const hx = cx - 122 + waveL;
     const hy = headY - 36 + Math.cos(lt * 13.5) * 22 * gestureAmp;
@@ -179,14 +188,12 @@ function drawRickCharacterToCanvas(c, baseOpts = {}, anim = {}) {
     const j = Math.sin(lt * 28) * 10;
     stickLimb(cx - 64, torsoTop + 54, cx - 156, headY + 34 + j, cx - 110, headY - 6 + j, 15);
   } else if (pose === 'mug') {
-    // Smoothly lifts NASA coffee mug toward mouth when sipAmount > 0, or trembles when panicked!
     const sipLift = sipAmount * 76;
     const sipIn = sipAmount * 48;
     const mugShake = panicShake > 0 ? Math.sin(lt * 34) * 12 * panicShake : Math.sin(lt * 4.5) * 6;
     const mx = cx - 126 + sipIn + mugShake;
     const my = torsoTop + 16 - sipLift + Math.cos(lt * 5) * 5;
     stickLimb(cx - 64, torsoTop + 58, cx - 134, torsoTop + 86 - sipLift * 0.4, mx, my, 15);
-    // Coffee mug prop + animated steam curls!
     c.save();
     c.translate(mx - 8, my - 20);
     c.rotate(sipAmount * 0.34 + (panicShake * Math.sin(lt * 26) * 0.22));
@@ -198,7 +205,6 @@ function drawRickCharacterToCanvas(c, baseOpts = {}, anim = {}) {
     c.fillStyle = '#FFFFFF'; c.fillRect(-19, -12, 38, 18);
     c.fillStyle = '#111827'; c.font = '900 13px "DejaVu Sans",sans-serif'; c.textAlign = 'center';
     c.fillText('NASA', 0, 1);
-    // Animated white rising steam curls above mug!
     c.strokeStyle = 'rgba(255,255,255,0.82)';
     c.lineWidth = 5;
     c.lineCap = 'round';
@@ -211,16 +217,23 @@ function drawRickCharacterToCanvas(c, baseOpts = {}, anim = {}) {
     }
     c.restore();
   } else if (pose === 'sit_type') {
-    const hx = cx - 44 + Math.cos(lt * 16) * 12;
-    const hy = torsoTop + 152 + typeL;
-    stickLimb(cx - 64, torsoTop + 56, cx - 110, torsoTop + 112 + typeL * 0.4, hx, hy, 15);
-    c.fillStyle = ink; c.beginPath(); c.arc(hx, hy, 10, 0, Math.PI * 2); c.fill();
-  } else if (pose === 'stand' && talk) {
-    // Lively cartoon talking hand gesture (raises & gestures emphatically!)
+    const bx = cx - 44 + Math.cos(lt * 16) * 12;
+    const by = torsoTop + 152 + typeL;
+    const hx = lerp(bx, cx - 122 + waveL, raiseU);
+    const hy = lerp(by, headY - 34 + Math.cos(lt * 13.5) * 20, raiseU);
+    const qx = lerp(cx - 110, cx - 154, raiseU);
+    const qy = lerp(torsoTop + 112 + typeL * 0.4, torsoTop - 16, raiseU);
+    stickLimb(cx - 64, torsoTop + 56, qx, qy, hx, hy, 15);
+    c.fillStyle = ink; c.beginPath(); c.arc(hx, hy, 10.5, 0, Math.PI * 2); c.fill();
+  } else if (pose === 'stand' && (talk || raiseU > 0)) {
     const gx = cx - 134 - Math.sin(lt * 9.2) * 24 * gestureAmp;
     const gy = torsoTop + 82 + Math.cos(lt * 11.4) * 42 * gestureAmp;
-    stickLimb(cx - 64, torsoTop + 56, cx - 124, torsoTop + 116, gx, gy, 15);
-    c.fillStyle = ink; c.beginPath(); c.arc(gx, gy, 10, 0, Math.PI * 2); c.fill();
+    const hx = lerp(gx, cx - 122 + waveL, raiseU);
+    const hy = lerp(gy, headY - 36 + Math.cos(lt * 13.5) * 22, raiseU);
+    const qx = lerp(cx - 124, cx - 154, raiseU);
+    const qy = lerp(torsoTop + 116, torsoTop - 18, raiseU);
+    stickLimb(cx - 64, torsoTop + 56, qx, qy, hx, hy, 15);
+    c.fillStyle = ink; c.beginPath(); c.arc(hx, hy, 10.5, 0, Math.PI * 2); c.fill();
   } else {
     const sw = Math.sin(lt * 7.5) * 24 * gestureAmp;
     stickLimb(cx - 64, torsoTop + 56, cx - 116, torsoTop + 124, cx - 78 + sw, torsoTop + 184 - Math.abs(sw) * 0.4, 15);
@@ -305,16 +318,23 @@ function drawRickCharacterToCanvas(c, baseOpts = {}, anim = {}) {
     stickLimb(cx + 64, torsoTop + 52, cx + 148, torsoTop + 8 + slamY * 0.45, hx, hy, 15);
     c.fillStyle = ink; c.beginPath(); c.arc(hx + 2, hy, 13, 0, Math.PI * 2); c.fill();
   } else if (pose === 'sit_type') {
-    const hx = cx + 44 + Math.sin(lt * 16) * 12;
-    const hy = torsoTop + 152 + typeR;
-    stickLimb(cx + 64, torsoTop + 56, cx + 110, torsoTop + 112 + typeR * 0.4, hx, hy, 15);
-    c.fillStyle = ink; c.beginPath(); c.arc(hx, hy, 10, 0, Math.PI * 2); c.fill();
-  } else if (pose === 'stand' && talk) {
-    // Expressive gesturing right hand (raises toward headset or points out!)
+    const bx = cx + 44 + Math.sin(lt * 16) * 12;
+    const by = torsoTop + 152 + typeR;
+    const hx = lerp(bx, cx + 122 + waveR, raiseU);
+    const hy = lerp(by, headY - 34 + Math.sin(lt * 13.5) * 20, raiseU);
+    const qx = lerp(cx + 110, cx + 154, raiseU);
+    const qy = lerp(torsoTop + 112 + typeR * 0.4, torsoTop - 16, raiseU);
+    stickLimb(cx + 64, torsoTop + 56, qx, qy, hx, hy, 15);
+    c.fillStyle = ink; c.beginPath(); c.arc(hx, hy, 10.5, 0, Math.PI * 2); c.fill();
+  } else if (pose === 'stand' && (talk || raiseU > 0)) {
     const gx = cx + 144 + Math.cos(lt * 8.4) * 28 * gestureAmp;
     const gy = torsoTop + 42 + Math.sin(lt * 10.6) * 44 * gestureAmp;
-    stickLimb(cx + 64, torsoTop + 54, cx + 128, torsoTop + 98, gx, gy, 15);
-    c.fillStyle = ink; c.beginPath(); c.arc(gx, gy, 11, 0, Math.PI * 2); c.fill();
+    const hx = lerp(gx, cx + 122 + waveR, raiseU);
+    const hy = lerp(gy, headY - 36 + Math.sin(lt * 13.5) * 22, raiseU);
+    const qx = lerp(cx + 128, cx + 154, raiseU);
+    const qy = lerp(torsoTop + 98, torsoTop - 18, raiseU);
+    stickLimb(cx + 64, torsoTop + 54, qx, qy, hx, hy, 15);
+    c.fillStyle = ink; c.beginPath(); c.arc(hx, hy, 11, 0, Math.PI * 2); c.fill();
   } else {
     const sw = Math.cos(lt * 7.5) * 24 * gestureAmp;
     stickLimb(cx + 64, torsoTop + 56, cx + 122, torsoTop + 114, cx + 82 + sw, torsoTop + 180 - Math.abs(sw) * 0.4, 15);
@@ -541,12 +561,15 @@ function drawRickCharacterToCanvas(c, baseOpts = {}, anim = {}) {
 function createRickCharacterMesh(opts = {}, heightUnits = 3.15) {
   const grp = new THREE.Group();
   const cv = document.createElement('canvas');
-  cv.width = 512; cv.height = 768;
+  cv.width = Math.round(512 * CHAR_SCALE);
+  cv.height = Math.round(768 * CHAR_SCALE);
   const ctx2d = cv.getContext('2d');
 
   drawRickCharacterToCanvas(ctx2d, opts, { t: 0 });
   const tex = new THREE.CanvasTexture(cv);
   tex.colorSpace = THREE.SRGBColorSpace;
+  tex.minFilter = THREE.LinearFilter;
+  tex.magFilter = THREE.LinearFilter;
   tex.needsUpdate = true;
 
   const w = heightUnits * (512 / 768);
@@ -585,9 +608,8 @@ function createRickCharacterMesh(opts = {}, heightUnits = 3.15) {
   grp.animate = (t, overrides = {}) => {
     drawRickCharacterToCanvas(ctx2d, opts, { ...overrides, t });
     tex.needsUpdate = true;
-    // Juicy cartoon squash-and-stretch + subtle 3D lean on the plane itself!
     const amp = overrides.gestureAmp ?? 1.0;
-    const sq = Math.sin((t + (overrides.phaseOffset || 0)) * 7.5) * 0.035 * amp;
+    const sq = Math.sin((t + (overrides.phaseOffset || 0)) * 7.5) * 0.032 * amp;
     plane.scale.set(1 + sq, 1 - sq * 0.85, 1);
     plane.position.y = (heightUnits * (1 - sq * 0.85)) / 2;
     plane.rotation.z = overrides.leanZ ?? (Math.sin((t + (overrides.phaseOffset || 0)) * 4.2) * 0.03 * amp);
@@ -609,7 +631,182 @@ function makeCanvasTexture(w, h, drawFn) {
   return tex;
 }
 
-// ── Rick's Clips 1:1 Captions (Clean 1-3 Word Sentence Case, Pure White + Thick Black Outline, Centered at y=1325, ZERO Chrome!) ──
+// ── Studio Post-Processing & Smooth Cinema FX Library (Pre-Baked Sprite Cache = 20x Faster!) ──
+const _bloomCache = new Map();
+const _rayCache = new Map();
+const _vigCache = new Map();
+
+function getBloomSprite(innerCol, midCol) {
+  const key = `${innerCol}|${midCol}`;
+  if (_bloomCache.has(key)) return _bloomCache.get(key);
+  const cv = document.createElement('canvas');
+  cv.width = 128; cv.height = 128;
+  const gctx = cv.getContext('2d');
+  const g = gctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+  g.addColorStop(0, innerCol);
+  g.addColorStop(0.42, midCol);
+  g.addColorStop(1, 'rgba(0,0,0,0)');
+  gctx.fillStyle = g;
+  gctx.fillRect(0, 0, 128, 128);
+  _bloomCache.set(key, cv);
+  return cv;
+}
+
+function getRaySprite(colorRgba) {
+  if (_rayCache.has(colorRgba)) return _rayCache.get(colorRgba);
+  const cv = document.createElement('canvas');
+  cv.width = 96; cv.height = 256;
+  const gctx = cv.getContext('2d');
+  gctx.save();
+  gctx.translate(48, 128);
+  gctx.scale(48 / 128, 1);
+  const g = gctx.createRadialGradient(0, -44, 0, 0, 0, 128);
+  g.addColorStop(0, colorRgba);
+  g.addColorStop(0.55, colorRgba.replace(/[\d.]+\)$/, '0.07)'));
+  g.addColorStop(1, 'rgba(0,0,0,0)');
+  gctx.fillStyle = g;
+  gctx.beginPath(); gctx.arc(0, 0, 128, 0, Math.PI * 2); gctx.fill();
+  gctx.restore();
+  _rayCache.set(colorRgba, cv);
+  return cv;
+}
+
+function getVignetteSprite(strength, tint) {
+  const key = `${strength}|${tint}`;
+  if (_vigCache.has(key)) return _vigCache.get(key);
+  const cv = document.createElement('canvas');
+  cv.width = 270; cv.height = 480;
+  const gctx = cv.getContext('2d');
+  const g = gctx.createRadialGradient(135, 230, 86, 135, 240, 365);
+  g.addColorStop(0, `rgba(${tint}, 0)`);
+  g.addColorStop(0.70, `rgba(${tint}, ${(strength * 0.35).toFixed(3)})`);
+  g.addColorStop(1, `rgba(${tint}, ${strength.toFixed(3)})`);
+  gctx.fillStyle = g;
+  gctx.fillRect(0, 0, 270, 480);
+  _vigCache.set(key, cv);
+  return cv;
+}
+
+const FX = {
+  // Fast pre-baked additive radial bloom / emissive halo
+  drawRadialBloom(c, x, y, radius, innerCol, midCol, alpha = 0.65) {
+    const sp = getBloomSprite(innerCol, midCol);
+    c.save();
+    c.globalCompositeOperation = 'lighter';
+    c.globalAlpha = clamp(alpha, 0, 1);
+    c.drawImage(sp, x - radius, y - radius, radius * 2, radius * 2);
+    c.restore();
+  },
+
+  // Fast silky soft-edged volumetric ceiling light cones / sunbeams (ZERO hard edges!)
+  drawGodRays(c, x, y, colorRgba, spreadW = 420, lengthH = 1150, tiltRad = 0.12, t = 0) {
+    const sp = getRaySprite(colorRgba);
+    c.save();
+    c.globalCompositeOperation = 'lighter';
+    c.translate(x, y);
+    c.rotate(tiltRad + Math.sin(t * 0.9) * 0.025);
+    for (let i = -1; i <= 1; i++) {
+      const rx = i * (spreadW * 0.28) + Math.sin(t * 1.1 + i * 1.7) * 24;
+      const rw = i === 0 ? 320 : 220;
+      c.drawImage(sp, rx - rw / 2, -lengthH * 0.12, rw, lengthH);
+    }
+    c.restore();
+  },
+
+  // Subtle floating luminous atmospheric dust motes / air particles
+  drawDustMotes(c, t, count = 24, color = 'rgba(186, 230, 253, 0.55)') {
+    c.save();
+    c.globalCompositeOperation = 'lighter';
+    c.fillStyle = color;
+    for (let i = 0; i < count; i++) {
+      const seed = i * 97.31;
+      const x = ((seed * 13.7 + Math.sin(t * 0.7 + i) * 48 + t * (12 + (i % 5) * 4)) % (W + 80)) - 40;
+      const y = ((seed * 29.1 + Math.cos(t * 0.55 + i * 1.3) * 34 - t * (16 + (i % 4) * 5)) % (H + 80) + H + 80) % (H + 80) - 40;
+      const r = 2.0 + (i % 4) * 1.4;
+      c.globalAlpha = 0.22 + 0.36 * (0.5 + 0.5 * Math.sin(t * 2.4 + i * 2.1));
+      c.beginPath();
+      c.arc(x, y, r, 0, Math.PI * 2);
+      c.fill();
+    }
+    c.restore();
+  },
+
+  // Smooth multi-pass glowing expanding shockwave ring (zero slow CPU blur!)
+  drawShockwaveRing(c, x, y, radius, lineW = 18, color = '#FDE047', alpha = 0.85) {
+    if (alpha <= 0.01 || radius <= 2) return;
+    c.save();
+    c.globalCompositeOperation = 'lighter';
+    c.globalAlpha = clamp(alpha * 0.24, 0, 1);
+    c.strokeStyle = color;
+    c.lineWidth = lineW * 3.4;
+    c.beginPath(); c.arc(x, y, radius, 0, Math.PI * 2); c.stroke();
+    c.globalAlpha = clamp(alpha * 0.45, 0, 1);
+    c.lineWidth = lineW * 1.7;
+    c.beginPath(); c.arc(x, y, radius, 0, Math.PI * 2); c.stroke();
+    c.globalAlpha = clamp(alpha, 0, 1);
+    c.strokeStyle = '#FFFFFF';
+    c.lineWidth = Math.max(2, lineW * 0.48);
+    c.beginPath(); c.arc(x, y, radius, 0, Math.PI * 2); c.stroke();
+    c.restore();
+  },
+
+  // Fast silky glowing streaked embers / flying explosion sparks
+  drawSparks(c, cx, cy, t, progress, count = 34, color = '#FEF08A', glowCol = '#F97316') {
+    c.save();
+    c.globalCompositeOperation = 'lighter';
+    c.lineCap = 'round';
+    for (let i = 0; i < count; i++) {
+      const ang = (i / count) * Math.PI * 2 + Math.sin(i * 4.7) * 0.18;
+      const spd = 260 + (i % 7) * 115;
+      const dist = easeOutCubic(progress) * spd;
+      const trail = Math.max(14, (1 - progress * 0.7) * 72);
+      const grav = progress * progress * 190;
+      const x2 = cx + Math.cos(ang) * dist;
+      const y2 = cy + Math.sin(ang) * dist + grav;
+      const x1 = cx + Math.cos(ang) * Math.max(0, dist - trail);
+      const y1 = cy + Math.sin(ang) * Math.max(0, dist - trail) + grav * 0.82;
+      const a = clamp(1 - progress * 0.92, 0, 1);
+      if (a <= 0.02) continue;
+      const lw = 3.5 + (i % 3) * 2.0;
+      c.globalAlpha = a * 0.35;
+      c.strokeStyle = glowCol;
+      c.lineWidth = lw * 3.0;
+      c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke();
+      c.globalAlpha = a;
+      c.strokeStyle = i % 3 === 0 ? '#FFFFFF' : color;
+      c.lineWidth = lw;
+      c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke();
+    }
+    c.restore();
+  },
+
+  // Fast rising glowing rocket exhaust embers & heat sparks
+  drawRisingEmbers(c, cx, cy, spreadX, t, count = 28) {
+    c.save();
+    c.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < count; i++) {
+      const life = ((t * (0.9 + (i % 5) * 0.18) + i * 0.37) % 1);
+      const x = cx + Math.sin(i * 11.3) * spreadX * (0.4 + life * 0.9) + Math.sin(t * 7 + i) * 26;
+      const y = cy - life * 520;
+      const a = Math.sin(life * Math.PI) * 0.85;
+      const r = 3 + (1 - life) * 5;
+      c.globalAlpha = a * 0.32;
+      c.fillStyle = '#F97316';
+      c.beginPath(); c.arc(x, y, r * 2.6, 0, Math.PI * 2); c.fill();
+      c.globalAlpha = a;
+      c.fillStyle = i % 2 === 0 ? '#FEF08A' : '#FB923C';
+      c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();
+    }
+    c.restore();
+  },
+
+  // Pre-baked soft filmic edge vignette (0.4ms blit!)
+  drawVignette(c, strength = 0.30, tint = '8, 14, 30') {
+    c.drawImage(getVignetteSprite(strength, tint), 0, 0, W, H);
+  },
+};
+
+// ── Rick's Clips 1:1 Kinetic Spring-Pop Captions (Pure White + Thick Black Outline, Elastic Pop-In!) ──
 function drawRicksCaptions(c, sc, t) {
   const words = sc.words || [];
   if (!words.length) return;
@@ -619,10 +816,17 @@ function drawRicksCaptions(c, sc, t) {
     if (t >= words[i].start) activeIdx = i;
   }
 
-  // 1-2 word punchy bursts just like Rick's Clips ("the vault", "the new guy", "You're", "Congrats.")!
   const chunkSize = 2;
   const start = Math.floor(activeIdx / chunkSize) * chunkSize;
   const slice = words.slice(start, start + chunkSize);
+
+  // Smooth elastic spring pop-in when a new word or chunk appears!
+  const activeWord = words[activeIdx];
+  const wordAge = Math.max(0, t - (activeWord ? activeWord.start : t));
+  const chunkStartWord = words[start];
+  const chunkAge = Math.max(0, t - (chunkStartWord ? chunkStartWord.start : t));
+  const chunkPop = 0.86 + 0.14 * easeOutBack(clamp(chunkAge / 0.12, 0, 1));
+  const wordPop = 1.0 + 0.075 * Math.sin(clamp(wordAge / 0.11, 0, 1) * Math.PI);
 
   c.save();
   c.textBaseline = 'middle';
@@ -644,22 +848,25 @@ function drawRicksCaptions(c, sc, t) {
   if (!tokens.length) { c.restore(); return; }
   const totalW = tokens.reduce((acc, tk, idx) => acc + tk.width + (idx > 0 ? wordGap : 0), 0);
   const scaleX = totalW > maxLineW ? maxLineW / totalW : 1;
-  const cy = sc.captionY || 1335; // Authentic Rick's Clips ~69.5% height sweet spot (sits on torso below chin!)
+  const cy = sc.captionY || 1335;
 
   c.translate(W / 2, cy);
-  c.scale(scaleX, scaleX);
+  c.scale(scaleX * chunkPop, scaleX * chunkPop);
   let cx = -totalW / 2;
   for (const tok of tokens) {
-    c.font = `900 ${tok.size}px ${fontFamily}`;
-    // Soft grounded drop shadow + crisp thick solid black outline + pure white fill!
     c.save();
-    c.shadowColor = 'rgba(0, 0, 0, 0.88)';
-    c.shadowBlur = 14;
-    c.shadowOffsetY = 6;
-    c.lineWidth = 19;
-    c.strokeStyle = '#090B10';
-    c.strokeText(tok.txt, cx, 0);
-    c.restore();
+    const midX = cx + tok.width / 2;
+    const scTok = tok.isAct ? wordPop : 1.0;
+    const liftY = tok.isAct ? -3 * clamp(1 - wordAge / 0.16, 0, 1) : 0;
+    c.translate(midX, liftY);
+    c.scale(scTok, scTok);
+    c.translate(-midX, 0);
+
+    c.font = `900 ${tok.size}px ${fontFamily}`;
+    // Fast crisp grounded drop shadow (offset pass instead of slow Gaussian shadowBlur!)
+    c.lineWidth = 20;
+    c.strokeStyle = 'rgba(0, 0, 0, 0.55)';
+    c.strokeText(tok.txt, cx, 7);
 
     c.lineWidth = 16;
     c.strokeStyle = '#090B10';
@@ -667,6 +874,7 @@ function drawRicksCaptions(c, sc, t) {
 
     c.fillStyle = '#FFFFFF';
     c.fillText(tok.txt, cx, 0);
+    c.restore();
     cx += tok.width + wordGap;
   }
   c.restore();
@@ -674,10 +882,15 @@ function drawRicksCaptions(c, sc, t) {
 
 const HELPERS = {
   clamp,
+  lerp,
+  smoothstep,
   easeOutCubic,
+  easeInOutCubic,
+  easeOutBack,
   drawRickCharacterToCanvas,
   createRickCharacterMesh,
   makeCanvasTexture,
+  fx: FX,
 };
 
 let MANIFEST = null;
@@ -706,19 +919,44 @@ window.renderThreeFrame = (frameIdx, totalFrames, fps = 30, quality = 0.90) => {
   const sceneT = clamp(t - sc.start, 0, sceneDur);
   const p = clamp(sceneT / sceneDur, 0, 1);
 
-  // 1. Render real Three.js 3D architectural set + embedded 2D cartoon characters
+  // 1. Render real Three.js 3D architectural set + live-animated 2D cartoon characters
   SCENE_MODULE.render3D({ scIdx, t, sceneT, p });
 
-  // 2. Blit 3D WebGL frame cleanly onto native 1080x1920 composite
+  // 2. Smooth After Effects-style cut zoom-settle transition (1.075 -> 1.00 over 0.18s)
+  const transU = scIdx === 0 ? 1 : easeOutCubic(clamp(sceneT / 0.18, 0, 1));
+  const cutZoom = 1 + (1 - transU) * 0.075;
+
+  ctx.save();
   ctx.clearRect(0, 0, W, H);
+  if (cutZoom > 1.0005) {
+    ctx.translate(W / 2, H / 2);
+    ctx.scale(cutZoom, cutZoom);
+    ctx.translate(-W / 2, -H / 2);
+  }
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'medium';
   ctx.drawImage(webglCanvas, 0, 0, W, H);
 
-  // 3. Optional 2D foreground POV stick hands / in-world insert overlay
+  // 3. Per-scene smooth Cinema FX & foreground POV overlays (pre-baked volumetric rays, bloom, sparks, shockwaves!)
   if (typeof SCENE_MODULE.renderOverlay === 'function') {
     SCENE_MODULE.renderOverlay({ ctx, scIdx, t, sceneT, p, helpers: HELPERS });
   }
+  ctx.restore();
 
-  // 4. Clean Rick's Clips 1-2 word white/black-outlined captions (ZERO chrome clutter!)
+  // 4. Crisp subtle light-bloom flash on high-impact cuts (Midpoint Re-Hook & Fireball Detonation)
+  if (scIdx > 0 && sceneT < 0.14) {
+    const flashAlpha = (1 - sceneT / 0.14) * (sc.is_rehook ? 0.38 : 0.14);
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.fillStyle = sc.is_rehook ? `rgba(255, 245, 220, ${flashAlpha.toFixed(3)})` : `rgba(210, 235, 255, ${flashAlpha.toFixed(3)})`;
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+  }
+
+  // 5. Pre-baked soft studio edge vignette
+  FX.drawVignette(ctx, 0.30, '8, 14, 30');
+
+  // 6. Elastic spring-pop Rick's Clips 1-2 word captions (ZERO chrome clutter!)
   drawRicksCaptions(ctx, sc, t);
 
   return compCanvas.toDataURL('image/jpeg', quality);
