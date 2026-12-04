@@ -284,13 +284,16 @@ export function createThreeScene({ THREE, renderer, width, height, helpers }) {
     new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xdc2626, emissiveIntensity: 0.65, roughness: 0.2 })
   );
   redDome.position.set(0, 0.14, -0.05);
-  // Translucent yellow flip-up safety guard!
+  // Hinged translucent yellow flip-up safety guard (physically opens 90deg when RSO flips it!)
+  const safetyGuardPivot = new THREE.Group();
+  safetyGuardPivot.position.set(0, 0.16, -0.34);
   const safetyGuard = new THREE.Mesh(
     new THREE.BoxGeometry(0.60, 0.54, 0.06),
     new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xeab308, emissiveIntensity: 0.35, transparent: true, opacity: 0.82 })
   );
-  safetyGuard.position.set(0, 0.42, -0.33);
-  btnHead.add(btnBox, btnLabel, redDome, safetyGuard);
+  safetyGuard.position.set(0, 0.27, 0);
+  safetyGuardPivot.add(safetyGuard);
+  btnHead.add(btnBox, btnLabel, redDome, safetyGuardPivot);
   btnPedestal.add(pedBase, pedRing, pedPole, btnHead);
   mcGroup.add(btnPedestal);
 
@@ -606,6 +609,15 @@ export function createThreeScene({ THREE, renderer, width, height, helpers }) {
   const skyRocket = buildAtlasRocket();
   skyRocket.scale.setScalar(0.46);
   skyRocket.position.set(0.1, 3.6, -1.5);
+  // Sideways RCS steering thruster jet on left side of nose (fires on Shot 6 to push rocket nose right!)
+  const rcsPuff = new THREE.Mesh(
+    new THREE.ConeGeometry(0.28, 1.55, 16),
+    new THREE.MeshBasicMaterial({ color: 0xe0f2fe, transparent: true, opacity: 0.90 })
+  );
+  rcsPuff.rotation.z = -Math.PI / 2;
+  rcsPuff.position.set(-1.15, 4.75, 0);
+  rcsPuff.visible = false;
+  skyRocket.add(rcsPuff);
   skyGroup.add(skyRocket);
 
   // Green Dashed Expected-Path Markers + Red Veering Trail Dots
@@ -733,199 +745,239 @@ export function createThreeScene({ THREE, renderer, width, height, helpers }) {
     bigScreenMat.map = scIdx === 2 ? scrTexSignal : scIdx === 9 ? scrTexCost : scrTexOffCourse;
     bigScreenMat.needsUpdate = true;
 
-    // Reset dynamic button dome height before per-shot acting
+    // Reset dynamic button dome & safety guard hinge defaults before per-shot acting
     redDome.position.y = 0.14;
+    safetyGuardPivot.rotation.x = 0; // open by default except Shot 7 where RSO flips it open!
+    rcsPuff.visible = false;
 
-    // Subtle organic handheld cinema float (silky smooth, zero mechanical stiffness!)
-    const cfX = Math.sin(t * 1.45) * 0.045;
-    const cfY = Math.cos(t * 1.15) * 0.032;
+    // Gentle subtle camera drift (tiny cinema breath — zero chaotic wobble!)
+    const cfX = Math.sin(t * 1.1) * 0.025;
+    const cfY = Math.cos(t * 0.9) * 0.018;
     const smoothP = helpers.easeInOutCubic(p);
 
-    // ── Shot-Director 10-Cut Camera + LIVE Smooth Character Acting Choreography! ──
+    // ── Shot-Director 10-Cut Camera + 100% LOGICAL, GROUNDED Character Acting! ──
     if (scIdx === 0) {
-      // Shot 0: Wide NASA Mission Control — Smooth camera dolly + Director smoothly raises arms into alarm!
+      // Shot 0: Wide Mission Control — Flight Director stands firmly planted, holds headset earpiece to listen,
+      // looks up at the red OFF COURSE curve, and points UP at the veering trajectory while explaining!
       scene.background.setHex(0x1b2640);
       camera.fov = 48;
-      camera.position.set(cfX, 2.75 + cfY, 7.72 - smoothP * 0.34);
+      camera.position.set(cfX, 2.75 + cfY, 7.72 - smoothP * 0.30);
       camera.lookAt(0.0, 3.05, -2.0);
       accentPt.color.setHex(0xef4444); accentPt.intensity = 9 + Math.sin(t * 8) * 3;
 
-      const alarmRaise = helpers.smoothstep(0.38, 0.62, p);
-      dirShocked.position.set(-0.08 + Math.sin(t * 3.0) * 0.15, 0, 1.05 + helpers.easeOutCubic(Math.min(1, p * 1.3)) * 0.20);
+      const listenU = helpers.smoothstep(0.05, 0.25, p);
+      const pointU = helpers.smoothstep(0.28, 0.52, p);
+      const lookUp = helpers.smoothstep(0.25, 0.45, p) * (1 - helpers.smoothstep(0.75, 0.95, p));
+      dirShocked.position.set(-0.05, 0, 1.05);
       dirShocked.animate(t, {
         talk: true,
-        pose: 'stand',
-        armRaise: alarmRaise,
-        gestureAmp: 1.25,
-        panicShake: 0.25 + alarmRaise * 0.30,
-        eyeLookX: Math.sin(t * 4.0) * 0.65,
-        eyeLookY: -0.45 + Math.sin(t * 2.8) * 0.30,
+        leftArm: 'headset', leftBlend: listenU,
+        rightArm: 'point', rightBlend: pointU, pointAngle: -0.92,
+        headTilt: -lookUp * 0.08,
+        eyeLookX: lookUp * 0.45,
+        eyeLookY: -lookUp * 0.65,
       });
-      eng1.animate(t, { pose: 'sit_type', gestureAmp: 1.2, eyeLookX: 0.4, eyeLookY: -0.5, phaseOffset: 0.2 });
-      eng2.animate(t, { pose: 'sit_type', talk: true, gestureAmp: 1.3, panicShake: 0.30, eyeLookX: -0.3, eyeLookY: -0.6, phaseOffset: 1.4 });
+      // Seated GUIDO crew types calmly then stops & looks up at OFF COURSE screen together!
+      const stopType = helpers.smoothstep(0.45, 0.62, p);
+      eng1.animate(t, { leftArm: 'type', rightArm: 'type', typeActive: 1 - stopType, eyeLookX: 0.35, eyeLookY: -0.55 * stopType, phaseOffset: 0.2 });
+      eng2.animate(t, { leftArm: 'type', rightArm: 'type', typeActive: 1 - stopType, eyeLookX: 0.15, eyeLookY: -0.60 * stopType, phaseOffset: 1.4 });
     } else if (scIdx === 1) {
-      // Shot 1: Cape Canaveral Dawn Launch Pad — Smooth upward tilt tracking rocket + cheering/pointing crew!
+      // Shot 1: Cape Canaveral Dawn Launch Pad — Planted hard-hat crew watches Mariner 1 rise;
+      // padEng1 points & tracks the rocket steadily UP from pad to sky; padEng2 shields eyes from rocket glare & gives thumbs-up!
       scene.background.setHex(0x3b82f6);
       camera.fov = 48;
-      const rumble = Math.sin(t * 36) * 0.025 * (0.4 + p * 0.6);
-      camera.position.set(cfX + rumble, 2.55 + cfY + rumble, 8.95 - smoothP * 0.25);
+      const rumble = Math.sin(t * 36) * 0.02 * (0.4 + p * 0.6);
+      camera.position.set(cfX + rumble, 2.55 + cfY + rumble, 8.95 - smoothP * 0.22);
       camera.lookAt(0.0, 3.35 + smoothP * 1.05, -3.4);
-      padRocket.position.y = 1.45 + helpers.easeInOutCubic(p) * 4.1;
+      padRocket.position.y = 1.45 + smoothP * 4.1;
       padRocket.userData.flameOuter.scale.set(1, 0.92 + Math.sin(t * 28) * 0.22, 1);
-      smokeSpheres.forEach((s, i) => { s.scale.setScalar(1.0 + smoothP * 0.48 + Math.sin(t * 6 + i) * 0.07); });
+      smokeSpheres.forEach((s, i) => { s.scale.setScalar(1.0 + smoothP * 0.46 + Math.sin(t * 6 + i) * 0.06); });
       accentPt.color.setHex(0xf97316); accentPt.intensity = 15;
 
-      padEng1.position.set(-1.24 + smoothP * 0.24, 0, 2.5);
+      // Engineer 1 stays solidly planted; pointing arm + head + eyes smoothly track the climbing rocket!
+      padEng1.position.set(-1.12, 0, 2.5);
       padEng1.animate(t, {
-        pose: 'point_right',
-        talk: true,
-        walkSpeed: 7.5,
-        gestureAmp: 1.3,
+        talk: p < 0.65,
+        leftArm: 'hip', leftBlend: 1,
+        rightArm: 'point', rightBlend: helpers.smoothstep(0.05, 0.25, p),
+        pointAngle: helpers.lerp(-0.22, -1.12, smoothP),
+        headTilt: -0.02 - smoothP * 0.12,
         eyeLookX: 0.55,
-        eyeLookY: -0.2 - smoothP * 0.75,
-        leanZ: -0.05 - smoothP * 0.04,
+        eyeLookY: -0.15 - smoothP * 0.78,
       });
-      padEng2.position.set(1.26 - smoothP * 0.14, 0, 2.75);
+      // Engineer 2 shields eyes from bright rocket exhaust & raises confident thumbs-up as it clears the tower!
+      padEng2.position.set(1.20, 0, 2.75);
       padEng2.animate(t, {
-        pose: 'stand',
-        armRaise: helpers.smoothstep(0.25, 0.48, p),
-        talk: true,
-        gestureAmp: 1.25,
-        eyeLookX: 0.35,
-        eyeLookY: -0.25 - smoothP * 0.7,
+        leftArm: 'shield_eyes', leftBlend: helpers.smoothstep(0.10, 0.30, p),
+        rightArm: 'thumbs_up', rightBlend: helpers.smoothstep(0.45, 0.70, p),
+        headTilt: 0.02 + smoothP * 0.10,
+        eyeLookX: 0.40,
+        eyeLookY: -0.20 - smoothP * 0.72,
         phaseOffset: 0.9,
       });
     } else if (scIdx === 2) {
-      // Shot 2: Medium Over-Desk GUIDO Console — Frantic typing smoothly erupts into raised hands!
+      // Shot 2: Over-Desk GUIDO Console — Calm typing (p=0..0.42), then radar flatlines red ->
+      // eng1 stops typing, grabs headset & looks sharply at eng2; eng2 freezes & puts hands on head staring up at SIGNAL LOST!
       scene.background.setHex(0x1b2640);
       camera.fov = 48;
-      camera.position.set(-1.15 + cfX, 2.60 + cfY, 5.02 - smoothP * 0.22);
+      camera.position.set(-1.15 + cfX, 2.60 + cfY, 5.02 - smoothP * 0.20);
       camera.lookAt(-0.95, 3.00, -2.8);
       accentPt.color.setHex(0xf59e0b); accentPt.intensity = 10;
 
-      const panicRaise1 = helpers.smoothstep(0.40, 0.62, p);
+      const lostU = helpers.smoothstep(0.38, 0.58, p);
       eng1.animate(t, {
-        pose: 'sit_type',
-        armRaise: panicRaise1,
-        emotion: p > 0.52 ? 'shocked' : 'nervous',
-        talk: true,
-        gestureAmp: 1.35,
-        panicShake: 0.15 + panicRaise1 * 0.45,
-        eyeLookX: helpers.lerp(Math.sin(t * 4.5) * 0.45, 0.6, panicRaise1),
-        eyeLookY: helpers.lerp(0.15, -0.65, panicRaise1),
+        emotion: p > 0.45 ? 'shocked' : 'nervous',
+        talk: p > 0.45,
+        leftArm: p > 0.38 ? 'headset' : 'type', leftBlend: p > 0.38 ? lostU : 1,
+        rightArm: 'type', rightBlend: 1, typeActive: 1 - lostU,
+        headTilt: lostU * 0.08,
+        eyeLookX: helpers.lerp(0.0, 0.85, lostU),
+        eyeLookY: helpers.lerp(0.25, -0.35, lostU),
         phaseOffset: 0.1,
       });
-      const panicRaise2 = helpers.smoothstep(0.52, 0.74, p);
       eng2.animate(t, {
-        pose: 'sit_type',
-        armRaise: panicRaise2,
         emotion: 'shocked',
-        talk: true,
-        gestureAmp: 1.4,
-        panicShake: 0.45 + panicRaise2 * 0.40,
-        eyeLookX: -0.45 + Math.sin(t * 6.5) * 0.35,
-        eyeLookY: -0.55,
+        talk: p > 0.50,
+        leftArm: p > 0.42 ? 'head_hands' : 'type', leftBlend: p > 0.42 ? lostU : 1,
+        rightArm: p > 0.42 ? 'head_hands' : 'type', rightBlend: p > 0.42 ? lostU : 1,
+        typeActive: 1 - lostU,
+        torsoLean: -lostU * 0.06,
+        eyeLookX: helpers.lerp(-0.1, 0.25, lostU),
+        eyeLookY: helpers.lerp(0.25, -0.70, lostU),
         phaseOffset: 1.1,
       });
     } else if (scIdx === 3) {
-      // Shot 3: Medium Close-Up — Confident Flight Director strides smoothly & gestures!
+      // Shot 3: Medium Close-Up — Flight Director stands composed, nods once reassuringly, and gives a calm confident thumbs-up!
       scene.background.setHex(0x1b2640);
       camera.fov = 38;
-      camera.position.set(-0.05 + cfX * 0.7, 2.42 + cfY * 0.7, 5.20 - smoothP * 0.26);
+      camera.position.set(-0.05 + cfX * 0.6, 2.42 + cfY * 0.6, 5.20 - smoothP * 0.22);
       camera.lookAt(-0.05, 2.25, 1.05);
       accentPt.color.setHex(0x38bdf8); accentPt.intensity = 9;
 
-      dirConfident.position.set(-0.14 + helpers.easeOutCubic(p) * 0.20, 0, 1.05);
+      const thumbU = helpers.smoothstep(0.18, 0.44, p);
+      const nod = Math.sin(helpers.clamp((p - 0.12) / 0.36, 0, 1) * Math.PI) * 0.09;
+      dirConfident.position.set(-0.05, 0, 1.05);
       dirConfident.animate(t, {
-        pose: p > 0.50 ? 'point_right' : 'stand',
         talk: true,
-        walkSpeed: p < 0.45 ? 6.5 : 0,
-        gestureAmp: 1.3,
-        eyeLookX: Math.sin(t * 3.2) * 0.35,
-        eyeLookY: -0.05,
+        leftArm: 'hip', leftBlend: 1,
+        rightArm: 'thumbs_up', rightBlend: thumbU,
+        headTilt: nod,
+        eyeLookX: 0.05,
+        eyeLookY: 0.0,
       });
-      eng2.animate(t, { pose: 'sit_type', gestureAmp: 1.05, eyeLookX: 0.5, phaseOffset: 0.7 });
+      eng2.animate(t, { leftArm: 'type', rightArm: 'type', typeActive: 0.6, eyeLookX: 0.5, phaseOffset: 0.7 });
     } else if (scIdx === 4) {
-      // Shot 4 (Midpoint Re-Hook): First-Person POV Insert — 3D Fortran Clipboard smoothly tilted & tapped!
+      // Shot 4 (Midpoint Re-Hook): First-Person POV Insert — 3D Fortran Clipboard held steady while POV hand points to MISSING HYPHEN!
       scene.background.setHex(0x1b2640);
       camera.fov = 44;
-      camera.position.set(cfX * 0.5, 2.68 + cfY * 0.5, 8.42 - smoothP * 0.22);
+      camera.position.set(cfX * 0.4, 2.68 + cfY * 0.4, 8.42 - smoothP * 0.20);
       camera.lookAt(0, 2.68, 2.85);
-      povClipboard.rotation.z = Math.sin(t * 2.8) * 0.032;
-      povClipboard.position.y = 3.12 + Math.sin(t * 3.8) * 0.045;
+      povClipboard.rotation.z = Math.sin(t * 1.4) * 0.015;
+      povClipboard.position.y = 3.12;
       accentPt.color.setHex(0xfff5e4); accentPt.intensity = 10;
-      eng1.animate(t, { pose: 'sit_type', gestureAmp: 1.0 });
+      eng1.animate(t, { leftArm: 'type', rightArm: 'type', typeActive: 0.4 });
     } else if (scIdx === 5) {
-      // Shot 5: 1962 IBM 7090 Tape-Drive Mainframe Room — Panicked coder paces smoothly under rotating alarm sweep!
+      // Shot 5: 1962 IBM 7090 Tape-Drive Room — NO random moonwalking!
+      // Programmer stands firmly in front of IBM 7090 holding NASA coffee mug calmly (p=0..0.32);
+      // at p=0.32 the alarm triggers & tape reels spin wildly -> he freezes, leans back slightly,
+      // pulls his mug tight to his chest, and stares straight UP at the flashing red alarm beacon!
       scene.background.setHex(0x1e293b);
       camera.fov = 46;
-      camera.position.set(0.05 + cfX, 2.75 + cfY, 7.32 - smoothP * 0.25);
+      camera.position.set(0.05 + cfX, 2.75 + cfY, 7.32 - smoothP * 0.22);
       camera.lookAt(0.0, 2.85, -1.8);
-      tapeReels.forEach((r, idx) => { r.rotation.z = t * (idx % 2 === 0 ? 9.5 : -7.8); });
-      const alarmFlash = 0.5 + 0.5 * Math.sin(t * 14);
-      beacon.material.color.setHex(alarmFlash > 0.5 ? 0xef4444 : 0x7f1d1d);
-      accentPt.color.setHex(0xef4444); accentPt.intensity = 7 + alarmFlash * 13;
 
-      const paceX = Math.sin(p * Math.PI * 2.1) * 0.70;
-      const paceDir = Math.cos(p * Math.PI * 2.1) >= 0 ? 1 : -1;
-      progPanic.position.set(paceX, 0, 1.35 + Math.cos(p * Math.PI * 2) * 0.14);
+      const alarmOn = helpers.smoothstep(0.28, 0.42, p);
+      const reelSpd = helpers.lerp(2.2, 11.5, alarmOn);
+      tapeReels.forEach((r, idx) => { r.rotation.z = t * (idx % 2 === 0 ? reelSpd : -reelSpd * 0.85); });
+      const alarmFlash = alarmOn * (0.5 + 0.5 * Math.sin(t * 15));
+      beacon.material.color.setHex(alarmFlash > 0.45 ? 0xef4444 : 0x7f1d1d);
+      accentPt.color.setHex(0xef4444); accentPt.intensity = 6 + alarmFlash * 15;
+
+      // Planted feet! Clean single cause-and-effect startle reaction to the overhead alarm!
+      progPanic.position.set(0.05, 0, 1.35);
       progPanic.animate(t, {
-        pose: 'mug',
-        facing: paceDir,
-        talk: true,
-        walkSpeed: 12.5,
-        gestureAmp: 1.4,
-        panicShake: 0.85,
-        eyeLookX: paceDir * 0.55,
-        eyeLookY: -0.35 + Math.sin(t * 8) * 0.25,
+        emotion: p > 0.34 ? 'panic' : 'nervous',
+        talk: p > 0.36,
+        leftArm: 'mug', leftBlend: 1,
+        rightArm: p > 0.34 ? 'head_hands' : 'rest', rightBlend: alarmOn,
+        mugRecoil: alarmOn,
+        crouch: alarmOn * 0.22,
+        torsoLean: -alarmOn * 0.08,
+        headTilt: -alarmOn * 0.12,
+        eyeLookX: 0.0,
+        eyeLookY: helpers.lerp(-0.1, -0.88, alarmOn),
+        nervousTremble: alarmOn * 0.55,
       });
     } else if (scIdx === 6) {
-      // Shot 6: Upper-Atmosphere Sky — Smooth arcing pitch-over with fiery exhaust & glowing Earth!
+      // Shot 6: Upper-Atmosphere Sky — Steady climb along green path (p=0..0.28), THEN sideways RCS thruster puff
+      // fires from left side of nosecone (p >= 0.28), physically pushing rocket nose hard right & off-course!
       scene.background.setHex(0x173062);
       fireballGroup.visible = false;
       obsGroup.visible = false;
       skyRocket.visible = true;
       pathDots.forEach((d) => { d.visible = true; });
       camera.fov = 46;
-      camera.position.set(cfX, 3.2 + cfY, 9.25 - smoothP * 0.35);
+      camera.position.set(cfX, 3.2 + cfY, 9.25 - smoothP * 0.30);
       camera.lookAt(0.0, 3.0, -1.5);
-      skyRocket.position.set(-0.6 + smoothP * 1.65, 4.4 - smoothP * 1.45 + Math.sin(t * 12) * 0.12, -1.5);
-      skyRocket.rotation.z = -0.30 - smoothP * 1.48 + Math.sin(t * 16) * 0.14;
-      skyRocket.userData.flameOuter.scale.set(1, 0.92 + Math.sin(t * 28) * 0.26, 1);
+
+      const veer = helpers.smoothstep(0.26, 0.96, p);
+      rcsPuff.visible = p > 0.24 && p < 0.88;
+      if (rcsPuff.visible) {
+        const puffPulse = 0.85 + Math.sin(t * 32) * 0.22;
+        rcsPuff.scale.set(puffPulse, puffPulse, puffPulse);
+      }
+      // Follows green dashed path initially, then arcs smoothly right & nose-down due to RCS thruster push!
+      const rx = -0.85 + p * 0.65 + veer * 1.45;
+      const ry = 2.85 + p * 1.55 - veer * 2.55;
+      skyRocket.position.set(rx, ry, -1.5);
+      skyRocket.rotation.z = -0.34 - veer * 1.42;
+      skyRocket.userData.flameOuter.scale.set(1, 0.92 + Math.sin(t * 28) * 0.24, 1);
       accentPt.color.setHex(0xf97316); accentPt.intensity = 12;
     } else if (scIdx === 7) {
-      // Shot 7: Hero 3D Prop Shot — Panicked RSO trembles then SLAMS red DESTRUCT dome down with impact recoil!
+      // Shot 7: Hero DESTRUCT Pedestal — Logical 3-step physical cause-and-effect:
+      // 1) Guard starts CLOSED; RSO looks up at OFF COURSE (p=0..0.26)
+      // 2) RSO looks at button & FLIPS YELLOW SAFETY GUARD OPEN 90deg (p=0.26..0.52)
+      // 3) RSO raises hand & SLAMS STRAIGHT DOWN onto glowing red DESTRUCT dome (p=0.54..0.72)!
       scene.background.setHex(0x1b2640);
       camera.fov = 42;
-      const press = helpers.smoothstep(0.54, 0.72, p);
-      const impactRecoil = press > 0.1 && press < 0.98 ? Math.sin(press * Math.PI) * 0.12 : 0;
-      camera.position.set(0.84 + cfX * 0.6 + impactRecoil * 0.5, 2.30 + cfY * 0.6 - impactRecoil, 5.48 - smoothP * 0.32);
+      const guardOpen = helpers.smoothstep(0.28, 0.50, p);
+      const press = helpers.smoothstep(0.56, 0.72, p);
+      const impactRecoil = press > 0.1 && press < 0.98 ? Math.sin(press * Math.PI) * 0.10 : 0;
+
+      camera.position.set(0.84 + cfX * 0.4 + impactRecoil * 0.4, 2.30 + cfY * 0.4 - impactRecoil, 5.48 - smoothP * 0.28);
       camera.lookAt(0.82, 2.00, 0.68);
+
+      // Physical 3D yellow safety guard starts CLOSED (Math.PI*0.48) and swings smoothly OPEN (0) as RSO flips it!
+      safetyGuardPivot.rotation.x = (1 - guardOpen) * (Math.PI * 0.48);
       redDome.position.y = 0.14 - press * 0.11;
       redDome.material.emissiveIntensity = press > 0.5 ? 2.0 : 0.75 + 0.5 * Math.sin(t * 12);
       accentPt.color.setHex(0xef4444); accentPt.intensity = press > 0.5 ? 24 : 12;
 
-      safetyOfficer.position.set(0.42 + press * 0.16, 0, 0.96);
+      // RSO stands solidly planted beside the pedestal — leans forward slightly ONLY as he presses!
+      safetyOfficer.position.set(0.46, 0, 0.96);
       safetyOfficer.animate(t, {
-        pose: 'button_hover',
-        talk: true,
+        talk: p < 0.60,
+        leftArm: 'hip', leftBlend: 1,
+        rightArm: 'button_action', rightBlend: 1,
+        guardFlip: guardOpen,
         pressAmount: press,
-        panicShake: press > 0.5 ? 0.35 : 0.92,
-        gestureAmp: 1.35,
-        eyeLookX: 0.75,
-        eyeLookY: press > 0.5 ? 0.45 : -0.15 + Math.sin(t * 8) * 0.28,
-        leanZ: -press * 0.12,
+        torsoLean: press * 0.10,
+        headTilt: helpers.lerp(-0.10, 0.10, helpers.smoothstep(0.18, 0.38, p)),
+        eyeLookX: helpers.lerp(0.2, 0.85, helpers.smoothstep(0.18, 0.36, p)),
+        eyeLookY: helpers.lerp(-0.65, 0.42, helpers.smoothstep(0.18, 0.36, p)),
+        nervousTremble: press > 0.5 ? 0.15 : 0.45,
       });
     } else if (scIdx === 8) {
-      // Shot 8: Wide Twilight Sky Fireball Explosion — Damped shockwave camera shake + 3 recoiling controllers!
+      // Shot 8: Twilight Sky Fireball — All 3 planted controllers simultaneously flinch/duck from the blast,
+      // shield their eyes / clutch their heads, and stare straight UP at the expanding fireball!
       scene.background.setHex(0x0f172a);
       skyRocket.visible = false;
       pathDots.forEach((d) => { d.visible = false; });
       fireballGroup.visible = true;
       obsGroup.visible = true;
       camera.fov = 46;
-      const shake = Math.pow(1 - helpers.clamp(p * 1.8, 0, 1), 2) * 0.18;
-      camera.position.set(Math.sin(t * 46) * shake, 1.45 + Math.cos(t * 40) * shake, 8.70 - smoothP * 0.25);
+      const shake = Math.pow(1 - helpers.clamp(p * 1.8, 0, 1), 2) * 0.16;
+      camera.position.set(Math.sin(t * 46) * shake, 1.45 + Math.cos(t * 40) * shake, 8.70 - smoothP * 0.22);
       camera.lookAt(0.0, 2.05, -1.0);
       const exScale = 0.68 + helpers.easeOutCubic(p) * 0.56;
       fireballGroup.scale.setScalar(exScale);
@@ -936,34 +988,53 @@ export function createThreeScene({ THREE, renderer, width, height, helpers }) {
       });
       accentPt.color.setHex(0xf97316); accentPt.intensity = 20;
 
-      const recoil = Math.sin(Math.min(1, p * 3.2) * Math.PI) * -0.18;
-      obs1.position.set(-1.12 - smoothP * 0.12, -1.10 + recoil, 2.65);
-      obs1.animate(t, { pose: 'hands_up', talk: true, gestureAmp: 1.5, panicShake: 0.7, eyeLookX: 0.3, eyeLookY: -0.75, phaseOffset: 0.0 });
-      obs2.position.set(0.0, -1.10 + recoil * 1.2, 2.80);
-      obs2.animate(t, { pose: 'panic_head', talk: true, gestureAmp: 1.55, panicShake: 0.9, eyeLookX: 0, eyeLookY: -0.8, phaseOffset: 0.6 });
-      obs3.position.set(1.12 + smoothP * 0.12, -1.10 + recoil, 2.65);
-      obs3.animate(t, { pose: 'hands_up', talk: true, gestureAmp: 1.5, panicShake: 0.7, eyeLookX: 0.3, eyeLookY: -0.75, phaseOffset: 1.3 });
+      // Single realistic shockwave flinch (ducks down p=0..0.18, then holds stunned upward gaze!)
+      const flinch = Math.sin(helpers.clamp(p / 0.30, 0, 1) * Math.PI) * 0.55 + helpers.smoothstep(0.08, 0.25, p) * 0.18;
+      const reactU = helpers.smoothstep(0.02, 0.22, p);
+      obs1.position.set(-1.12, -1.10, 2.65);
+      obs1.animate(t, {
+        leftArm: 'shield_eyes', leftBlend: reactU,
+        rightArm: 'rest', rightBlend: 1,
+        crouch: flinch, headTilt: -0.10, eyeLookX: 0.35, eyeLookY: -0.85, phaseOffset: 0.0,
+      });
+      obs2.position.set(0.0, -1.10, 2.80);
+      obs2.animate(t, {
+        leftArm: 'head_hands', leftBlend: reactU,
+        rightArm: 'head_hands', rightBlend: reactU,
+        crouch: flinch * 1.15, headTilt: -0.06, eyeLookX: 0.0, eyeLookY: -0.88, phaseOffset: 0.5,
+      });
+      obs3.position.set(1.12, -1.10, 2.65);
+      obs3.animate(t, {
+        leftArm: 'shield_eyes', leftBlend: reactU,
+        rightArm: 'hip', rightBlend: 1,
+        crouch: flinch, headTilt: -0.10, eyeLookX: 0.35, eyeLookY: -0.85, phaseOffset: 1.0,
+      });
     } else {
-      // Shot 9 (Seamless Loop Epilogue): Smooth coffee sip + calm volumetric cyan Mission Control light!
+      // Shot 9 (Seamless Loop Epilogue): Calm aftermath in Mission Control!
+      // Behind desk: eng1 rests in quiet exhausted facepalm, eng2 stares blankly up at "$18,500,000".
+      // Foreground: Deadpan Director stands completely composed, glances once at "CHECK THE HYPHENS!",
+      // and raises his steaming NASA mug for ONE slow, unbothered deadpan sip!
       scene.background.setHex(0x1b2640);
       camera.fov = 48;
-      camera.position.set(cfX, 2.75 + cfY, 7.68 - smoothP * 0.16);
+      camera.position.set(cfX, 2.75 + cfY, 7.68 - smoothP * 0.14);
       camera.lookAt(0.0, 3.05, -2.0);
       accentPt.color.setHex(0x38bdf8); accentPt.intensity = 9;
 
-      const sip = helpers.smoothstep(0.20, 0.44, p) * (1 - helpers.smoothstep(0.70, 0.94, p));
+      const glanceNote = helpers.smoothstep(0.10, 0.24, p) * (1 - helpers.smoothstep(0.42, 0.58, p));
+      const sip = helpers.smoothstep(0.28, 0.50, p) * (1 - helpers.smoothstep(0.74, 0.94, p));
       dirDeadpan.position.set(-0.18, 0, 1.05);
       dirDeadpan.animate(t, {
-        pose: 'mug',
-        talk: sip < 0.35,
+        talk: sip < 0.25,
+        leftArm: 'mug', leftBlend: 1,
+        rightArm: 'hip', rightBlend: 1,
         sipAmount: sip,
-        gestureAmp: 0.75,
-        eyeLookX: sip > 0.3 ? 0.75 : Math.sin(t * 2.5) * 0.3,
+        headTilt: sip * 0.04,
+        eyeLookX: glanceNote * 0.85,
         eyeLookY: -0.05,
-        leanZ: sip * 0.04,
       });
-      eng1.animate(t, { pose: 'panic_head', emotion: 'deadpan', gestureAmp: 0.85, eyeLookX: 0.4, phaseOffset: 0.3 });
-      eng2.animate(t, { pose: 'sit_type', emotion: 'nervous', gestureAmp: 0.9, eyeLookX: 0.2, eyeLookY: -0.4, phaseOffset: 1.2 });
+      // Exhausted aftermath reactions behind desk (logical & quiet — NO frantic typing after rocket blew up!)
+      eng1.animate(t, { emotion: 'deadpan', leftArm: 'facepalm', rightArm: 'rest', leftBlend: 1, eyeLookX: 0.2, eyeLookY: 0.2, phaseOffset: 0.3 });
+      eng2.animate(t, { emotion: 'deadpan', leftArm: 'rest', rightArm: 'rest', eyeLookX: 0.3, eyeLookY: -0.65, phaseOffset: 1.2 });
     }
 
     camera.updateProjectionMatrix();
@@ -1037,25 +1108,31 @@ export function createThreeScene({ THREE, renderer, width, height, helpers }) {
       }
       c.restore();
     } else if (scIdx === 5) {
-      // 1962 IBM 7090 Mainframe Room: Rotating volumetric RED ALARM LIGHT SWEEP + beacon bloom + dust motes!
-      const sweepAng = Math.sin(t * 5.2) * 0.65;
-      const pulse = 0.55 + 0.45 * Math.sin(t * 14);
-      fx.drawGodRays(c, 540, 210, `rgba(239, 68, 68, ${(0.22 + pulse * 0.16).toFixed(3)})`, 520, 1450, sweepAng, t);
-      fx.drawRadialBloom(c, 540, 215, 320, 'rgba(254, 202, 202, 0.72)', 'rgba(239, 68, 68, 0.35)', 0.65 + pulse * 0.3);
-      fx.drawDustMotes(c, t, 24, 'rgba(254, 202, 202, 0.55)');
+      // 1962 IBM 7090 Mainframe Room: Calm fluorescent room until alarm triggers at p=0.28 -> red volumetric sweep turns on!
+      const alarmOn = smoothstep(0.28, 0.42, p);
+      if (alarmOn > 0.02) {
+        const sweepAng = Math.sin(t * 5.0) * 0.65;
+        const pulse = 0.55 + 0.45 * Math.sin(t * 15);
+        fx.drawGodRays(c, 540, 210, `rgba(239, 68, 68, ${(alarmOn * (0.20 + pulse * 0.16)).toFixed(3)})`, 520, 1450, sweepAng, t);
+        fx.drawRadialBloom(c, 540, 215, 320, 'rgba(254, 202, 202, 0.72)', 'rgba(239, 68, 68, 0.35)', alarmOn * (0.65 + pulse * 0.3));
+      } else {
+        fx.drawGodRays(c, 540, 80, 'rgba(186, 230, 253, 0.12)', 520, 1100, 0.04, t);
+      }
+      fx.drawDustMotes(c, t, 20, 'rgba(224, 242, 254, 0.45)');
     } else if (scIdx === 6) {
       // Upper-Atmosphere Sky: Glowing cyan Earth atmosphere rim bloom + fiery rocket exhaust bloom & sparks!
       fx.drawRadialBloom(c, 540, 1660, 680, 'rgba(125, 211, 252, 0.45)', 'rgba(56, 189, 248, 0.18)', 0.72);
-      const rX = 420 + H.easeInOutCubic(p) * 260;
-      const rY = 760 + H.easeInOutCubic(p) * 220;
-      fx.drawRadialBloom(c, rX - 85, rY + 85, 230, 'rgba(254, 240, 138, 0.75)', 'rgba(249, 115, 22, 0.35)', 0.85);
-      fx.drawRisingEmbers(c, rX - 95, rY + 135, 95, t * 1.4, 20);
+      const veer = smoothstep(0.26, 0.96, p);
+      const rX = 360 + p * 120 + veer * 260;
+      const rY = 1040 - p * 260 + veer * 440;
+      fx.drawRadialBloom(c, rX - 75, rY + 85, 210, 'rgba(254, 240, 138, 0.72)', 'rgba(249, 115, 22, 0.32)', 0.82);
+      fx.drawRisingEmbers(c, rX - 85, rY + 125, 85, t * 1.4, 18);
     } else if (scIdx === 7) {
-      // Hero DESTRUCT Button Slam: Pulsing red dome bloom + EXPANDING CRIMSON SHOCKWAVE & FLASH on press!
-      fx.drawGodRays(c, 680, 80, 'rgba(248, 113, 113, 0.16)', 560, 1200, 0.10, t);
-      const press = smoothstep(0.54, 0.72, p);
-      const postSlam = clamp((p - 0.60) / 0.38, 0, 1);
-      fx.drawRadialBloom(c, 745, 975, 280 + press * 180, 'rgba(254, 202, 202, 0.68)', 'rgba(239, 68, 68, 0.36)', 0.52 + press * 0.48);
+      // Hero DESTRUCT Button Slam: Pulsing red dome bloom + EXPANDING CRIMSON SHOCKWAVE right on button slam!
+      fx.drawGodRays(c, 680, 80, 'rgba(248, 113, 113, 0.15)', 560, 1200, 0.10, t);
+      const press = smoothstep(0.56, 0.72, p);
+      const postSlam = clamp((p - 0.62) / 0.36, 0, 1);
+      fx.drawRadialBloom(c, 745, 975, 260 + press * 180, 'rgba(254, 202, 202, 0.68)', 'rgba(239, 68, 68, 0.36)', 0.48 + press * 0.50);
       if (postSlam > 0.01) {
         fx.drawShockwaveRing(c, 745, 975, 60 + easeOutCubic(postSlam) * 560, 22 * (1 - postSlam * 0.7), '#FCA5A5', (1 - postSlam) * 0.92);
         fx.drawSparks(c, 745, 975, t, postSlam, 18, '#FEF08A', '#EF4444');

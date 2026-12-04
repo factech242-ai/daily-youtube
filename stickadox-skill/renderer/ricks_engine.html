@@ -56,10 +56,11 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.18;
 renderer.shadowMap.enabled = false;
 
-// ── Rick's Clips 1:1 LIVE-ANIMATED Character Engine (Embedded Physically Inside 3D Scene!) ──
-// Renders crisp white-faced bold-ink 2D cartoon stickmen onto a fast 384x576 CanvasTexture
-// every frame with smooth continuous arm blending (zero 1-frame snaps!), talking mouths,
-// blinking, darting pupils, waving, keyboard hammering, mug sipping, button slamming, and walking!
+// ── Rick's Clips 1:1 LOGICAL ACTION-DRIVEN Character Engine (Planted Feet, Real Human Arcs!) ──
+// Zero random sine-wave wobbling or sliding on ice! Characters keep grounded planted feet,
+// calm natural breathing, and perform deliberate, physically logical story actions:
+// holding headset earpiece, pointing at a real 3D target, typing on a desk, giving a thumbs-up,
+// flipping open a safety guard & pressing a button, shielding eyes from a blast, or sipping coffee.
 const CHAR_SCALE = 0.75;
 function drawRickCharacterToCanvas(c, baseOpts = {}, anim = {}) {
   const cw = 512, ch = 768;
@@ -84,41 +85,46 @@ function drawRickCharacterToCanvas(c, baseOpts = {}, anim = {}) {
     mustache = false,
     emotion = 'shocked',     // shocked | deadpan | nervous | confident | panic | amazed
     sweat = false,
-    pose = 'stand',          // stand | hands_up | point_right | mug | sit_type | button_hover | panic_head | cheer
     facing = 1,
     seated = false,
-    // Live animation channels (updated every frame!)
+    // Deliberate, logical action channels (defaults = calm planted posture!)
     t = 0,
     phaseOffset = 0,
-    talk = false,            // true -> lively cartoon lip-sync mouth movement
-    walkSpeed = 0,           // >0 -> cartoon walking / pacing stick legs
-    gestureAmp = 1.0,        // arm & body energy multiplier
-    eyeLookX = 0,            // -1..1 pupil horizontal glance
-    eyeLookY = 0,            // -1..1 pupil vertical glance (negative = looking up!)
-    sipAmount = 0,           // 0..1 raises NASA coffee mug to mouth
-    pressAmount = 0,         // 0..1 slams hand down onto DESTRUCT button
-    panicShake = 0,          // 0..1 frantic panic tremble
-    armRaise = 0,            // 0..1 smoothly blends arms from base pose up into raised alarm/cheer!
+    talk = false,
+    leftArm = 'rest',        // rest | hip | headset | type | mug | shield_eyes | head_hands | facepalm
+    rightArm = 'rest',       // rest | hip | headset | point | thumbs_up | type | button_action | shield_eyes | head_hands | facepalm
+    leftBlend = 1.0,         // 0..1 smooth interpolation from rest -> leftArm target
+    rightBlend = 1.0,        // 0..1 smooth interpolation from rest -> rightArm target
+    pointAngle = -0.35,      // radians for rightArm === 'point' (negative = pointing UP at rocket/screen!)
+    typeActive = 0,          // 0..1 calm keyboard typing motion (0 = hands still on console)
+    sipAmount = 0,           // 0..1 raises NASA coffee mug smoothly to mouth
+    mugRecoil = 0,           // 0..1 pulls mug nervously tight to chest
+    guardFlip = 0,           // 0..1 reaches out & flips yellow safety guard open
+    pressAmount = 0,         // 0..1 slams hand straight down onto red DESTRUCT dome
+    crouch = 0,              // 0..1 knees bend & upper body ducks slightly (explosion flinch / recoil!)
+    torsoLean = 0,           // explicit lean in radians (negative = lean left/back, positive = lean right/forward)
+    headTilt = 0,            // explicit head tilt in radians (e.g. tilting head up/nodding)
+    eyeLookX = 0,            // -1..1 pupil horizontal gaze toward real target
+    eyeLookY = 0,            // -1..1 pupil vertical gaze (negative = looking UP at screen/rocket!)
+    nervousTremble = 0,      // 0..1 subtle tension tremor (ONLY on intense climax moments, max 3px)
   } = opts;
 
   const lt = t + phaseOffset;
   const ink = '#12151C';
 
-  // Expressive organic body & head micro-motion
-  const trembleX = panicShake > 0 ? Math.sin(lt * 46) * 8 * panicShake : 0;
-  const trembleY = panicShake > 0 ? Math.cos(lt * 52) * 5 * panicShake : 0;
-  const bounceY = seated
-    ? Math.sin(lt * 7.2) * 6 * gestureAmp
-    : (walkSpeed > 0 ? Math.abs(Math.sin(lt * walkSpeed)) * -18 : Math.sin(lt * 6.5) * 9 * gestureAmp);
-  const torsoTilt = Math.sin(lt * 4.1) * 0.055 * gestureAmp + (panicShake * Math.sin(lt * 22) * 0.06);
-  const headTilt = Math.sin(lt * 5.0 + 0.7) * 0.09 * gestureAmp + (talk ? Math.sin(lt * 13) * 0.035 : 0);
-  const talkOpen = talk
-    ? Math.max(0, 0.5 + 0.5 * Math.sin(lt * 19.5) * Math.cos(lt * 7.3))
-    : 0;
+  // Subtle calm breathing ONLY (1.8px chest rise — zero weird bouncy jumping!)
+  const breath = Math.sin(lt * 2.4) * 1.8;
+  const duckY = clamp(crouch, 0, 1) * 32;
+  const tremX = nervousTremble > 0 ? Math.sin(lt * 38) * 3.0 * nervousTremble : 0;
+  const tremY = nervousTremble > 0 ? Math.cos(lt * 44) * 2.0 * nervousTremble : 0;
 
-  // Natural blinking cycle (~every 2.4s, brief 0.11s closed blink)
-  const blinkMod = (lt * 0.42) % 1;
-  const isBlinking = emotion !== 'panic' && blinkMod > 0.945;
+  // Natural talking mouth cadence (syllable rhythm, pauses smoothly)
+  const talkOpen = talk
+    ? clamp(0.45 + 0.55 * Math.sin(lt * 17.0) * Math.cos(lt * 6.2), 0, 1)
+    : 0;
+  // Natural eye blink every ~2.9s (brief 0.10s blink)
+  const blinkMod = (lt * 0.34) % 1;
+  const isBlinking = emotion !== 'panic' && blinkMod > 0.962;
 
   c.save();
   if (facing < 0) {
@@ -126,10 +132,10 @@ function drawRickCharacterToCanvas(c, baseOpts = {}, anim = {}) {
     c.scale(-1, 1);
   }
 
-  const cx = 256 + trembleX;
-  const headY = 216 + bounceY + trembleY;
+  const cx = 256 + tremX;
+  const headY = 216 + breath + duckY + tremY;
   const headR = 112;
-  const torsoTop = 314 + bounceY * 0.85 + trembleY * 0.6;
+  const torsoTop = 314 + breath * 0.8 + duckY + tremY * 0.5;
   const torsoH = 226;
   const torsoW = 148;
   const hipY = torsoTop + torsoH - 18;
@@ -147,97 +153,148 @@ function drawRickCharacterToCanvas(c, baseOpts = {}, anim = {}) {
     c.restore();
   }
 
-  // 1. Animated Stick Legs (stepping/walking when walkSpeed > 0, springy knee flex when standing!)
+  // 1. Firmly Planted Stick Legs (feet STAY LOCKED to floor y=744; knees bend naturally when crouching!)
   if (!seated) {
-    const stride = walkSpeed > 0 ? Math.sin(lt * walkSpeed) : Math.sin(lt * 4.2) * 0.18 * gestureAmp;
-    const lLift = walkSpeed > 0 ? Math.max(0, Math.sin(lt * walkSpeed)) * 34 : 0;
-    const rLift = walkSpeed > 0 ? Math.max(0, -Math.sin(lt * walkSpeed)) * 34 : 0;
-    const lFootX = cx - 36 - stride * 42;
-    const rFootX = cx + 38 + stride * 42;
-    const lFootY = 742 - lLift;
-    const rFootY = 742 - rLift;
-    const kneeBend = Math.sin(lt * 6.5) * 10 * gestureAmp;
-
-    stickLimb(cx - 26, hipY, cx - 48 - stride * 20 - kneeBend, hipY + 95, lFootX, lFootY, 17);
-    stickLimb(cx + 26, hipY, cx + 48 + stride * 20 + kneeBend, hipY + 95, rFootX, rFootY, 17);
-
+    const kneeOut = 14 + clamp(crouch, 0, 1) * 28;
+    stickLimb(cx - 26, hipY, cx - 34 - kneeOut, (hipY + 742) / 2, cx - 36, 742, 17);
+    stickLimb(cx + 26, hipY, cx + 34 + kneeOut, (hipY + 742) / 2, cx + 38, 742, 17);
     c.fillStyle = ink;
-    c.beginPath(); c.ellipse(lFootX + 6, lFootY + 4, 18, 9, stride * -0.18, 0, Math.PI * 2); c.fill();
-    c.beginPath(); c.ellipse(rFootX + 6, rFootY + 4, 18, 9, stride * 0.18, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.ellipse(cx - 30, 746, 18, 9, 0, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.ellipse(cx + 44, 746, 18, 9, 0, 0, Math.PI * 2); c.fill();
   } else {
-    stickLimb(cx - 28, hipY, cx - 36, hipY + 70, cx - 30, 680, 17);
-    stickLimb(cx + 28, hipY, cx + 36, hipY + 70, cx + 30, 680, 17);
+    stickLimb(cx - 28, hipY, cx - 34, hipY + 70, cx - 30, 680, 17);
+    stickLimb(cx + 28, hipY, cx + 34, hipY + 70, cx + 30, 680, 17);
   }
 
-  // Pivot upper body slightly around hips for lively lean & sway!
+  // Pivot upper body deliberately around planted hips
   c.save();
   c.translate(cx, hipY);
-  c.rotate(torsoTilt);
+  c.rotate(torsoLean);
   c.translate(-cx, -hipY);
 
-  // 2. Animated Back Arm (supports silky armRaise 0..1 blending!)
-  const waveL = Math.sin(lt * 13.5) * 28 * gestureAmp;
-  const typeL = Math.sin(lt * 24.0) * 22 * gestureAmp;
-  const raiseU = clamp(armRaise, 0, 1);
-  if (pose === 'hands_up' || pose === 'cheer') {
-    const hx = cx - 122 + waveL;
-    const hy = headY - 36 + Math.cos(lt * 13.5) * 22 * gestureAmp;
-    stickLimb(cx - 64, torsoTop + 54, cx - 154, torsoTop - 18, hx, hy, 15);
-    c.fillStyle = ink; c.beginPath(); c.arc(hx, hy, 11, 0, Math.PI * 2); c.fill();
-  } else if (pose === 'panic_head') {
-    const j = Math.sin(lt * 28) * 10;
-    stickLimb(cx - 64, torsoTop + 54, cx - 156, headY + 34 + j, cx - 110, headY - 6 + j, 15);
-  } else if (pose === 'mug') {
-    const sipLift = sipAmount * 76;
-    const sipIn = sipAmount * 48;
-    const mugShake = panicShake > 0 ? Math.sin(lt * 34) * 12 * panicShake : Math.sin(lt * 4.5) * 6;
-    const mx = cx - 126 + sipIn + mugShake;
-    const my = torsoTop + 16 - sipLift + Math.cos(lt * 5) * 5;
-    stickLimb(cx - 64, torsoTop + 58, cx - 134, torsoTop + 86 - sipLift * 0.4, mx, my, 15);
-    c.save();
-    c.translate(mx - 8, my - 20);
-    c.rotate(sipAmount * 0.34 + (panicShake * Math.sin(lt * 26) * 0.22));
-    c.fillStyle = '#DC2626';
-    c.strokeStyle = ink;
-    c.lineWidth = 6;
-    c.beginPath(); c.roundRect(-27, -30, 54, 60, 10); c.fill(); c.stroke();
-    c.beginPath(); c.arc(27, 0, 13, -Math.PI * 0.5, Math.PI * 0.5); c.stroke();
-    c.fillStyle = '#FFFFFF'; c.fillRect(-19, -12, 38, 18);
-    c.fillStyle = '#111827'; c.font = '900 13px "DejaVu Sans",sans-serif'; c.textAlign = 'center';
-    c.fillText('NASA', 0, 1);
-    c.strokeStyle = 'rgba(255,255,255,0.82)';
-    c.lineWidth = 5;
-    c.lineCap = 'round';
-    for (let si = -1; si <= 1; si += 2) {
-      const sy = ((lt * 38 + (si > 0 ? 18 : 0)) % 34);
-      c.beginPath();
-      c.moveTo(si * 10, -36 - sy * 0.4);
-      c.quadraticCurveTo(si * 10 + Math.sin(lt * 9 + si) * 10, -52 - sy * 0.7, si * 10, -68 - sy);
-      c.stroke();
+  // Helper: smoothly blend a stick arm from its relaxed resting pose to a logical target pose!
+  function drawArticulatedArm(side, mode, blendAmt) {
+    const s = side === 'left' ? -1 : 1;
+    const u = clamp(blendAmt, 0, 1);
+    const shX = cx + s * 64;
+    const shY = torsoTop + 56;
+
+    // Calm resting arm coordinates
+    const restQX = cx + s * 104;
+    const restQY = torsoTop + 122;
+    const restHX = cx + s * 78;
+    const restHY = torsoTop + 186 + breath * 0.6;
+
+    let tQX = restQX, tQY = restQY, tHX = restHX, tHY = restHY;
+    let drawHandDot = false;
+    let drawThumbUp = false;
+
+    if (mode === 'hip') {
+      tQX = cx + s * 124; tQY = torsoTop + 118;
+      tHX = cx + s * 66;  tHY = torsoTop + 174;
+    } else if (mode === 'headset') {
+      // Exact iconic Rick's Clips Mission Control pose: hand touching headset earcup!
+      tQX = cx + s * 142; tQY = torsoTop + 26;
+      tHX = cx + s * (headR + 6); tHY = headY + 12;
+      drawHandDot = true;
+    } else if (mode === 'point') {
+      // Logical directional pointing arm tracking a real 3D target (e.g. rising rocket or wall screen!)
+      const len = 148;
+      tHX = shX + Math.cos(pointAngle) * len * s;
+      tHY = shY + Math.sin(pointAngle) * len;
+      tQX = shX + Math.cos(pointAngle + 0.18 * s) * (len * 0.52) * s;
+      tQY = shY + Math.sin(pointAngle + 0.18 * s) * (len * 0.52);
+      drawHandDot = true;
+    } else if (mode === 'thumbs_up') {
+      tQX = cx + s * 128; tQY = torsoTop + 88;
+      tHX = cx + s * 158; tHY = torsoTop + 16;
+      drawThumbUp = true;
+    } else if (mode === 'type') {
+      // Calm realistic keyboard tapping when typeActive > 0, resting hands on console when 0!
+      const tap = typeActive > 0 ? Math.sin(lt * 19 + (s > 0 ? 0 : Math.PI)) * 10 * typeActive : 0;
+      tQX = cx + s * 102; tQY = torsoTop + 114 + tap * 0.3;
+      tHX = cx + s * 46;  tHY = torsoTop + 158 + tap;
+      drawHandDot = true;
+    } else if (mode === 'shield_eyes') {
+      // Logical human reaction: raising hand to brow to shield eyes from bright explosion/sun!
+      tQX = cx + s * 144; tQY = headY + 34;
+      tHX = cx + s * 64;  tHY = headY - 42;
+      drawHandDot = true;
+    } else if (mode === 'head_hands') {
+      // Disbelief / shock: hands resting cleanly against sides of head
+      tQX = cx + s * 152; tQY = headY + 30;
+      tHX = cx + s * 106; tHY = headY - 10;
+      drawHandDot = true;
+    } else if (mode === 'facepalm') {
+      // Exhausted aftermath pose: hand resting calmly against cheek/forehead
+      tQX = cx + s * 122; tQY = torsoTop + 34;
+      tHX = cx + s * 42;  tHY = headY + 26;
+      drawHandDot = true;
+    } else if (mode === 'button_action') {
+      // Logical 3-step physical arc:
+      // 1) Poised near guard -> 2) Reaches up & flips guard open -> 3) Raises & SLAMS straight down onto red button!
+      const flipArc = Math.sin(clamp(guardFlip, 0, 1) * Math.PI);
+      const liftPre = Math.sin(clamp(pressAmount * 1.4, 0, 1) * Math.PI * 0.5) * (1 - pressAmount);
+      const trem = (1 - pressAmount) * nervousTremble * Math.sin(lt * 32) * 5;
+      tHX = cx + 172 + guardFlip * 26 + pressAmount * 16 + trem * 0.3;
+      tHY = torsoTop + 38 - flipArc * 68 - liftPre * 44 + pressAmount * 52 + trem;
+      tQX = cx + 136;
+      tQY = torsoTop + 44 - flipArc * 28 + pressAmount * 24;
+      drawHandDot = true;
+    } else if (mode === 'mug') {
+      // Calm NASA coffee mug hold -> smooth deliberate sip -> or clutch tight to chest when startled!
+      const sipLift = clamp(sipAmount, 0, 1) * 74;
+      const sipIn = clamp(sipAmount, 0, 1) * 46;
+      const pullIn = clamp(mugRecoil, 0, 1) * 32;
+      const mTrem = nervousTremble * Math.sin(lt * 34) * 5;
+      tQX = cx - 128 + pullIn * 0.4;
+      tQY = torsoTop + 88 - sipLift * 0.4;
+      tHX = cx - 124 + sipIn + pullIn + mTrem;
+      tHY = torsoTop + 18 - sipLift - mugRecoil * 16;
+
+      const qx = lerp(restQX, tQX, u), qy = lerp(restQY, tQY, u);
+      const hx = lerp(restHX, tHX, u), hy = lerp(restHY, tHY, u);
+      stickLimb(shX, shY, qx, qy, hx, hy, 15);
+      // Draw red NASA coffee mug + subtle rising steam curls!
+      c.save();
+      c.translate(hx - 8, hy - 20);
+      c.rotate(clamp(sipAmount, 0, 1) * 0.34 - mugRecoil * 0.14);
+      c.fillStyle = '#DC2626';
+      c.strokeStyle = ink;
+      c.lineWidth = 6;
+      c.beginPath(); c.roundRect(-27, -30, 54, 60, 10); c.fill(); c.stroke();
+      c.beginPath(); c.arc(27, 0, 13, -Math.PI * 0.5, Math.PI * 0.5); c.stroke();
+      c.fillStyle = '#FFFFFF'; c.fillRect(-19, -12, 38, 18);
+      c.fillStyle = '#111827'; c.font = '900 13px "DejaVu Sans",sans-serif'; c.textAlign = 'center';
+      c.fillText('NASA', 0, 1);
+      c.strokeStyle = 'rgba(255,255,255,0.75)';
+      c.lineWidth = 4.5; c.lineCap = 'round';
+      for (let si = -1; si <= 1; si += 2) {
+        const sy = ((lt * 30 + (si > 0 ? 16 : 0)) % 32);
+        c.beginPath();
+        c.moveTo(si * 10, -36 - sy * 0.4);
+        c.quadraticCurveTo(si * 10 + Math.sin(lt * 5 + si) * 7, -50 - sy * 0.7, si * 10, -64 - sy);
+        c.stroke();
+      }
+      c.restore();
+      return;
     }
-    c.restore();
-  } else if (pose === 'sit_type') {
-    const bx = cx - 44 + Math.cos(lt * 16) * 12;
-    const by = torsoTop + 152 + typeL;
-    const hx = lerp(bx, cx - 122 + waveL, raiseU);
-    const hy = lerp(by, headY - 34 + Math.cos(lt * 13.5) * 20, raiseU);
-    const qx = lerp(cx - 110, cx - 154, raiseU);
-    const qy = lerp(torsoTop + 112 + typeL * 0.4, torsoTop - 16, raiseU);
-    stickLimb(cx - 64, torsoTop + 56, qx, qy, hx, hy, 15);
-    c.fillStyle = ink; c.beginPath(); c.arc(hx, hy, 10.5, 0, Math.PI * 2); c.fill();
-  } else if (pose === 'stand' && (talk || raiseU > 0)) {
-    const gx = cx - 134 - Math.sin(lt * 9.2) * 24 * gestureAmp;
-    const gy = torsoTop + 82 + Math.cos(lt * 11.4) * 42 * gestureAmp;
-    const hx = lerp(gx, cx - 122 + waveL, raiseU);
-    const hy = lerp(gy, headY - 36 + Math.cos(lt * 13.5) * 22, raiseU);
-    const qx = lerp(cx - 124, cx - 154, raiseU);
-    const qy = lerp(torsoTop + 116, torsoTop - 18, raiseU);
-    stickLimb(cx - 64, torsoTop + 56, qx, qy, hx, hy, 15);
-    c.fillStyle = ink; c.beginPath(); c.arc(hx, hy, 10.5, 0, Math.PI * 2); c.fill();
-  } else {
-    const sw = Math.sin(lt * 7.5) * 24 * gestureAmp;
-    stickLimb(cx - 64, torsoTop + 56, cx - 116, torsoTop + 124, cx - 78 + sw, torsoTop + 184 - Math.abs(sw) * 0.4, 15);
+
+    const qx = lerp(restQX, tQX, u), qy = lerp(restQY, tQY, u);
+    const hx = lerp(restHX, tHX, u), hy = lerp(restHY, tHY, u);
+    stickLimb(shX, shY, qx, qy, hx, hy, 15);
+    if (drawThumbUp && u > 0.35) {
+      c.fillStyle = ink;
+      c.beginPath(); c.arc(hx, hy, 13, 0, Math.PI * 2); c.fill();
+      c.beginPath(); c.ellipse(hx - s * 2, hy - 18, 7, 15, s * -0.15, 0, Math.PI * 2); c.fill();
+    } else if (drawHandDot && u > 0.2) {
+      c.fillStyle = ink;
+      c.beginPath(); c.arc(hx, hy, 11, 0, Math.PI * 2); c.fill();
+    }
   }
+
+  // 2. Left (Back) Arm
+  drawArticulatedArm('left', leftArm, leftBlend);
 
   // 3. Vibrant Rounded Capsule/Bean Torso Outfit with Bold Ink Outline!
   c.save();
@@ -254,16 +311,15 @@ function drawRickCharacterToCanvas(c, baseOpts = {}, anim = {}) {
   c.stroke();
 
   if (hasTie) {
-    const tieSway = Math.sin(lt * 7.5) * 5 * gestureAmp;
     c.fillStyle = tieColor;
     c.strokeStyle = ink;
     c.lineWidth = 5;
     c.beginPath();
     c.moveTo(cx - 12, torsoTop + 14);
     c.lineTo(cx + 12, torsoTop + 14);
-    c.lineTo(cx + 18 + tieSway, torsoTop + 120);
-    c.lineTo(cx + tieSway * 1.3, torsoTop + 148);
-    c.lineTo(cx - 18 + tieSway, torsoTop + 120);
+    c.lineTo(cx + 18, torsoTop + 120);
+    c.lineTo(cx, torsoTop + 148);
+    c.lineTo(cx - 18, torsoTop + 120);
     c.closePath();
     c.fill();
     c.stroke();
@@ -291,60 +347,14 @@ function drawRickCharacterToCanvas(c, baseOpts = {}, anim = {}) {
   }
   c.restore();
 
-  // 4. Animated Front Arm
-  const waveR = Math.cos(lt * 13.5) * 28 * gestureAmp;
-  const typeR = Math.cos(lt * 24.0) * 22 * gestureAmp;
-  if (pose === 'hands_up' || pose === 'cheer') {
-    const hx = cx + 122 + waveR;
-    const hy = headY - 36 + Math.sin(lt * 13.5) * 22 * gestureAmp;
-    stickLimb(cx + 64, torsoTop + 54, cx + 154, torsoTop - 18, hx, hy, 15);
-    c.fillStyle = ink; c.beginPath(); c.arc(hx, hy, 11, 0, Math.PI * 2); c.fill();
-  } else if (pose === 'panic_head') {
-    const j = Math.cos(lt * 28) * 10;
-    stickLimb(cx + 64, torsoTop + 54, cx + 156, headY + 34 + j, cx + 110, headY - 6 + j, 15);
-  } else if (pose === 'point_right') {
-    const jab = Math.sin(lt * 11.0) * 18 * gestureAmp;
-    const hx = cx + 194 + jab;
-    const hy = torsoTop - 28 + Math.cos(lt * 11.0) * 22 * gestureAmp;
-    stickLimb(cx + 64, torsoTop + 54, cx + 136, torsoTop + 20, hx, hy, 15);
-    c.fillStyle = ink; c.beginPath(); c.arc(hx + 2, hy - 2, 11, 0, Math.PI * 2); c.fill();
-  } else if (pose === 'button_hover') {
-    // Raises high above DESTRUCT dome trembling, then SLAMS straight down onto the button!
-    const trem = (1 - pressAmount) * Math.sin(lt * 34) * 12;
-    const slamY = pressAmount * 96;
-    const slamX = pressAmount * 14;
-    const hx = cx + 196 + slamX + trem * 0.4;
-    const hy = torsoTop - 36 + slamY + trem;
-    stickLimb(cx + 64, torsoTop + 52, cx + 148, torsoTop + 8 + slamY * 0.45, hx, hy, 15);
-    c.fillStyle = ink; c.beginPath(); c.arc(hx + 2, hy, 13, 0, Math.PI * 2); c.fill();
-  } else if (pose === 'sit_type') {
-    const bx = cx + 44 + Math.sin(lt * 16) * 12;
-    const by = torsoTop + 152 + typeR;
-    const hx = lerp(bx, cx + 122 + waveR, raiseU);
-    const hy = lerp(by, headY - 34 + Math.sin(lt * 13.5) * 20, raiseU);
-    const qx = lerp(cx + 110, cx + 154, raiseU);
-    const qy = lerp(torsoTop + 112 + typeR * 0.4, torsoTop - 16, raiseU);
-    stickLimb(cx + 64, torsoTop + 56, qx, qy, hx, hy, 15);
-    c.fillStyle = ink; c.beginPath(); c.arc(hx, hy, 10.5, 0, Math.PI * 2); c.fill();
-  } else if (pose === 'stand' && (talk || raiseU > 0)) {
-    const gx = cx + 144 + Math.cos(lt * 8.4) * 28 * gestureAmp;
-    const gy = torsoTop + 42 + Math.sin(lt * 10.6) * 44 * gestureAmp;
-    const hx = lerp(gx, cx + 122 + waveR, raiseU);
-    const hy = lerp(gy, headY - 36 + Math.sin(lt * 13.5) * 22, raiseU);
-    const qx = lerp(cx + 128, cx + 154, raiseU);
-    const qy = lerp(torsoTop + 98, torsoTop - 18, raiseU);
-    stickLimb(cx + 64, torsoTop + 54, qx, qy, hx, hy, 15);
-    c.fillStyle = ink; c.beginPath(); c.arc(hx, hy, 11, 0, Math.PI * 2); c.fill();
-  } else {
-    const sw = Math.cos(lt * 7.5) * 24 * gestureAmp;
-    stickLimb(cx + 64, torsoTop + 56, cx + 122, torsoTop + 114, cx + 82 + sw, torsoTop + 180 - Math.abs(sw) * 0.4, 15);
-  }
+  // 4. Right (Front) Arm (drawn in front of torso)
+  drawArticulatedArm('right', rightArm, rightBlend);
 
-  // 5. Head Pivot (Independent expressive head tilt & nod!)
+  // 5. Head Pivot (Deliberate logical head tilt — zero random bobbing!)
   c.save();
-  c.translate(cx, headY + 54);
-  c.rotate(headTilt);
-  c.translate(-cx, -(headY + 54));
+  c.translate(cx, headY + 56);
+  c.rotate(headTilt + (talk ? Math.sin(lt * 8.5) * 0.018 : 0));
+  c.translate(-cx, -(headY + 56));
 
   // Large Pure-White Round Head (#FFFFFF) with Soft Bottom-Right Rim Shading + Bold Ink Outline!
   c.save();
@@ -385,7 +395,7 @@ function drawRickCharacterToCanvas(c, baseOpts = {}, anim = {}) {
     c.closePath();
     c.fill(); c.stroke();
     c.beginPath();
-    c.ellipse(cx - 6, headY - headR - 14, 16, 26, -0.25 + Math.sin(lt * 12) * 0.12, 0, Math.PI * 2);
+    c.ellipse(cx - 6, headY - headR - 14, 16, 26, -0.25, 0, Math.PI * 2);
     c.fill(); c.stroke();
     c.restore();
   }
@@ -409,11 +419,11 @@ function drawRickCharacterToCanvas(c, baseOpts = {}, anim = {}) {
     c.restore();
   }
 
-  // 7. Expressive Animated Eyes, Darting Pupils, Brows, Blinking & Lip-Sync Mouth!
+  // 7. Expressive Eyes Focused on Real Targets, Natural Blinks & Crisp Lip-Sync Mouth!
   const ex1 = cx - 24, ex2 = cx + 32, ey = headY - 6;
-  const pxOff = eyeLookX * 10 + (panicShake > 0 ? Math.sin(lt * 38) * 4 * panicShake : 0);
-  const pyOff = eyeLookY * 10;
-  const browBounce = talk ? -talkOpen * 7 : Math.sin(lt * 6) * 3;
+  const pxOff = clamp(eyeLookX, -1, 1) * 11;
+  const pyOff = clamp(eyeLookY, -1, 1) * 11;
+  const browLift = talk ? -talkOpen * 5 : 0;
 
   c.save();
   if (emotion === 'shocked' || emotion === 'panic' || emotion === 'amazed') {
@@ -430,29 +440,26 @@ function drawRickCharacterToCanvas(c, baseOpts = {}, anim = {}) {
         c.beginPath(); c.arc(ex + 2 + pxOff, ey + pyOff, 6.5, 0, Math.PI * 2); c.fill();
       }
     }
-    // Animated raised worried eyebrows
     c.strokeStyle = ink; c.lineWidth = 7; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(ex1 - 24, ey - 38 + browBounce); c.quadraticCurveTo(ex1, ey - 52 + browBounce, ex1 + 20, ey - 36 + browBounce); c.stroke();
-    c.beginPath(); c.moveTo(ex2 - 20, ey - 36 + browBounce); c.quadraticCurveTo(ex2, ey - 52 + browBounce, ex2 + 24, ey - 38 + browBounce); c.stroke();
+    c.beginPath(); c.moveTo(ex1 - 24, ey - 38 + browLift); c.quadraticCurveTo(ex1, ey - 52 + browLift, ex1 + 20, ey - 36 + browLift); c.stroke();
+    c.beginPath(); c.moveTo(ex2 - 20, ey - 36 + browLift); c.quadraticCurveTo(ex2, ey - 52 + browLift, ex2 + 24, ey - 38 + browLift); c.stroke();
 
     if (emotion === 'panic') {
-      // Animated chattering nervous teeth!
-      const chatter = Math.sin(lt * 36) * 3.5;
+      const chatter = nervousTremble > 0 ? Math.sin(lt * 30) * 2.0 * nervousTremble : 0;
       c.fillStyle = '#FFFFFF'; c.strokeStyle = ink; c.lineWidth = 6;
-      c.beginPath(); c.roundRect(cx - 28, headY + 36 + chatter, 64, 30 + talkOpen * 8, 14); c.fill(); c.stroke();
+      c.beginPath(); c.roundRect(cx - 28, headY + 36 + chatter, 64, 30 + talkOpen * 6, 14); c.fill(); c.stroke();
       c.lineWidth = 3.5;
       c.beginPath(); c.moveTo(cx - 28, headY + 51 + chatter); c.lineTo(cx + 36, headY + 51 + chatter); c.stroke();
       for (const tx of [cx - 12, cx + 4, cx + 20]) {
-        c.beginPath(); c.moveTo(tx, headY + 36 + chatter); c.lineTo(tx, headY + 66 + chatter + talkOpen * 8); c.stroke();
+        c.beginPath(); c.moveTo(tx, headY + 36 + chatter); c.lineTo(tx, headY + 66 + chatter + talkOpen * 6); c.stroke();
       }
     } else if (emotion === 'amazed') {
-      const mH = 22 + Math.sin(lt * 14) * 6 + talkOpen * 8;
+      const mH = 22 + talkOpen * 7;
       c.fillStyle = '#7F1D1D'; c.strokeStyle = ink; c.lineWidth = 6;
-      c.beginPath(); c.ellipse(cx + 4, headY + 50, 22, mH, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.beginPath(); c.ellipse(cx + 4, headY + 50, 20, mH, 0, 0, Math.PI * 2); c.fill(); c.stroke();
     } else {
-      // Dynamic talking/gasping 'o' mouth!
-      const rx = 14 + talkOpen * 10;
-      const ry = 8 + talkOpen * 14;
+      const rx = 14 + talkOpen * 8;
+      const ry = 8 + talkOpen * 12;
       c.fillStyle = talkOpen > 0.35 ? '#7F1D1D' : ink;
       c.strokeStyle = ink; c.lineWidth = 5;
       c.beginPath(); c.ellipse(cx + 4, headY + 46, rx, ry, 0, 0, Math.PI * 2); c.fill(); c.stroke();
@@ -464,41 +471,40 @@ function drawRickCharacterToCanvas(c, baseOpts = {}, anim = {}) {
         c.strokeStyle = ink; c.lineWidth = 7; c.lineCap = 'round';
         c.beginPath(); c.moveTo(ex - 16, ey + 6); c.lineTo(ex + 16, ey + 6); c.stroke();
       } else {
-        c.beginPath(); c.arc(ex + pxOff * 0.6, ey + 6 + pyOff * 0.5, 8.5, 0, Math.PI * 2); c.fill();
+        c.beginPath(); c.arc(ex + pxOff * 0.65, ey + 6 + pyOff * 0.55, 8.5, 0, Math.PI * 2); c.fill();
       }
       c.strokeStyle = ink; c.lineWidth = 8; c.lineCap = 'round';
-      c.beginPath(); c.moveTo(ex - 20, ey - 10 + browBounce * 0.6); c.lineTo(ex + 20, ey - 10 + browBounce * 0.6); c.stroke();
+      c.beginPath(); c.moveTo(ex - 20, ey - 10 + browLift * 0.5); c.lineTo(ex + 20, ey - 10 + browLift * 0.5); c.stroke();
     }
     c.strokeStyle = ink; c.lineWidth = 7; c.lineCap = 'round';
     if (talk && talkOpen > 0.25) {
       c.fillStyle = '#1E293B';
-      c.beginPath(); c.ellipse(cx + 4, headY + 46, 16, 4 + talkOpen * 11, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.beginPath(); c.ellipse(cx + 4, headY + 46, 15, 4 + talkOpen * 10, 0, 0, Math.PI * 2); c.fill(); c.stroke();
     } else {
       c.beginPath();
       if (emotion === 'nervous') {
-        c.moveTo(cx - 18, headY + 48); c.quadraticCurveTo(cx + 4, headY + 36 + Math.sin(lt * 10) * 4, cx + 26, headY + 48);
+        c.moveTo(cx - 18, headY + 48); c.quadraticCurveTo(cx + 4, headY + 38, cx + 26, headY + 48);
       } else {
         c.moveTo(cx - 16, headY + 46); c.lineTo(cx + 24, headY + 44);
       }
       c.stroke();
     }
   } else {
-    // Confident friendly eyes + animated talking smile!
     c.fillStyle = ink;
     for (const ex of [ex1, ex2]) {
       if (isBlinking) {
         c.strokeStyle = ink; c.lineWidth = 7; c.lineCap = 'round';
         c.beginPath(); c.moveTo(ex - 16, ey); c.lineTo(ex + 16, ey); c.stroke();
       } else {
-        c.beginPath(); c.arc(ex + pxOff * 0.6, ey + pyOff * 0.5, 9.5, 0, Math.PI * 2); c.fill();
+        c.beginPath(); c.arc(ex + pxOff * 0.65, ey + pyOff * 0.55, 9.5, 0, Math.PI * 2); c.fill();
       }
     }
     c.strokeStyle = ink; c.lineWidth = 7; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(ex1 - 18, ey - 24 + browBounce); c.lineTo(ex1 + 16, ey - 22 + browBounce); c.stroke();
-    c.beginPath(); c.moveTo(ex2 - 16, ey - 22 + browBounce); c.lineTo(ex2 + 18, ey - 24 + browBounce); c.stroke();
-    if (talk && talkOpen > 0.2) {
+    c.beginPath(); c.moveTo(ex1 - 18, ey - 24 + browLift); c.lineTo(ex1 + 16, ey - 22 + browLift); c.stroke();
+    c.beginPath(); c.moveTo(ex2 - 16, ey - 22 + browLift); c.lineTo(ex2 + 18, ey - 24 + browLift); c.stroke();
+    if (talk && talkOpen > 0.25) {
       c.fillStyle = '#7F1D1D'; c.strokeStyle = ink; c.lineWidth = 6;
-      c.beginPath(); c.ellipse(cx + 4, headY + 42, 22, 6 + talkOpen * 15, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.beginPath(); c.ellipse(cx + 4, headY + 42, 20, 6 + talkOpen * 13, 0, 0, Math.PI * 2); c.fill(); c.stroke();
     } else {
       c.beginPath(); c.arc(cx + 4, headY + 32, 24, 0.15 * Math.PI, 0.85 * Math.PI); c.stroke();
     }
@@ -511,17 +517,15 @@ function drawRickCharacterToCanvas(c, baseOpts = {}, anim = {}) {
     c.beginPath(); c.moveTo(ex1 + 28, ey); c.lineTo(ex2 - 28, ey); c.stroke();
   }
   if (mustache) {
-    const mWiggle = talk ? Math.sin(lt * 20) * 3 : 0;
     c.fillStyle = hairColor; c.strokeStyle = ink; c.lineWidth = 5;
     c.beginPath();
-    c.moveTo(cx - 32, headY + 34 + mWiggle); c.quadraticCurveTo(cx + 4, headY + 14 + mWiggle, cx + 40, headY + 34 + mWiggle);
-    c.quadraticCurveTo(cx + 4, headY + 42 + mWiggle, cx - 32, headY + 34 + mWiggle);
+    c.moveTo(cx - 32, headY + 34); c.quadraticCurveTo(cx + 4, headY + 14, cx + 40, headY + 34);
+    c.quadraticCurveTo(cx + 4, headY + 42, cx - 32, headY + 34);
     c.fill(); c.stroke();
   }
   if (sweat) {
-    // Animated blue anime sweat drop sliding smoothly down temple!
-    const sDrop = (lt * 26) % 34;
-    const sScale = 0.75 + Math.sin(((lt * 26) % 34) / 34 * Math.PI) * 0.35;
+    const sDrop = (lt * 20) % 28;
+    const sScale = 0.8 + Math.sin(((lt * 20) % 28) / 28 * Math.PI) * 0.25;
     c.save();
     c.translate(cx + 82, headY - 52 + sDrop);
     c.scale(sScale, sScale);
@@ -557,7 +561,7 @@ function drawRickCharacterToCanvas(c, baseOpts = {}, anim = {}) {
   c.restore(); // end facing flip
 }
 
-// Helper: mount a LIVE-ANIMATED Rick's Clips 2D cartoon character physically inside the 3D world!
+// Helper: mount a LOGICAL, GROUNDED Rick's Clips 2D cartoon character physically inside the 3D world!
 function createRickCharacterMesh(opts = {}, heightUnits = 3.15) {
   const grp = new THREE.Group();
   const cv = document.createElement('canvas');
@@ -583,7 +587,7 @@ function createRickCharacterMesh(opts = {}, heightUnits = 3.15) {
   plane.position.y = heightUnits / 2;
   grp.add(plane);
 
-  // Soft grounded dark contact shadow directly on the 3D floor beneath character's feet
+  // Grounded contact shadow stays locked beneath planted feet
   let shadow = null;
   if (!opts.seated) {
     const sc = document.createElement('canvas');
@@ -604,16 +608,14 @@ function createRickCharacterMesh(opts = {}, heightUnits = 3.15) {
     grp.add(shadow);
   }
 
-  // Call charMesh.animate(t, overrides) inside render3D() to bring the character fully alive!
+  // Zero artificial jelly squashing or random swaying — feet stay solidly grounded!
   grp.animate = (t, overrides = {}) => {
     drawRickCharacterToCanvas(ctx2d, opts, { ...overrides, t });
     tex.needsUpdate = true;
-    const amp = overrides.gestureAmp ?? 1.0;
-    const sq = Math.sin((t + (overrides.phaseOffset || 0)) * 7.5) * 0.032 * amp;
-    plane.scale.set(1 + sq, 1 - sq * 0.85, 1);
-    plane.position.y = (heightUnits * (1 - sq * 0.85)) / 2;
-    plane.rotation.z = overrides.leanZ ?? (Math.sin((t + (overrides.phaseOffset || 0)) * 4.2) * 0.03 * amp);
-    if (shadow) shadow.scale.setScalar(1 + sq * 1.4);
+    plane.scale.set(1, 1, 1);
+    plane.position.y = heightUnits / 2;
+    plane.rotation.z = overrides.leanZ ?? 0;
+    if (shadow) shadow.scale.setScalar(1 + (overrides.crouch || 0) * 0.12);
   };
 
   grp.userData.plane = plane;
