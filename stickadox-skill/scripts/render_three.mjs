@@ -231,6 +231,7 @@ async function main() {
   // 5. Encode final MP4 cleanly using 100% CPU with libx264 -preset slow (-pix_fmt yuv420p, <= 4.5 MB target)
   const estDur = Math.max(8, Number(timeline.duration));
   const safeMaxK = Math.min(950, Math.max(580, Math.floor((4.32 * 1024 * 1024 * 8 / estDur - 104_000) / 1000)));
+  const tmpOut = path.join(workDir, `enc_${process.pid}.mp4`);
   console.log(`[three-render] Encoding H.264 (-preset slow, maxrate=${safeMaxK}k) + AAC 48kHz...`);
   execFileSync('ffmpeg', [
     '-y', '-framerate', String(fps), '-i', path.join(framesDir, 'f_%05d.jpg'),
@@ -238,33 +239,34 @@ async function main() {
     '-c:v', 'libx264', '-preset', 'slow', '-crf', '21',
     '-maxrate', `${safeMaxK}k`, '-bufsize', `${safeMaxK * 2}k`, '-r', String(fps), '-pix_fmt', 'yuv420p',
     '-c:a', 'aac', '-b:a', '96k', '-ar', '48000',
-    '-movflags', '+faststart', '-shortest', outputPath,
+    '-movflags', '+faststart', '-shortest', tmpOut,
   ], { stdio: 'pipe' });
 
   // Strict <= 4.50 MB target (hard ceiling 4.60 MB) 2-pass slow clamp
   const MAX_TARGET_BYTES = Math.floor(4.50 * 1024 * 1024);
-  if (fs.statSync(outputPath).size > MAX_TARGET_BYTES) {
+  if (fs.statSync(tmpOut).size > MAX_TARGET_BYTES) {
     const renderDuration = Math.max(8, Number(timeline.duration));
     const targetBits = 4.30 * 1024 * 1024 * 8;
     const videoKbps = Math.max(320, Math.floor((targetBits / renderDuration - 96_000) / 1000));
     const passLog = path.join(workDir, 'ff2pass');
-    const tmpClamped = path.join(workDir, 'clamped.mp4');
+    const tmpClamped = path.join(workDir, `clamped_${process.pid}.mp4`);
     console.log(`[three-render] 2-pass libx264 slow clamp <= 4.5 MB (target video=${videoKbps}k)...`);
     execFileSync('ffmpeg', [
-      '-y', '-i', outputPath,
+      '-y', '-i', tmpOut,
       '-c:v', 'libx264', '-preset', 'slow', '-pix_fmt', 'yuv420p',
       '-b:v', `${videoKbps}k`, '-maxrate', `${Math.round(videoKbps * 1.15)}k`, '-bufsize', `${videoKbps * 2}k`,
       '-pass', '1', '-passlogfile', passLog, '-an', '-f', 'mp4', '/dev/null',
     ], { stdio: 'pipe' });
     execFileSync('ffmpeg', [
-      '-y', '-i', outputPath,
+      '-y', '-i', tmpOut,
       '-c:v', 'libx264', '-preset', 'slow', '-pix_fmt', 'yuv420p',
       '-b:v', `${videoKbps}k`, '-maxrate', `${Math.round(videoKbps * 1.15)}k`, '-bufsize', `${videoKbps * 2}k`,
       '-pass', '2', '-passlogfile', passLog,
       '-c:a', 'aac', '-b:a', '96k', '-ar', '48000', '-movflags', '+faststart', tmpClamped,
     ], { stdio: 'pipe' });
-    fs.renameSync(tmpClamped, outputPath);
+    fs.renameSync(tmpClamped, tmpOut);
   }
+  fs.renameSync(tmpOut, outputPath);
   fs.rmSync(workDir, { recursive: true, force: true });
 
   const mb = fs.statSync(outputPath).size / (1024 * 1024);
