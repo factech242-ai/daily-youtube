@@ -64,7 +64,13 @@ function startStaticServer(sceneModuleAbs, htmlFile = 'three_scene.html') {
       } else if (urlPath.startsWith('/three/')) {
         filePath = path.join(THREE_BUILD_DIR, path.basename(urlPath));
       } else {
-        filePath = path.join(SKILL_ROOT, 'renderer', urlPath.replace(/^\/+/, ''));
+        const rel = urlPath.replace(/^\/+/, '');
+        const sceneDirCand = path.join(path.dirname(sceneModuleAbs), rel);
+        const scenesCand = path.join(SKILL_ROOT, 'scenes', rel);
+        const rendererCand = path.join(SKILL_ROOT, 'renderer', rel);
+        filePath = fs.existsSync(sceneDirCand) ? sceneDirCand
+          : fs.existsSync(scenesCand) ? scenesCand
+          : rendererCand;
       }
       if (!filePath || !fs.existsSync(filePath)) {
         console.error(`[three-server] 404: ${urlPath} -> ${filePath}`);
@@ -223,12 +229,14 @@ async function main() {
   server.close();
 
   // 5. Encode final MP4 cleanly using 100% CPU with libx264 -preset slow (-pix_fmt yuv420p, <= 4.5 MB target)
-  console.log(`[three-render] Encoding H.264 (-preset slow) + AAC 48kHz...`);
+  const estDur = Math.max(8, Number(timeline.duration));
+  const safeMaxK = Math.min(950, Math.max(580, Math.floor((4.32 * 1024 * 1024 * 8 / estDur - 104_000) / 1000)));
+  console.log(`[three-render] Encoding H.264 (-preset slow, maxrate=${safeMaxK}k) + AAC 48kHz...`);
   execFileSync('ffmpeg', [
     '-y', '-framerate', String(fps), '-i', path.join(framesDir, 'f_%05d.jpg'),
     '-i', mixWav, '-map', '0:v:0', '-map', '1:a:0',
     '-c:v', 'libx264', '-preset', 'slow', '-crf', '21',
-    '-maxrate', '950k', '-bufsize', '1900k', '-r', String(fps), '-pix_fmt', 'yuv420p',
+    '-maxrate', `${safeMaxK}k`, '-bufsize', `${safeMaxK * 2}k`, '-r', String(fps), '-pix_fmt', 'yuv420p',
     '-c:a', 'aac', '-b:a', '96k', '-ar', '48000',
     '-movflags', '+faststart', '-shortest', outputPath,
   ], { stdio: 'pipe' });
