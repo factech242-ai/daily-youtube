@@ -896,14 +896,16 @@
     "visual_signature": "editorial_daylight + tech_explainer + how_shazam_identifies_any_song_in_3_seconds",
     "filename": "b56_33_How_Shazam_Identifies_Any_Song_In_3_Seconds.mp4",
     "publish_at": "2027-01-06T11:30:00Z",
-    "uploaded": false,
+    "uploaded": true,
     "size_mb": 2.59,
     "duration_sec": 32.23,
     "template_id": "T05",
     "template_name": "T05_notebook_doodle",
     "style_season": "S1",
     "hook_structure": "shock_number",
-    "runtime_band": "22-30s"
+    "runtime_band": "22-30s",
+    "uploaded_at": "2026-12-04T12:33:00Z",
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/fb26a06deb6e10d3795e1d72692a33c8e38ee4ab/weekly-batch/videos/b56_33_How_Shazam_Identifies_Any_Song_In_3_Seconds.mp4"
   },
   {
     "index": 48,
@@ -914,14 +916,16 @@
     "visual_signature": "blueprint_sketch + journey + how_shopify_started_as_a_snowboard_store",
     "filename": "b56_34_How_Shopify_Started_As_A_Snowboard_Store.mp4",
     "publish_at": "2027-01-07T11:30:00Z",
-    "uploaded": false,
+    "uploaded": true,
     "size_mb": 2.05,
     "duration_sec": 33.78,
     "template_id": "T06",
     "template_name": "T06_swiss_split",
     "style_season": "S1",
     "hook_structure": "paradox",
-    "runtime_band": "31-44s"
+    "runtime_band": "31-44s",
+    "uploaded_at": "2026-12-04T12:37:01Z",
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/fb26a06deb6e10d3795e1d72692a33c8e38ee4ab/weekly-batch/videos/b56_34_How_Shopify_Started_As_A_Snowboard_Store.mp4"
   },
   {
     "index": 49,
@@ -932,14 +936,16 @@
     "visual_signature": "color_pop + quick_facts + 7_mind_blowing_ocean_facts",
     "filename": "b56_35_7_Mind_Blowing_Ocean_Facts.mp4",
     "publish_at": "2027-01-08T11:30:00Z",
-    "uploaded": false,
+    "uploaded": true,
     "size_mb": 2.05,
     "duration_sec": 31.48,
     "template_id": "T07",
     "template_name": "T07_pitch_deck",
     "style_season": "S1",
     "hook_structure": "rapid_countdown",
-    "runtime_band": "22-30s"
+    "runtime_band": "22-30s",
+    "uploaded_at": "2026-12-04T12:41:01Z",
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/fb26a06deb6e10d3795e1d72692a33c8e38ee4ab/weekly-batch/videos/b56_35_7_Mind_Blowing_Ocean_Facts.mp4"
   },
   {
     "index": 50,
@@ -950,14 +956,16 @@
     "visual_signature": "dark_neon + tech_explainer + how_oled_screens_make_true_pitch_black",
     "filename": "b56_36_How_OLED_Screens_Make_True_Pitch_Black.mp4",
     "publish_at": "2027-01-09T11:30:00Z",
-    "uploaded": false,
+    "uploaded": true,
     "size_mb": 2.08,
     "duration_sec": 32.48,
     "template_id": "T08",
     "template_name": "T08_noir_spotlight",
     "style_season": "S1",
     "hook_structure": "myth_buster",
-    "runtime_band": "22-30s"
+    "runtime_band": "22-30s",
+    "uploaded_at": "2026-12-04T12:45:02Z",
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/fb26a06deb6e10d3795e1d72692a33c8e38ee4ab/weekly-batch/videos/b56_36_How_OLED_Screens_Make_True_Pitch_Black.mp4"
   },
   {
     "index": 51,
@@ -968,14 +976,16 @@
     "visual_signature": "editorial_daylight + journey + how_paypal_almost_failed_before_becoming_a_giant",
     "filename": "b56_37_How_PayPal_Almost_Failed_Before_Becoming_A_Giant.mp4",
     "publish_at": "2027-01-10T11:30:00Z",
-    "uploaded": false,
+    "uploaded": true,
     "size_mb": 2.07,
     "duration_sec": 33.91,
     "template_id": "T09",
     "template_name": "T09_retro_terminal",
     "style_season": "S1",
     "hook_structure": "rivalry_twist",
-    "runtime_band": "31-44s"
+    "runtime_band": "31-44s",
+    "uploaded_at": "2026-12-04T12:49:02Z",
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/fb26a06deb6e10d3795e1d72692a33c8e38ee4ab/weekly-batch/videos/b56_37_How_PayPal_Almost_Failed_Before_Becoming_A_Giant.mp4"
   },
   {
     "index": 52,
@@ -986,14 +996,16 @@
     "visual_signature": "blueprint_sketch + quick_facts + 7_mind_blowing_car_tech_facts",
     "filename": "b56_38_7_Mind_Blowing_Car_Tech_Facts.mp4",
     "publish_at": "2027-01-11T11:30:00Z",
-    "uploaded": false,
+    "uploaded": true,
     "size_mb": 2.23,
     "duration_sec": 34.72,
     "template_id": "T10",
     "template_name": "T10_flat_pop_studio",
     "style_season": "S1",
     "hook_structure": "rapid_countdown",
-    "runtime_band": "31-44s"
+    "runtime_band": "31-44s",
+    "uploaded_at": "2026-12-04T12:53:03Z",
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/fb26a06deb6e10d3795e1d72692a33c8e38ee4ab/weekly-batch/videos/b56_38_7_Mind_Blowing_Car_Tech_Facts.mp4"
   },
   {
     "index": 53,
@@ -1004,14 +1016,16 @@
     "visual_signature": "color_pop + tech_explainer + how_bluetooth_connects_without_getting_confused",
     "filename": "b56_39_How_Bluetooth_Connects_Without_Getting_Confused.mp4",
     "publish_at": "2027-01-12T11:30:00Z",
-    "uploaded": false,
+    "uploaded": true,
     "size_mb": 2.64,
     "duration_sec": 31.52,
     "template_id": "T01",
     "template_name": "T01_editorial_paper",
     "style_season": "S1",
     "hook_structure": "paradox",
-    "runtime_band": "22-30s"
+    "runtime_band": "22-30s",
+    "uploaded_at": "2026-12-04T12:57:03Z",
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/fb26a06deb6e10d3795e1d72692a33c8e38ee4ab/weekly-batch/videos/b56_39_How_Bluetooth_Connects_Without_Getting_Confused.mp4"
   },
   {
     "index": 54,
@@ -1022,14 +1036,16 @@
     "visual_signature": "dark_neon + journey + how_sony_crushed_sega_with_one_sentence",
     "filename": "b56_40_How_Sony_Crushed_Sega_With_One_Sentence.mp4",
     "publish_at": "2027-01-13T11:30:00Z",
-    "uploaded": false,
+    "uploaded": true,
     "size_mb": 2.14,
     "duration_sec": 32.25,
     "template_id": "T02",
     "template_name": "T02_chalkboard_academy",
     "style_season": "S1",
     "hook_structure": "rivalry_twist",
-    "runtime_band": "31-44s"
+    "runtime_band": "31-44s",
+    "uploaded_at": "2026-12-04T13:01:04Z",
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/fb26a06deb6e10d3795e1d72692a33c8e38ee4ab/weekly-batch/videos/b56_40_How_Sony_Crushed_Sega_With_One_Sentence.mp4"
   },
   {
     "index": 55,
