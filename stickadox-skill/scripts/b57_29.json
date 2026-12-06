@@ -1,0 +1,105 @@
+{
+  "title": "How One Wrong Turn Accidentally Sparked World War One #shorts",
+  "description": "In 1914 in Sarajevo, Archduke Franz Ferdinand’s driver took a wrong turn and stalled the car right in front of Gavrilo Princip—triggering the chain reaction that started World War I. #shorts #history #ww1 #story",
+  "category": "journey",
+  "template_id": "T07",
+  "template_name": "T07_v12_sarajevo_turn",
+  "style_season": "S2",
+  "scene_module": "scenes/b57_29.js",
+  "output_filename": "b57_29_How_One_Wrong_Turn_Accidentally_Sparked_World_War_One.mp4",
+  "scenes": [
+    {
+      "narration": "In 1914, one stalled car on a wrong street triggered all of World War One.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.06,
+          "gain": 0.68
+        }
+      ]
+    },
+    {
+      "narration": "Earlier that morning in Sarajevo, Archduke Franz Ferdinand had already survived a failed bomb attack.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.14,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Heading to visit injured officers at the hospital, nobody remembered to tell his driver about the new route.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "pop",
+          "at": 0.28,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Following the old map, the driver turned down Franz Joseph Street — and stalled the engine while reversing.",
+      "is_rehook": true,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.04,
+          "gain": 0.78
+        },
+        {
+          "name": "alert_beep",
+          "at": 0.36,
+          "gain": 0.54
+        }
+      ]
+    },
+    {
+      "narration": "Five feet away on that exact corner stood Gavrilo Princip, one of the earlier plotters walking out of a shop.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.25,
+          "gain": 0.65
+        }
+      ]
+    },
+    {
+      "narration": "Frozen directly in front of him, the stalled royal motorcade handed Princip an impossible second chance.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "alert_beep",
+          "at": 0.18,
+          "gain": 0.54
+        }
+      ]
+    },
+    {
+      "narration": "Within weeks, tangled European alliances pulled thirty nations into the deadliest global conflict yet seen.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.14,
+          "gain": 0.52
+        }
+      ]
+    },
+    {
+      "narration": "All because nobody updated one drivers directions that morning, proving how",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.12,
+          "gain": 0.44
+        }
+      ]
+    }
+  ]
+}

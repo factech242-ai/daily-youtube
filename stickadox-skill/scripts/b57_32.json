@@ -1,0 +1,105 @@
+{
+  "title": "How A Messy Lab Vacation Discovered Life-Saving Penicillin #shorts",
+  "description": "In 1928, Alexander Fleming forgot to wash his lab dishes before vacation—and returned to find a stray patch of mold killing deadly bacteria, discovering penicillin and saving 200 million lives. #shorts #science #medicine #history",
+  "category": "tech_explainer",
+  "template_id": "T10",
+  "template_name": "T10_v12_penicillin_lab",
+  "style_season": "S2",
+  "scene_module": "scenes/b57_32.js",
+  "output_filename": "b57_32_How_A_Messy_Lab_Vacation_Discovered_Life_Saving_Penicillin.mp4",
+  "scenes": [
+    {
+      "narration": "Over two hundred million lives were saved simply because a doctor forgot to wash his dishes.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.06,
+          "gain": 0.68
+        }
+      ]
+    },
+    {
+      "narration": "In August 1928, Scottish scientist Alexander Fleming rushed off for vacation leaving bacteria plates stacked everywhere.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.14,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Before penicillin, even a tiny paper cut or scraped knee could turn into a fatal infection.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "alert_beep",
+          "at": 0.25,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Returning two weeks later, Fleming spotted one ruined dish — a fuzzy blob of mold surrounded by a spotless clear ring.",
+      "is_rehook": true,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.04,
+          "gain": 0.76
+        },
+        {
+          "name": "pop",
+          "at": 0.4,
+          "gain": 0.52
+        }
+      ]
+    },
+    {
+      "narration": "Instead of dumping the spoiled plate, he looked closer — the stray mold was dissolving deadly germs instantly.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "cash_chime",
+          "at": 0.34,
+          "gain": 0.54
+        }
+      ]
+    },
+    {
+      "narration": "Naming that miracle mold juice penicillin, teams later mass-produced it just in time for World War Two.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.14,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "narration": "Fleming won the Nobel Prize, joking that nature invented penicillin — he only noticed his messy sink.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "cash_chime",
+          "at": 0.28,
+          "gain": 0.54
+        }
+      ]
+    },
+    {
+      "narration": "Turning one unwashed dish into medicines greatest breakthrough, proving how",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.12,
+          "gain": 0.44
+        }
+      ]
+    }
+  ]
+}

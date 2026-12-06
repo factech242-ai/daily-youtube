@@ -1,0 +1,105 @@
+{
+  "title": "Why A Man Built His Own Country On An Ocean Fort #shorts",
+  "description": "In 1967, former British Army major Paddy Roy Bates occupied an abandoned WWII sea fort 7 miles off England and declared the independent Principality of Sealand—with its own flag and passports. #shorts #history #geography #facts",
+  "category": "quick_facts",
+  "template_id": "T09",
+  "template_name": "T09_v12_sealand_fort",
+  "style_season": "S2",
+  "scene_module": "scenes/b57_31.js",
+  "output_filename": "b57_31_Why_A_Man_Built_His_Own_Country_On_An_Ocean_Fort.mp4",
+  "scenes": [
+    {
+      "narration": "In 1967, one man occupied an abandoned sea fort and declared himself prince of his own country.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.06,
+          "gain": 0.66
+        }
+      ]
+    },
+    {
+      "narration": "Seven miles off England sat Roughs Tower — two concrete pillars left empty after World War Two.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.14,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Former Army Major Roy Bates moved his family aboard to run an independent pirate radio station.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "pop",
+          "at": 0.28,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Realizing it stood outside British territorial waters, he raised a flag and founded the Principality of Sealand.",
+      "is_rehook": true,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.04,
+          "gain": 0.76
+        },
+        {
+          "name": "cash_chime",
+          "at": 0.36,
+          "gain": 0.52
+        }
+      ]
+    },
+    {
+      "narration": "Sealand printed its own passports, minted silver coins, and even wrote an official national anthem.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "pop",
+          "at": 0.25,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "When Britain hauled Bates to court after warning shots at a navy buoy boat, a judge stunned everyone.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "alert_beep",
+          "at": 0.22,
+          "gain": 0.52
+        }
+      ]
+    },
+    {
+      "narration": "The court ruled Sealand sat outside U-K jurisdiction — leaving his micronation standing over fifty years later.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "cash_chime",
+          "at": 0.28,
+          "gain": 0.54
+        }
+      ]
+    },
+    {
+      "narration": "Making two rusty ocean towers Earths tiniest self-declared kingdom, proving how",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.12,
+          "gain": 0.44
+        }
+      ]
+    }
+  ]
+}

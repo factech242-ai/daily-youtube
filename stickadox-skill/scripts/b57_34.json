@@ -1,0 +1,105 @@
+{
+  "title": "How An 11-Year-Old Kid Invented Popsicles By Mistake #shorts",
+  "description": "In 1905, 11-year-old Frank Epperson accidentally left a cup of sugary soda mix with a stirring stick outside on a freezing San Francisco porch—waking up to the very first Popsicle. #shorts #history #invention #facts",
+  "category": "quick_facts",
+  "template_id": "T02",
+  "template_name": "T02_v12_popsicle_kid",
+  "style_season": "S2",
+  "scene_module": "scenes/b57_34.js",
+  "output_filename": "b57_34_How_An_11_Year_Old_Kid_Invented_Popsicles_By_Mistake.mp4",
+  "scenes": [
+    {
+      "narration": "Popsicles were invented in 1905 only because an eleven-year-old kid forgot his drink outside.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.06,
+          "gain": 0.64
+        }
+      ]
+    },
+    {
+      "narration": "One chilly evening in San Francisco, young Frank Epperson stirred powdered fruit soda in a glass of water.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.14,
+          "gain": 0.46
+        }
+      ]
+    },
+    {
+      "narration": "Called inside for bedtime, he left the cup sitting on his back porch with the wooden stick still inside.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "pop",
+          "at": 0.28,
+          "gain": 0.46
+        }
+      ]
+    },
+    {
+      "narration": "That night temperatures dropped to a record freeze — turning his sugary drink solid around the wooden handle.",
+      "is_rehook": true,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.04,
+          "gain": 0.74
+        },
+        {
+          "name": "cash_chime",
+          "at": 0.36,
+          "gain": 0.52
+        }
+      ]
+    },
+    {
+      "narration": "Next morning, Frank ran hot water over the glass, yanked out the frozen treat, and tasted sweet magic.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "pop",
+          "at": 0.26,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "narration": "He first called his invention the Epsicle, until his own kids begged for Pops Sicle — creating Popsicles.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "cash_chime",
+          "at": 0.3,
+          "gain": 0.54
+        }
+      ]
+    },
+    {
+      "narration": "By 1924 he patented the frozen stick treat, which today sells over two billion every single summer.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "cash_chime",
+          "at": 0.26,
+          "gain": 0.54
+        }
+      ]
+    },
+    {
+      "narration": "All from one forgetful kids cup left out in the cold, proving how",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.12,
+          "gain": 0.44
+        }
+      ]
+    }
+  ]
+}

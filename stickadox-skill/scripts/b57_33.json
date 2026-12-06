@@ -1,0 +1,105 @@
+{
+  "title": "How Sticky Rice Mortar Made The Great Wall Indestructible #shorts",
+  "description": "Ming Dynasty engineers mixed boiled sticky rice soup with slaked lime to create an ultra-tough mortar for the Great Wall of China—surviving 600 years of earthquakes and even bulldozers. #shorts #history #engineering #facts",
+  "category": "quick_facts",
+  "template_id": "T01",
+  "template_name": "T01_v12_great_wall_rice",
+  "style_season": "S2",
+  "scene_module": "scenes/b57_33.js",
+  "output_filename": "b57_33_How_Sticky_Rice_Mortar_Made_The_Great_Wall_Indestructible.mp4",
+  "scenes": [
+    {
+      "narration": "The secret glue holding up the Great Wall of China for six hundred years is sticky rice.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.06,
+          "gain": 0.66
+        }
+      ]
+    },
+    {
+      "narration": "During the Ming Dynasty, engineers needed mortar strong enough to survive brutal winters and giant earthquakes.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.14,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Ordinary sand-and-lime cement cracked easily — so builders invented the worlds first composite super-mortar.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "pop",
+          "at": 0.28,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "They boiled vats of glutinous sticky rice into soup and mixed it straight into slaked lime paste.",
+      "is_rehook": true,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.04,
+          "gain": 0.76
+        },
+        {
+          "name": "pop",
+          "at": 0.36,
+          "gain": 0.52
+        }
+      ]
+    },
+    {
+      "narration": "Modern lab tests revealed rice starch reacts chemically with calcium, forming ultra-dense microscopic crystals.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "digital_tick",
+          "at": 0.28,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "The joints sealed so tight that weeds still cannot grow between bricks six centuries later.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "cash_chime",
+          "at": 0.3,
+          "gain": 0.52
+        }
+      ]
+    },
+    {
+      "narration": "Some ancient Ming rice walls were so indestructible that modern bulldozers actually struggled to knock them down.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.32,
+          "gain": 0.66
+        }
+      ]
+    },
+    {
+      "narration": "Turning everyday kitchen grain into timeless mega-engineering, proving how",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.12,
+          "gain": 0.44
+        }
+      ]
+    }
+  ]
+}

@@ -100,12 +100,14 @@ export function buildV12StoryScene({ THREE, renderer, width, height, helpers, sp
     c.fillStyle = style === 'paper' ? '#0F172A' : (style === 'terminal' ? '#4ADE80' : '#FEF08A');
     c.font = '900 32px "Montserrat","DejaVu Sans",sans-serif';
     c.fillText(boardSpec.header || '', w / 2, 68);
+    const l1 = boardSpec.line1 || '';
+    const l2 = boardSpec.line2 || '';
     c.fillStyle = style === 'paper' ? '#334155' : '#FFFFFF';
-    c.font = '900 44px "DejaVu Sans Mono",monospace';
-    c.fillText(boardSpec.line1 || '', w / 2, 165);
+    c.font = `900 ${l1.length > 19 ? 34 : (l1.length > 16 ? 38 : 42)}px "DejaVu Sans Mono",monospace`;
+    c.fillText(l1, w / 2, 165);
     c.fillStyle = style === 'paper' ? '#B91C1C' : '#FCA5A5';
-    c.font = '900 48px "DejaVu Sans Mono",monospace';
-    c.fillText(boardSpec.line2 || '', w / 2, 245);
+    c.font = `900 ${l2.length > 18 ? 34 : (l2.length > 15 ? 38 : 44)}px "DejaVu Sans Mono",monospace`;
+    c.fillText(l2, w / 2, 245);
     if (boardSpec.footer) {
       c.fillStyle = style === 'paper' ? '#15803D' : '#7DD3FC';
       c.font = '800 26px "DejaVu Sans",sans-serif';

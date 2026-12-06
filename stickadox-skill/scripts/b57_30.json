@@ -1,0 +1,105 @@
+{
+  "title": "How Dog Burrs Stuck In Fur Invented Velcro Forever #shorts",
+  "description": "In 1941, Swiss engineer George de Mestral inspected stubborn burdock burrs stuck to his dog’s fur under a microscope—and copied their tiny natural hooks to invent Velcro. #shorts #science #invention #nature",
+  "category": "tech_explainer",
+  "template_id": "T08",
+  "template_name": "T08_v12_velcro_burrs",
+  "style_season": "S2",
+  "scene_module": "scenes/b57_30.js",
+  "output_filename": "b57_30_How_Dog_Burrs_Stuck_In_Fur_Invented_Velcro_Forever.mp4",
+  "scenes": [
+    {
+      "narration": "Velcro was invented only because a Swiss engineer got annoyed pulling burrs off his dog.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.06,
+          "gain": 0.64
+        }
+      ]
+    },
+    {
+      "narration": "In 1941, George de Mestral returned from an Alpine hike covered in stubborn prickly burdock seeds.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.14,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Instead of tossing them in the trash, he popped one tiny burr straight under his microscope.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "pop",
+          "at": 0.28,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "He saw hundreds of microscopic natural hooks grabbing tightly onto every soft loop of fur and fabric.",
+      "is_rehook": true,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.04,
+          "gain": 0.74
+        },
+        {
+          "name": "cash_chime",
+          "at": 0.36,
+          "gain": 0.52
+        }
+      ]
+    },
+    {
+      "narration": "Obsessed with copying nature, he spent ten years testing nylon looms while fashion bosses mocked him.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "digital_tick",
+          "at": 0.28,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Then NASA adopted his hook-and-loop tape so Apollo astronauts could strap gear in zero gravity.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.16,
+          "gain": 0.54
+        }
+      ]
+    },
+    {
+      "narration": "Overnight, Velcro blasted onto shoes, jackets, and hospitals worldwide — turning weeds into a global icon.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "cash_chime",
+          "at": 0.26,
+          "gain": 0.54
+        }
+      ]
+    },
+    {
+      "narration": "All from studying one annoying dog walk under glass, proving how",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.12,
+          "gain": 0.44
+        }
+      ]
+    }
+  ]
+}
