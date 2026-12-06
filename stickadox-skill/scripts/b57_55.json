@@ -1,0 +1,105 @@
+{
+  "title": "How A Frozen Gas Cylinder Accidentally Invented Teflon #shorts",
+  "description": "In 1938, DuPont chemist Roy Plunkett tried opening a chilled refrigerant gas tank and nothing came out—sawing it open, he discovered the world’s slipperiest substance, Teflon. #shorts #science #chemistry #facts",
+  "category": "quick_facts",
+  "template_id": "T03",
+  "template_name": "T03_v12_teflon_cylinder",
+  "style_season": "S2",
+  "scene_module": "scenes/b57_55.js",
+  "output_filename": "b57_55_How_A_Frozen_Gas_Cylinder_Accidentally_Invented_Teflon.mp4",
+  "scenes": [
+    {
+      "narration": "Your non-stick frying pan exists only because a chemist sawed open a broken gas tank.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.06,
+          "gain": 0.64
+        }
+      ]
+    },
+    {
+      "narration": "In April 1938, twenty-seven-year-old DuPont chemist Roy Plunkett was trying to invent a safer fridge coolant.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.14,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "When he opened the valve on a chilled cylinder packed with gas, zero pressure hissed out — yet the tank felt heavy.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "alert_beep",
+          "at": 0.28,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Refusing to toss the dud tank, Plunkett grabbed a hacksaw and cut the steel cylinder straight in half.",
+      "is_rehook": true,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.04,
+          "gain": 0.76
+        },
+        {
+          "name": "pop",
+          "at": 0.38,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "narration": "Out poured a strange white waxy powder — the gas molecules had linked together overnight into super-slippery plastic.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "cash_chime",
+          "at": 0.3,
+          "gain": 0.52
+        }
+      ]
+    },
+    {
+      "narration": "Testing it in the lab, nothing could melt it, burn it, corrode it with acid, or stick to it.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "pop",
+          "at": 0.25,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Named Teflon, it first coated atomic pipes and NASA spacesuits before landing in every non-stick skillet on Earth.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "cash_chime",
+          "at": 0.28,
+          "gain": 0.54
+        }
+      ]
+    },
+    {
+      "narration": "All because one curious scientist cut open a failed experiment, proving how",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.12,
+          "gain": 0.44
+        }
+      ]
+    }
+  ]
+}

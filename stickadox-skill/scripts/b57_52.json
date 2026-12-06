@@ -1,0 +1,105 @@
+{
+  "title": "How One Submarine Officer Refused To Launch Nukes In 1962 #shorts",
+  "description": "During the 1962 Cuban Missile Crisis, Soviet submarine B-59 was trapped underwater by US practice depth charges—two officers voted to fire a nuclear torpedo, and only Vasili Arkhipov refused. #shorts #history #coldwar #hero",
+  "category": "journey",
+  "template_id": "T10",
+  "template_name": "T10_v12_arkhipov_1962",
+  "style_season": "S2",
+  "scene_module": "scenes/b57_52.js",
+  "output_filename": "b57_52_How_One_Submarine_Officer_Refused_To_Launch_Nukes_In_1962.mp4",
+  "scenes": [
+    {
+      "narration": "In 1962, one single submarine vote was the only thing separating Earth from World War Three.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.06,
+          "gain": 0.7
+        }
+      ]
+    },
+    {
+      "narration": "During the Cuban Missile Crisis, Soviet submarine B-59 hid deep underwater carrying a real nuclear torpedo.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.14,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "narration": "Trapped with zero Moscow radio for days, American destroyers began dropping loud practice depth charges to force them up.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.32,
+          "gain": 0.72
+        }
+      ]
+    },
+    {
+      "narration": "In one-hundred-twenty-degree heat, convinced war had already begun, the captain screamed to arm and fire the nuclear torpedo.",
+      "is_rehook": true,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.04,
+          "gain": 0.78
+        },
+        {
+          "name": "alert_beep",
+          "at": 0.36,
+          "gain": 0.56
+        }
+      ]
+    },
+    {
+      "narration": "Unlike other subs, B-59 required three unanimous signatures — the captain, the political officer, and Vasili Arkhipov.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "digital_tick",
+          "at": 0.28,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Two officers shouted yes — yet Arkhipov stayed ice-calm, argued down his furious captain, and voted NO.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "pop",
+          "at": 0.34,
+          "gain": 0.54
+        }
+      ]
+    },
+    {
+      "narration": "Surfacing peacefully moments later, the crew discovered no war had started — and Arkhipov had quietly saved humanity.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "cash_chime",
+          "at": 0.3,
+          "gain": 0.56
+        }
+      ]
+    },
+    {
+      "narration": "Proving one calm voice in a panic can save billions, showing how",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.12,
+          "gain": 0.44
+        }
+      ]
+    }
+  ]
+}

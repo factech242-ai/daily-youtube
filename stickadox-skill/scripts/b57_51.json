@@ -1,0 +1,105 @@
+{
+  "title": "How Play-Doh Started As Sticky Wallpaper Cleaner #shorts",
+  "description": "In the 1930s, Kutol Products invented a non-toxic dough to scrub coal soot off living room walls—until gas heating killed sales and a preschool teacher turned it into Play-Doh. #shorts #history #toys #facts",
+  "category": "quick_facts",
+  "template_id": "T09",
+  "template_name": "T09_v12_playdoh_cleaner",
+  "style_season": "S2",
+  "scene_module": "scenes/b57_51.js",
+  "output_filename": "b57_51_How_Play_Doh_Started_As_Sticky_Wallpaper_Cleaner.mp4",
+  "scenes": [
+    {
+      "narration": "Play-Doh was originally invented in the 1930s as a heavy-duty putty to scrub dirty wallpaper.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.06,
+          "gain": 0.64
+        }
+      ]
+    },
+    {
+      "narration": "Back when homes burned smoky coal for heat, black soot stained living room walls constantly.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.14,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Soap maker Noah McVicker whipped up a squishy white dough that rolled soot right off paper without tearing it.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "pop",
+          "at": 0.28,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Then clean natural gas heating arrived — wallpaper stayed spotless, and his company nearly went bankrupt overnight.",
+      "is_rehook": true,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.04,
+          "gain": 0.76
+        },
+        {
+          "name": "alert_beep",
+          "at": 0.36,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "narration": "Desperate for ideas, his sister-in-law — a nursery school teacher — saw kids struggling with hard modeling clay.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "pop",
+          "at": 0.26,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "She gave her class tubs of soft wallpaper cleaner instead, and the children went totally wild sculpting.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "cash_chime",
+          "at": 0.3,
+          "gain": 0.54
+        }
+      ]
+    },
+    {
+      "narration": "Removing the soap, adding almond scent and bright colors, Play-Doh launched in 1956 and sold over three billion cans.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "cash_chime",
+          "at": 0.28,
+          "gain": 0.56
+        }
+      ]
+    },
+    {
+      "narration": "Saving a dying soap company with one classroom pivot, proving how",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.12,
+          "gain": 0.44
+        }
+      ]
+    }
+  ]
+}

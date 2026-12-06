@@ -1,0 +1,105 @@
+{
+  "title": "How One Wrong Screw Nearly Sucked A Pilot Out Of A Plane #shorts",
+  "description": "In 1990 on British Airways Flight 5390, windshield bolts just 0.6 millimeters too thin blew out at 17,000 feet—sucking the captain halfway outside while crew held onto his legs for 22 minutes until landing. #shorts #aviation #history #survival",
+  "category": "journey",
+  "template_id": "T08",
+  "template_name": "T08_v12_ba5390_window",
+  "style_season": "S2",
+  "scene_module": "scenes/b57_50.js",
+  "output_filename": "b57_50_How_One_Wrong_Screw_Nearly_Sucked_A_Pilot_Out_Of_A_Plane.mp4",
+  "scenes": [
+    {
+      "narration": "In 1990, bolts half a millimeter too thin blew out an airliners cockpit window mid-flight.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.06,
+          "gain": 0.68
+        }
+      ]
+    },
+    {
+      "narration": "The night before British Airways Flight 5390, a tired mechanic matched replacement windshield screws simply by eyesight.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.14,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "He grabbed bolts just zero-point-six millimeters too narrow — barely gripping the threads.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "alert_beep",
+          "at": 0.28,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "narration": "At seventeen thousand feet, cabin pressure blasted the glass away and sucked Captain Tim Lancaster halfway outside the jet.",
+      "is_rehook": true,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.04,
+          "gain": 0.78
+        },
+        {
+          "name": "whoosh",
+          "at": 0.26,
+          "gain": 0.62
+        }
+      ]
+    },
+    {
+      "narration": "Pinned against the freezing nose in four-hundred-mile-an-hour winds, his legs got hooked under the steering column.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "alert_beep",
+          "at": 0.18,
+          "gain": 0.54
+        }
+      ]
+    },
+    {
+      "narration": "Hero flight attendant Nigel Ogden lunged forward and locked his arms around the captains ankles for twenty-two brutal minutes.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.28,
+          "gain": 0.64
+        }
+      ]
+    },
+    {
+      "narration": "Co-pilot Alistair Atchison made an emergency landing in Southampton — and astonishingly, Captain Lancaster survived and returned to flying.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "cash_chime",
+          "at": 0.3,
+          "gain": 0.56
+        }
+      ]
+    },
+    {
+      "narration": "Tightening airline maintenance checks worldwide forever, proving how",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.12,
+          "gain": 0.44
+        }
+      ]
+    }
+  ]
+}

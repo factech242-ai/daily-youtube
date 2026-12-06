@@ -1,0 +1,105 @@
+{
+  "title": "How One Wrong Resistor Accidentally Invented The Pacemaker #shorts",
+  "description": "In 1956, engineer Wilson Greatbatch grabbed a 1-megaohm resistor instead of 10-kiloohm while building a heart recorder—making the circuit pulse exactly like a human heartbeat and inventing the implantable pacemaker. #shorts #science #medicine #tech",
+  "category": "tech_explainer",
+  "template_id": "T02",
+  "template_name": "T02_v12_pacemaker_resistor",
+  "style_season": "S2",
+  "scene_module": "scenes/b57_54.js",
+  "output_filename": "b57_54_How_One_Wrong_Resistor_Accidentally_Invented_The_Pacemaker.mp4",
+  "scenes": [
+    {
+      "narration": "Over three million hearts are beating right now because an engineer grabbed the wrong electronic part.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.06,
+          "gain": 0.68
+        }
+      ]
+    },
+    {
+      "narration": "In 1956, electrical engineer Wilson Greatbatch was building a small gadget to record irregular heart sounds.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.14,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Reaching blindly into his parts box, he soldered a one-megaohm resistor instead of ten-kiloohms by mistake.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "pop",
+          "at": 0.28,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "When he switched it on, the broken circuit started firing rhythmic electric pulses — exactly once every second.",
+      "is_rehook": true,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.04,
+          "gain": 0.76
+        },
+        {
+          "name": "digital_tick",
+          "at": 0.36,
+          "gain": 0.56
+        }
+      ]
+    },
+    {
+      "narration": "Staring at the oscilloscope screen, Greatbatch realized his mistake matched a healthy human heartbeat perfectly.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "cash_chime",
+          "at": 0.32,
+          "gain": 0.54
+        }
+      ]
+    },
+    {
+      "narration": "Back then, heart pacemakers were giant wheeled carts plugged into wall outlets that stopped if power failed.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "alert_beep",
+          "at": 0.24,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "narration": "Shrinking his accidental circuit into a tiny sealed pod, Greatbatch built the worlds first implantable pacemaker.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "cash_chime",
+          "at": 0.28,
+          "gain": 0.56
+        }
+      ]
+    },
+    {
+      "narration": "Turning one misread color code into millions of extra years of life, proving how",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.12,
+          "gain": 0.44
+        }
+      ]
+    }
+  ]
+}

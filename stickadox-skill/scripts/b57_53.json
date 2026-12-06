@@ -1,0 +1,105 @@
+{
+  "title": "How A Dropped Ship Spring Invented The Slinky Toy #shorts",
+  "description": "In 1943, naval engineer Richard James dropped a coiled battleship torsion spring off his desk—and watched it magically “walk” across books onto the floor, inventing the Slinky. #shorts #science #invention #toys",
+  "category": "tech_explainer",
+  "template_id": "T01",
+  "template_name": "T01_v12_slinky_spring",
+  "style_season": "S2",
+  "scene_module": "scenes/b57_53.js",
+  "output_filename": "b57_53_How_A_Dropped_Ship_Spring_Invented_The_Slinky_Toy.mp4",
+  "scenes": [
+    {
+      "narration": "One of the best-selling toys in history was invented when a navy engineer dropped a battleship part.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.06,
+          "gain": 0.64
+        }
+      ]
+    },
+    {
+      "narration": "In 1943, mechanical engineer Richard James was designing tension springs to keep ship meters steady in wild storms.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.14,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "While testing a coiled steel ribbon on his workbench, he accidentally knocked it straight off the edge.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "pop",
+          "at": 0.28,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "narration": "Instead of thudding flat, the metal coil flipped gracefully onto a stack of books, stepped to the table, and walked to the floor.",
+      "is_rehook": true,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.04,
+          "gain": 0.74
+        },
+        {
+          "name": "cash_chime",
+          "at": 0.4,
+          "gain": 0.52
+        }
+      ]
+    },
+    {
+      "narration": "Amazed by the physics wave pulsing through the steel, his wife Betty opened a dictionary and named it Slinky.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "pop",
+          "at": 0.28,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Store owners refused to stock a plain wire coil — until they let him set up one tiny slanted ramp at Gimbels.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.16,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Watching it walk down stairs live, shoppers bought all four hundred Slinkys in ninety minutes — launching three hundred million sales.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "cash_chime",
+          "at": 0.26,
+          "gain": 0.58
+        }
+      ]
+    },
+    {
+      "narration": "Turning one clumsy shipyard drop into timeless physics fun, proving how",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.12,
+          "gain": 0.44
+        }
+      ]
+    }
+  ]
+}
