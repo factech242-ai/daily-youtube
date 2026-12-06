@@ -1,0 +1,105 @@
+{
+  "title": "Why Australia Officially Lost A War Against Emus #shorts",
+  "description": "In 1932, Australia sent soldiers with machine guns to stop 20,000 crop-eating emus—and the birds outsmarted them with guerrilla tactics. #shorts #history #australia #facts",
+  "category": "quick_facts",
+  "template_id": "T08",
+  "template_name": "T08_v12_outback_emu",
+  "style_season": "S2",
+  "scene_module": "scenes/b57_10.js",
+  "output_filename": "b57_10_Why_Australia_Officially_Lost_A_War_Against_Emus.mp4",
+  "scenes": [
+    {
+      "narration": "In 1932, Australia sent actual soldiers to fight wild emus — and lost.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.06,
+          "gain": 0.66
+        }
+      ]
+    },
+    {
+      "narration": "Twenty thousand giant flightless birds invaded western wheat farms, smashing fences everywhere.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.14,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Desperate farmers begged the government, who deployed army gunners with ten thousand bullets.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "pop",
+          "at": 0.25,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Big problem — the emus split into tiny squads and sprinted thirty miles an hour.",
+      "is_rehook": true,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.04,
+          "gain": 0.76
+        },
+        {
+          "name": "whoosh",
+          "at": 0.25,
+          "gain": 0.58
+        }
+      ]
+    },
+    {
+      "narration": "Every flock posted a tall lookout bird to warn the rest before soldiers got close.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "pop",
+          "at": 0.3,
+          "gain": 0.46
+        }
+      ]
+    },
+    {
+      "narration": "When troops mounted a gun on a truck, bumpy dirt bounced their aim completely wild.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "alert_beep",
+          "at": 0.15,
+          "gain": 0.52
+        }
+      ]
+    },
+    {
+      "narration": "After wasting thousands of rounds, Parliament laughed and ordered the embarrassed army home.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "cash_chime",
+          "at": 0.28,
+          "gain": 0.52
+        }
+      ]
+    },
+    {
+      "narration": "Handing giant birds an undefeated victory, proving how",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.12,
+          "gain": 0.44
+        }
+      ]
+    }
+  ]
+}

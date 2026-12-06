@@ -1,0 +1,110 @@
+{
+  "title": "How One Math Mixup Destroyed A $125M Mars Probe #shorts",
+  "description": "In 1999, NASA lost its $125 million Mars Climate Orbiter after one engineering team used English pounds while NASA used metric newtons. #shorts #space #nasa #science",
+  "category": "journey",
+  "template_id": "T06",
+  "template_name": "T06_v12_mars_orbiter",
+  "style_season": "S2",
+  "scene_module": "scenes/b57_08.js",
+  "output_filename": "b57_08_How_One_Math_Mixup_Destroyed_A_125M_Mars_Probe.mp4",
+  "scenes": [
+    {
+      "narration": "In 1999, NASA burned up a one-hundred-twenty-five-million-dollar Mars probe over one math unit.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.06,
+          "gain": 0.66
+        }
+      ]
+    },
+    {
+      "narration": "After nine months flying through deep space, the Climate Orbiter finally reached the Red Planet.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.14,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "To enter orbit safely, two teams wrote the thruster software using completely different units.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "pop",
+          "at": 0.28,
+          "gain": 0.46
+        }
+      ]
+    },
+    {
+      "narration": "Lockheed calculated thrust in English pounds, while NASA assumed every number meant metric newtons.",
+      "is_rehook": true,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.04,
+          "gain": 0.76
+        },
+        {
+          "name": "alert_beep",
+          "at": 0.4,
+          "gain": 0.52
+        }
+      ]
+    },
+    {
+      "narration": "That four-times math error steered the probe way too low into Mars atmosphere.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.12,
+          "gain": 0.56
+        }
+      ]
+    },
+    {
+      "narration": "Mission Control stared in horror as radio contact cut dead and the orbiter vaporized.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "alert_beep",
+          "at": 0.12,
+          "gain": 0.58
+        },
+        {
+          "name": "sub_drop",
+          "at": 0.48,
+          "gain": 0.65
+        }
+      ]
+    },
+    {
+      "narration": "NASA later admitted the tiny conversion bug had been missed in reviews for months.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "digital_tick",
+          "at": 0.25,
+          "gain": 0.46
+        }
+      ]
+    },
+    {
+      "narration": "All because two teams skipped one unit check, proving how",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.12,
+          "gain": 0.44
+        }
+      ]
+    }
+  ]
+}

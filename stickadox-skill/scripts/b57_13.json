@@ -1,0 +1,110 @@
+{
+  "title": "How One Missing Hyphen Blew Up An $18M Rocket #shorts",
+  "description": "In 1962, NASA lost the $18 million Mariner 1 Venus probe 293 seconds after launch because a single overbar hyphen was omitted from handwritten guidance math. #shorts #space #coding #history",
+  "category": "journey",
+  "template_id": "T01",
+  "template_name": "T01_v12_mariner_hyphen",
+  "style_season": "S2",
+  "scene_module": "scenes/b57_13.js",
+  "output_filename": "b57_13_How_One_Missing_Hyphen_Blew_Up_An_18M_Rocket.mp4",
+  "scenes": [
+    {
+      "narration": "In 1962, one missing hyphen in computer code blew up an eighteen-million-dollar NASA rocket.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.06,
+          "gain": 0.68
+        }
+      ]
+    },
+    {
+      "narration": "Mariner One was supposed to be America first spacecraft to fly past Venus.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.14,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Before launch, a programmer transcribed handwritten math equations onto punch cards by hand.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "digital_tick",
+          "at": 0.25,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "They accidentally left out one tiny bar over the letter R — a smoothing hyphen.",
+      "is_rehook": true,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.04,
+          "gain": 0.78
+        },
+        {
+          "name": "pop",
+          "at": 0.35,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "narration": "Seconds after liftoff, a minor radar glitch hit and the buggy code panicked wildly.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "alert_beep",
+          "at": 0.12,
+          "gain": 0.56
+        }
+      ]
+    },
+    {
+      "narration": "The giant Atlas rocket veered hard off course straight toward Atlantic shipping lanes.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.14,
+          "gain": 0.6
+        }
+      ]
+    },
+    {
+      "narration": "At two hundred ninety-three seconds, Range Safety slammed self-destruct to protect civilians.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.45,
+          "gain": 0.72
+        },
+        {
+          "name": "alert_beep",
+          "at": 0.1,
+          "gain": 0.54
+        }
+      ]
+    },
+    {
+      "narration": "Making it the most expensive typo in space history, proving how",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.12,
+          "gain": 0.44
+        }
+      ]
+    }
+  ]
+}

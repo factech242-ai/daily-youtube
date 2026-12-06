@@ -1,0 +1,105 @@
+{
+  "title": "How One Oil Drill Drained A Whole Lake In 3 Hours #shorts",
+  "description": "In 1980, a Texaco drilling rig in Louisiana miscalculated coordinates and punctured a salt mine beneath Lake Peigneur—draining the entire lake into a giant whirlpool. #shorts #history #engineering #story",
+  "category": "journey",
+  "template_id": "T07",
+  "template_name": "T07_v12_lake_whirlpool",
+  "style_season": "S2",
+  "scene_module": "scenes/b57_09.js",
+  "output_filename": "b57_09_How_One_Oil_Drill_Drained_A_Whole_Lake_In_3_Hours.mp4",
+  "scenes": [
+    {
+      "narration": "In 1980, one oil drill accidentally drained an entire Louisiana lake in three hours.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.06,
+          "gain": 0.68
+        }
+      ]
+    },
+    {
+      "narration": "A Texaco rig was drilling beneath shallow Lake Peigneur — right above an active salt mine.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.14,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Using wrong coordinates, the fourteen-inch drill bit punched straight into the underground mine roof.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.35,
+          "gain": 0.64
+        }
+      ]
+    },
+    {
+      "narration": "Water poured down like pulling a giant bathtub plug, instantly dissolving the salt pillars.",
+      "is_rehook": true,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.04,
+          "gain": 0.78
+        },
+        {
+          "name": "whoosh",
+          "at": 0.25,
+          "gain": 0.6
+        }
+      ]
+    },
+    {
+      "narration": "The calm lake spun into a roaring whirlpool that swallowed the entire drilling rig.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "alert_beep",
+          "at": 0.14,
+          "gain": 0.56
+        }
+      ]
+    },
+    {
+      "narration": "Eleven barges, tugboats, and sixty-five acres of trees got sucked straight underground.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.16,
+          "gain": 0.58
+        }
+      ]
+    },
+    {
+      "narration": "Miraculously, every single miner and rig worker escaped before the lake turned permanently saltwater.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "cash_chime",
+          "at": 0.28,
+          "gain": 0.52
+        }
+      ]
+    },
+    {
+      "narration": "All from one fourteen-inch hole in the wrong spot, showing how",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.12,
+          "gain": 0.44
+        }
+      ]
+    }
+  ]
+}

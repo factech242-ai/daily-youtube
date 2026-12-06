@@ -1,0 +1,105 @@
+{
+  "title": "How A Simple Paperclip Outsmarted An Entire Army #shorts",
+  "description": "During WWII, Norwegian citizens secretly wore ordinary metal paperclips on their coats to symbolize staying united—driving occupying officers crazy. #shorts #history #ww2 #facts",
+  "category": "tech_explainer",
+  "template_id": "T09",
+  "template_name": "T09_v12_oslo_paperclip",
+  "style_season": "S2",
+  "scene_module": "scenes/b57_11.js",
+  "output_filename": "b57_11_How_A_Simple_Paperclip_Outsmarted_An_Entire_Army.mp4",
+  "scenes": [
+    {
+      "narration": "During World War Two, ordinary metal paperclips drove an occupying army completely crazy.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.06,
+          "gain": 0.66
+        }
+      ]
+    },
+    {
+      "narration": "After invading Norway in 1940, soldiers banned every Norwegian flag, pin, and national symbol.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.14,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Refusing to surrender their unity, university students in Oslo invented a brilliant silent code.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "pop",
+          "at": 0.25,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "They clipped one ordinary silver paperclip onto their coat lapels — meaning we stick together.",
+      "is_rehook": true,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.04,
+          "gain": 0.76
+        },
+        {
+          "name": "cash_chime",
+          "at": 0.35,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "narration": "Within weeks, thousands of citizens wore paperclips proudly right past baffled guards.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.12,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Furious commanders actually passed a law making it a crime to wear office stationery.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "alert_beep",
+          "at": 0.15,
+          "gain": 0.54
+        }
+      ]
+    },
+    {
+      "narration": "Yet the symbol endured until liberation, and Oslo even built a giant paperclip statue.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "cash_chime",
+          "at": 0.25,
+          "gain": 0.54
+        }
+      ]
+    },
+    {
+      "narration": "Turning a tiny bent wire into hope, proving how",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.12,
+          "gain": 0.44
+        }
+      ]
+    }
+  ]
+}

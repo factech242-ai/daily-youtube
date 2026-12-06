@@ -1,0 +1,105 @@
+{
+  "title": "The Prisoner Who Mailed Himself Out Of Jail In A Box #shorts",
+  "description": "In 2006, federal inmate Richard Lee McNair hid inside a pallet of mailbags, got forklifted outside the prison fence, and talked his way past a suspicious cop on dashcam. #shorts #history #crime #story",
+  "category": "journey",
+  "template_id": "T10",
+  "template_name": "T10_v12_mail_escape",
+  "style_season": "S2",
+  "scene_module": "scenes/b57_12.js",
+  "output_filename": "b57_12_The_Prisoner_Who_Mailed_Himself_Out_Of_Jail_In_A_Box.mp4",
+  "scenes": [
+    {
+      "narration": "In 2006, a federal prisoner escaped maximum security by mailing himself outside in a box.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.06,
+          "gain": 0.68
+        }
+      ]
+    },
+    {
+      "narration": "Working inside the Louisiana prison mail workshop, Richard McNair built a tiny breathing tunnel.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.14,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "He crawled deep inside a pallet of torn mailbags and waited silently under shrink wrap.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "pop",
+          "at": 0.25,
+          "gain": 0.46
+        }
+      ]
+    },
+    {
+      "narration": "Minutes later, prison guards unknowingly forklifted his pallet straight outside the razor-wire fence.",
+      "is_rehook": true,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.04,
+          "gain": 0.76
+        },
+        {
+          "name": "whoosh",
+          "at": 0.3,
+          "gain": 0.56
+        }
+      ]
+    },
+    {
+      "narration": "Once everyone left for lunch, McNair sliced open the crate and jogged away free.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "pop",
+          "at": 0.28,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Even wilder — a local cop actually stopped him jogging nearby and checked his story.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "alert_beep",
+          "at": 0.14,
+          "gain": 0.54
+        }
+      ]
+    },
+    {
+      "narration": "Staying totally calm, McNair joked about fixing a roof — and the cop let him go.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "cash_chime",
+          "at": 0.3,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "narration": "Staying vanished for eighteen months across Canada, proving how",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.12,
+          "gain": 0.44
+        }
+      ]
+    }
+  ]
+}

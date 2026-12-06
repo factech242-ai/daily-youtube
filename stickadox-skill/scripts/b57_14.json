@@ -1,0 +1,105 @@
+{
+  "title": "Why One Soft Mistake Built The Leaning Tower Of Pisa #shorts",
+  "description": "In 1173, Italian builders placed a heavy marble bell tower on a shallow foundation over soft clay—and two century-long war pauses accidentally saved it from collapsing. #shorts #architecture #history #facts",
+  "category": "tech_explainer",
+  "template_id": "T02",
+  "template_name": "T02_v12_pisa_tower",
+  "style_season": "S2",
+  "scene_module": "scenes/b57_14.js",
+  "output_filename": "b57_14_Why_One_Soft_Mistake_Built_The_Leaning_Tower_Of_Pisa.mp4",
+  "scenes": [
+    {
+      "narration": "The Leaning Tower of Pisa was never supposed to lean — a war actually saved it.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.06,
+          "gain": 0.66
+        }
+      ]
+    },
+    {
+      "narration": "In 1173, proud Italian architects began building a gleaming white marble bell tower.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.14,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "They dug a foundation only ten feet deep right on top of soggy coastal clay.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "pop",
+          "at": 0.25,
+          "gain": 0.46
+        }
+      ]
+    },
+    {
+      "narration": "By the third floor, the heavy marble sank on one side and started visibly tilting.",
+      "is_rehook": true,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.04,
+          "gain": 0.76
+        },
+        {
+          "name": "alert_beep",
+          "at": 0.35,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "narration": "Suddenly, wars broke out and froze construction for nearly one hundred years.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.14,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "narration": "That century pause let the squishy clay slowly compress and harden underneath the stone.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "digital_tick",
+          "at": 0.28,
+          "gain": 0.46
+        }
+      ]
+    },
+    {
+      "narration": "Without that delay, finishing the tower quickly would have toppled it flat instantly.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "cash_chime",
+          "at": 0.28,
+          "gain": 0.52
+        }
+      ]
+    },
+    {
+      "narration": "Turning a crooked blueprint into an icon, proving how",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.12,
+          "gain": 0.44
+        }
+      ]
+    }
+  ]
+}

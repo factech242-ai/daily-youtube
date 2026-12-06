@@ -90,38 +90,54 @@ function startStaticServer(sceneModuleAbs, htmlFile = 'three_scene.html') {
 }
 
 async function launchWebGLWorker(chromePath, baseUrl, timeline) {
-  const browser = await puppeteer.launch({
-    executablePath: chromePath,
-    headless: 'new',
-    args: [
-      '--no-sandbox',
-      '--disable-setuid-sandbox',
-      '--disable-dev-shm-usage',
-      '--window-size=1080,1920',
-      '--use-gl=angle',
-      '--use-angle=swiftshader',
-      '--enable-webgl',
-      '--enable-unsafe-swiftshader',
-      '--ignore-gpu-blocklist',
-    ],
-  });
-  const page = await browser.newPage();
-  const errors = [];
-  page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
-  page.on('console', (msg) => {
-    if (msg.type() === 'error') errors.push(`console.error: ${msg.text()}`);
-  });
-  await page.setViewport({ width: 1080, height: 1920, deviceScaleFactor: 1 });
-  await page.goto(`${baseUrl}/scene.html`, { waitUntil: 'networkidle0' });
-  const glInfo = await page.evaluate(
-    (tl) => window.initThreeTimeline(tl, '/scene_module.js'),
-    timeline
-  );
-  if (errors.length > 0) {
-    await browser.close();
-    throw new Error(`WebGL worker preflight failed:\n${errors.join('\n')}`);
+  let lastErr = null;
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    let browser = null;
+    try {
+      browser = await puppeteer.launch({
+        executablePath: chromePath,
+        headless: 'new',
+        protocolTimeout: 45000,
+        args: [
+          '--no-sandbox',
+          '--disable-setuid-sandbox',
+          '--disable-dev-shm-usage',
+          '--window-size=1080,1920',
+          '--use-gl=angle',
+          '--use-angle=swiftshader',
+          '--enable-webgl',
+          '--enable-unsafe-swiftshader',
+          '--ignore-gpu-blocklist',
+        ],
+      });
+      const page = await browser.newPage();
+      const errors = [];
+      page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
+      page.on('console', (msg) => {
+        if (msg.type() === 'error') errors.push(`console.error: ${msg.text()}`);
+      });
+      await page.setViewport({ width: 1080, height: 1920, deviceScaleFactor: 1 });
+      await page.goto(`${baseUrl}/scene.html`, { waitUntil: 'load', timeout: 45000 });
+      await page.waitForFunction(() => typeof window.initThreeTimeline === 'function', { timeout: 25000 });
+      const glInfo = await page.evaluate(
+        (tl) => window.initThreeTimeline(tl, '/scene_module.js'),
+        timeline
+      );
+      if (errors.length > 0) {
+        await browser.close();
+        throw new Error(`WebGL worker preflight failed:\n${errors.join('\n')}`);
+      }
+      return { browser, page, errors, glInfo };
+    } catch (err) {
+      lastErr = err;
+      if (browser) { try { await browser.close(); } catch {} }
+      if (attempt < 2) {
+        console.warn(`[three-render] Worker startup retry (${err.message})`);
+        await new Promise((r) => setTimeout(r, 1500));
+      }
+    }
   }
-  return { browser, page, errors, glInfo };
+  throw lastErr;
 }
 
 async function main() {
@@ -181,12 +197,13 @@ async function main() {
   const totalFrames = Math.max(1, Math.ceil(Number(timeline.duration) * fps));
   console.log(`[three-render] Duration: ${Number(timeline.duration).toFixed(2)}s -> ${totalFrames} frames`);
 
-  // 3. Start local zero-CORS server & launch WebGL Chromium workers
+  // 3. Start local zero-CORS server & launch WebGL Chromium workers sequentially (zero SwiftShader cold-start contention!)
   const { server, baseUrl } = await startStaticServer(sceneModuleAbs, htmlFile);
   const chromePath = findChrome();
-  const workers = await Promise.all(
-    Array.from({ length: workersCount }, () => launchWebGLWorker(chromePath, baseUrl, timeline))
-  );
+  const workers = [];
+  for (let w = 0; w < workersCount; w++) {
+    workers.push(await launchWebGLWorker(chromePath, baseUrl, timeline));
+  }
   console.log(`[webapp-qa] WebGL preflight PASS:`, JSON.stringify(workers[0].glInfo));
 
   // 4. Render missing frames in parallel worker batches to disk (zero CPU contention with libx264 slow!)
