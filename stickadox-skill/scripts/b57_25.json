@@ -1,0 +1,105 @@
+{
+  "title": "Why One Volcano Erased Summer Across The Whole World #shorts",
+  "description": "In 1815, Indonesia’s Mount Tambora erupted so violently that volcanic ash dimmed the sun worldwide—causing snow in June 1816 and inspiring Mary Shelley to write Frankenstein. #shorts #history #science #volcano",
+  "category": "journey",
+  "template_id": "T03",
+  "template_name": "T03_v12_tambora_1816",
+  "style_season": "S2",
+  "scene_module": "scenes/b57_25.js",
+  "output_filename": "b57_25_Why_One_Volcano_Erased_Summer_Across_The_Whole_World.mp4",
+  "scenes": [
+    {
+      "narration": "In 1816, summer completely disappeared across Earth — and snow fell in New York in June.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.06,
+          "gain": 0.68
+        }
+      ]
+    },
+    {
+      "narration": "Months earlier, Mount Tambora in Indonesia unleashed the most violent volcanic eruption in recorded history.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.25,
+          "gain": 0.72
+        }
+      ]
+    },
+    {
+      "narration": "The blast blew four thousand feet off the mountain and launched cubic miles of ash sky-high.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.14,
+          "gain": 0.56
+        }
+      ]
+    },
+    {
+      "narration": "High-altitude winds wrapped that sulfur veil around the entire planet, reflecting sunlight back into space.",
+      "is_rehook": true,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.04,
+          "gain": 0.76
+        },
+        {
+          "name": "whoosh",
+          "at": 0.3,
+          "gain": 0.52
+        }
+      ]
+    },
+    {
+      "narration": "Global temperatures plunged, crops froze in July, and skies turned eerie red and yellow for months.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "alert_beep",
+          "at": 0.22,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "narration": "Even stranger — trapped indoors by endless Swiss storms, eighteen-year-old Mary Shelley held a ghost-story contest.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "pop",
+          "at": 0.28,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "That gloomy volcanic summer gave birth to her legendary horror novel — Frankenstein.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "cash_chime",
+          "at": 0.3,
+          "gain": 0.52
+        }
+      ]
+    },
+    {
+      "narration": "Showing how one island mountain reshaped Earths weather and literature, proving how",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.12,
+          "gain": 0.44
+        }
+      ]
+    }
+  ]
+}

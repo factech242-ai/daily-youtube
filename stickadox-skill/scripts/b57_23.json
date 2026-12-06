@@ -1,0 +1,105 @@
+{
+  "title": "How One Worker Stole The Mona Lisa By Walking Out #shorts",
+  "description": "In 1911, Louvre handyman Vincenzo Peruggia hid in a closet, unhooked the Mona Lisa, tucked it under his coat, and walked right out—turning a quiet portrait into the world’s most famous painting. #shorts #history #art #heist",
+  "category": "journey",
+  "template_id": "T01",
+  "template_name": "T01_v12_mona_lisa_heist",
+  "style_season": "S2",
+  "scene_module": "scenes/b57_23.js",
+  "output_filename": "b57_23_How_One_Worker_Stole_The_Mona_Lisa_By_Walking_Out.mp4",
+  "scenes": [
+    {
+      "narration": "In 1911, one handyman stole the Mona Lisa simply by walking out the front door.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.06,
+          "gain": 0.68
+        }
+      ]
+    },
+    {
+      "narration": "Back then, da Vincis tiny portrait wasnt even famous — and hung unprotected on four iron pegs.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.14,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Italian worker Vincenzo Peruggia hid inside a Louvre supply closet on Sunday night wearing a white smock.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "pop",
+          "at": 0.28,
+          "gain": 0.46
+        }
+      ]
+    },
+    {
+      "narration": "Monday morning, he simply lifted the painting off the wall, hid it under his coat, and strolled outside.",
+      "is_rehook": true,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.04,
+          "gain": 0.76
+        },
+        {
+          "name": "whoosh",
+          "at": 0.3,
+          "gain": 0.54
+        }
+      ]
+    },
+    {
+      "narration": "Nobody even noticed the empty wall for twenty-four hours because staff assumed photographers borrowed it.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "alert_beep",
+          "at": 0.25,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "narration": "When news broke, thousands lined up just to stare at the empty nails — making her world-famous overnight.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "cash_chime",
+          "at": 0.3,
+          "gain": 0.54
+        }
+      ]
+    },
+    {
+      "narration": "Two years later, Peruggia tried selling it in Florence and got caught — returning her to Paris.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "pop",
+          "at": 0.26,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "All because one casual walkout created arts biggest legend, proving how",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.12,
+          "gain": 0.44
+        }
+      ]
+    }
+  ]
+}

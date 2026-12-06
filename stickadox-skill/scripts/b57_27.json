@@ -1,0 +1,105 @@
+{
+  "title": "How A Dropped Bird Baguette Shut Down A $10B Atom Smasher #shorts",
+  "description": "In 2009, CERN’s $10 billion Large Hadron Collider abruptly shut down after overheating—because a passing bird dropped a piece of French baguette onto an outdoor power transformer. #shorts #science #physics #tech",
+  "category": "tech_explainer",
+  "template_id": "T05",
+  "template_name": "T05_v12_cern_baguette",
+  "style_season": "S2",
+  "scene_module": "scenes/b57_27.js",
+  "output_filename": "b57_27_How_A_Dropped_Bird_Baguette_Shut_Down_A_10B_Atom_Smasher.mp4",
+  "scenes": [
+    {
+      "narration": "In 2009, one hungry bird with a piece of bread shut down a ten-billion-dollar atom smasher.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.06,
+          "gain": 0.68
+        }
+      ]
+    },
+    {
+      "narration": "CERNS Large Hadron Collider is a seventeen-mile superconducting ring chilled colder than deep space.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.14,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "narration": "Suddenly, giant cooling magnets spiked in temperature, triggering emergency safety shutoffs across the tunnel.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "alert_beep",
+          "at": 0.2,
+          "gain": 0.54
+        }
+      ]
+    },
+    {
+      "narration": "Racing outside to inspect the high-voltage power station, baffled physicists found a crispy French baguette.",
+      "is_rehook": true,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.04,
+          "gain": 0.76
+        },
+        {
+          "name": "pop",
+          "at": 0.4,
+          "gain": 0.52
+        }
+      ]
+    },
+    {
+      "narration": "A passing bird had dropped its crusty lunch straight across the outdoor electrical busbars, causing a short circuit.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "alert_beep",
+          "at": 0.25,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "narration": "Even though the bird flew away totally fine, the giant machine took days to cool back down.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "digital_tick",
+          "at": 0.28,
+          "gain": 0.46
+        }
+      ]
+    },
+    {
+      "narration": "CERN swiftly installed bird-proof cages around every transformer so breakfast could never halt physics again.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "cash_chime",
+          "at": 0.28,
+          "gain": 0.52
+        }
+      ]
+    },
+    {
+      "narration": "Proving humanitys most complex machine still loses to one baguette, showing how",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.12,
+          "gain": 0.44
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "title": "Why The 1904 Olympic Marathon Was Pure Chaos #shorts",
+  "description": "The 1904 St. Louis Olympic marathon had only one water well in 90-degree heat, one runner hitched an 11-mile car ride, and the winner was fed brandy and rat poison to finish. #shorts #history #olympics #facts",
+  "category": "quick_facts",
+  "template_id": "T10",
+  "template_name": "T10_v12_1904_marathon",
+  "style_season": "S2",
+  "scene_module": "scenes/b57_22.js",
+  "output_filename": "b57_22_Why_The_1904_Olympic_Marathon_Was_Pure_Chaos.mp4",
+  "scenes": [
+    {
+      "narration": "The 1904 Olympic marathon was so chaotic it almost got the event banned forever.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.06,
+          "gain": 0.66
+        }
+      ]
+    },
+    {
+      "narration": "Runners raced twenty-six miles on dusty dirt roads in ninety-degree heat with only one water well.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.14,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Organizers deliberately withheld water to test purposeful dehydration — choking athletes in clouds of car dust.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "alert_beep",
+          "at": 0.28,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "narration": "First to cross the finish line was Fred Lorz — until officials caught him hitching an eleven-mile car ride.",
+      "is_rehook": true,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.04,
+          "gain": 0.76
+        },
+        {
+          "name": "pop",
+          "at": 0.36,
+          "gain": 0.52
+        }
+      ]
+    },
+    {
+      "narration": "Meanwhile, Cuban postman Felix Carvajal raced in dress pants and stopped mid-race to snack on rotten apples.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "pop",
+          "at": 0.25,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "The actual winner, Thomas Hicks, collapsed hallucinating after coaches fed him brandy and rat poison as a stimulant.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "alert_beep",
+          "at": 0.18,
+          "gain": 0.54
+        }
+      ]
+    },
+    {
+      "narration": "Out of thirty-two starters, only fourteen survived the course — making it sports historys wildest finish.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "cash_chime",
+          "at": 0.28,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "narration": "Forcing Olympic committees to add real water stations forever, proving how",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.12,
+          "gain": 0.44
+        }
+      ]
+    }
+  ]
+}
