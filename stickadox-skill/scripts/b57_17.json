@@ -1,0 +1,105 @@
+{
+  "title": "Why Pepsi Almost Owned A Soviet Warship Fleet #shorts",
+  "description": "In 1989, the Soviet Union could not pay for Pepsi in US dollars, so they negotiated an unbelievable barter deal involving 17 submarines and 3 warships for scrap metal. #shorts #history #business #facts",
+  "category": "quick_facts",
+  "template_id": "T05",
+  "template_name": "T05_v12_pepsi_navy",
+  "style_season": "S2",
+  "scene_module": "scenes/b57_17.js",
+  "output_filename": "b57_17_Why_Pepsi_Almost_Owned_A_Soviet_Warship_Fleet.mp4",
+  "scenes": [
+    {
+      "narration": "In 1989, a soda company nearly ended up owning seventeen Soviet submarines and three warships.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.06,
+          "gain": 0.66
+        }
+      ]
+    },
+    {
+      "narration": "Pepsi was wildly popular inside the Soviet Union, but Soviet rubles were completely worthless abroad.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.14,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "At first, Moscow paid for American cola syrup by shipping millions of bottles of Russian vodka.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "pop",
+          "at": 0.28,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "When Pepsi wanted a massive three-billion-dollar expansion, the Kremlin offered rusty Cold War warships instead.",
+      "is_rehook": true,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.04,
+          "gain": 0.76
+        },
+        {
+          "name": "cash_chime",
+          "at": 0.36,
+          "gain": 0.52
+        }
+      ]
+    },
+    {
+      "narration": "The deal traded soda concentrate for seventeen submarines, a cruiser, a frigate, and a destroyer.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.14,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "narration": "Pepsis C-E-O famously joked to Washington that his company was disarming the Soviets faster than America.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "pop",
+          "at": 0.25,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Before Pepsi scrapped the ships through Sweden, the Soviet Union collapsed and ended the swap.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "alert_beep",
+          "at": 0.2,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "narration": "Still becoming historys craziest beverage barter ever signed, proving how",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.12,
+          "gain": 0.44
+        }
+      ]
+    }
+  ]
+}

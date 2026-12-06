@@ -470,6 +470,255 @@ export function buildV12StoryScene({ THREE, renderer, width, height, helpers, sp
     return {};
   });
 
+  // 15. OPEN OCEAN SHIP / NAVY / ICEBERG (Titanic, Pepsi Navy, Unsinkable Sam, Ducks, Sealand)
+  addWorld('ocean_ship', (g) => {
+    const bg = new THREE.Mesh(new THREE.PlaneGeometry(44, 30), new THREE.MeshBasicMaterial({ map: getSkyTex('#020617', '#0F172A', '#1E3A5F', null, true) }));
+    bg.position.set(0, 9.5, -15);
+    const sea = new THREE.Mesh(new THREE.PlaneGeometry(40, 26), new THREE.MeshStandardMaterial({ color: 0x0c4a6e, roughness: 0.3, metalness: 0.2 }));
+    sea.rotation.x = -Math.PI / 2;
+    const ship = new THREE.Group();
+    const hull = new THREE.Mesh(new THREE.BoxGeometry(3.8, 1.05, 1.35), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.6 }));
+    hull.position.y = 0.55;
+    const deck = new THREE.Mesh(new THREE.BoxGeometry(3.0, 0.55, 1.05), new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.5 }));
+    deck.position.y = 1.32;
+    ship.add(hull, deck);
+    for (const sx of [-0.75, 0, 0.75]) {
+      const stack = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.19, 1.15, 12), new THREE.MeshStandardMaterial({ color: 0xd97706 }));
+      stack.position.set(sx, 2.1, 0);
+      const band = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.25, 12), new THREE.MeshStandardMaterial({ color: 0x111827 }));
+      band.position.set(sx, 2.55, 0);
+      ship.add(stack, band);
+    }
+    ship.position.set(-0.35, 0, -4.4);
+    const iceberg = new THREE.Mesh(new THREE.ConeGeometry(1.45, 2.6, 5), new THREE.MeshStandardMaterial({ color: 0xe0f2fe, roughness: 0.25 }));
+    iceberg.position.set(2.25, 1.1, -5.2); iceberg.visible = false;
+    g.add(bg, sea, ship, iceberg);
+    return { ship, iceberg };
+  });
+
+  // 16. RAILWAY PLATFORM & 3D TRAIN (Yamaguchi, Secret NYC Train, Sweden Switch)
+  addWorld('train_station', (g) => {
+    const bg = new THREE.Mesh(new THREE.PlaneGeometry(42, 28), new THREE.MeshBasicMaterial({ map: getSkyTex('#1D4ED8', '#60A5FA', '#FDE68A', 'rgba(254,240,138,0.4)') }));
+    bg.position.set(0, 9.5, -14);
+    const plat = new THREE.Mesh(new THREE.PlaneGeometry(36, 22), new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.85 }));
+    plat.rotation.x = -Math.PI / 2;
+    const stripe = new THREE.Mesh(new THREE.PlaneGeometry(30, 0.28), new THREE.MeshBasicMaterial({ color: 0xfacc15 }));
+    stripe.rotation.x = -Math.PI / 2; stripe.position.set(0, 0.02, -1.8);
+    const train = new THREE.Group();
+    const loco = new THREE.Mesh(new THREE.BoxGeometry(4.6, 1.85, 1.45), new THREE.MeshStandardMaterial({ color: 0x1e3a8a, roughness: 0.4, metalness: 0.35 }));
+    loco.position.y = 1.05;
+    const band = new THREE.Mesh(new THREE.BoxGeometry(4.64, 0.32, 1.48), new THREE.MeshStandardMaterial({ color: 0xfacc15 }));
+    band.position.y = 1.15;
+    const headLight = new THREE.Mesh(new THREE.SphereGeometry(0.18, 12, 12), new THREE.MeshBasicMaterial({ color: 0xfef08a }));
+    headLight.position.set(2.35, 1.2, 0);
+    train.add(loco, band, headLight);
+    train.position.set(-0.5, 0, -4.1);
+    g.add(bg, plat, stripe, train);
+    return { train };
+  });
+
+  // 17. SCIENCE / CHEMISTRY LAB (Post-It, Penicillin, Microwave, Super Glue, WD-40, Play-Doh)
+  addWorld('chemistry_lab', (g) => {
+    const wall = new THREE.Mesh(new THREE.PlaneGeometry(16, 12), new THREE.MeshStandardMaterial({ color: 0xe0f2fe, roughness: 0.6 }));
+    wall.position.set(0, 5.2, -3.5);
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(16, 14), new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.5 }));
+    floor.rotation.x = -Math.PI / 2;
+    const bench = new THREE.Mesh(new THREE.BoxGeometry(5.6, 1.24, 1.55), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.45 }));
+    bench.position.set(0, 0.62, 0.85);
+    const flask1 = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.68, 14), new THREE.MeshStandardMaterial({ color: 0x22c55e, emissive: 0x15803d, emissiveIntensity: 0.45, roughness: 0.2 }));
+    flask1.position.set(-1.35, 1.58, 0.82);
+    const flask2 = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.60, 14), new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.45, roughness: 0.2 }));
+    flask2.position.set(1.38, 1.54, 0.82);
+    const stickyCube = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.58, 0.58), new THREE.MeshStandardMaterial({ color: 0xfde047, roughness: 0.5 }));
+    stickyCube.position.set(0, 1.53, 0.82); stickyCube.visible = false;
+    g.add(wall, floor, bench, flask1, flask2, stickyCube);
+    return { flask1, flask2, stickyCube };
+  });
+
+  // 18. SUNNY SMALL TOWN MAIN STREET + 3D MAYOR DOG (Duke the Dog, Pet Rock, Popsicle)
+  addWorld('small_town', (g) => {
+    const bg = new THREE.Mesh(new THREE.PlaneGeometry(42, 28), new THREE.MeshBasicMaterial({ map: getSkyTex('#0284C7', '#7DD3FC', '#FEF3C7', 'rgba(253,224,71,0.45)') }));
+    bg.position.set(0, 9.5, -14);
+    const lawn = new THREE.Mesh(new THREE.PlaneGeometry(36, 24), new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.88 }));
+    lawn.rotation.x = -Math.PI / 2;
+    const hall = new THREE.Mesh(new THREE.BoxGeometry(4.4, 3.6, 2.4), new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.7 }));
+    hall.position.set(0, 1.8, -5.2);
+    const roof = new THREE.Mesh(new THREE.ConeGeometry(3.4, 1.5, 4), new THREE.MeshStandardMaterial({ color: 0xb91c1c, roughness: 0.7 }));
+    roof.rotation.y = Math.PI / 4; roof.position.set(0, 4.35, -5.2);
+    const dog = new THREE.Group();
+    const fur = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.75 });
+    const dBody = new THREE.Mesh(new THREE.SphereGeometry(0.45, 14, 12), fur); dBody.scale.set(1.35, 0.9, 0.9); dBody.position.y = 0.72;
+    const dHead = new THREE.Mesh(new THREE.SphereGeometry(0.32, 14, 12), fur); dHead.position.set(0.55, 1.15, 0);
+    const dNose = new THREE.Mesh(new THREE.SphereGeometry(0.08, 10, 10), new THREE.MeshStandardMaterial({ color: 0x111827 })); dNose.position.set(0.84, 1.12, 0);
+    const tie = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.24, 0.36), new THREE.MeshStandardMaterial({ color: 0xdc2626 })); tie.position.set(0.42, 0.86, 0);
+    const tail = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 0.45, 8), fur); tail.position.set(-0.62, 0.95, 0); tail.rotation.z = 0.65;
+    for (const [lx, lz] of [[-0.28, 0.18], [-0.28, -0.18], [0.28, 0.18], [0.28, -0.18]]) {
+      const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.07, 0.55, 8), fur); leg.position.set(lx, 0.28, lz); dog.add(leg);
+    }
+    dog.add(dBody, dHead, dNose, tie, tail);
+    dog.position.set(0, 0, -2.35); dog.visible = false;
+    g.add(bg, lawn, hall, roof, dog);
+    return { dog, tail };
+  });
+
+  // 19. VINTAGE MAINFRAME COMPUTER ROOM + 3D MOTH (1947 Bug, Google Typo, Coffee Webcam, Petrov)
+  addWorld('vintage_computer', (g) => {
+    const wall = new THREE.Mesh(new THREE.PlaneGeometry(16, 12), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.75 }));
+    wall.position.set(0, 5.2, -3.5);
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(16, 14), new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.65 }));
+    floor.rotation.x = -Math.PI / 2;
+    const reels = [];
+    for (const rx of [-1.85, 1.85]) {
+      const rack = new THREE.Mesh(new THREE.BoxGeometry(1.6, 4.4, 1.1), new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.5, roughness: 0.4 }));
+      rack.position.set(rx, 2.2, -2.7);
+      const reel = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.08, 10, 20), new THREE.MeshStandardMaterial({ color: 0xf8fafc, metalness: 0.6 }));
+      reel.position.set(rx, 3.2, -2.1);
+      const led = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.14, 0.08), new THREE.MeshBasicMaterial({ color: 0x22c55e }));
+      led.position.set(rx, 2.2, -2.12);
+      g.add(rack, reel, led);
+      reels.push(reel);
+    }
+    const moth = new THREE.Group();
+    const mBody = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.42, 8), new THREE.MeshStandardMaterial({ color: 0x78350f }));
+    mBody.rotation.z = Math.PI / 2;
+    const wMat = new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.5 });
+    const wL = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.03, 0.46), wMat); wL.position.set(0, 0, 0.25);
+    const wR = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.03, 0.46), wMat); wR.position.set(0, 0, -0.25);
+    moth.add(mBody, wL, wR);
+    moth.position.set(0, 3.1, -1.6); moth.visible = false;
+    g.add(wall, floor, moth);
+    return { reels, moth, wL, wR };
+  });
+
+  // 20. MEDIEVAL CASTLE / GREAT WALL FORTRESS (Constantinople Gate, Great Wall Sticky Rice)
+  addWorld('castle_walls', (g) => {
+    const bg = new THREE.Mesh(new THREE.PlaneGeometry(42, 28), new THREE.MeshBasicMaterial({ map: getSkyTex('#1E1B4B', '#C2410C', '#FDE047', 'rgba(251,146,60,0.5)') }));
+    bg.position.set(0, 9.5, -14);
+    const ground = new THREE.Mesh(new THREE.PlaneGeometry(36, 22), new THREE.MeshStandardMaterial({ color: 0x78716c, roughness: 0.9 }));
+    ground.rotation.x = -Math.PI / 2;
+    const stone = new THREE.MeshStandardMaterial({ color: 0xa8a29e, roughness: 0.85 });
+    const wallL = new THREE.Mesh(new THREE.BoxGeometry(3.2, 4.6, 1.4), stone); wallL.position.set(-2.3, 2.3, -4.4);
+    const wallR = new THREE.Mesh(new THREE.BoxGeometry(3.2, 4.6, 1.4), stone); wallR.position.set(2.3, 2.3, -4.4);
+    const topWall = new THREE.Mesh(new THREE.BoxGeometry(2.0, 1.8, 1.4), stone); topWall.position.set(0, 3.7, -4.4);
+    const gatePivot = new THREE.Group();
+    const gate = new THREE.Mesh(new THREE.BoxGeometry(1.42, 2.75, 0.22), new THREE.MeshStandardMaterial({ color: 0x451a03, roughness: 0.8 }));
+    gate.position.set(0.71, 1.38, 0);
+    gatePivot.add(gate);
+    gatePivot.position.set(-0.71, 0, -4.35);
+    g.add(bg, ground, wallL, wallR, topWall, gatePivot);
+    return { gatePivot };
+  });
+
+  // 21. ART MUSEUM GALLERY (Mona Lisa Heist, Vintage Auctions)
+  addWorld('museum_gallery', (g) => {
+    const wall = new THREE.Mesh(new THREE.PlaneGeometry(16, 12), new THREE.MeshStandardMaterial({ color: 0x7f1d1d, roughness: 0.65 }));
+    wall.position.set(0, 5.2, -3.5);
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(16, 14), new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.5 }));
+    floor.rotation.x = -Math.PI / 2;
+    const frame = new THREE.Mesh(new THREE.BoxGeometry(2.15, 2.65, 0.16), new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.7, roughness: 0.3 }));
+    frame.position.set(0, 3.35, -3.35);
+    const artTex = makeCanvasTexture(256, 320, (c, w, h) => {
+      const gr = c.createLinearGradient(0, 0, 0, h);
+      gr.addColorStop(0, '#60A5FA'); gr.addColorStop(0.55, '#65A30D'); gr.addColorStop(1, '#3F6212');
+      c.fillStyle = gr; c.fillRect(0, 0, w, h);
+      c.fillStyle = '#1E293B'; c.beginPath(); c.ellipse(128, 250, 74, 95, 0, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#FDE68A'; c.beginPath(); c.arc(128, 130, 44, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#111827'; c.beginPath(); c.arc(114, 122, 5, 0, Math.PI * 2); c.arc(142, 122, 5, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = '#78350F'; c.lineWidth = 4; c.beginPath(); c.arc(128, 140, 16, 0.15, Math.PI - 0.15); c.stroke();
+    });
+    const painting = new THREE.Mesh(new THREE.PlaneGeometry(1.75, 2.25), new THREE.MeshBasicMaterial({ map: artTex }));
+    painting.position.set(0, 3.35, -3.24);
+    g.add(wall, floor, frame, painting);
+    return { frame, painting };
+  });
+
+  // 22. VOLCANO OCEAN ISLAND (Tambora 1816, Surtsey Island 1963)
+  addWorld('volcano_island', (g) => {
+    const bg = new THREE.Mesh(new THREE.PlaneGeometry(42, 28), new THREE.MeshBasicMaterial({ map: getSkyTex('#0F172A', '#7C2D12', '#F97316', 'rgba(249,115,22,0.55)') }));
+    bg.position.set(0, 9.5, -14);
+    const sea = new THREE.Mesh(new THREE.PlaneGeometry(40, 26), new THREE.MeshStandardMaterial({ color: 0x0c4a6e, roughness: 0.35 }));
+    sea.rotation.x = -Math.PI / 2;
+    const cone = new THREE.Mesh(new THREE.ConeGeometry(3.2, 3.4, 14), new THREE.MeshStandardMaterial({ color: 0x292524, roughness: 0.9 }));
+    cone.position.set(0, 1.65, -5.2);
+    const lava = new THREE.Mesh(new THREE.SphereGeometry(0.75, 12, 12), new THREE.MeshBasicMaterial({ color: 0xf97316 }));
+    lava.position.set(0, 3.35, -5.2); lava.visible = false;
+    g.add(bg, sea, cone, lava);
+    return { cone, lava };
+  });
+
+  // 23. OLYMPIC STADIUM / RACE ARENA (1904 Marathon, Sports History)
+  addWorld('stadium_arena', (g) => {
+    const bg = new THREE.Mesh(new THREE.PlaneGeometry(42, 28), new THREE.MeshBasicMaterial({ map: getSkyTex('#0284C7', '#7DD3FC', '#FEF3C7', 'rgba(253,224,71,0.4)') }));
+    bg.position.set(0, 9.5, -14);
+    const track = new THREE.Mesh(new THREE.PlaneGeometry(36, 22), new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.88 }));
+    track.rotation.x = -Math.PI / 2;
+    const stand = new THREE.Mesh(new THREE.BoxGeometry(10, 3.2, 2.2), new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.75 }));
+    stand.position.set(0, 1.6, -5.8);
+    const finishTape = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.16, 0.06), new THREE.MeshBasicMaterial({ color: 0xfefce8 }));
+    finishTape.position.set(0, 1.55, -2.0);
+    g.add(bg, track, stand, finishTape);
+    return { finishTape };
+  });
+
+  // 24. ARCTIC / ANTARCTICA ICE SHELF + 3D ATM (Antarctica ATMs, Greenland/Iceland)
+  addWorld('arctic_ice', (g) => {
+    const bg = new THREE.Mesh(new THREE.PlaneGeometry(42, 28), new THREE.MeshBasicMaterial({ map: getSkyTex('#0F172A', '#0284C7', '#BAE6FD', null, true) }));
+    bg.position.set(0, 9.5, -14);
+    const snow = new THREE.Mesh(new THREE.PlaneGeometry(36, 24), new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.7 }));
+    snow.rotation.x = -Math.PI / 2;
+    const peakL = new THREE.Mesh(new THREE.ConeGeometry(2.6, 3.6, 5), new THREE.MeshStandardMaterial({ color: 0xbae6fd, roughness: 0.4 }));
+    peakL.position.set(-2.9, 1.8, -6.5);
+    const peakR = new THREE.Mesh(new THREE.ConeGeometry(2.8, 4.1, 5), new THREE.MeshStandardMaterial({ color: 0xe0f2fe, roughness: 0.4 }));
+    peakR.position.set(3.0, 2.0, -7.0);
+    const atm = new THREE.Group();
+    const atmBody = new THREE.Mesh(new THREE.BoxGeometry(1.15, 2.15, 0.95), new THREE.MeshStandardMaterial({ color: 0x1d4ed8, roughness: 0.35 }));
+    atmBody.position.y = 1.08;
+    const atmScr = new THREE.Mesh(new THREE.PlaneGeometry(0.75, 0.52), new THREE.MeshBasicMaterial({ color: 0x4ade80 }));
+    atmScr.position.set(0, 1.48, 0.49);
+    atm.add(atmBody, atmScr);
+    atm.position.set(0, 0, -2.6); atm.visible = false;
+    g.add(bg, snow, peakL, peakR, atm);
+    return { atm };
+  });
+
+  // 25. RETRO KITCHEN / DINER COUNTER (Potato Chips 1853, Popsicles, Microwave, Coffee Pot)
+  addWorld('kitchen_diner', (g) => {
+    const wall = new THREE.Mesh(new THREE.PlaneGeometry(16, 12), new THREE.MeshStandardMaterial({ color: 0xfef9c3, roughness: 0.65 }));
+    wall.position.set(0, 5.2, -3.5);
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(16, 14), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.5 }));
+    floor.rotation.x = -Math.PI / 2;
+    const counter = new THREE.Mesh(new THREE.BoxGeometry(5.6, 1.24, 1.55), new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.45 }));
+    counter.position.set(0, 0.62, 0.85);
+    const top = new THREE.Mesh(new THREE.BoxGeometry(5.8, 0.14, 1.65), new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.3 }));
+    top.position.set(0, 1.30, 0.85);
+    const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.34, 0.55, 14), new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.3 }));
+    pot.position.set(1.15, 1.64, 0.85);
+    g.add(wall, floor, counter, top, pot);
+    return { pot };
+  });
+
+  // 26. PARTICLE ACCELERATOR / FUTURISTIC TUNNEL (LHC Baguette, Deep Cables, Cyber)
+  addWorld('particle_tunnel', (g) => {
+    const bg = new THREE.Mesh(new THREE.PlaneGeometry(36, 26), new THREE.MeshBasicMaterial({ map: getSkyTex('#020617', '#0F172A', '#1E3A8A') }));
+    bg.position.set(0, 6.0, -14);
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(18, 20), new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.5 }));
+    floor.rotation.x = -Math.PI / 2;
+    const rings = [];
+    for (let i = 0; i < 4; i++) {
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(2.85, 0.18, 12, 32),
+        new THREE.MeshStandardMaterial({ color: i % 2 === 0 ? 0x2563eb : 0x38bdf8, emissive: 0x1d4ed8, emissiveIntensity: 0.45 })
+      );
+      ring.position.set(0, 2.95, -2.5 - i * 2.2);
+      g.add(ring);
+      rings.push(ring);
+    }
+    const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 10, 16), new THREE.MeshStandardMaterial({ color: 0x1d4ed8, metalness: 0.7, roughness: 0.25 }));
+    pipe.rotation.x = Math.PI / 2; pipe.position.set(0, 1.15, -7.8);
+    g.add(bg, floor, pipe);
+    return { rings };
+  });
+
   // Shared Elevated In-World Header Sign (positioned cleanly at y=5.15 so heads NEVER overlap it!)
   const signGroup = new THREE.Group();
   scene.add(signGroup);
@@ -581,6 +830,51 @@ export function buildV12StoryScene({ THREE, renderer, width, height, helpers, sp
     }
     if (shot.world === 'lab_chalkboard' && shot.board) {
       drawDynamicBoard(shot.board, p);
+    }
+    if (shot.world === 'ocean_ship' && ws.ship) {
+      ws.iceberg.visible = (shot.action === 'iceberg_hit' || shot.action === 'ship_tilt');
+      ws.ship.position.y = Math.sin(t * 2.2) * 0.12 - (shot.action === 'ship_tilt' ? smoothP * 0.55 : 0);
+      ws.ship.position.x = shot.action === 'ship_sail' ? -1.4 + smoothP * 2.4 : -0.35;
+      ws.ship.rotation.z = shot.action === 'ship_tilt' ? -0.28 * smoothP : Math.sin(t * 1.6) * 0.04;
+    }
+    if (shot.world === 'train_station' && ws.train) {
+      ws.train.position.x = shot.action === 'train_arrive' ? -4.5 + smoothP * 4.2 : (shot.action === 'train_depart' ? -0.3 + smoothP * 4.5 : -0.35);
+    }
+    if (shot.world === 'chemistry_lab' && ws.stickyCube) {
+      ws.stickyCube.visible = (shot.action === 'sticky_note');
+      ws.stickyCube.rotation.y = t * 1.4;
+      ws.flask1.scale.y = 1 + Math.sin(t * 8) * 0.06;
+      ws.flask2.scale.y = 1 + Math.cos(t * 7) * 0.06;
+    }
+    if (shot.world === 'small_town' && ws.dog) {
+      ws.dog.visible = (shot.action === 'dog_mayor');
+      ws.tail.rotation.z = 0.65 + Math.sin(t * 14) * 0.35;
+      ws.dog.position.y = Math.abs(Math.sin(t * 4.5)) * 0.10;
+    }
+    if (shot.world === 'vintage_computer' && ws.reels) {
+      ws.reels.forEach((r, idx) => { r.rotation.z = t * (idx === 0 ? 3.2 : -2.6); });
+      ws.moth.visible = (shot.action === 'moth_flutter');
+      ws.moth.position.y = 2.95 + Math.sin(t * 6.5) * 0.25;
+      ws.moth.position.x = Math.sin(t * 2.4) * 0.65;
+      ws.wL.rotation.x = Math.sin(t * 28) * 0.65;
+      ws.wR.rotation.x = -Math.sin(t * 28) * 0.65;
+    }
+    if (shot.world === 'castle_walls' && ws.gatePivot) {
+      ws.gatePivot.rotation.y = shot.action === 'gate_ajar' ? -0.78 * smoothP : 0;
+    }
+    if (shot.world === 'museum_gallery' && ws.painting) {
+      ws.painting.visible = (shot.action !== 'painting_gone');
+    }
+    if (shot.world === 'volcano_island' && ws.lava) {
+      const er = shot.action === 'volcano_erupt';
+      ws.lava.visible = er;
+      if (er) ws.lava.scale.setScalar(0.85 + Math.sin(t * 16) * 0.32);
+    }
+    if (shot.world === 'arctic_ice' && ws.atm) {
+      ws.atm.visible = (shot.action === 'atm_glow');
+    }
+    if (shot.world === 'particle_tunnel' && ws.rings) {
+      ws.rings.forEach((r, idx) => { r.rotation.z = t * (idx % 2 === 0 ? 1.5 : -1.5); });
     }
 
     // Animate Actors for this shot!

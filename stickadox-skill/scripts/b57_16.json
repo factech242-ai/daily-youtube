@@ -1,0 +1,110 @@
+{
+  "title": "The Man Who Survived Both Atomic Bombs In Japan #shorts",
+  "description": "In August 1945, Japanese engineer Tsutomu Yamaguchi survived the Hiroshima blast, rode a train home to Nagasaki, and survived the second bomb three days later. #shorts #history #japan #story",
+  "category": "journey",
+  "template_id": "T04",
+  "template_name": "T04_v12_yamaguchi_survivor",
+  "style_season": "S2",
+  "scene_module": "scenes/b57_16.js",
+  "output_filename": "b57_16_The_Man_Who_Survived_Both_Atomic_Bombs_In_Japan.mp4",
+  "scenes": [
+    {
+      "narration": "In 1945, one Japanese engineer survived both atomic bombs — just three days apart.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.06,
+          "gain": 0.68
+        }
+      ]
+    },
+    {
+      "narration": "On August sixth, Tsutomu Yamaguchi was wrapping up a business trip in Hiroshima when the sky flashed white.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.14,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "narration": "Burned and deafened only two miles from ground zero, he crawled through ruins to reach the station.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "pop",
+          "at": 0.25,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Miraculously catching an overnight train, he traveled all the way back to his hometown — Nagasaki.",
+      "is_rehook": true,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.04,
+          "gain": 0.76
+        },
+        {
+          "name": "whoosh",
+          "at": 0.25,
+          "gain": 0.56
+        }
+      ]
+    },
+    {
+      "narration": "Bandaged head to toe on August ninth, he actually went into work to report to his boss.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "pop",
+          "at": 0.28,
+          "gain": 0.46
+        }
+      ]
+    },
+    {
+      "narration": "His boss laughed and said no single bomb could destroy a whole city — right as the second blast hit.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.4,
+          "gain": 0.76
+        },
+        {
+          "name": "alert_beep",
+          "at": 0.52,
+          "gain": 0.52
+        }
+      ]
+    },
+    {
+      "narration": "Shielded by thick office concrete, Yamaguchi survived again and lived to be ninety-three years old.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "cash_chime",
+          "at": 0.28,
+          "gain": 0.54
+        }
+      ]
+    },
+    {
+      "narration": "Becoming historys only officially recognized double survivor, showing how",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.12,
+          "gain": 0.44
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "title": "How One Unlocked Door Ended A Thousand-Year Empire #shorts",
+  "description": "In 1453, Constantinople’s legendary Theodosian Walls withstood massive Ottoman cannons for 53 days—until defenders accidentally left a tiny side gate called the Kerkoporta unlocked. #shorts #history #empire #story",
+  "category": "journey",
+  "template_id": "T09",
+  "template_name": "T09_v12_constantinople_gate",
+  "style_season": "S2",
+  "scene_module": "scenes/b57_21.js",
+  "output_filename": "b57_21_How_One_Unlocked_Door_Ended_A_Thousand_Year_Empire.mp4",
+  "scenes": [
+    {
+      "narration": "In 1453, a thousand-year empire fell because someone forgot to lock one tiny door.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.06,
+          "gain": 0.68
+        }
+      ]
+    },
+    {
+      "narration": "Constantinoples giant triple stone walls had stopped every single invading army for a millennium.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.14,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "For fifty-three brutal days, Ottoman Sultan Mehmed pounded the fortress with monster bronze cannons.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.3,
+          "gain": 0.62
+        }
+      ]
+    },
+    {
+      "narration": "Exhausted defenders slipped outside a hidden side door called the Kerkoporta — and rushed back without bolting it.",
+      "is_rehook": true,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.04,
+          "gain": 0.78
+        },
+        {
+          "name": "alert_beep",
+          "at": 0.4,
+          "gain": 0.52
+        }
+      ]
+    },
+    {
+      "narration": "Spotting the cracked wooden door at dawn, fifty Ottoman soldiers sprinted straight inside unopposed.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.14,
+          "gain": 0.56
+        }
+      ]
+    },
+    {
+      "narration": "They raced up the tower stairs and raised their banner high above the wall.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "alert_beep",
+          "at": 0.16,
+          "gain": 0.54
+        }
+      ]
+    },
+    {
+      "narration": "Seeing enemy flags behind them, panicked defenders broke ranks — ending the Byzantine Empire forever.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.28,
+          "gain": 0.66
+        }
+      ]
+    },
+    {
+      "narration": "Changing world history and launching the Renaissance, all proving how",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.12,
+          "gain": 0.44
+        }
+      ]
+    }
+  ]
+}

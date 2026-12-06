@@ -1,0 +1,105 @@
+{
+  "title": "How A Failed Glue Accidentally Invented Post-It Notes #shorts",
+  "description": "In 1968, 3M chemist Spencer Silver failed to invent super-strong glue and made weak reusable adhesive instead—until colleague Art Fry turned it into Post-It Notes. #shorts #science #invention #facts",
+  "category": "tech_explainer",
+  "template_id": "T06",
+  "template_name": "T06_v12_postit_lab",
+  "style_season": "S2",
+  "scene_module": "scenes/b57_18.js",
+  "output_filename": "b57_18_How_A_Failed_Glue_Accidentally_Invented_Post_It_Notes.mp4",
+  "scenes": [
+    {
+      "narration": "Post-It Notes exist only because a scientist completely failed at inventing super-strong glue.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.06,
+          "gain": 0.66
+        }
+      ]
+    },
+    {
+      "narration": "In 1968, 3M chemist Spencer Silver tried to create an industrial adhesive strong enough for airplanes.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.14,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Instead, his formula made microscopic sticky spheres that peeled right off without leaving a mark.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "pop",
+          "at": 0.28,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Bosses laughed at a glue that barely stuck — so his invention sat useless for six years.",
+      "is_rehook": true,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.04,
+          "gain": 0.74
+        },
+        {
+          "name": "alert_beep",
+          "at": 0.36,
+          "gain": 0.46
+        }
+      ]
+    },
+    {
+      "narration": "Then in 1974, fellow scientist Art Fry grew furious when paper bookmarks kept falling out of his choir book.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "pop",
+          "at": 0.25,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Remembering Silvers failed glue, Fry coated canary-yellow scrap paper — and created the ultimate sticky bookmark.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "cash_chime",
+          "at": 0.3,
+          "gain": 0.56
+        }
+      ]
+    },
+    {
+      "narration": "After handing free pads to offices in Boise, ninety percent of workers begged to buy more.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "cash_chime",
+          "at": 0.25,
+          "gain": 0.54
+        }
+      ]
+    },
+    {
+      "narration": "Turning a lab flop into a billion-dollar icon, proving how",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.12,
+          "gain": 0.44
+        }
+      ]
+    }
+  ]
+}

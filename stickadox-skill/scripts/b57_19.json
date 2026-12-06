@@ -1,0 +1,105 @@
+{
+  "title": "The Town That Elected A Dog As Mayor Four Times #shorts",
+  "description": "In 2014, Cormorant, Minnesota elected Duke the Great Pyrenees as mayor in a $1 charity ballot—and loved him so much they re-elected him four straight times. #shorts #facts #dogs #story",
+  "category": "quick_facts",
+  "template_id": "T07",
+  "template_name": "T07_v12_mayor_duke_dog",
+  "style_season": "S2",
+  "scene_module": "scenes/b57_19.js",
+  "output_filename": "b57_19_The_Town_That_Elected_A_Dog_As_Mayor_Four_Times.mp4",
+  "scenes": [
+    {
+      "narration": "In 2014, a Minnesota town voted a giant fluffy dog as mayor — four straight times.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.06,
+          "gain": 0.64
+        }
+      ]
+    },
+    {
+      "narration": "Every August, the tiny village of Cormorant held a fun one-dollar charity vote for honorary mayor.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.14,
+          "gain": 0.46
+        }
+      ]
+    },
+    {
+      "narration": "That year, locals wrote in Duke — a friendly nine-year-old Great Pyrenees everyone knew from town.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "pop",
+          "at": 0.25,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "When they counted the ballot box, Duke crushed his human opponent in a massive landslide victory.",
+      "is_rehook": true,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.04,
+          "gain": 0.72
+        },
+        {
+          "name": "cash_chime",
+          "at": 0.34,
+          "gain": 0.56
+        }
+      ]
+    },
+    {
+      "narration": "Before his swearing-in ceremony, Duke got a five-hour spa groom and a sharp red bow tie.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "pop",
+          "at": 0.28,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Instead of taxpayer cash, a local pet store paid Mayor Dukes entire yearly salary in kibble.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "cash_chime",
+          "at": 0.28,
+          "gain": 0.52
+        }
+      ]
+    },
+    {
+      "narration": "He cut ribbons, greeted tourists, and stayed undefeated until retiring peacefully at age thirteen.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.14,
+          "gain": 0.46
+        }
+      ]
+    },
+    {
+      "narration": "Becoming Americas highest-approved politician ever elected, proving how",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.12,
+          "gain": 0.44
+        }
+      ]
+    }
+  ]
+}

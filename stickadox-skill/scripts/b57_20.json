@@ -1,0 +1,105 @@
+{
+  "title": "How A Real Moth Inside A Computer Named Software Bugs #shorts",
+  "description": "On September 9, 1947, engineers troubleshooting the room-sized Harvard Mark II computer found a real moth stuck inside Relay #70—and taped it into Grace Hopper’s logbook. #shorts #tech #coding #history",
+  "category": "tech_explainer",
+  "template_id": "T08",
+  "template_name": "T08_v12_harvard_moth_bug",
+  "style_season": "S2",
+  "scene_module": "scenes/b57_20.js",
+  "output_filename": "b57_20_How_A_Real_Moth_Inside_A_Computer_Named_Software_Bugs.mp4",
+  "scenes": [
+    {
+      "narration": "We call computer glitches bugs because engineers literally pulled a real moth from a mainframe.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.06,
+          "gain": 0.66
+        }
+      ]
+    },
+    {
+      "narration": "On September ninth, 1947, Harvards room-sized Mark Two calculator suddenly started spitting garbage math.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "alert_beep",
+          "at": 0.25,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "narration": "Programmers checked miles of humming relays and vacuum tubes hunting for the mysterious fault.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "digital_tick",
+          "at": 0.25,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Inside panel F, relay seventy, they discovered a two-inch moth wedged straight between the contacts.",
+      "is_rehook": true,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.04,
+          "gain": 0.76
+        },
+        {
+          "name": "pop",
+          "at": 0.36,
+          "gain": 0.52
+        }
+      ]
+    },
+    {
+      "narration": "Carefully plucking it out with tweezers, the team taped the insect straight into their logbook.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "pop",
+          "at": 0.28,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Below it they joked — first actual case of a bug being found — popularizing debugging forever.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "cash_chime",
+          "at": 0.32,
+          "gain": 0.52
+        }
+      ]
+    },
+    {
+      "narration": "That exact taped moth still sits preserved today inside the Smithsonian Museum in Washington.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.14,
+          "gain": 0.46
+        }
+      ]
+    },
+    {
+      "narration": "All from one wandering insect attracted to warm tubes, proving how",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.12,
+          "gain": 0.44
+        }
+      ]
+    }
+  ]
+}

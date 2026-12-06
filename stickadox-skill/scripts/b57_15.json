@@ -1,0 +1,110 @@
+{
+  "title": "How One Ignored Radio Message Doomed The Titanic #shorts",
+  "description": "Minutes before Titanic struck the iceberg in 1912, a nearby ship radioed an urgent ice warning—only to be told to shut up before its operator went to bed. #shorts #history #titanic #story",
+  "category": "journey",
+  "template_id": "T03",
+  "template_name": "T03_v12_titanic_radio",
+  "style_season": "S2",
+  "scene_module": "scenes/b57_15.js",
+  "output_filename": "b57_15_How_One_Ignored_Radio_Message_Doomed_The_Titanic.mp4",
+  "scenes": [
+    {
+      "narration": "Ten minutes before Titanic hit the iceberg, one angry radio reply sealed its fate.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.06,
+          "gain": 0.68
+        }
+      ]
+    },
+    {
+      "narration": "Less than twenty miles away sat the Californian, completely stopped by a wall of pack ice.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.14,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Its radio operator Cyril Evans urgently signaled Titanic to warn them about the icefield ahead.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "digital_tick",
+          "at": 0.25,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Exhausted from sending rich passengers telegrams, Titanic operator Jack Phillips snapped back — shut up, I am busy.",
+      "is_rehook": true,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.04,
+          "gain": 0.78
+        },
+        {
+          "name": "alert_beep",
+          "at": 0.42,
+          "gain": 0.54
+        }
+      ]
+    },
+    {
+      "narration": "Offended and tired at eleven-thirty at night, Evans switched off his wireless and went to sleep.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "pop",
+          "at": 0.28,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Ten minutes later, Titanic tore open its hull and began blasting desperate S-O-S distress calls.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.1,
+          "gain": 0.72
+        },
+        {
+          "name": "alert_beep",
+          "at": 0.45,
+          "gain": 0.56
+        }
+      ]
+    },
+    {
+      "narration": "The closest rescue ship never heard a single word until sunrise — hours after Titanic vanished.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.16,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "narration": "Afterward, maritime law mandated twenty-four-hour radio watch forever, proving how",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.12,
+          "gain": 0.44
+        }
+      ]
+    }
+  ]
+}
