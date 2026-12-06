@@ -1,0 +1,57 @@
+{
+  "title": "The Pilot Who Landed A Dead Jet On A Racetrack #shorts",
+  "description": "In 1983, a metric-to-pounds math mistake left Air Canada Flight 143 with zero fuel at 41,000 feet—until Captain Bob Pearson glided the Boeing 767 onto a racetrack. #shorts #aviation #history #story",
+  "category": "journey",
+  "template_id": "T02",
+  "template_name": "ricks_clips_3d_v12",
+  "style_season": "S2",
+  "scene_module": "scenes/b57_04_gimli_glider.js",
+  "output_filename": "b57_04_The_Pilot_Who_Landed_A_Dead_Jet_On_A_Racetrack.mp4",
+  "scenes": [
+    {
+      "narration": "In 1983, a passenger jet ran completely dry at forty-one thousand feet over Canada.",
+      "is_rehook": false,
+      "sfx_cues": [{ "name": "sub_drop", "at": 0.06, "gain": 0.68 }]
+    },
+    {
+      "narration": "Before takeoff, ground crew mixed up pounds with kilograms, loading less than half the fuel.",
+      "is_rehook": false,
+      "sfx_cues": [{ "name": "pop", "at": 0.30, "gain": 0.48 }]
+    },
+    {
+      "narration": "Halfway through the flight, both engines flamed out and every cockpit screen went pitch black.",
+      "is_rehook": false,
+      "sfx_cues": [{ "name": "alert_beep", "at": 0.14, "gain": 0.56 }, { "name": "sub_drop", "at": 0.45, "gain": 0.60 }]
+    },
+    {
+      "narration": "No pilot had ever landed a dead Boeing seven-sixty-seven without power.",
+      "is_rehook": false,
+      "sfx_cues": [{ "name": "whoosh", "at": 0.12, "gain": 0.48 }]
+    },
+    {
+      "narration": "Luckily, Captain Bob Pearson flew gliders on weekends and aimed for an old airbase.",
+      "is_rehook": true,
+      "sfx_cues": [{ "name": "sub_drop", "at": 0.04, "gain": 0.76 }, { "name": "whoosh", "at": 0.32, "gain": 0.55 }]
+    },
+    {
+      "narration": "Approaching way too fast, he banked the giant airliner sideways in a wild glider slip.",
+      "is_rehook": false,
+      "sfx_cues": [{ "name": "whoosh", "at": 0.16, "gain": 0.62 }]
+    },
+    {
+      "narration": "Just one tiny surprise — the abandoned runway was now a busy racetrack packed with families.",
+      "is_rehook": false,
+      "sfx_cues": [{ "name": "alert_beep", "at": 0.12, "gain": 0.55 }]
+    },
+    {
+      "narration": "Spectators dove aside as the silent jet skidded onto the asphalt and stopped dead safe.",
+      "is_rehook": false,
+      "sfx_cues": [{ "name": "sub_drop", "at": 0.20, "gain": 0.70 }, { "name": "cash_chime", "at": 0.62, "gain": 0.48 }]
+    },
+    {
+      "narration": "All sixty-nine people walked away unharmed, proving how",
+      "is_rehook": false,
+      "sfx_cues": [{ "name": "whoosh", "at": 0.12, "gain": 0.44 }]
+    }
+  ]
+}

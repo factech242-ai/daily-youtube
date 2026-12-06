@@ -1,0 +1,57 @@
+{
+  "title": "The Conman Who Sold The Eiffel Tower Twice #shorts",
+  "description": "In 1925, smooth-talking conman Victor Lustig posed as a French official and actually sold the Eiffel Tower for scrap metal—then came back to try it a second time. #shorts #history #heist #story",
+  "category": "journey",
+  "template_id": "T05",
+  "template_name": "ricks_clips_3d_v12",
+  "style_season": "S2",
+  "scene_module": "scenes/b57_07_eiffel_conman.js",
+  "output_filename": "b57_07_The_Conman_Who_Sold_The_Eiffel_Tower_Twice.mp4",
+  "scenes": [
+    {
+      "narration": "In 1925, a smooth-talking conman actually sold Paris's Eiffel Tower for scrap metal.",
+      "is_rehook": false,
+      "sfx_cues": [{ "name": "sub_drop", "at": 0.06, "gain": 0.68 }]
+    },
+    {
+      "narration": "Victor Lustig read a newspaper claiming the rusty landmark cost Paris a fortune to paint.",
+      "is_rehook": false,
+      "sfx_cues": [{ "name": "pop", "at": 0.25, "gain": 0.46 }]
+    },
+    {
+      "narration": "Forging official government letters, he invited six wealthy scrap dealers to a luxury Paris hotel.",
+      "is_rehook": false,
+      "sfx_cues": [{ "name": "whoosh", "at": 0.12, "gain": 0.48 }]
+    },
+    {
+      "narration": "He whispered that Paris was secretly tearing down the tower — and asked for sealed bids.",
+      "is_rehook": false,
+      "sfx_cues": [{ "name": "digital_tick", "at": 0.30, "gain": 0.46 }]
+    },
+    {
+      "narration": "One eager dealer named Andre Poisson wanted the deal so badly he even offered a bribe.",
+      "is_rehook": true,
+      "sfx_cues": [{ "name": "sub_drop", "at": 0.04, "gain": 0.76 }, { "name": "cash_chime", "at": 0.40, "gain": 0.56 }]
+    },
+    {
+      "narration": "Lustig grabbed a suitcase packed with seventy thousand francs and hopped a train to Austria.",
+      "is_rehook": false,
+      "sfx_cues": [{ "name": "whoosh", "at": 0.15, "gain": 0.56 }]
+    },
+    {
+      "narration": "Too humiliated to admit buying the Eiffel Tower, the dealer never even called the police.",
+      "is_rehook": false,
+      "sfx_cues": [{ "name": "pop", "at": 0.30, "gain": 0.48 }]
+    },
+    {
+      "narration": "Seeing zero headlines, Lustig returned to Paris and tried selling the tower a second time.",
+      "is_rehook": false,
+      "sfx_cues": [{ "name": "alert_beep", "at": 0.15, "gain": 0.52 }]
+    },
+    {
+      "narration": "Escaping just before cops arrived, proving how",
+      "is_rehook": false,
+      "sfx_cues": [{ "name": "whoosh", "at": 0.12, "gain": 0.44 }]
+    }
+  ]
+}

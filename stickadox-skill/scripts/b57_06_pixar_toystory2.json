@@ -1,0 +1,57 @@
+{
+  "title": "How One Command Almost Deleted Toy Story 2 Forever #shorts",
+  "description": "In 1998, one accidental Linux command wiped 90% of Toy Story 2 from Pixar's servers—and the entire film was saved by a mom's home backup computer. #shorts #pixar #tech #story",
+  "category": "tech_explainer",
+  "template_id": "T04",
+  "template_name": "ricks_clips_3d_v12",
+  "style_season": "S2",
+  "scene_module": "scenes/b57_06_pixar_toystory2.js",
+  "output_filename": "b57_06_How_One_Command_Almost_Deleted_Toy_Story_2_Forever.mp4",
+  "scenes": [
+    {
+      "narration": "In 1998, one tiny typo nearly erased Toy Story 2 from existence in seconds.",
+      "is_rehook": false,
+      "sfx_cues": [{ "name": "sub_drop", "at": 0.06, "gain": 0.68 }]
+    },
+    {
+      "narration": "A Pixar engineer typed a cleanup command in the wrong master folder and hit enter.",
+      "is_rehook": false,
+      "sfx_cues": [{ "name": "digital_tick", "at": 0.28, "gain": 0.52 }]
+    },
+    {
+      "narration": "Across the studio, animators watched Woody's hat, boots, and entire 3D scenes vanish live.",
+      "is_rehook": false,
+      "sfx_cues": [{ "name": "alert_beep", "at": 0.14, "gain": 0.55 }, { "name": "whoosh", "at": 0.45, "gain": 0.52 }]
+    },
+    {
+      "narration": "Engineers sprinted to pull the server plugs, but ninety percent of the movie was gone.",
+      "is_rehook": false,
+      "sfx_cues": [{ "name": "sub_drop", "at": 0.20, "gain": 0.66 }]
+    },
+    {
+      "narration": "Then came the real nightmare — Pixar's backup tape drive had silently failed weeks earlier.",
+      "is_rehook": true,
+      "sfx_cues": [{ "name": "sub_drop", "at": 0.04, "gain": 0.78 }, { "name": "alert_beep", "at": 0.35, "gain": 0.56 }]
+    },
+    {
+      "narration": "A whole year of work by over a hundred artists looked completely dead forever.",
+      "is_rehook": false,
+      "sfx_cues": [{ "name": "whoosh", "at": 0.12, "gain": 0.48 }]
+    },
+    {
+      "narration": "Until technical director Galyn Susman remembered she had a full home copy for maternity leave.",
+      "is_rehook": false,
+      "sfx_cues": [{ "name": "pop", "at": 0.25, "gain": 0.50 }]
+    },
+    {
+      "narration": "They wrapped her desktop tower in blankets, buckled it in, and restored the entire movie.",
+      "is_rehook": false,
+      "sfx_cues": [{ "name": "cash_chime", "at": 0.30, "gain": 0.56 }]
+    },
+    {
+      "narration": "Saving a five hundred million dollar classic, proving how",
+      "is_rehook": false,
+      "sfx_cues": [{ "name": "whoosh", "at": 0.12, "gain": 0.44 }]
+    }
+  ]
+}

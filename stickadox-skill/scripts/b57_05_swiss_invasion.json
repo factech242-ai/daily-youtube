@@ -1,0 +1,57 @@
+{
+  "title": "Why Switzerland Accidentally Invaded Its Neighbor 3 Times #shorts",
+  "description": "In 2007, 170 armed Swiss soldiers got lost in a rainy Alpine storm and accidentally marched a mile into peaceful Liechtenstein—for the third time. #shorts #history #geography #story",
+  "category": "quick_facts",
+  "template_id": "T03",
+  "template_name": "ricks_clips_3d_v12",
+  "style_season": "S2",
+  "scene_module": "scenes/b57_05_swiss_invasion.js",
+  "output_filename": "b57_05_Why_Switzerland_Accidentally_Invaded_Its_Neighbor_3_Times.mp4",
+  "scenes": [
+    {
+      "narration": "In 2007, one hundred seventy armed Swiss soldiers accidentally invaded their tiny neighbor.",
+      "is_rehook": false,
+      "sfx_cues": [{ "name": "sub_drop", "at": 0.06, "gain": 0.66 }]
+    },
+    {
+      "narration": "During a pitch-black rainy mountain march, heavy fog swallowed every single trail marker.",
+      "is_rehook": false,
+      "sfx_cues": [{ "name": "whoosh", "at": 0.12, "gain": 0.50 }]
+    },
+    {
+      "narration": "Trusting a soaked map, the platoon marched straight past the unmarked border into Liechtenstein.",
+      "is_rehook": false,
+      "sfx_cues": [{ "name": "pop", "at": 0.25, "gain": 0.46 }]
+    },
+    {
+      "narration": "They hiked a full mile past cozy villages before realizing the street signs looked unfamiliar.",
+      "is_rehook": false,
+      "sfx_cues": [{ "name": "digital_tick", "at": 0.35, "gain": 0.45 }]
+    },
+    {
+      "narration": "Even funnier — Liechtenstein abolished its own army in 1868, so nobody even noticed them.",
+      "is_rehook": true,
+      "sfx_cues": [{ "name": "sub_drop", "at": 0.04, "gain": 0.74 }, { "name": "pop", "at": 0.40, "gain": 0.48 }]
+    },
+    {
+      "narration": "Realizing their mistake, the embarrassed troops spun around and jogged quietly back to Switzerland.",
+      "is_rehook": false,
+      "sfx_cues": [{ "name": "whoosh", "at": 0.14, "gain": 0.52 }]
+    },
+    {
+      "narration": "The next morning, Swiss generals phoned Liechtenstein to apologize for the accidental invasion.",
+      "is_rehook": false,
+      "sfx_cues": [{ "name": "alert_beep", "at": 0.15, "gain": 0.46 }]
+    },
+    {
+      "narration": "Liechtenstein's leaders just laughed it off — after all, Switzerland had already done it twice before.",
+      "is_rehook": false,
+      "sfx_cues": [{ "name": "cash_chime", "at": 0.28, "gain": 0.52 }]
+    },
+    {
+      "narration": "All because one foggy night erased a border line, proving how",
+      "is_rehook": false,
+      "sfx_cues": [{ "name": "whoosh", "at": 0.12, "gain": 0.44 }]
+    }
+  ]
+}

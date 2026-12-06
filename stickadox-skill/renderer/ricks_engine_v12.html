@@ -627,6 +627,39 @@ function drawCinemaCharacter(c, baseOpts = {}, anim = {}) {
       c.fillStyle = '#334155'; c.fillRect(-22, -26, 44, 6); c.fillRect(-22, -12, 36, 5);
       c.strokeStyle = '#DC2626'; c.lineWidth = 4;
       c.beginPath(); c.ellipse(2, 10, 22, 11, 0, 0, Math.PI * 2); c.stroke();
+    } else if (heldProp === 'briefcase') {
+      c.fillStyle = '#78350F'; c.strokeStyle = ink; c.lineWidth = 5;
+      c.beginPath(); c.roundRect(-42, -16, 84, 58, 8); c.fill(); c.stroke();
+      c.strokeStyle = ink; c.lineWidth = 6;
+      c.beginPath(); c.roundRect(-16, -30, 32, 16, 5); c.stroke();
+      c.fillStyle = '#FACC15'; c.fillRect(-26, -4, 14, 10); c.fillRect(12, -4, 14, 10);
+      c.fillStyle = '#22C55E'; c.font = '900 22px "Montserrat","DejaVu Sans",sans-serif'; c.textAlign = 'center';
+      c.fillText('$$$', 0, 28);
+    } else if (heldProp === 'pc_tower') {
+      c.fillStyle = '#E7E5E4'; c.strokeStyle = ink; c.lineWidth = 5;
+      c.beginPath(); c.roundRect(-34, -48, 68, 92, 6); c.fill(); c.stroke();
+      c.fillStyle = '#57534E'; c.fillRect(-24, -34, 48, 12); c.fillRect(-24, -14, 48, 10);
+      c.fillStyle = '#22C55E'; c.beginPath(); c.arc(16, 22, 6, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#2563EB'; c.font = '900 11px "DejaVu Sans",sans-serif'; c.textAlign = 'center';
+      c.fillText('TOY 2', 0, 34);
+    } else if (heldProp === 'compass_map') {
+      c.rotate(-0.10);
+      c.fillStyle = '#FEF3C7'; c.strokeStyle = ink; c.lineWidth = 4.5;
+      c.beginPath(); c.roundRect(-42, -34, 84, 68, 4); c.fill(); c.stroke();
+      c.strokeStyle = '#15803D'; c.lineWidth = 4;
+      c.beginPath(); c.moveTo(-28, 16); c.quadraticCurveTo(0, -18, 28, 6); c.stroke();
+      c.fillStyle = '#DC2626'; c.font = '900 26px "DejaVu Sans",sans-serif'; c.textAlign = 'center';
+      c.fillText('?', 0, 10);
+    } else if (heldProp === 'flag') {
+      c.rotate(-0.22);
+      c.strokeStyle = ink; c.lineWidth = 7;
+      c.beginPath(); c.moveTo(0, 36); c.lineTo(0, -68); c.stroke();
+      c.fillStyle = '#F8FAFC'; c.strokeStyle = ink; c.lineWidth = 4.5;
+      c.fillRect(0, -68, 66, 44); c.strokeRect(0, -68, 66, 44);
+      c.fillStyle = '#111827';
+      for (let r = 0; r < 2; r++) for (let col = 0; col < 3; col++) {
+        if ((r + col) % 2 === 0) c.fillRect(col * 22, -68 + r * 22, 22, 22);
+      }
     }
     c.restore();
   }
@@ -770,6 +803,58 @@ function drawCinemaCharacter(c, baseOpts = {}, anim = {}) {
     // Shiny black visor
     c.fillStyle = '#0F172A'; c.strokeStyle = ink; c.lineWidth = 6.5;
     c.beginPath(); c.ellipse(cx + turnClamped * 36, headY - 42, 106, 15, turnClamped * 0.08, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.restore();
+  } else if (hatStyle === 'army_helmet') {
+    // Classic rounded olive Swiss military helmet with red/white cross badge!
+    c.save();
+    c.fillStyle = hatColor || '#4D5D3B'; c.strokeStyle = ink; c.lineWidth = 8;
+    c.beginPath();
+    c.arc(cx, headY - 22, hRx + 10, Math.PI * 1.04, -0.04 * Math.PI);
+    c.lineTo(cx + hRx + 16, headY - 12);
+    c.quadraticCurveTo(cx, headY - 34, cx - hRx - 16, headY - 12);
+    c.closePath(); c.fill(); c.stroke();
+    // Tiny Swiss red square + white cross badge!
+    c.fillStyle = '#DC2626'; c.strokeStyle = ink; c.lineWidth = 3;
+    c.fillRect(faceX - 14, headY - 82, 28, 28); c.strokeRect(faceX - 14, headY - 82, 28, 28);
+    c.fillStyle = '#FFFFFF';
+    c.fillRect(faceX - 4, headY - 77, 8, 18); c.fillRect(faceX - 9, headY - 72, 18, 8);
+    c.restore();
+  } else if (hatStyle === 'top_hat') {
+    // 1925 Parisian Conman Tall Silk Top Hat with gold ribbon!
+    c.save();
+    const hShift = turnClamped * 10;
+    c.fillStyle = hatColor || '#111827'; c.strokeStyle = ink; c.lineWidth = 7.5;
+    c.beginPath();
+    c.roundRect(cx - 72 + hShift, headY - 168, 144, 118, 12); c.fill(); c.stroke();
+    c.fillStyle = hatAccent || '#DC2626';
+    c.fillRect(cx - 70 + hShift, headY - 74, 140, 20);
+    c.fillStyle = hatColor || '#111827';
+    c.beginPath(); c.ellipse(cx + hShift, headY - 52, 118, 18, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.restore();
+  } else if (hatStyle === 'beret') {
+    // Classic Parisian Artist/Dealer Beret!
+    c.save();
+    c.fillStyle = hatColor || '#7F1D1D'; c.strokeStyle = ink; c.lineWidth = 7;
+    c.beginPath();
+    c.ellipse(cx - 10 + turnClamped * 12, headY - 72, 108, 38, -0.14, 0, Math.PI * 2);
+    c.fill(); c.stroke();
+    c.beginPath(); c.moveTo(cx - 12, headY - 106); c.lineTo(cx - 6, headY - 122); c.stroke();
+    c.restore();
+  } else if (hatStyle === 'pilot_cap') {
+    // Airline Captain Navy Peaked Cap with Gold Wings!
+    c.save();
+    const hShift = turnClamped * 12;
+    c.fillStyle = '#0F172A'; c.strokeStyle = ink; c.lineWidth = 7.5;
+    c.beginPath();
+    c.moveTo(cx - 98, headY - 50);
+    c.quadraticCurveTo(cx - 126 + hShift, headY - 118, cx + hShift, headY - 130);
+    c.quadraticCurveTo(cx + 126 + hShift, headY - 118, cx + 98, headY - 50);
+    c.closePath(); c.fill(); c.stroke();
+    // Gold airline wings emblem
+    c.fillStyle = '#FACC15'; c.strokeStyle = ink; c.lineWidth = 3;
+    c.beginPath(); c.roundRect(faceX - 28, headY - 82, 56, 16, 6); c.fill(); c.stroke();
+    c.fillStyle = '#111827'; c.strokeStyle = ink; c.lineWidth = 6.5;
+    c.beginPath(); c.ellipse(cx + turnClamped * 34, headY - 40, 108, 16, turnClamped * 0.08, 0, Math.PI * 2); c.fill(); c.stroke();
     c.restore();
   }
 
