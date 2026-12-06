@@ -1,0 +1,105 @@
+{
+  "title": "How Bubble Wrap Started As Failed 3D Wallpaper #shorts",
+  "description": "In 1957, engineers Alfred Fielding and Marc Chavannes sealed two shower curtains together to invent trendy 3D plastic wallpaper—nobody bought it until IBM used it to ship delicate computers. #shorts #history #invention #facts",
+  "category": "quick_facts",
+  "template_id": "T07",
+  "template_name": "T07_v12_bubble_wrap",
+  "style_season": "S2",
+  "scene_module": "scenes/b57_39.js",
+  "output_filename": "b57_39_How_Bubble_Wrap_Started_As_Failed_3D_Wallpaper.mp4",
+  "scenes": [
+    {
+      "narration": "Bubble Wrap was invented in 1957 to be trendy textured plastic wallpaper for living rooms.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.06,
+          "gain": 0.64
+        }
+      ]
+    },
+    {
+      "narration": "Engineers Alfred Fielding and Marc Chavannes ran two shower curtains through a heat-sealing machine in a garage.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.14,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Trapping neat rows of air bubbles inside, they pitched it to decorators as futuristic 3-D wallpaper.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "pop",
+          "at": 0.28,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Total disaster — nobody wanted squeaky plastic curtains glued onto their dining room walls.",
+      "is_rehook": true,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.04,
+          "gain": 0.74
+        },
+        {
+          "name": "alert_beep",
+          "at": 0.36,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Desperate, they tried selling it as greenhouse insulation — which flopped completely too.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "pop",
+          "at": 0.28,
+          "gain": 0.46
+        }
+      ]
+    },
+    {
+      "narration": "Then in 1960, I-B-M launched a delicate new mainframe computer and desperately needed shock-absorbing packing material.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "cash_chime",
+          "at": 0.32,
+          "gain": 0.54
+        }
+      ]
+    },
+    {
+      "narration": "Wrapped in air-cushioned plastic, every computer arrived unbroken — launching a multi-billion-dollar shipping empire.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "cash_chime",
+          "at": 0.28,
+          "gain": 0.56
+        }
+      ]
+    },
+    {
+      "narration": "Plus giving humanity its favorite stress toy to pop forever, proving how",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.12,
+          "gain": 0.44
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "title": "How One Guy Made Millions Selling Ordinary Pet Rocks #shorts",
+  "description": "In 1975, advertising writer Gary Dahl bought smooth Mexican beach stones for a penny each, boxed them with breathing holes and a comedy training manual, and sold 1.5 million Pet Rocks in six months. #shorts #business #history #facts",
+  "category": "quick_facts",
+  "template_id": "T09",
+  "template_name": "T09_v12_pet_rock_1975",
+  "style_season": "S2",
+  "scene_module": "scenes/b57_41.js",
+  "output_filename": "b57_41_How_One_Guy_Made_Millions_Selling_Ordinary_Pet_Rocks.mp4",
+  "scenes": [
+    {
+      "narration": "In 1975, one guy became an instant millionaire selling literal rocks in cardboard boxes.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.06,
+          "gain": 0.66
+        }
+      ]
+    },
+    {
+      "narration": "At a California bar, ad writer Gary Dahl listened to friends complain about messy, expensive pets.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.14,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "He joked that the ultimate pet was a rock — never eats, never barks, and never dies.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "pop",
+          "at": 0.28,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Everyone laughed so hard that Dahl bought smooth beach stones for one penny each and launched the Pet Rock.",
+      "is_rehook": true,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.04,
+          "gain": 0.74
+        },
+        {
+          "name": "cash_chime",
+          "at": 0.36,
+          "gain": 0.56
+        }
+      ]
+    },
+    {
+      "narration": "The real genius was packaging — a pet carrier with breathing holes, straw bedding, and a thirty-two-page comedy manual.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "pop",
+          "at": 0.28,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "It taught owners how to train their rock to sit, stay, and roll over down steep hills.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "cash_chime",
+          "at": 0.28,
+          "gain": 0.52
+        }
+      ]
+    },
+    {
+      "narration": "By Christmas, America went crazy — buying one point five million rocks at four dollars each in six months.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "cash_chime",
+          "at": 0.24,
+          "gain": 0.58
+        }
+      ]
+    },
+    {
+      "narration": "Proving great marketing can literally sell gravel for millions, showing how",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.12,
+          "gain": 0.44
+        }
+      ]
+    }
+  ]
+}

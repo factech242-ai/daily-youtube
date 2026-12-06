@@ -1,0 +1,105 @@
+{
+  "title": "How 28,000 Lost Rubber Ducks Mapped Earth’s Oceans #shorts",
+  "description": "In 1992, a Pacific storm knocked a cargo crate overboard, spilling 28,800 plastic bath toys into the sea—allowing oceanographers to map global ocean currents for over 15 years. #shorts #science #ocean #facts",
+  "category": "tech_explainer",
+  "template_id": "T10",
+  "template_name": "T10_v12_rubber_ducks_ocean",
+  "style_season": "S2",
+  "scene_module": "scenes/b57_42.js",
+  "output_filename": "b57_42_How_28000_Lost_Rubber_Ducks_Mapped_Earths_Oceans.mp4",
+  "scenes": [
+    {
+      "narration": "In 1992, twenty-eight thousand lost rubber ducks accidentally mapped Earths hidden ocean currents.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.06,
+          "gain": 0.66
+        }
+      ]
+    },
+    {
+      "narration": "During a fierce Pacific storm, a massive cargo ship lost a steel container sailing from Hong Kong.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.3,
+          "gain": 0.64
+        }
+      ]
+    },
+    {
+      "narration": "Crashing open underwater, the box unleashed twenty-eight thousand eight hundred bright plastic bath toys into the waves.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "pop",
+          "at": 0.28,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "narration": "Instead of viewing it as trash, oceanographer Curtis Ebbesmeyer turned the floating fleet into a dream science experiment.",
+      "is_rehook": true,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.04,
+          "gain": 0.74
+        },
+        {
+          "name": "cash_chime",
+          "at": 0.36,
+          "gain": 0.52
+        }
+      ]
+    },
+    {
+      "narration": "Asking beachcombers worldwide to report every duck, he tracked them drifting to Alaska, Japan, and Hawaii.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.14,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "narration": "Thousands even froze into Arctic sea ice, crossed the North Pole, and washed up in Scotland fifteen years later.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "pop",
+          "at": 0.28,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Those indestructible toys proved how fast giant ocean gyres circulate plastic across every single sea.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "digital_tick",
+          "at": 0.26,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Turning one stormy shipping spill into oceanographys cutest breakthrough, proving how",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.12,
+          "gain": 0.44
+        }
+      ]
+    }
+  ]
+}

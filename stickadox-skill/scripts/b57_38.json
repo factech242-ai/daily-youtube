@@ -1,0 +1,105 @@
+{
+  "title": "Why Sweden Switched Driving Sides Overnight In 1967 #shorts",
+  "description": "On September 3, 1967, Sweden pulled off “Dagen H”—stopping every car in the nation at 4:50 AM so the entire country could switch from driving on the left to the right at 5:00 AM sharp. #shorts #history #sweden #facts",
+  "category": "quick_facts",
+  "template_id": "T06",
+  "template_name": "T06_v12_sweden_dagen_h",
+  "style_season": "S2",
+  "scene_module": "scenes/b57_38.js",
+  "output_filename": "b57_38_Why_Sweden_Switched_Driving_Sides_Overnight_In_1967.mp4",
+  "scenes": [
+    {
+      "narration": "In 1967, the entire country of Sweden switched which side of the road they drove on overnight.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.06,
+          "gain": 0.66
+        }
+      ]
+    },
+    {
+      "narration": "For decades, Sweden drove on the left even though Norway, Finland, and ninety percent of Swedish cars were built for the right.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.14,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Head-on passing crashes skyrocketed — so the government scheduled September third at five A-M as H-Day.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "alert_beep",
+          "at": 0.28,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "narration": "At four-fifty A-M, a nationwide radio countdown ordered every driver on every highway to come to a dead stop.",
+      "is_rehook": true,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.04,
+          "gain": 0.76
+        },
+        {
+          "name": "alert_beep",
+          "at": 0.36,
+          "gain": 0.52
+        }
+      ]
+    },
+    {
+      "narration": "Carefully crawling across the yellow line, every car lined up on the right side waiting for the green signal.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.16,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "narration": "Over three hundred sixty thousand road signs were uncovered at once while cities briefly jammed in total confusion.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "pop",
+          "at": 0.25,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Shockingly, drivers were so ultra-careful that traffic accidents actually plummeted the very next day.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "cash_chime",
+          "at": 0.3,
+          "gain": 0.54
+        }
+      ]
+    },
+    {
+      "narration": "Pulling off historys boldest nationwide traffic flip without a single fatality, proving how",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.12,
+          "gain": 0.44
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "title": "How A Ship Cat Survived Three Sunken Warships In WWII #shorts",
+  "description": "During WWII, a ship’s cat nicknamed Unsinkable Sam survived the sinking of the German battleship Bismarck, the British destroyer HMS Cossack, and the carrier HMS Ark Royal—before retiring peacefully on land. #shorts #history #ww2 #cats",
+  "category": "journey",
+  "template_id": "T08",
+  "template_name": "T08_v12_unsinkable_sam",
+  "style_season": "S2",
+  "scene_module": "scenes/b57_40.js",
+  "output_filename": "b57_40_How_A_Ship_Cat_Survived_Three_Sunken_Warships_In_WWII.mp4",
+  "scenes": [
+    {
+      "narration": "During World War Two, one ship cat survived the sinking of three different giant warships.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.06,
+          "gain": 0.66
+        }
+      ]
+    },
+    {
+      "narration": "In May 1941, he first sailed aboard Germanys massive battleship Bismarck until British torpedoes sank it.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.34,
+          "gain": 0.68
+        }
+      ]
+    },
+    {
+      "narration": "Hours later, British sailors spotted a soaked black-and-white cat clinging calmly to a floating plank.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "pop",
+          "at": 0.28,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "They adopted him onto destroyer H-M-S Cossack — which got torpedoed five months later, yet the cat survived again.",
+      "is_rehook": true,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.04,
+          "gain": 0.76
+        },
+        {
+          "name": "alert_beep",
+          "at": 0.36,
+          "gain": 0.52
+        }
+      ]
+    },
+    {
+      "narration": "Now nicknamed Unsinkable Sam, he transferred straight onto the massive aircraft carrier H-M-S Ark Royal.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.14,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "narration": "Just three weeks later, a U-boat torpedo sank Ark Royal too — and rescuers found Sam perched angrily on driftwood.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.3,
+          "gain": 0.68
+        }
+      ]
+    },
+    {
+      "narration": "Deciding his sea luck had been tested enough, the Navy retired Sam safely to a cozy home in Belfast.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "cash_chime",
+          "at": 0.28,
+          "gain": 0.54
+        }
+      ]
+    },
+    {
+      "narration": "Living happily until 1955 with six lives still left, proving how",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.12,
+          "gain": 0.44
+        }
+      ]
+    }
+  ]
+}
