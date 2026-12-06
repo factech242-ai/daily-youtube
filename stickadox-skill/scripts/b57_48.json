@@ -1,0 +1,105 @@
+{
+  "title": "Why A Brand-New Island Appeared Overnight Near Iceland #shorts",
+  "description": "In November 1963, fishermen near Iceland watched an underwater volcano blast a brand-new island called Surtsey out of the ocean overnight—now strictly off-limits to humans so scientists can watch life begin. #shorts #science #nature #volcano",
+  "category": "journey",
+  "template_id": "T06",
+  "template_name": "T06_v12_surtsey_island",
+  "style_season": "S2",
+  "scene_module": "scenes/b57_48.js",
+  "output_filename": "b57_48_Why_A_Brand_New_Island_Appeared_Overnight_Near_Iceland.mp4",
+  "scenes": [
+    {
+      "narration": "In 1963, fishermen near Iceland watched a brand-new island rise straight out of empty ocean.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.06,
+          "gain": 0.68
+        }
+      ]
+    },
+    {
+      "narration": "At seven A-M on November fourteenth, a trawler crew smelled sulfur and thought another boat was burning.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.14,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Sailing closer, they froze in awe as black ash and lightning erupted four miles straight into the sky.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.3,
+          "gain": 0.7
+        }
+      ]
+    },
+    {
+      "narration": "An unseen volcano four hundred feet underwater was blasting boiling lava that cooled into solid rock overnight.",
+      "is_rehook": true,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.04,
+          "gain": 0.78
+        },
+        {
+          "name": "whoosh",
+          "at": 0.32,
+          "gain": 0.56
+        }
+      ]
+    },
+    {
+      "narration": "By the next morning, a brand-new smoking island stood thirty feet tall — soon named Surtsey.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "pop",
+          "at": 0.28,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "narration": "Iceland immediately banned all tourists forever so scientists could watch untouched nature colonize bare rock.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "alert_beep",
+          "at": 0.24,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Over decades, birds carried seeds, moss sprouted, and seals arrived — creating a real-life living laboratory.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "cash_chime",
+          "at": 0.28,
+          "gain": 0.54
+        }
+      ]
+    },
+    {
+      "narration": "Showing exactly how life conquers brand-new land on Earth, proving how",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.12,
+          "gain": 0.44
+        }
+      ]
+    }
+  ]
+}

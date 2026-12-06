@@ -1,0 +1,105 @@
+{
+  "title": "How A Spelling Typo Accidentally Named Google Forever #shorts",
+  "description": "In 1997, Stanford students Larry Page and Sergey Brin wanted to name their search engine “Googol,” but a classmate misspelled it as “google.com” while checking domains—creating a trillion-dollar brand. #shorts #tech #google #facts",
+  "category": "tech_explainer",
+  "template_id": "T01",
+  "template_name": "T01_v12_google_typo",
+  "style_season": "S2",
+  "scene_module": "scenes/b57_43.js",
+  "output_filename": "b57_43_How_A_Spelling_Typo_Accidentally_Named_Google_Forever.mp4",
+  "scenes": [
+    {
+      "narration": "One of the most valuable company names on Earth exists only because a student couldnt spell.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.06,
+          "gain": 0.66
+        }
+      ]
+    },
+    {
+      "narration": "In 1997, Stanford grad students Larry Page and Sergey Brin had originally named their search engine BackRub.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.14,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Realizing that sounded terrible, they brainstormed a math word — Googol, meaning one followed by a hundred zeros.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "pop",
+          "at": 0.28,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Classmate Sean Anderson raced to check if the website was free — but accidentally typed G-O-O-G-L-E instead.",
+      "is_rehook": true,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.04,
+          "gain": 0.76
+        },
+        {
+          "name": "pop",
+          "at": 0.4,
+          "gain": 0.52
+        }
+      ]
+    },
+    {
+      "narration": "Seeing google dot com was wide open, Larry Page liked the misspelled version even better and registered it immediately.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "cash_chime",
+          "at": 0.3,
+          "gain": 0.54
+        }
+      ]
+    },
+    {
+      "narration": "A year later, an angel investor even wrote their first hundred-thousand-dollar check out to Google before it existed.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "cash_chime",
+          "at": 0.28,
+          "gain": 0.54
+        }
+      ]
+    },
+    {
+      "narration": "Today that accidental six-letter typo powers billions of searches daily and became an official dictionary verb.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.14,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Turning one college spelling mistake into a two-trillion-dollar giant, proving how",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.12,
+          "gain": 0.44
+        }
+      ]
+    }
+  ]
+}

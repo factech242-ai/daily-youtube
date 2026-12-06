@@ -1,0 +1,105 @@
+{
+  "title": "How WD-40 Got Its Famous Name From 39 Failures #shorts",
+  "description": "In 1953, a three-person team in San Diego failed 39 times trying to prevent rust on Atlas space rockets—until Water Displacement 40th formula succeeded and became WD-40. #shorts #science #space #tech",
+  "category": "tech_explainer",
+  "template_id": "T05",
+  "template_name": "T05_v12_wd40_rockets",
+  "style_season": "S2",
+  "scene_module": "scenes/b57_47.js",
+  "output_filename": "b57_47_How_WD_40_Got_Its_Famous_Name_From_39_Failures.mp4",
+  "scenes": [
+    {
+      "narration": "That blue can of W-D-40 in your garage was originally invented to protect space rockets.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.06,
+          "gain": 0.66
+        }
+      ]
+    },
+    {
+      "narration": "In 1953, three chemists in a tiny San Diego lab were hired to stop corrosion on Atlas missiles.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.14,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "The rockets outer metal skin was balloon-thin, so even tiny moisture droplets caused dangerous rust.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "alert_beep",
+          "at": 0.28,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "They mixed chemical batch after batch — failing thirty-nine times straight until attempt forty finally worked.",
+      "is_rehook": true,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.04,
+          "gain": 0.76
+        },
+        {
+          "name": "cash_chime",
+          "at": 0.38,
+          "gain": 0.54
+        }
+      ]
+    },
+    {
+      "narration": "Inside their lab notebook they wrote W-D-40 — short for Water Displacement, fortieth formula.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "pop",
+          "at": 0.28,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "It worked so magically that aerospace factory workers started secretly smuggling cans home for squeaky doors.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "pop",
+          "at": 0.26,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "narration": "Spotting the thefts, the founders put it in aerosol cans — and today it sits in four out of five homes.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "cash_chime",
+          "at": 0.28,
+          "gain": 0.56
+        }
+      ]
+    },
+    {
+      "narration": "Never even patented so the secret recipe stays locked in a bank vault, proving how",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.12,
+          "gain": 0.44
+        }
+      ]
+    }
+  ]
+}

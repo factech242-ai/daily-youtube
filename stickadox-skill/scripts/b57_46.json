@@ -1,0 +1,105 @@
+{
+  "title": "Why Greenland Is Covered In Ice And Iceland Is Green #shorts",
+  "description": "Around 982 AD, exiled Viking Erik the Red discovered a massive frozen island and pulled history’s first real-estate marketing scam—naming it “Greenland” to lure settlers away from lush Iceland. #shorts #history #geography #vikings",
+  "category": "quick_facts",
+  "template_id": "T04",
+  "template_name": "T04_v12_greenland_iceland",
+  "style_season": "S2",
+  "scene_module": "scenes/b57_46.js",
+  "output_filename": "b57_46_Why_Greenland_Is_Covered_In_Ice_And_Iceland_Is_Green.mp4",
+  "scenes": [
+    {
+      "narration": "Greenland is eighty percent solid ice while Iceland is lush green — because of a Viking real-estate scam.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.06,
+          "gain": 0.66
+        }
+      ]
+    },
+    {
+      "narration": "Around the year 982, Viking explorer Erik the Red got exiled from Iceland for three years after a deadly feud.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.14,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Sailing west through freezing fog, he reached a gigantic white island buried under a two-mile-thick ice sheet.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.18,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "narration": "Desperate to recruit settlers when his exile ended, Erik pulled historys earliest marketing trick — naming it Greenland.",
+      "is_rehook": true,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.04,
+          "gain": 0.76
+        },
+        {
+          "name": "cash_chime",
+          "at": 0.36,
+          "gain": 0.52
+        }
+      ]
+    },
+    {
+      "narration": "According to Icelandic sagas, he literally said people would sail there faster if the place had a pretty name.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "pop",
+          "at": 0.28,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "It worked — twenty-five Viking longships packed with families followed him straight into the Arctic chill.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.16,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "narration": "Meanwhile, early Norse sailors had named warmer, greener Iceland after spotting floating winter drift ice in one fjord.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "pop",
+          "at": 0.28,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Leaving maps swapped backwards for over a thousand years, proving how",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.12,
+          "gain": 0.44
+        }
+      ]
+    }
+  ]
+}

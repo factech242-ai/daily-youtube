@@ -1,0 +1,105 @@
+{
+  "title": "How Super Glue Was Invented By Mistake Twice #shorts",
+  "description": "Kodak chemist Harry Coover rejected cyanoacrylate in 1942 because it stuck to everything—until his team accidentally glued two expensive prisms permanently together in 1951, birthing Super Glue. #shorts #science #invention #facts",
+  "category": "quick_facts",
+  "template_id": "T03",
+  "template_name": "T03_v12_super_glue_twice",
+  "style_season": "S2",
+  "scene_module": "scenes/b57_45.js",
+  "output_filename": "b57_45_How_Super_Glue_Was_Invented_By_Mistake_Twice.mp4",
+  "scenes": [
+    {
+      "narration": "Super Glue was discovered by total accident — and thrown in the trash — TWICE.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.06,
+          "gain": 0.66
+        }
+      ]
+    },
+    {
+      "narration": "In 1942, Kodak chemist Harry Coover tried inventing crystal-clear plastic lenses for World War Two gunsights.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.14,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "His liquid chemical failed instantly because it glued every beaker, glass slide, and finger solid.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "alert_beep",
+          "at": 0.28,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Annoyed by the sticky mess, Coover dumped the formula in a drawer and forgot it for nine years.",
+      "is_rehook": true,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.04,
+          "gain": 0.74
+        },
+        {
+          "name": "pop",
+          "at": 0.36,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "In 1951, his assistant tested the same compound for jet canopies — and ruined two pricey glass prisms by fusing them forever.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "alert_beep",
+          "at": 0.24,
+          "gain": 0.52
+        }
+      ]
+    },
+    {
+      "narration": "Instead of firing him, Coover finally realized he was holding the strongest instant adhesive ever created.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "cash_chime",
+          "at": 0.3,
+          "gain": 0.54
+        }
+      ]
+    },
+    {
+      "narration": "To prove it on live TV, Coover lifted an entire car hanging from one single drop of Super Glue.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "cash_chime",
+          "at": 0.28,
+          "gain": 0.56
+        }
+      ]
+    },
+    {
+      "narration": "Even saving wounded soldiers in Vietnam as rapid field stitches, proving how",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.12,
+          "gain": 0.44
+        }
+      ]
+    }
+  ]
+}

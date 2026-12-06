@@ -1,0 +1,105 @@
+{
+  "title": "How Chicago Lifted Its Entire City Ten Feet In The Air #shorts",
+  "description": "In the 1850s, Chicago sat on muddy swamp ground with no sewer drainage—so engineers used thousands of synchronized jackscrews to physically lift whole hotels and city blocks 10 feet in the air. #shorts #history #engineering #chicago",
+  "category": "journey",
+  "template_id": "T02",
+  "template_name": "T02_v12_raising_chicago",
+  "style_season": "S2",
+  "scene_module": "scenes/b57_44.js",
+  "output_filename": "b57_44_How_Chicago_Lifted_Its_Entire_City_Ten_Feet_In_The_Air.mp4",
+  "scenes": [
+    {
+      "narration": "In the 1850s, engineers physically lifted the entire city of Chicago ten feet into the air.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.06,
+          "gain": 0.68
+        }
+      ]
+    },
+    {
+      "narration": "Built almost level with Lake Michigan, Chicagos muddy streets could not drain sewage — causing deadly outbreaks.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.14,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Instead of tearing down downtown to dig pipes, engineer Ellis Chesbrough proposed a wild idea.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "pop",
+          "at": 0.28,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "Build the new sewers right on top of the mud, bury them under dirt, and jack up every single building.",
+      "is_rehook": true,
+      "sfx_cues": [
+        {
+          "name": "sub_drop",
+          "at": 0.04,
+          "gain": 0.76
+        },
+        {
+          "name": "pop",
+          "at": 0.38,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "narration": "To hoist the five-story Briggs Hotel, six hundred workers turned six thousand iron jackscrews in perfect unison.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "digital_tick",
+          "at": 0.25,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "narration": "At every whistle blast, each man gave a quarter turn — lifting thirty-five thousand tons without cracking one window.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "cash_chime",
+          "at": 0.3,
+          "gain": 0.54
+        }
+      ]
+    },
+    {
+      "narration": "Astonishingly, hotel guests kept sleeping and dining inside the whole time while the building rose smoothly beneath them.",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "cash_chime",
+          "at": 0.28,
+          "gain": 0.52
+        }
+      ]
+    },
+    {
+      "narration": "Completing Americas boldest engineering stunt block by block, proving how",
+      "is_rehook": false,
+      "sfx_cues": [
+        {
+          "name": "whoosh",
+          "at": 0.12,
+          "gain": 0.44
+        }
+      ]
+    }
+  ]
+}
