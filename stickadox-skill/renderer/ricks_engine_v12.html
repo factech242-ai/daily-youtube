@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>FACTECK v12.0 — Rick's Clips True Story Cinema Engine</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px; height: 1920px; overflow: hidden;
+    background: #0b1220;
+    font-family: 'Montserrat', 'DejaVu Sans', system-ui, sans-serif;
+  }
+  canvas { display: block; position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  #webgl { z-index: 1; }
+  #composite { z-index: 2; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "/three/three.module.js"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="webgl" width="576" height="1024"></canvas>
+<canvas id="composite" width="1080" height="1920"></canvas>
+
+<script type="module">
+import * as THREE from 'three';
+
+const W = 1080, H = 1920;
+// Sharp 576x1024 WebGL2 pass + high-quality composite blit = 2.1fps single-pass speed & crisp 3D edges!
+const GL_W = 576, GL_H = 1024;
+const webglCanvas = document.getElementById('webgl');
+const compCanvas = document.getElementById('composite');
+const ctx = compCanvas.getContext('2d', { alpha: false });
+
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+const lerp = (a, b, u) => a + (b - a) * u;
+const smoothstep = (e0, e1, x) => { const u = clamp((x - e0) / (e1 - e0), 0, 1); return u * u * (3 - 2 * u); };
+const easeOutCubic = (x) => 1 - Math.pow(1 - clamp(x, 0, 1), 3);
+const easeInCubic = (x) => { const u = clamp(x, 0, 1); return u * u * u; };
+const easeInOutCubic = (x) => { const u = clamp(x, 0, 1); return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
+const easeOutBack = (x) => { const u = clamp(x, 0, 1); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2); };
+
+const renderer = new THREE.WebGLRenderer({
+  canvas: webglCanvas,
+  antialias: false,
+  alpha: false,
+  preserveDrawingBuffer: true,
+  powerPreference: 'high-performance',
+});
+renderer.setSize(GL_W, GL_H, false);
+renderer.setPixelRatio(1);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.24;
+renderer.shadowMap.enabled = false;
+
+// ── 2-Bone Planar IK Helper (Prevents awkward rubbery or backward-folding stick elbows/knees!) ──
+function solveTwoBoneIK(sx, sy, tx, ty, L1, L2, bendDir = 1) {
+  const dx = tx - sx, dy = ty - sy;
+  const dist = Math.max(1, Math.hypot(dx, dy));
+  const maxReach = Math.max(2, L1 + L2 - 2);
+  const minReach = Math.max(2, Math.abs(L1 - L2) + 2);
+  const d = clamp(dist, minReach, maxReach);
+  const cosA = clamp((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d), -1, 1);
+  const baseAng = Math.atan2(dy, dx);
+  const angA = Math.acos(cosA);
+  const elbowAng = baseAng + bendDir * angA;
+  const ex = sx + Math.cos(elbowAng) * L1;
+  const ey = sy + Math.sin(elbowAng) * L1;
+  const hx = sx + (dx / dist) * d;
+  const hy = sy + (dy / dist) * d;
+  return { ex, ey, hx, hy };
+}
+
+// ── FACTECK v12.0 — Rick's Clips True 1:1 Story Character Engine ──
+const CHAR_SCALE = 0.78;
+function drawCinemaCharacter(c, baseOpts = {}, anim = {}) {
+  const cw = 512, ch = 768;
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.clearRect(0, 0, Math.round(cw * CHAR_SCALE), Math.round(ch * CHAR_SCALE));
+  c.scale(CHAR_SCALE, CHAR_SCALE);
+
+  const opts = { ...baseOpts, ...anim };
+  const {
+    // Outfit & Identity
+    shirtColor = '#334155',
+    shirtShade = '#1E293B',
+    stripeColor = null,       // optional inner undershirt / horizontal stripe
+    beltColor = '#111827',
+    hasBelt = true,
+    hasTie = false,
+    tieColor = '#B91C1C',
+    hasButtons = true,
+    epaulets = false,         // gold captain shoulder bars!
+    badgeText = '',
+    hairStyle = 'parted',     // parted | tuft | buzz | none
+    hairColor = '#3B281B',
+    hatStyle = 'none',        // none | captain_cap | beanie | hard_hat | helmet | garrison_cap
+    hatColor = '#1E293B',
+    hatAccent = '#FACC15',
+    glasses = false,
+    sunglasses = false,
+    mustache = false,
+    beard = false,
+    headset = false,
+    // Lighting harmonization with 3D room
+    lightSide = -1,           // -1 = light from upper-left, +1 = light from upper-right
+    rimTint = 'rgba(255,244,214,0.18)',
+    // Expressive Silent Acting State (NO manic 17Hz mouth flapping!)
+    emotion = 'deadpan',      // deadpan | smug | skeptical | happy_closed | wince | wide_shock | teeth_panic | angry | choking | proud | shocked_gasp
+    sweat = false,
+    blush = false,
+    greenTint = 0,            // 0..1 toxic green lighting reflection on white head!
+    // 3/4 Perspective Orientation & Body Language
+    turn = 0,                 // -1 (looking/facing left) .. 0 (front) .. +1 (looking/facing right)
+    eyeLookX = 0,             // extra gaze shift -1..1
+    eyeLookY = 0,             // extra vertical gaze -1..1
+    seated = false,
+    inBoat = false,           // legs bent sitting inside boat/bunk
+    crouch = 0,               // 0..1 knee bend / ducking
+    torsoLean = 0,            // radians (- = lean back/left, + = lean forward/right)
+    headTilt = 0,             // radians
+    // Natural Walk Cycle (explicitly driven by distance/phase — 0 when standing still!)
+    walkPhase = 0,            // radians of stride
+    walkAmp = 0,              // 0 = planted feet, 0..1 = natural walking stride!
+    // Recoil / Blast / Tension
+    recoilX = 0,              // px shift backward
+    tremble = 0,              // 0..1 subtle high-stakes tension tremor (max 2.5px)
+    // Natural 2-Bone IK Arm Poses
+    // Modes: rest | hips | clasp | crossed | salute | point | wave_off | reach | grip_wheel | shield_blast | cover_nose | head_clutch | hold_prop | pull_lever
+    leftArm = 'rest',
+    rightArm = 'rest',
+    leftBlend = 1,
+    rightBlend = 1,
+    leftTarget = null,        // optional [dx, dy] relative to torso center for 'reach' / 'grip_wheel'
+    rightTarget = null,       // optional [dx, dy] relative to torso center
+    pointAngle = -0.25,
+    wheelAngle = 0,           // rotates hands smoothly around a wheel center
+    leverPull = 0,            // 0..1 pulls overhead/side lever down
+    heldProp = null,          // null | 'manual' | 'wrench' | 'coffee' | 'flashlight' | 'megaphone'
+    heldHand = 'right',       // left | right | both
+    t = 0,
+    phaseOffset = 0,
+  } = opts;
+
+  const lt = t + phaseOffset;
+  const ink = '#111318';
+
+  // Very subtle calm organic breathing (only 1.5px) + natural stride bounce ONLY when walking!
+  const breath = Math.sin(lt * 2.2) * 1.5;
+  const strideBob = walkAmp > 0.01 ? Math.abs(Math.sin(walkPhase)) * 12 * walkAmp : 0;
+  const duckY = clamp(crouch, 0, 1) * 38;
+  const tremX = tremble > 0 ? Math.sin(lt * 34) * 2.6 * tremble : 0;
+  const tremY = tremble > 0 ? Math.cos(lt * 40) * 1.8 * tremble : 0;
+
+  // Natural brief eye blink every ~3.2s (disabled during shock/wince/closed-eye emotions)
+  const blinkMod = (lt * 0.31) % 1;
+  const isBlinking = !['wide_shock', 'teeth_panic', 'wince', 'happy_closed', 'choking'].includes(emotion) && blinkMod > 0.968;
+
+  const cx = 256 + recoilX + tremX;
+  const headR = 108;
+  const baseHipY = inBoat ? 565 : 532;
+  const hipY = baseHipY + breath * 0.6 + duckY - strideBob + tremY * 0.4;
+  const torsoH = 216;
+  const torsoTop = hipY - torsoH + 22;
+  const headY = torsoTop - 94 + breath * 0.4 + tremY * 0.6;
+  const footFloorY = 742;
+
+  const turnClamped = clamp(turn, -1, 1);
+  const turnSign = turnClamped >= 0 ? 1 : -1;
+
+  function drawCurvedLimb(sx, sy, ex, ey, hx, hy, w = 15) {
+    c.save();
+    c.strokeStyle = ink;
+    c.lineWidth = w;
+    c.lineCap = 'round';
+    c.lineJoin = 'round';
+    c.beginPath();
+    c.moveTo(sx, sy);
+    c.quadraticCurveTo(ex, ey, hx, hy);
+    c.stroke();
+    c.restore();
+  }
+
+  // ── 1. LEGS (True 2-Bone Stride Walk OR Planted Grounded Stance OR Seated/Boat Pose!) ──
+  if (inBoat) {
+    // Legs tucked cleanly inside boat/raft interior (real 3D rim occlusion!)
+  } else if (!seated) {
+    const legL1 = 112, legL2 = 112;
+    const strideX = Math.sin(walkPhase) * 56 * walkAmp;
+    const liftL = Math.max(0, Math.cos(walkPhase)) * 28 * walkAmp;
+    const liftR = Math.max(0, -Math.cos(walkPhase)) * 28 * walkAmp;
+    const stanceW = 36 + clamp(crouch, 0, 1) * 18;
+
+    // Back leg / Left leg
+    const lFootX = cx - stanceW + strideX;
+    const lFootY = footFloorY - liftL;
+    const lIK = solveTwoBoneIK(cx - 24, hipY, lFootX, lFootY, legL1, legL2, Math.abs(turnClamped) > 0.15 ? -turnSign : 1);
+    drawCurvedLimb(cx - 24, hipY, lIK.ex, lIK.ey, lIK.hx, lIK.hy, 16);
+
+    // Front leg / Right leg
+    const rFootX = cx + stanceW - strideX;
+    const rFootY = footFloorY - liftR;
+    const rIK = solveTwoBoneIK(cx + 24, hipY, rFootX, rFootY, legL1, legL2, Math.abs(turnClamped) > 0.15 ? -turnSign : -1);
+    drawCurvedLimb(cx + 24, hipY, rIK.ex, rIK.ey, rIK.hx, rIK.hy, 16);
+
+    // Crisp cartoon boots/feet aligned with facing direction!
+    const footOff = turnClamped * 10;
+    c.fillStyle = ink;
+    c.beginPath(); c.ellipse(lIK.hx + footOff, lIK.hy + 3, 21, 9, -liftL * 0.008, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.ellipse(rIK.hx + footOff, rIK.hy + 3, 21, 9, liftR * 0.008, 0, Math.PI * 2); c.fill();
+  } else {
+    drawCurvedLimb(cx - 26, hipY, cx - 32, hipY + 66, cx - 28, hipY + 135, 16);
+    drawCurvedLimb(cx + 26, hipY, cx + 32, hipY + 66, cx + 28, hipY + 135, 16);
+  }
+
+  // Pivot upper body organically from hips
+  c.save();
+  c.translate(cx, hipY);
+  c.rotate(torsoLean);
+  c.translate(-cx, -hipY);
+
+  // ── Helper: Solve Natural 2-Bone IK Arm Pose ──
+  function computeArmHand(side, mode) {
+    const s = side === 'left' ? -1 : 1;
+    // Shoulder shifts subtly with 3/4 turn!
+    const shX = cx + s * (60 - Math.abs(turnClamped) * 10) + turnClamped * 14;
+    const shY = torsoTop + 56;
+
+    // Natural relaxed rest + opposing walk swing!
+    const walkSwing = Math.sin(walkPhase + (s < 0 ? Math.PI : 0)) * 38 * walkAmp;
+    const restHX = shX + s * 22 + walkSwing;
+    const restHY = torsoTop + 178 + breath * 0.5 - Math.abs(walkSwing) * 0.15;
+
+    let hx = restHX, hy = restHY;
+    let bendOut = s; // natural outward elbow bend
+    let showMitten = false;
+
+    if (mode === 'hips') {
+      hx = cx + s * 66 + turnClamped * 10;
+      hy = torsoTop + 168;
+      bendOut = s;
+    } else if (mode === 'clasp') {
+      hx = cx + s * 14 + turnClamped * 26;
+      hy = torsoTop + 148;
+      bendOut = s;
+      showMitten = true;
+    } else if (mode === 'crossed') {
+      hx = cx - s * 36 + turnClamped * 18;
+      hy = torsoTop + 114 + (s > 0 ? 10 : -4);
+      bendOut = s;
+    } else if (mode === 'salute') {
+      hx = cx + s * 56 + turnClamped * 24;
+      hy = headY - 58;
+      bendOut = s;
+      showMitten = true;
+    } else if (mode === 'point') {
+      const dir = Math.abs(turnClamped) > 0.2 ? turnSign : s;
+      const len = 142;
+      hx = shX + Math.cos(pointAngle) * len * dir;
+      hy = shY + Math.sin(pointAngle) * len;
+      bendOut = dir;
+      showMitten = true;
+    } else if (mode === 'wave_off') {
+      const wv = Math.sin(lt * 5.2) * 18;
+      const dir = Math.abs(turnClamped) > 0.2 ? turnSign : s;
+      hx = shX + dir * 110;
+      hy = shY - 22 + wv;
+      bendOut = dir;
+      showMitten = true;
+    } else if (mode === 'reach') {
+      const tgt = side === 'left' ? leftTarget : rightTarget;
+      if (tgt) {
+        hx = cx + tgt[0];
+        hy = torsoTop + tgt[1];
+      } else {
+        hx = shX + turnSign * 120;
+        hy = shY - 12;
+      }
+      bendOut = (hx >= shX) ? 1 : -1;
+      showMitten = true;
+    } else if (mode === 'grip_wheel') {
+      // Both hands reach up-forward and wrap cleanly around the 3D red spoked valve wheel!
+      const wcx = cx + turnSign * 144;
+      const wcy = torsoTop + 26;
+      const rad = 46;
+      const ang = wheelAngle + (side === 'left' ? Math.PI * 0.78 : -Math.PI * 0.22);
+      hx = wcx + Math.cos(ang) * rad;
+      hy = wcy + Math.sin(ang) * rad;
+      bendOut = s;
+      showMitten = true;
+    } else if (mode === 'pull_lever') {
+      const pull = clamp(leverPull, 0, 1);
+      hx = shX + turnSign * 112;
+      hy = torsoTop - 24 + pull * 118;
+      bendOut = turnSign;
+      showMitten = true;
+    } else if (mode === 'shield_blast') {
+      // Arms thrown up in front of face defensively!
+      hx = cx + turnClamped * 34 + s * 46;
+      hy = headY + 12 + (s > 0 ? -16 : 8);
+      bendOut = s;
+      showMitten = true;
+    } else if (mode === 'cover_nose') {
+      if (side === 'right') {
+        hx = cx + turnClamped * 36;
+        hy = headY + 34;
+        bendOut = 1;
+        showMitten = true;
+      } else {
+        // Left hand waves away toxic green gas!
+        hx = shX - 96 + Math.sin(lt * 7) * 18;
+        hy = headY + 16;
+        bendOut = -1;
+        showMitten = true;
+      }
+    } else if (mode === 'head_clutch') {
+      hx = cx + s * (headR - 6) + turnClamped * 8;
+      hy = headY - 8;
+      bendOut = s;
+      showMitten = true;
+    } else if (mode === 'hold_prop') {
+      const dir = Math.abs(turnClamped) > 0.2 ? turnSign : s;
+      hx = cx + dir * 88 + (heldHand === 'both' ? s * 18 : 0);
+      hy = torsoTop + 92;
+      bendOut = s;
+      showMitten = true;
+    }
+
+    return { shX, shY, restHX, restHY, hx, hy, bendOut, showMitten };
+  }
+
+  function renderArm(side, mode, blendAmt) {
+    const info = computeArmHand(side, mode);
+    const u = easeInOutCubic(clamp(blendAmt, 0, 1));
+    const tx = lerp(info.restHX, info.hx, u);
+    const ty = lerp(info.restHY, info.hy, u);
+    const ik = solveTwoBoneIK(info.shX, info.shY, tx, ty, 82, 82, info.bendOut);
+    drawCurvedLimb(info.shX, info.shY, ik.ex, ik.ey, ik.hx, ik.hy, 14.5);
+    if (info.showMitten && u > 0.25) {
+      c.fillStyle = ink;
+      c.beginPath(); c.arc(ik.hx, ik.hy, 10.5, 0, Math.PI * 2); c.fill();
+    }
+    return ik;
+  }
+
+  // Determine back vs front arm layering based on 3/4 turn!
+  const backSide = turnClamped >= 0 ? 'left' : 'right';
+  const frontSide = turnClamped >= 0 ? 'right' : 'left';
+  const backArmMode = backSide === 'left' ? leftArm : rightArm;
+  const frontArmMode = frontSide === 'left' ? leftArm : rightArm;
+  const backBlend = backSide === 'left' ? leftBlend : rightBlend;
+  const frontBlend = frontSide === 'left' ? leftBlend : rightBlend;
+
+  // ── 2. BACK ARM ──
+  const backIK = renderArm(backSide, backArmMode, backBlend);
+
+  // ── 3. ORGANIC PEAR/BEAN CARTOON TORSO (Signature Rick's Clips Silhouette + 3D Directional Shade!) ──
+  c.save();
+  const topW = 54, botW = 78;
+  const torsoPath = new Path2D();
+  torsoPath.moveTo(cx - topW, torsoTop + 42);
+  torsoPath.bezierCurveTo(cx - topW, torsoTop - 8, cx + topW, torsoTop - 8, cx + topW, torsoTop + 42);
+  torsoPath.bezierCurveTo(cx + topW + 18, torsoTop + 108, cx + botW, torsoTop + torsoH - 46, cx + botW - 14, torsoTop + torsoH - 8);
+  torsoPath.quadraticCurveTo(cx, torsoTop + torsoH + 22, cx - botW + 14, torsoTop + torsoH - 8);
+  torsoPath.bezierCurveTo(cx - botW, torsoTop + torsoH - 46, cx - topW - 18, torsoTop + 108, cx - topW, torsoTop + 42);
+  torsoPath.closePath();
+
+  // Clip inside organic torso for crisp 3D light gradient, collar, belt, buttons & stripes!
+  const lgX0 = lightSide < 0 ? cx - 75 : cx + 75;
+  const lgX1 = lightSide < 0 ? cx + 80 : cx - 80;
+  const tg = c.createLinearGradient(lgX0, torsoTop, lgX1, torsoTop + torsoH);
+  tg.addColorStop(0, shirtColor);
+  tg.addColorStop(0.68, shirtColor);
+  tg.addColorStop(1, shirtShade);
+  c.fillStyle = tg;
+  c.fill(torsoPath);
+
+  c.save();
+  c.clip(torsoPath);
+  // Subtle directional rim highlight
+  c.fillStyle = rimTint;
+  c.beginPath();
+  c.ellipse(cx + lightSide * 48, torsoTop + 96, 46, 110, 0, 0, Math.PI * 2);
+  c.fill();
+
+  // Optional horizontal undershirt / stripe (e.g. mechanic / sailor)
+  if (stripeColor) {
+    c.fillStyle = stripeColor;
+    for (let sy = torsoTop + 44; sy < torsoTop + torsoH - 18; sy += 34) {
+      c.fillRect(cx - 90, sy, 180, 14);
+    }
+  }
+
+  // Center placket & buttons shifted in 3/4 perspective!
+  const midX = cx + turnClamped * 34;
+  if (hasTie) {
+    c.fillStyle = tieColor;
+    c.strokeStyle = ink; c.lineWidth = 4.5;
+    c.beginPath();
+    c.moveTo(midX - 11, torsoTop + 14); c.lineTo(midX + 11, torsoTop + 14);
+    c.lineTo(midX + 16, torsoTop + 112); c.lineTo(midX, torsoTop + 138); c.lineTo(midX - 16, torsoTop + 112);
+    c.closePath(); c.fill(); c.stroke();
+  }
+  if (hasButtons) {
+    c.strokeStyle = ink; c.lineWidth = 4;
+    c.beginPath(); c.moveTo(midX, torsoTop + 16); c.lineTo(midX, torsoTop + torsoH); c.stroke();
+    for (const by of [torsoTop + 56, torsoTop + 94, torsoTop + 132]) {
+      c.fillStyle = '#FACC15'; c.strokeStyle = ink; c.lineWidth = 3;
+      c.beginPath(); c.arc(midX + 13, by, 5.5, 0, Math.PI * 2); c.fill(); c.stroke();
+    }
+  }
+  if (hasBelt) {
+    c.fillStyle = beltColor;
+    c.fillRect(cx - 90, torsoTop + torsoH - 54, 180, 22);
+    c.strokeStyle = ink; c.lineWidth = 4;
+    c.strokeRect(cx - 90, torsoTop + torsoH - 54, 180, 22);
+    c.fillStyle = '#FACC15';
+    c.fillRect(midX - 14, torsoTop + torsoH - 56, 28, 26);
+    c.strokeRect(midX - 14, torsoTop + torsoH - 56, 28, 26);
+  }
+  if (badgeText) {
+    c.fillStyle = '#FEF08A'; c.strokeStyle = ink; c.lineWidth = 3.5;
+    c.beginPath(); c.roundRect(midX + 14, torsoTop + 42, 54, 24, 5); c.fill(); c.stroke();
+    c.fillStyle = ink; c.font = '900 12px "DejaVu Sans",sans-serif'; c.textAlign = 'center';
+    c.fillText(badgeText, midX + 41, torsoTop + 59);
+  }
+  c.restore(); // end torso clip
+
+  // Bold outer ink contour around organic pear torso
+  c.strokeStyle = ink; c.lineWidth = 9.5;
+  c.stroke(torsoPath);
+
+  // Gold captain shoulder epaulets
+  if (epaulets) {
+    c.fillStyle = '#FACC15'; c.strokeStyle = ink; c.lineWidth = 4.5;
+    c.beginPath(); c.roundRect(cx - 66, torsoTop + 20, 32, 14, 5); c.fill(); c.stroke();
+    c.beginPath(); c.roundRect(cx + 34, torsoTop + 20, 32, 14, 5); c.fill(); c.stroke();
+  }
+  c.restore();
+
+  // ── 4. FRONT ARM & IN-HAND STORY PROP ──
+  const frontIK = renderArm(frontSide, frontArmMode, frontBlend);
+
+  if (heldProp) {
+    const pIK = (heldHand === 'both' || heldHand === frontSide) ? frontIK : backIK;
+    c.save();
+    c.translate(pIK.hx, pIK.hy);
+    if (heldProp === 'manual') {
+      // Thick red/cream "FLUSH PROTOCOL" binder held cleanly in hand!
+      c.rotate(turnClamped * 0.12 - 0.08);
+      c.fillStyle = '#DC2626'; c.strokeStyle = ink; c.lineWidth = 5;
+      c.beginPath(); c.roundRect(-34, -44, 68, 84, 7); c.fill(); c.stroke();
+      c.fillStyle = '#FEF3C7'; c.fillRect(-24, -26, 48, 26);
+      c.fillStyle = '#111827'; c.font = '900 11px "DejaVu Sans",sans-serif'; c.textAlign = 'center';
+      c.fillText('MANUAL', 0, -9);
+      c.fillStyle = '#FFFFFF'; c.font = '800 10px "DejaVu Sans",sans-serif';
+      c.fillText('VALVES', 0, 22);
+    } else if (heldProp === 'wrench') {
+      c.rotate(-0.55);
+      c.fillStyle = '#94A3B8'; c.strokeStyle = ink; c.lineWidth = 5;
+      c.beginPath(); c.roundRect(-10, -56, 20, 96, 6); c.fill(); c.stroke();
+      c.beginPath(); c.arc(0, -60, 22, 0.35 * Math.PI, 2.15 * Math.PI); c.fill(); c.stroke();
+    } else if (heldProp === 'coffee') {
+      c.fillStyle = '#DC2626'; c.strokeStyle = ink; c.lineWidth = 5;
+      c.beginPath(); c.roundRect(-22, -26, 44, 52, 8); c.fill(); c.stroke();
+      c.beginPath(); c.arc(22, 0, 11, -Math.PI * 0.5, Math.PI * 0.5); c.stroke();
+      // Gentle rising steam curls
+      c.strokeStyle = 'rgba(255,255,255,0.75)'; c.lineWidth = 4; c.lineCap = 'round';
+      for (const sx of [-8, 8]) {
+        const sy = (lt * 26 + (sx > 0 ? 14 : 0)) % 28;
+        c.beginPath(); c.moveTo(sx, -32 - sy * 0.3); c.quadraticCurveTo(sx + Math.sin(lt * 5 + sx) * 6, -46 - sy * 0.6, sx, -58 - sy); c.stroke();
+      }
+    }
+    c.restore();
+  }
+
+  // ── 5. HEAD WITH 3/4 PERSPECTIVE FACE SHIFT & 3D ROOM LIGHTING ──
+  c.save();
+  c.translate(cx, headY + 52);
+  c.rotate(headTilt);
+  c.translate(-cx, -(headY + 52));
+
+  // Slightly horizontal-ovoid pure white Rick's Clips head (matches reference ratio!)
+  c.save();
+  const hRx = headR * 1.05, hRy = headR * 0.96;
+  const hgX = cx + lightSide * 34;
+  const hg = c.createRadialGradient(hgX, headY - 32, 16, cx, headY, hRx + 14);
+  if (greenTint > 0.05) {
+    hg.addColorStop(0, '#F0FDF4');
+    hg.addColorStop(0.70, '#DCFCE7');
+    hg.addColorStop(1, '#86EFAC');
+  } else {
+    hg.addColorStop(0, '#FFFFFF');
+    hg.addColorStop(0.72, '#FFFFFF');
+    hg.addColorStop(1, '#CBD5E1');
+  }
+  c.fillStyle = hg;
+  c.strokeStyle = ink;
+  c.lineWidth = 9.5;
+  c.beginPath();
+  c.ellipse(cx, headY, hRx, hRy, 0, 0, Math.PI * 2);
+  c.fill();
+  c.stroke();
+  c.restore();
+
+  // 3/4 Perspective facial coordinate system!
+  const faceX = cx + turnClamped * 34;
+  const eyeSpan = 28 * (1 - Math.abs(turnClamped) * 0.24);
+  const ex1 = faceX - eyeSpan;
+  const ex2 = faceX + eyeSpan;
+  const ey = headY - 6 + eyeLookY * 8;
+  const lookX = clamp(eyeLookX + turnClamped * 0.35, -1, 1) * 9;
+  const lookY = clamp(eyeLookY, -1, 1) * 9;
+  // Subtle perspective foreshortening of far eye
+  const scaleE1 = turnClamped > 0 ? (1 - turnClamped * 0.22) : 1;
+  const scaleE2 = turnClamped < 0 ? (1 + turnClamped * 0.22) : 1;
+
+  // ── 6. HAIR & STORY-SPECIFIC HATS (Naval Captain Cap, Sailor Beanie, etc.) ──
+  if (hatStyle === 'none') {
+    if (hairStyle === 'parted') {
+      c.save();
+      c.fillStyle = hairColor; c.strokeStyle = ink; c.lineWidth = 6.5;
+      c.beginPath();
+      c.ellipse(cx - turnClamped * 6, headY - 6, hRx + 1, hRy + 1, 0, Math.PI * 1.06, Math.PI * 1.95);
+      c.quadraticCurveTo(faceX + 26, headY - 60, faceX - 24, headY - 56);
+      c.quadraticCurveTo(cx - 72, headY - 56, cx - hRx + 4, headY - 22);
+      c.closePath(); c.fill(); c.stroke();
+      c.restore();
+    } else if (hairStyle === 'tuft') {
+      c.save();
+      c.fillStyle = hairColor; c.strokeStyle = ink; c.lineWidth = 6.5;
+      c.beginPath();
+      c.ellipse(cx, headY - 5, hRx, hRy, 0, Math.PI * 1.12, Math.PI * 1.88);
+      c.quadraticCurveTo(faceX + 18, headY - 68, faceX - 32, headY - 62);
+      c.closePath(); c.fill(); c.stroke();
+      c.beginPath(); c.ellipse(cx - 4 + turnClamped * 10, headY - hRy - 12, 16, 24, -0.25 + turnClamped * 0.3, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.restore();
+    }
+  } else if (hatStyle === 'captain_cap') {
+    // Authentic Naval Submarine Captain Peaked Cap with gold emblem & black visor!
+    c.save();
+    const hShift = turnClamped * 12;
+    // White crown top
+    c.fillStyle = hatColor; c.strokeStyle = ink; c.lineWidth = 7.5;
+    c.beginPath();
+    c.moveTo(cx - 98, headY - 52);
+    c.quadraticCurveTo(cx - 128 + hShift, headY - 122, cx + hShift, headY - 134);
+    c.quadraticCurveTo(cx + 128 + hShift, headY - 122, cx + 98, headY - 52);
+    c.closePath(); c.fill(); c.stroke();
+    // Dark navy cap band
+    c.fillStyle = '#0F172A';
+    c.beginPath(); c.roundRect(cx - 98, headY - 66, 196, 26, 8); c.fill(); c.stroke();
+    // Gold captain insignia wreath
+    c.fillStyle = hatAccent; c.strokeStyle = ink; c.lineWidth = 3.5;
+    c.beginPath(); c.ellipse(faceX, headY - 54, 18, 12, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+    // Shiny dark brim pointing toward facing direction!
+    c.fillStyle = '#111827'; c.strokeStyle = ink; c.lineWidth = 6.5;
+    c.beginPath();
+    c.ellipse(cx + turnClamped * 34, headY - 40, 108, 16, turnClamped * 0.08, 0, Math.PI * 2);
+    c.fill(); c.stroke();
+    c.restore();
+  } else if (hatStyle === 'beanie') {
+    // Knit Submarine Mechanic Watch Cap
+    c.save();
+    c.fillStyle = hatColor; c.strokeStyle = ink; c.lineWidth = 7.5;
+    c.beginPath();
+    c.arc(cx, headY - 22, hRx * 0.96, Math.PI * 1.04, -0.04 * Math.PI);
+    c.closePath(); c.fill(); c.stroke();
+    // Folded ribbed cuff
+    c.beginPath(); c.roundRect(cx - hRx * 0.98, headY - 48, hRx * 1.96, 28, 12); c.fill(); c.stroke();
+    c.lineWidth = 3.5;
+    for (let rx = cx - 72; rx <= cx + 72; rx += 24) {
+      c.beginPath(); c.moveTo(rx, headY - 46); c.lineTo(rx, headY - 22); c.stroke();
+    }
+    c.restore();
+  } else if (hatStyle === 'hard_hat') {
+    c.save();
+    c.fillStyle = hatColor; c.strokeStyle = ink; c.lineWidth = 7.5;
+    c.beginPath(); c.arc(cx, headY - 26, hRx, Math.PI, 0); c.closePath(); c.fill(); c.stroke();
+    c.beginPath(); c.roundRect(cx - hRx - 14, headY - 34, (hRx + 14) * 2, 20, 10); c.fill(); c.stroke();
+    c.restore();
+  }
+
+  // ── 7. EXPRESSIVE RICK'S CLIPS FACE (ZERO 17Hz FLAPPING — PURE STORY ACTING!) ──
+  c.save();
+  if (sunglasses) {
+    c.fillStyle = '#111827'; c.strokeStyle = ink; c.lineWidth = 6;
+    c.beginPath(); c.roundRect(ex1 - 28, ey - 18, 52, 34, 8); c.fill(); c.stroke();
+    c.beginPath(); c.roundRect(ex2 - 24, ey - 18, 52, 34, 8); c.fill(); c.stroke();
+    c.beginPath(); c.moveTo(ex1 + 24, ey - 4); c.lineTo(ex2 - 24, ey - 4); c.stroke();
+    c.strokeStyle = 'rgba(255,255,255,0.7)'; c.lineWidth = 4;
+    c.beginPath(); c.moveTo(ex1 - 14, ey + 6); c.lineTo(ex1 + 2, ey - 10); c.stroke();
+    c.beginPath(); c.moveTo(ex2 - 10, ey + 6); c.lineTo(ex2 + 6, ey - 10); c.stroke();
+    // Confident smirk below shades
+    c.strokeStyle = ink; c.lineWidth = 6.5; c.lineCap = 'round';
+    c.beginPath(); c.arc(faceX, headY + 32, 22, 0.12 * Math.PI, 0.85 * Math.PI); c.stroke();
+  } else if (emotion === 'wide_shock' || emotion === 'teeth_panic' || emotion === 'shocked_gasp') {
+    // Huge white cartoon eyes with tiny pinpoint pupils!
+    [[ex1, scaleE1], [ex2, scaleE2]].forEach(([ex, scx]) => {
+      c.save(); c.translate(ex, ey); c.scale(scx, 1);
+      c.fillStyle = '#FFFFFF'; c.strokeStyle = ink; c.lineWidth = 6;
+      c.beginPath(); c.arc(0, 0, 24, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.fillStyle = ink;
+      c.beginPath(); c.arc(lookX * 0.7, lookY * 0.7, 6.2, 0, Math.PI * 2); c.fill();
+      c.restore();
+    });
+    // High panicked eyebrows
+    c.strokeStyle = ink; c.lineWidth = 6.5; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(ex1 - 22, ey - 32); c.quadraticCurveTo(ex1, ey - 44, ex1 + 18, ey - 30); c.stroke();
+    c.beginPath(); c.moveTo(ex2 - 18, ey - 30); c.quadraticCurveTo(ex2, ey - 44, ex2 + 22, ey - 32); c.stroke();
+
+    if (emotion === 'teeth_panic') {
+      const ch = tremble > 0 ? Math.sin(lt * 32) * 1.8 * tremble : 0;
+      c.fillStyle = '#FFFFFF'; c.strokeStyle = ink; c.lineWidth = 5.5;
+      c.beginPath(); c.roundRect(faceX - 30, headY + 32 + ch, 60, 28, 12); c.fill(); c.stroke();
+      c.lineWidth = 3.2;
+      c.beginPath(); c.moveTo(faceX - 30, headY + 46 + ch); c.lineTo(faceX + 30, headY + 46 + ch); c.stroke();
+      for (const tx of [-14, 0, 14]) {
+        c.beginPath(); c.moveTo(faceX + tx, headY + 32 + ch); c.lineTo(faceX + tx, headY + 60 + ch); c.stroke();
+      }
+    } else if (emotion === 'shocked_gasp') {
+      c.fillStyle = '#7F1D1D'; c.strokeStyle = ink; c.lineWidth = 5.5;
+      c.beginPath(); c.ellipse(faceX, headY + 44, 18, 22, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+    } else {
+      c.fillStyle = '#1E293B'; c.strokeStyle = ink; c.lineWidth = 5;
+      c.beginPath(); c.ellipse(faceX, headY + 42, 11, 13, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+    }
+  } else if (emotion === 'wince' || emotion === 'choking') {
+    // Exact Rick's Clips `> <` startled wince / gasping face!
+    c.strokeStyle = ink; c.lineWidth = 7; c.lineCap = 'round'; c.lineJoin = 'round';
+    c.beginPath(); c.moveTo(ex1 - 16, ey - 12); c.lineTo(ex1 + 10, ey); c.lineTo(ex1 - 16, ey + 12); c.stroke();
+    c.beginPath(); c.moveTo(ex2 + 16, ey - 12); c.lineTo(ex2 - 10, ey); c.lineTo(ex2 + 16, ey + 12); c.stroke();
+    if (emotion === 'choking') {
+      // Puffed cheeks + wavy green-sick mouth
+      c.fillStyle = '#86EFAC'; c.strokeStyle = ink; c.lineWidth = 5;
+      c.beginPath(); c.ellipse(faceX, headY + 42, 20, 14, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+    } else {
+      c.beginPath(); c.moveTo(faceX - 20, headY + 42); c.quadraticCurveTo(faceX, headY + 30, faceX + 20, headY + 42); c.stroke();
+    }
+  } else if (emotion === 'happy_closed' || emotion === 'proud') {
+    // Joyful `^ ^` eyes + big beaming smile (like soldier in samurai_motion_strip!)
+    c.strokeStyle = ink; c.lineWidth = 7; c.lineCap = 'round';
+    c.beginPath(); c.arc(ex1, ey + 4, 16, Math.PI * 1.12, Math.PI * 1.88); c.stroke();
+    c.beginPath(); c.arc(ex2, ey + 4, 16, Math.PI * 1.12, Math.PI * 1.88); c.stroke();
+    c.fillStyle = '#7F1D1D'; c.strokeStyle = ink; c.lineWidth = 5.5;
+    c.beginPath(); c.arc(faceX, headY + 26, 26, 0.08 * Math.PI, 0.92 * Math.PI); c.closePath(); c.fill(); c.stroke();
+  } else if (emotion === 'smug' || emotion === 'deadpan' || emotion === 'skeptical' || emotion === 'angry') {
+    // Classic Rick's Clips half-lidded / deadpan / skeptical / stern eyes!
+    [[ex1, scaleE1, 0], [ex2, scaleE2, 1]].forEach(([ex, scx, idx]) => {
+      if (isBlinking) {
+        c.strokeStyle = ink; c.lineWidth = 6.5; c.lineCap = 'round';
+        c.beginPath(); c.moveTo(ex - 15, ey + 4); c.lineTo(ex + 15, ey + 4); c.stroke();
+      } else {
+        c.fillStyle = ink;
+        c.beginPath(); c.ellipse(ex + lookX * 0.55, ey + 5 + lookY * 0.45, 8.5 * scx, 8.5, 0, 0, Math.PI * 2); c.fill();
+      }
+      c.strokeStyle = ink; c.lineWidth = 7.5; c.lineCap = 'round';
+      if (emotion === 'angry') {
+        const tilt = idx === 0 ? 10 : -10;
+        c.beginPath(); c.moveTo(ex - 18, ey - 14 - tilt); c.lineTo(ex + 18, ey - 14 + tilt); c.stroke();
+      } else if (emotion === 'skeptical') {
+        const hOff = idx === 0 ? -12 : -24;
+        c.beginPath(); c.moveTo(ex - 18, ey + hOff); c.quadraticCurveTo(ex, ey + hOff - (idx === 1 ? 10 : 0), ex + 18, ey + hOff); c.stroke();
+      } else if (emotion === 'smug') {
+        // Half-lidded cool brows
+        c.beginPath(); c.moveTo(ex - 19, ey - 8); c.lineTo(ex + 19, ey - 12); c.stroke();
+      } else {
+        c.beginPath(); c.moveTo(ex - 18, ey - 9); c.lineTo(ex + 18, ey - 9); c.stroke();
+      }
+    });
+    // Crisp expressive mouth
+    c.strokeStyle = ink; c.lineWidth = 6.5; c.lineCap = 'round';
+    c.beginPath();
+    if (emotion === 'smug') {
+      c.moveTo(faceX - 14, headY + 42); c.quadraticCurveTo(faceX + 8, headY + 48, faceX + 24, headY + 32);
+    } else if (emotion === 'angry') {
+      c.moveTo(faceX - 18, headY + 46); c.quadraticCurveTo(faceX, headY + 34, faceX + 18, headY + 46);
+    } else if (emotion === 'skeptical') {
+      c.moveTo(faceX - 16, headY + 44); c.quadraticCurveTo(faceX + 4, headY + 40, faceX + 18, headY + 46);
+    } else {
+      c.moveTo(faceX - 16, headY + 42); c.lineTo(faceX + 18, headY + 41);
+    }
+    c.stroke();
+  }
+
+  if (glasses && !sunglasses) {
+    c.strokeStyle = ink; c.lineWidth = 5;
+    c.beginPath(); c.arc(ex1, ey, 25, 0, Math.PI * 2); c.stroke();
+    c.beginPath(); c.arc(ex2, ey, 25, 0, Math.PI * 2); c.stroke();
+    c.beginPath(); c.moveTo(ex1 + 25, ey); c.lineTo(ex2 - 25, ey); c.stroke();
+  }
+  if (mustache) {
+    c.fillStyle = hairColor; c.strokeStyle = ink; c.lineWidth = 4.5;
+    c.beginPath();
+    c.moveTo(faceX - 30, headY + 30); c.quadraticCurveTo(faceX, headY + 12, faceX + 30, headY + 30);
+    c.quadraticCurveTo(faceX, headY + 38, faceX - 30, headY + 30);
+    c.fill(); c.stroke();
+  }
+  if (beard) {
+    c.fillStyle = hairColor; c.strokeStyle = ink; c.lineWidth = 4.5;
+    c.beginPath();
+    c.ellipse(faceX, headY + 62, 18, 12, 0, 0, Math.PI * 2);
+    c.fill(); c.stroke();
+  }
+  if (sweat) {
+    const sDrop = (lt * 22) % 26;
+    const swX = cx - turnSign * 74;
+    c.save();
+    c.translate(swX, headY - 44 + sDrop);
+    c.fillStyle = '#7DD3FC'; c.strokeStyle = ink; c.lineWidth = 4.5;
+    c.beginPath();
+    c.moveTo(0, -20); c.quadraticCurveTo(18, 14, 0, 20); c.quadraticCurveTo(-18, 14, 0, -20);
+    c.closePath(); c.fill(); c.stroke();
+    c.restore();
+  }
+  c.restore(); // end face
+  c.restore(); // end head pivot
+  c.restore(); // end torso pivot
+}
+
+function createCinemaCharacter(opts = {}, heightUnits = 3.10) {
+  const grp = new THREE.Group();
+  const cv = document.createElement('canvas');
+  cv.width = Math.round(512 * CHAR_SCALE);
+  cv.height = Math.round(768 * CHAR_SCALE);
+  const ctx2d = cv.getContext('2d');
+
+  drawCinemaCharacter(ctx2d, opts, { t: 0 });
+  const tex = new THREE.CanvasTexture(cv);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.minFilter = THREE.LinearFilter;
+  tex.magFilter = THREE.LinearFilter;
+  tex.needsUpdate = true;
+
+  const w = heightUnits * (512 / 768);
+  const mat = new THREE.MeshBasicMaterial({
+    map: tex,
+    transparent: true,
+    alphaTest: 0.08,
+    side: THREE.DoubleSide,
+  });
+  const plane = new THREE.Mesh(new THREE.PlaneGeometry(w, heightUnits), mat);
+  plane.position.y = heightUnits / 2;
+  grp.add(plane);
+
+  // Soft grounded directional floor contact shadow
+  let shadow = null;
+  if (!opts.seated && !opts.inBoat) {
+    const sc = document.createElement('canvas');
+    sc.width = 128; sc.height = 128;
+    const sctx = sc.getContext('2d');
+    const sg = sctx.createRadialGradient(64, 64, 8, 64, 64, 60);
+    sg.addColorStop(0, 'rgba(4, 8, 18, 0.62)');
+    sg.addColorStop(1, 'rgba(4, 8, 18, 0)');
+    sctx.fillStyle = sg; sctx.fillRect(0, 0, 128, 128);
+    const stex = new THREE.CanvasTexture(sc);
+    shadow = new THREE.Mesh(
+      new THREE.PlaneGeometry(w * 1.02, w * 0.50),
+      new THREE.MeshBasicMaterial({ map: stex, transparent: true, depthWrite: false })
+    );
+    shadow.rotation.x = -Math.PI / 2;
+    shadow.position.y = 0.025;
+    grp.add(shadow);
+  }
+
+  grp.animate = (t, overrides = {}) => {
+    drawCinemaCharacter(ctx2d, opts, { ...overrides, t });
+    tex.needsUpdate = true;
+    plane.position.y = heightUnits / 2;
+    plane.rotation.z = overrides.leanZ ?? 0;
+    if (shadow) shadow.scale.setScalar(1 + (overrides.crouch || 0) * 0.14);
+  };
+
+  grp.userData.plane = plane;
+  return grp;
+}
+
+function makeCanvasTexture(w, h, drawFn) {
+  const cv = document.createElement('canvas');
+  cv.width = w; cv.height = h;
+  drawFn(cv.getContext('2d'), w, h);
+  const tex = new THREE.CanvasTexture(cv);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  return tex;
+}
+
+// ── Studio Post-Processing & Cinema FX (Fast Pre-Baked Sprite Cache + Smoke/Gas/Rain/Spray!) ──
+const _bloomCache = new Map();
+const _rayCache = new Map();
+const _vigCache = new Map();
+const _cloudCache = new Map();
+
+function getBloomSprite(innerCol, midCol) {
+  const key = `${innerCol}|${midCol}`;
+  if (_bloomCache.has(key)) return _bloomCache.get(key);
+  const cv = document.createElement('canvas'); cv.width = 128; cv.height = 128;
+  const gctx = cv.getContext('2d');
+  const g = gctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+  g.addColorStop(0, innerCol); g.addColorStop(0.45, midCol); g.addColorStop(1, 'rgba(0,0,0,0)');
+  gctx.fillStyle = g; gctx.fillRect(0, 0, 128, 128);
+  _bloomCache.set(key, cv);
+  return cv;
+}
+
+function getRaySprite(colorRgba) {
+  if (_rayCache.has(colorRgba)) return _rayCache.get(colorRgba);
+  const cv = document.createElement('canvas'); cv.width = 96; cv.height = 256;
+  const gctx = cv.getContext('2d');
+  gctx.save(); gctx.translate(48, 128); gctx.scale(48 / 128, 1);
+  const g = gctx.createRadialGradient(0, -44, 0, 0, 0, 128);
+  g.addColorStop(0, colorRgba);
+  g.addColorStop(0.55, colorRgba.replace(/[\d.]+\)$/, '0.07)'));
+  g.addColorStop(1, 'rgba(0,0,0,0)');
+  gctx.fillStyle = g; gctx.beginPath(); gctx.arc(0, 0, 128, 0, Math.PI * 2); gctx.fill();
+  gctx.restore();
+  _rayCache.set(colorRgba, cv);
+  return cv;
+}
+
+function getCloudSprite(rgba) {
+  if (_cloudCache.has(rgba)) return _cloudCache.get(rgba);
+  const cv = document.createElement('canvas'); cv.width = 160; cv.height = 160;
+  const gctx = cv.getContext('2d');
+  const g = gctx.createRadialGradient(80, 80, 10, 80, 80, 78);
+  g.addColorStop(0, rgba);
+  g.addColorStop(0.55, rgba.replace(/[\d.]+\)$/, '0.28)'));
+  g.addColorStop(1, 'rgba(0,0,0,0)');
+  gctx.fillStyle = g; gctx.fillRect(0, 0, 160, 160);
+  _cloudCache.set(rgba, cv);
+  return cv;
+}
+
+function getVignetteSprite(strength, tint) {
+  const key = `${strength}|${tint}`;
+  if (_vigCache.has(key)) return _vigCache.get(key);
+  const cv = document.createElement('canvas'); cv.width = 270; cv.height = 480;
+  const gctx = cv.getContext('2d');
+  const g = gctx.createRadialGradient(135, 230, 86, 135, 240, 365);
+  g.addColorStop(0, `rgba(${tint}, 0)`);
+  g.addColorStop(0.70, `rgba(${tint}, ${(strength * 0.35).toFixed(3)})`);
+  g.addColorStop(1, `rgba(${tint}, ${strength.toFixed(3)})`);
+  gctx.fillStyle = g; gctx.fillRect(0, 0, 270, 480);
+  _vigCache.set(key, cv);
+  return cv;
+}
+
+const FX = {
+  drawRadialBloom(c, x, y, radius, innerCol, midCol, alpha = 0.65) {
+    const sp = getBloomSprite(innerCol, midCol);
+    c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = clamp(alpha, 0, 1);
+    c.drawImage(sp, x - radius, y - radius, radius * 2, radius * 2);
+    c.restore();
+  },
+  drawGodRays(c, x, y, colorRgba, spreadW = 420, lengthH = 1150, tiltRad = 0.12, t = 0) {
+    const sp = getRaySprite(colorRgba);
+    c.save(); c.globalCompositeOperation = 'lighter';
+    c.translate(x, y); c.rotate(tiltRad + Math.sin(t * 0.8) * 0.02);
+    for (let i = -1; i <= 1; i++) {
+      const rx = i * (spreadW * 0.28) + Math.sin(t * 1.0 + i * 1.7) * 20;
+      const rw = i === 0 ? 320 : 220;
+      c.drawImage(sp, rx - rw / 2, -lengthH * 0.12, rw, lengthH);
+    }
+    c.restore();
+  },
+  drawGasClouds(c, t, density = 1.0, rgba = 'rgba(74, 222, 128, 0.58)') {
+    // Billowing volumetric toxic chlorine gas / smoke plumes!
+    const sp = getCloudSprite(rgba);
+    c.save();
+    for (let i = 0; i < 14; i++) {
+      const life = ((t * (0.28 + (i % 4) * 0.06) + i * 0.23) % 1);
+      const x = ((i * 173) % 980) + 50 + Math.sin(t * 1.4 + i) * 55;
+      const y = 1850 - life * 1250;
+      const r = 160 + (i % 4) * 55 + life * 120;
+      c.globalAlpha = clamp(Math.sin(life * Math.PI) * 0.68 * density, 0, 0.78);
+      c.drawImage(sp, x - r, y - r, r * 2, r * 2);
+    }
+    c.restore();
+  },
+  drawRain(c, t, count = 42, slant = -140) {
+    c.save();
+    c.strokeStyle = 'rgba(186, 230, 253, 0.34)';
+    c.lineWidth = 2.5; c.lineCap = 'round';
+    for (let i = 0; i < count; i++) {
+      const seed = i * 91.7;
+      const u = ((t * (1.8 + (i % 4) * 0.25) + seed * 0.01) % 1);
+      const x = ((seed * 19.3) % (W + 300)) - 150 + u * slant;
+      const y = -120 + u * (H + 240);
+      c.beginPath(); c.moveTo(x, y); c.lineTo(x + slant * 0.08, y + 68); c.stroke();
+    }
+    c.restore();
+  },
+  drawWaterSpray(c, cx, cy, t, count = 38) {
+    // High-pressure seawater droplets & foam bursting from geyser!
+    c.save();
+    for (let i = 0; i < count; i++) {
+      const life = ((t * (1.6 + (i % 5) * 0.25) + i * 0.19) % 1);
+      const ang = -Math.PI / 2 + (Math.sin(i * 7.3) * 0.75);
+      const spd = 480 + (i % 6) * 140;
+      const x = cx + Math.cos(ang) * spd * life;
+      const y = cy + Math.sin(ang) * spd * life + life * life * 620;
+      const r = 6 + (i % 4) * 4.5 * (1 - life * 0.5);
+      c.globalAlpha = clamp((1 - life) * 0.85, 0, 1);
+      c.fillStyle = i % 2 === 0 ? '#E0F2FE' : '#38BDF8';
+      c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();
+    }
+    c.restore();
+  },
+  drawElectricArcs(c, cx, cy, t, count = 5, col = '#7DD3FC') {
+    c.save();
+    c.globalCompositeOperation = 'lighter';
+    c.lineCap = 'round'; c.lineJoin = 'round';
+    const stepT = Math.floor(t * 16);
+    for (let k = 0; k < count; k++) {
+      const ang = (k / count) * Math.PI * 2 + Math.sin(stepT * 3.1 + k) * 0.6;
+      c.strokeStyle = col; c.lineWidth = 10; c.globalAlpha = 0.35;
+      c.beginPath();
+      let x = cx, y = cy;
+      c.moveTo(x, y);
+      for (let s = 1; s <= 5; s++) {
+        x += Math.cos(ang) * 48 + Math.sin(stepT * 11 + k * 7 + s * 5) * 28;
+        y += Math.sin(ang) * 48 + Math.cos(stepT * 13 + k * 5 + s * 9) * 28;
+        c.lineTo(x, y);
+      }
+      c.stroke();
+      c.strokeStyle = '#FFFFFF'; c.lineWidth = 3.5; c.globalAlpha = 0.9;
+      c.stroke();
+    }
+    c.restore();
+  },
+  drawDustMotes(c, t, count = 20, color = 'rgba(186, 230, 253, 0.45)') {
+    c.save(); c.globalCompositeOperation = 'lighter'; c.fillStyle = color;
+    for (let i = 0; i < count; i++) {
+      const seed = i * 97.31;
+      const x = ((seed * 13.7 + Math.sin(t * 0.7 + i) * 42 + t * 14) % (W + 80)) - 40;
+      const y = ((seed * 29.1 + Math.cos(t * 0.55 + i * 1.3) * 30 - t * 18) % (H + 80) + H + 80) % (H + 80) - 40;
+      c.globalAlpha = 0.22 + 0.32 * (0.5 + 0.5 * Math.sin(t * 2.2 + i * 2.1));
+      c.beginPath(); c.arc(x, y, 2.2 + (i % 3) * 1.3, 0, Math.PI * 2); c.fill();
+    }
+    c.restore();
+  },
+  drawVignette(c, strength = 0.28, tint = '6, 12, 24') {
+    c.drawImage(getVignetteSprite(strength, tint), 0, 0, W, H);
+  },
+};
+
+// ── Exact Rick's Clips Clean 1-2 Word Sentence-Case Captions (Lower-Mid Sweet Spot, ZERO Boxes!) ──
+function drawRicksCaptions(c, sc, t) {
+  const words = sc.words || [];
+  if (!words.length) return;
+  let activeIdx = 0;
+  for (let i = 0; i < words.length; i++) {
+    if (t >= words[i].start) activeIdx = i;
+  }
+  const chunkSize = 2;
+  const start = Math.floor(activeIdx / chunkSize) * chunkSize;
+  const slice = words.slice(start, start + chunkSize);
+
+  const activeWord = words[activeIdx];
+  const wordAge = Math.max(0, t - (activeWord ? activeWord.start : t));
+  const chunkStartWord = words[start];
+  const chunkAge = Math.max(0, t - (chunkStartWord ? chunkStartWord.start : t));
+  const chunkPop = 0.88 + 0.12 * easeOutBack(clamp(chunkAge / 0.11, 0, 1));
+  const wordPop = 1.0 + 0.065 * Math.sin(clamp(wordAge / 0.10, 0, 1) * Math.PI);
+
+  c.save();
+  c.textBaseline = 'middle'; c.textAlign = 'left'; c.lineJoin = 'round';
+  const fontFamily = '"Montserrat","DejaVu Sans",sans-serif';
+  const baseSize = 72;
+  const wordGap = 22;
+  const maxLineW = 900;
+
+  const tokens = slice.map((w, i) => {
+    const txt = String(w.word || '').trim();
+    const isAct = (start + i) === activeIdx;
+    const sz = isAct ? baseSize + 3 : baseSize;
+    c.font = `900 ${sz}px ${fontFamily}`;
+    return { txt, isAct, width: c.measureText(txt).width, size: sz };
+  }).filter((x) => x.txt.length > 0);
+  if (!tokens.length) { c.restore(); return; }
+
+  const totalW = tokens.reduce((acc, tk, idx) => acc + tk.width + (idx > 0 ? wordGap : 0), 0);
+  const scaleX = totalW > maxLineW ? maxLineW / totalW : 1;
+  const cy = sc.captionY || 1345;
+
+  c.translate(W / 2, cy);
+  c.scale(scaleX * chunkPop, scaleX * chunkPop);
+  let cx = -totalW / 2;
+  for (const tok of tokens) {
+    c.save();
+    const midX = cx + tok.width / 2;
+    const scTok = tok.isAct ? wordPop : 1.0;
+    c.translate(midX, 0); c.scale(scTok, scTok); c.translate(-midX, 0);
+    c.font = `900 ${tok.size}px ${fontFamily}`;
+    c.lineWidth = 19; c.strokeStyle = 'rgba(0, 0, 0, 0.52)'; c.strokeText(tok.txt, cx, 6);
+    c.lineWidth = 15; c.strokeStyle = '#090B10'; c.strokeText(tok.txt, cx, 0);
+    c.fillStyle = '#FFFFFF'; c.fillText(tok.txt, cx, 0);
+    c.restore();
+    cx += tok.width + wordGap;
+  }
+  c.restore();
+}
+
+const HELPERS = {
+  clamp, lerp, smoothstep, easeOutCubic, easeInCubic, easeInOutCubic, easeOutBack,
+  drawCinemaCharacter, createCinemaCharacter, makeCanvasTexture, fx: FX,
+};
+
+let MANIFEST = null;
+let SCENE_MODULE = null;
+
+window.initThreeTimeline = async (manifest, moduleUrl) => {
+  MANIFEST = manifest;
+  const mod = await import(moduleUrl);
+  SCENE_MODULE = mod.createThreeScene({ THREE, renderer, width: W, height: H, helpers: HELPERS, manifest });
+  return {
+    ok: true,
+    webglVersion: renderer.capabilities.isWebGL2 ? 'WebGL2' : 'WebGL1',
+    maxTextureSize: renderer.capabilities.maxTextureSize,
+  };
+};
+
+window.renderThreeFrame = (frameIdx, totalFrames, fps = 30, quality = 0.91) => {
+  const t = frameIdx / fps;
+  const scenes = MANIFEST.scenes;
+  let scIdx = 0;
+  for (let i = 0; i < scenes.length; i++) {
+    if (t >= scenes[i].start) scIdx = i;
+  }
+  const sc = scenes[scIdx];
+  const sceneDur = Math.max(0.1, sc.end - sc.start);
+  const sceneT = clamp(t - sc.start, 0, sceneDur);
+  const p = clamp(sceneT / sceneDur, 0, 1);
+
+  SCENE_MODULE.render3D({ scIdx, t, sceneT, p });
+
+  // Crisp subtle cut settle (1.055 -> 1.00 over 0.14s) — tighter & cleaner than v11!
+  const transU = scIdx === 0 ? 1 : easeOutCubic(clamp(sceneT / 0.14, 0, 1));
+  const cutZoom = 1 + (1 - transU) * 0.055;
+
+  ctx.save();
+  ctx.clearRect(0, 0, W, H);
+  if (cutZoom > 1.0005) {
+    ctx.translate(W / 2, H / 2);
+    ctx.scale(cutZoom, cutZoom);
+    ctx.translate(-W / 2, -H / 2);
+  }
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'medium';
+  ctx.drawImage(webglCanvas, 0, 0, W, H);
+
+  if (typeof SCENE_MODULE.renderOverlay === 'function') {
+    SCENE_MODULE.renderOverlay({ ctx, scIdx, t, sceneT, p, helpers: HELPERS });
+  }
+  ctx.restore();
+
+  if (scIdx > 0 && sceneT < 0.12 && sc.is_rehook) {
+    const flashAlpha = (1 - sceneT / 0.12) * 0.34;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.fillStyle = `rgba(255, 248, 225, ${flashAlpha.toFixed(3)})`;
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+  }
+
+  FX.drawVignette(ctx, 0.26, '6, 12, 24');
+  drawRicksCaptions(ctx, sc, t);
+  return compCanvas.toDataURL('image/jpeg', quality);
+};
+</script>
+</body>
+</html>
