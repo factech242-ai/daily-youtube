@@ -95,10 +95,12 @@ function drawCinemaCharacter(c, baseOpts = {}, anim = {}) {
     tieColor = '#B91C1C',
     hasButtons = true,
     epaulets = false,         // gold captain shoulder bars!
+    collarRing = false,       // metallic spacesuit neck ring!
+    nasaPatch = false,        // NASA red/blue chest patch + suit seam lines!
     badgeText = '',
     hairStyle = 'parted',     // parted | tuft | buzz | none
     hairColor = '#3B281B',
-    hatStyle = 'none',        // none | captain_cap | beanie | hard_hat | helmet | garrison_cap
+    hatStyle = 'none',        // none | captain_cap | beanie | hard_hat | helmet | garrison_cap | hoodie | guard_cap
     hatColor = '#1E293B',
     hatAccent = '#FACC15',
     glasses = false,
@@ -120,6 +122,7 @@ function drawCinemaCharacter(c, baseOpts = {}, anim = {}) {
     eyeLookY = 0,             // extra vertical gaze -1..1
     seated = false,
     inBoat = false,           // legs bent sitting inside boat/bunk
+    zeroG = false,            // weightless floating legs & zero floor shadow!
     crouch = 0,               // 0..1 knee bend / ducking
     torsoLean = 0,            // radians (- = lean back/left, + = lean forward/right)
     headTilt = 0,             // radians
@@ -130,7 +133,7 @@ function drawCinemaCharacter(c, baseOpts = {}, anim = {}) {
     recoilX = 0,              // px shift backward
     tremble = 0,              // 0..1 subtle high-stakes tension tremor (max 2.5px)
     // Natural 2-Bone IK Arm Poses
-    // Modes: rest | hips | clasp | crossed | salute | point | wave_off | reach | grip_wheel | shield_blast | cover_nose | head_clutch | hold_prop | pull_lever
+    // Modes: rest | hips | clasp | crossed | salute | point | wave_off | reach | grip_wheel | shield_blast | cover_nose | head_clutch | hold_prop | pull_lever | type_desk | slam_button | sneak_pocket | bite_prop | zeroG_float
     leftArm = 'rest',
     rightArm = 'rest',
     leftBlend = 1,
@@ -140,7 +143,10 @@ function drawCinemaCharacter(c, baseOpts = {}, anim = {}) {
     pointAngle = -0.25,
     wheelAngle = 0,           // rotates hands smoothly around a wheel center
     leverPull = 0,            // 0..1 pulls overhead/side lever down
-    heldProp = null,          // null | 'manual' | 'wrench' | 'coffee' | 'flashlight' | 'megaphone'
+    pressAmount = 0,          // 0..1 raises then slams button down!
+    biteAmount = 0,           // 0..1 brings sandwich/tortilla smoothly to mouth!
+    sneakAmount = 0,          // 0..1 tucks item sneakily into hip pocket!
+    heldProp = null,          // null | 'manual' | 'wrench' | 'coffee' | 'sandwich' | 'tortilla' | 'clipboard' | 'cash_bag' | 'paper_slip'
     heldHand = 'right',       // left | right | both
     t = 0,
     phaseOffset = 0,
@@ -151,6 +157,7 @@ function drawCinemaCharacter(c, baseOpts = {}, anim = {}) {
 
   // Very subtle calm organic breathing (only 1.5px) + natural stride bounce ONLY when walking!
   const breath = Math.sin(lt * 2.2) * 1.5;
+  const zeroGBob = zeroG ? Math.sin(lt * 1.7) * 12 : 0;
   const strideBob = walkAmp > 0.01 ? Math.abs(Math.sin(walkPhase)) * 12 * walkAmp : 0;
   const duckY = clamp(crouch, 0, 1) * 38;
   const tremX = tremble > 0 ? Math.sin(lt * 34) * 2.6 * tremble : 0;
@@ -162,8 +169,8 @@ function drawCinemaCharacter(c, baseOpts = {}, anim = {}) {
 
   const cx = 256 + recoilX + tremX;
   const headR = 108;
-  const baseHipY = inBoat ? 565 : 532;
-  const hipY = baseHipY + breath * 0.6 + duckY - strideBob + tremY * 0.4;
+  const baseHipY = inBoat ? 565 : (zeroG ? 498 : 532);
+  const hipY = baseHipY + breath * 0.6 + zeroGBob + duckY - strideBob + tremY * 0.4;
   const torsoH = 216;
   const torsoTop = hipY - torsoH + 22;
   const headY = torsoTop - 94 + breath * 0.4 + tremY * 0.6;
@@ -185,9 +192,20 @@ function drawCinemaCharacter(c, baseOpts = {}, anim = {}) {
     c.restore();
   }
 
-  // ── 1. LEGS (True 2-Bone Stride Walk OR Planted Grounded Stance OR Seated/Boat Pose!) ──
+  // ── 1. LEGS (True 2-Bone Stride Walk OR Zero-G Float OR Planted Grounded Stance OR Seated/Boat Pose!) ──
   if (inBoat) {
-    // Legs tucked cleanly inside boat/raft interior (real 3D rim occlusion!)
+    // Legs tucked cleanly inside boat/bunk/cockpit seat (real 3D rim occlusion!)
+  } else if (zeroG) {
+    // Weightless gently bent microgravity legs with slow drift
+    const driftL = Math.sin(lt * 1.5) * 14;
+    const driftR = Math.cos(lt * 1.35) * 14;
+    const lIK = solveTwoBoneIK(cx - 24, hipY, cx - 54 + driftL, hipY + 158 + driftR * 0.5, 108, 108, 1);
+    const rIK = solveTwoBoneIK(cx + 24, hipY, cx + 48 - driftR, hipY + 172 - driftL * 0.5, 108, 108, -1);
+    drawCurvedLimb(cx - 24, hipY, lIK.ex, lIK.ey, lIK.hx, lIK.hy, 16);
+    drawCurvedLimb(cx + 24, hipY, rIK.ex, rIK.ey, rIK.hx, rIK.hy, 16);
+    c.fillStyle = ink;
+    c.beginPath(); c.ellipse(lIK.hx + turnClamped * 10, lIK.hy + 4, 21, 9, 0.25, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.ellipse(rIK.hx + turnClamped * 10, rIK.hy + 4, 21, 9, -0.22, 0, Math.PI * 2); c.fill();
   } else if (!seated) {
     const legL1 = 112, legL2 = 112;
     const strideX = Math.sin(walkPhase) * 56 * walkAmp;
@@ -328,6 +346,44 @@ function drawCinemaCharacter(c, baseOpts = {}, anim = {}) {
       hy = torsoTop + 92;
       bendOut = s;
       showMitten = true;
+    } else if (mode === 'type_desk') {
+      const dir = Math.abs(turnClamped) > 0.2 ? turnSign : 0;
+      const tap = Math.sin(lt * 19 + (s < 0 ? 0 : 2.3)) * 8;
+      hx = cx + dir * 68 + s * 42;
+      hy = torsoTop + 140 + tap;
+      bendOut = s;
+      showMitten = true;
+    } else if (mode === 'slam_button') {
+      const dir = Math.abs(turnClamped) > 0.2 ? turnSign : s;
+      const pa = clamp(pressAmount, 0, 1);
+      // Anticipate high (pa=0 -> headY-12), slam sharply down onto desk button (pa=1 -> torsoTop+138)!
+      const arc = pa < 0.3 ? lerp(torsoTop + 40, headY - 22, pa / 0.3) : lerp(headY - 22, torsoTop + 138, easeInCubic((pa - 0.3) / 0.7));
+      hx = cx + dir * 116;
+      hy = arc;
+      bendOut = dir;
+      showMitten = true;
+    } else if (mode === 'sneak_pocket') {
+      const sa = easeInOutCubic(clamp(sneakAmount, 0, 1));
+      const dir = Math.abs(turnClamped) > 0.2 ? turnSign : s;
+      // Smoothly tucks sandwich from visible out-front down into side spacesuit hip pocket!
+      hx = lerp(cx + dir * 94, cx + s * 62 - dir * 10, sa);
+      hy = lerp(torsoTop + 86, torsoTop + 168, sa);
+      bendOut = s;
+      showMitten = true;
+    } else if (mode === 'bite_prop') {
+      const ba = easeInOutCubic(clamp(biteAmount, 0, 1));
+      const dir = Math.abs(turnClamped) > 0.2 ? turnSign : s;
+      // Smoothly lifts held sandwich/tortilla from chest right up to mouth!
+      hx = lerp(cx + dir * 88, cx + turnClamped * 42 + dir * 24, ba);
+      hy = lerp(torsoTop + 96, headY + 42, ba);
+      bendOut = s;
+      showMitten = true;
+    } else if (mode === 'zeroG_float') {
+      const drift = Math.sin(lt * 1.9 + s * 1.6) * 16;
+      hx = shX + s * 78;
+      hy = shY + 34 + drift;
+      bendOut = s;
+      showMitten = true;
     }
 
     return { shX, shY, restHX, restHY, hx, hy, bendOut, showMitten };
@@ -355,8 +411,12 @@ function drawCinemaCharacter(c, baseOpts = {}, anim = {}) {
   const backBlend = backSide === 'left' ? leftBlend : rightBlend;
   const frontBlend = frontSide === 'left' ? leftBlend : rightBlend;
 
+  const FACE_FG_MODES = new Set(['bite_prop', 'head_clutch', 'shield_blast', 'salute', 'cover_nose', 'slam_button']);
+  const frontAfterHead = FACE_FG_MODES.has(frontArmMode) || (heldProp && (heldHand === 'both' || heldHand === frontSide));
+  const backAfterHead = FACE_FG_MODES.has(backArmMode) || (heldProp && heldHand === backSide);
+
   // ── 2. BACK ARM ──
-  const backIK = renderArm(backSide, backArmMode, backBlend);
+  const backIK = backAfterHead ? null : renderArm(backSide, backArmMode, backBlend);
 
   // ── 3. ORGANIC PEAR/BEAN CARTOON TORSO (Signature Rick's Clips Silhouette + 3D Directional Shade!) ──
   c.save();
@@ -413,6 +473,33 @@ function drawCinemaCharacter(c, baseOpts = {}, anim = {}) {
       c.beginPath(); c.arc(midX + 13, by, 5.5, 0, Math.PI * 2); c.fill(); c.stroke();
     }
   }
+  if (nasaPatch) {
+    // Spacesuit vertical harness straps + iconic blue NASA meatball circle + pocket flap!
+    c.strokeStyle = '#94A3B8'; c.lineWidth = 6;
+    c.beginPath(); c.moveTo(cx - 34, torsoTop + 14); c.lineTo(cx - 38, torsoTop + torsoH); c.stroke();
+    c.beginPath(); c.moveTo(cx + 34, torsoTop + 14); c.lineTo(cx + 38, torsoTop + torsoH); c.stroke();
+    // Red & blue life-support chest hoses/ports
+    c.fillStyle = '#DC2626'; c.strokeStyle = ink; c.lineWidth = 3.5;
+    c.beginPath(); c.arc(midX - 24, torsoTop + 102, 10, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.fillStyle = '#2563EB';
+    c.beginPath(); c.arc(midX + 24, torsoTop + 102, 10, 0, Math.PI * 2); c.fill(); c.stroke();
+    // Blue NASA insignia circle
+    c.fillStyle = '#1D4ED8'; c.strokeStyle = ink; c.lineWidth = 3.5;
+    c.beginPath(); c.arc(midX + 22, torsoTop + 58, 17, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.fillStyle = '#FFFFFF'; c.font = '900 10px "DejaVu Sans",sans-serif'; c.textAlign = 'center';
+    c.fillText('NASA', midX + 22, torsoTop + 62);
+    // Side leg/hip spacesuit pocket outline (where John Young hides the sandwich!)
+    c.fillStyle = '#CBD5E1'; c.strokeStyle = ink; c.lineWidth = 3.5;
+    c.beginPath(); c.roundRect(midX - 58, torsoTop + 136, 40, 38, 6); c.fill(); c.stroke();
+  }
+  if (hatStyle === 'hoodie') {
+    // Classic hacker hoodie kangaroo pocket + hanging white drawstrings
+    c.strokeStyle = '#E2E8F0'; c.lineWidth = 5; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(midX - 16, torsoTop + 16); c.lineTo(midX - 20, torsoTop + 82); c.stroke();
+    c.beginPath(); c.moveTo(midX + 16, torsoTop + 16); c.lineTo(midX + 20, torsoTop + 82); c.stroke();
+    c.strokeStyle = ink; c.lineWidth = 4;
+    c.beginPath(); c.roundRect(midX - 46, torsoTop + 124, 92, 54, 12); c.stroke();
+  }
   if (hasBelt) {
     c.fillStyle = beltColor;
     c.fillRect(cx - 90, torsoTop + torsoH - 54, 180, 22);
@@ -434,6 +521,14 @@ function drawCinemaCharacter(c, baseOpts = {}, anim = {}) {
   c.strokeStyle = ink; c.lineWidth = 9.5;
   c.stroke(torsoPath);
 
+  // Metallic silver astronaut neck collar ring!
+  if (collarRing) {
+    c.fillStyle = '#94A3B8'; c.strokeStyle = ink; c.lineWidth = 5.5;
+    c.beginPath(); c.roundRect(cx - 56, torsoTop + 2, 112, 22, 10); c.fill(); c.stroke();
+    c.fillStyle = '#E2E8F0';
+    c.fillRect(cx - 42, torsoTop + 6, 84, 6);
+  }
+
   // Gold captain shoulder epaulets
   if (epaulets) {
     c.fillStyle = '#FACC15'; c.strokeStyle = ink; c.lineWidth = 4.5;
@@ -442,11 +537,14 @@ function drawCinemaCharacter(c, baseOpts = {}, anim = {}) {
   }
   c.restore();
 
-  // ── 4. FRONT ARM & IN-HAND STORY PROP ──
-  const frontIK = renderArm(frontSide, frontArmMode, frontBlend);
+  // ── 4. FRONT ARM & IN-HAND STORY PROP (Face-level gestures & held props render AFTER head so they never hide behind it!) ──
+  let frontIK = null;
+  if (!frontAfterHead) {
+    frontIK = renderArm(frontSide, frontArmMode, frontBlend);
+  }
 
-  if (heldProp) {
-    const pIK = (heldHand === 'both' || heldHand === frontSide) ? frontIK : backIK;
+  function drawHeldPropOverlay(pIK) {
+    if (!heldProp || !pIK) return;
     c.save();
     c.translate(pIK.hx, pIK.hy);
     if (heldProp === 'manual') {
@@ -474,6 +572,61 @@ function drawCinemaCharacter(c, baseOpts = {}, anim = {}) {
         const sy = (lt * 26 + (sx > 0 ? 14 : 0)) % 28;
         c.beginPath(); c.moveTo(sx, -32 - sy * 0.3); c.quadraticCurveTo(sx + Math.sin(lt * 5 + sx) * 6, -46 - sy * 0.6, sx, -58 - sy); c.stroke();
       }
+    } else if (heldProp === 'sandwich') {
+      // Iconic deli corned-beef rye sandwich with bold ink outline!
+      c.rotate(-0.18 + turnClamped * 0.14);
+      // Bottom rye bread
+      c.fillStyle = '#D97706'; c.strokeStyle = ink; c.lineWidth = 5;
+      c.beginPath(); c.roundRect(-42, 6, 84, 20, 8); c.fill(); c.stroke();
+      // Pink layered corned beef
+      c.fillStyle = '#F43F5E';
+      c.beginPath(); c.roundRect(-40, -12, 80, 22, 9); c.fill(); c.stroke();
+      // Crisp green lettuce wave
+      c.fillStyle = '#22C55E';
+      c.beginPath(); c.roundRect(-44, -20, 88, 12, 6); c.fill(); c.stroke();
+      // Golden top rye dome
+      c.fillStyle = '#F59E0B';
+      c.beginPath();
+      c.moveTo(-42, -16); c.quadraticCurveTo(-42, -46, 0, -46); c.quadraticCurveTo(42, -46, 42, -16);
+      c.closePath(); c.fill(); c.stroke();
+    } else if (heldProp === 'tortilla') {
+      // NASA crumb-free golden flour tortilla wrapped in gleaming silver foil!
+      c.rotate(-0.15 + turnClamped * 0.12);
+      c.fillStyle = '#FDE68A'; c.strokeStyle = ink; c.lineWidth = 5;
+      c.beginPath(); c.roundRect(-24, -44, 48, 82, 18); c.fill(); c.stroke();
+      // Toasted tortilla spots
+      c.fillStyle = '#D97706';
+      c.beginPath(); c.arc(-6, -24, 4.5, 0, Math.PI * 2); c.arc(9, -12, 3.5, 0, Math.PI * 2); c.fill();
+      // Silver foil wrap lower half
+      c.fillStyle = '#CBD5E1'; c.strokeStyle = ink; c.lineWidth = 4.5;
+      c.beginPath(); c.roundRect(-26, -6, 52, 46, 8); c.fill(); c.stroke();
+      c.fillStyle = '#0F172A'; c.font = '900 10px "DejaVu Sans",sans-serif'; c.textAlign = 'center';
+      c.fillText('NASA', 0, 22);
+    } else if (heldProp === 'clipboard') {
+      c.rotate(turnClamped * 0.10 - 0.08);
+      c.fillStyle = '#92400E'; c.strokeStyle = ink; c.lineWidth = 5;
+      c.beginPath(); c.roundRect(-34, -46, 68, 90, 7); c.fill(); c.stroke();
+      c.fillStyle = '#F8FAFC'; c.fillRect(-26, -34, 52, 68);
+      c.fillStyle = '#94A3B8'; c.fillRect(-16, -50, 32, 14); c.strokeRect(-16, -50, 32, 14);
+      c.strokeStyle = '#334155'; c.lineWidth = 4;
+      for (const ly of [-18, -2, 14]) {
+        c.beginPath(); c.moveTo(-18, ly); c.lineTo(18, ly); c.stroke();
+      }
+      c.strokeStyle = '#16A34A'; c.lineWidth = 5;
+      c.beginPath(); c.moveTo(-14, 24); c.lineTo(-4, 32); c.lineTo(14, 16); c.stroke();
+    } else if (heldProp === 'cash_bag') {
+      c.fillStyle = '#D6B88D'; c.strokeStyle = ink; c.lineWidth = 5;
+      c.beginPath(); c.ellipse(0, 14, 34, 38, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.beginPath(); c.moveTo(-14, -22); c.lineTo(14, -22); c.lineTo(20, -36); c.lineTo(-20, -36); c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = '#15803D'; c.font = '900 34px "Montserrat","DejaVu Sans",sans-serif'; c.textAlign = 'center';
+      c.fillText('$', 0, 26);
+    } else if (heldProp === 'paper_slip') {
+      c.rotate(-0.14);
+      c.fillStyle = '#FEFCE8'; c.strokeStyle = ink; c.lineWidth = 4.5;
+      c.beginPath(); c.roundRect(-32, -40, 64, 78, 4); c.fill(); c.stroke();
+      c.fillStyle = '#334155'; c.fillRect(-22, -26, 44, 6); c.fillRect(-22, -12, 36, 5);
+      c.strokeStyle = '#DC2626'; c.lineWidth = 4;
+      c.beginPath(); c.ellipse(2, 10, 22, 11, 0, 0, Math.PI * 2); c.stroke();
     }
     c.restore();
   }
@@ -582,6 +735,41 @@ function drawCinemaCharacter(c, baseOpts = {}, anim = {}) {
     c.fillStyle = hatColor; c.strokeStyle = ink; c.lineWidth = 7.5;
     c.beginPath(); c.arc(cx, headY - 26, hRx, Math.PI, 0); c.closePath(); c.fill(); c.stroke();
     c.beginPath(); c.roundRect(cx - hRx - 14, headY - 34, (hRx + 14) * 2, 20, 10); c.fill(); c.stroke();
+    c.restore();
+  } else if (hatStyle === 'hoodie') {
+    // Sleek cyber-hacker hood wrapping cleanly around back/top of head while showing full white face!
+    c.save();
+    c.fillStyle = hatColor; c.strokeStyle = ink; c.lineWidth = 8;
+    c.beginPath();
+    c.arc(cx, headY - 4, hRx + 18, Math.PI * 0.72, Math.PI * 2.28);
+    c.arc(cx + turnClamped * 16, headY + 4, hRx - 6, Math.PI * 2.18, Math.PI * 0.82, true);
+    c.closePath();
+    c.fill(); c.stroke();
+    // Subtle dark inner hood rim shadow at forehead
+    c.fillStyle = 'rgba(15, 23, 42, 0.28)';
+    c.beginPath();
+    c.arc(cx + turnClamped * 16, headY - 6, hRx - 8, Math.PI * 1.15, Math.PI * 1.85);
+    c.closePath(); c.fill();
+    c.restore();
+  } else if (hatStyle === 'guard_cap') {
+    // Bank / Security Guard dark navy cap with silver shield badge!
+    c.save();
+    const hShift = turnClamped * 10;
+    c.fillStyle = hatColor; c.strokeStyle = ink; c.lineWidth = 7.5;
+    c.beginPath();
+    c.moveTo(cx - 94, headY - 48);
+    c.quadraticCurveTo(cx - 108 + hShift, headY - 114, cx + hShift, headY - 122);
+    c.quadraticCurveTo(cx + 108 + hShift, headY - 114, cx + 94, headY - 48);
+    c.closePath(); c.fill(); c.stroke();
+    // Silver guard shield badge
+    c.fillStyle = '#E2E8F0'; c.strokeStyle = ink; c.lineWidth = 3.5;
+    c.beginPath();
+    c.moveTo(faceX, headY - 94); c.lineTo(faceX + 16, headY - 82); c.lineTo(faceX + 12, headY - 60);
+    c.lineTo(faceX, headY - 52); c.lineTo(faceX - 12, headY - 60); c.lineTo(faceX - 16, headY - 82);
+    c.closePath(); c.fill(); c.stroke();
+    // Shiny black visor
+    c.fillStyle = '#0F172A'; c.strokeStyle = ink; c.lineWidth = 6.5;
+    c.beginPath(); c.ellipse(cx + turnClamped * 36, headY - 42, 106, 15, turnClamped * 0.08, 0, Math.PI * 2); c.fill(); c.stroke();
     c.restore();
   }
 
@@ -693,6 +881,20 @@ function drawCinemaCharacter(c, baseOpts = {}, anim = {}) {
     c.beginPath(); c.arc(ex2, ey, 25, 0, Math.PI * 2); c.stroke();
     c.beginPath(); c.moveTo(ex1 + 25, ey); c.lineTo(ex2 - 25, ey); c.stroke();
   }
+  if (headset) {
+    // NASA Flight Director headset headband + earpiece + boom mic!
+    const earSide = turnClamped >= 0 ? -1 : 1;
+    const earX = cx + earSide * (hRx + 2);
+    c.strokeStyle = '#334155'; c.lineWidth = 8;
+    c.beginPath(); c.arc(cx, headY - 4, hRx + 8, Math.PI * 1.05, Math.PI * 1.95); c.stroke();
+    c.fillStyle = '#1E293B'; c.strokeStyle = ink; c.lineWidth = 5;
+    c.beginPath(); c.roundRect(earX - 14, headY - 22, 28, 48, 10); c.fill(); c.stroke();
+    // Boom mic sweeping cleanly toward mouth
+    c.strokeStyle = ink; c.lineWidth = 5; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(earX, headY + 12); c.quadraticCurveTo(cx + earSide * 58, headY + 46, faceX - earSide * 6, headY + 42); c.stroke();
+    c.fillStyle = '#0F172A';
+    c.beginPath(); c.ellipse(faceX - earSide * 6, headY + 42, 9, 6, 0, 0, Math.PI * 2); c.fill();
+  }
   if (mustache) {
     c.fillStyle = hairColor; c.strokeStyle = ink; c.lineWidth = 4.5;
     c.beginPath();
@@ -719,6 +921,20 @@ function drawCinemaCharacter(c, baseOpts = {}, anim = {}) {
   }
   c.restore(); // end face
   c.restore(); // end head pivot
+
+  // ── 8. FOREGROUND ARMS & HELD PROPS (Always layered cleanly IN FRONT OF face & head!) ──
+  let fgBackIK = backIK;
+  if (backAfterHead) {
+    fgBackIK = renderArm(backSide, backArmMode, backBlend);
+  }
+  if (frontAfterHead) {
+    frontIK = renderArm(frontSide, frontArmMode, frontBlend);
+  }
+  if (heldProp) {
+    const pIK = (heldHand === 'both' || heldHand === frontSide) ? frontIK : fgBackIK;
+    drawHeldPropOverlay(pIK);
+  }
+
   c.restore(); // end torso pivot
 }
 
@@ -749,7 +965,7 @@ function createCinemaCharacter(opts = {}, heightUnits = 3.10) {
 
   // Soft grounded directional floor contact shadow
   let shadow = null;
-  if (!opts.seated && !opts.inBoat) {
+  if (!opts.seated && !opts.inBoat && !opts.zeroG) {
     const sc = document.createElement('canvas');
     sc.width = 128; sc.height = 128;
     const sctx = sc.getContext('2d');
@@ -940,6 +1156,31 @@ const FX = {
       const y = ((seed * 29.1 + Math.cos(t * 0.55 + i * 1.3) * 30 - t * 18) % (H + 80) + H + 80) % (H + 80) - 40;
       c.globalAlpha = 0.22 + 0.32 * (0.5 + 0.5 * Math.sin(t * 2.2 + i * 2.1));
       c.beginPath(); c.arc(x, y, 2.2 + (i % 3) * 1.3, 0, Math.PI * 2); c.fill();
+    }
+    c.restore();
+  },
+  drawFloatingCrumbs(c, t, count = 24, originX = 540, originY = 920) {
+    // Weightless golden rye & corned-beef crumbs tumbling slowly in zero-G!
+    c.save();
+    for (let i = 0; i < count; i++) {
+      const seed = i * 47.3;
+      const ang = seed * 0.618 * Math.PI * 2 + Math.sin(t * 0.7 + i) * 0.3;
+      const dist = 60 + ((t * (44 + (i % 5) * 18) + i * 73) % 620);
+      const x = originX + Math.cos(ang) * dist + Math.sin(t * 1.3 + i) * 28;
+      const y = originY + Math.sin(ang) * dist * 1.25 - t * 24 + Math.cos(t * 1.1 + i * 1.7) * 24;
+      const wy = ((y % (H + 120)) + H + 120) % (H + 120) - 60;
+      const r = 6 + (i % 4) * 3.8;
+      c.save();
+      c.translate(x, wy);
+      c.rotate(t * (1.2 + (i % 3) * 0.5) + i);
+      c.fillStyle = i % 3 === 0 ? '#F59E0B' : (i % 3 === 1 ? '#D97706' : '#F43F5E');
+      c.strokeStyle = '#111318';
+      c.lineWidth = 2.6;
+      c.beginPath();
+      c.moveTo(-r, -r * 0.4); c.lineTo(r * 0.3, -r); c.lineTo(r, r * 0.5); c.lineTo(-r * 0.5, r * 0.9);
+      c.closePath();
+      c.fill(); c.stroke();
+      c.restore();
     }
     c.restore();
   },

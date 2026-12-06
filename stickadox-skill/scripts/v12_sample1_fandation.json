@@ -1,0 +1,62 @@
+{
+  "title": "The $1 Billion Bank Heist Ruined By One Typo #shorts",
+  "description": "In 2016, hackers nearly pulled off a $1 billion heist on the New York Federal Reserve—until misspelling Foundation as Fandation froze $919 million. #shorts #history #cybersecurity #story",
+  "category": "journey",
+  "template_id": "T01",
+  "template_name": "ricks_clips_3d_v12",
+  "style_season": "S2",
+  "scene_module": "scenes/v12_sample1_fandation.js",
+  "output_filename": "v12_sample_1_fandation_heist.mp4",
+  "scenes": [
+    {
+      "narration": "One spelling mistake stopped hackers from stealing one billion dollars from a central bank.",
+      "is_rehook": false,
+      "sfx_cues": [{ "name": "sub_drop", "at": 0.06, "gain": 0.68 }]
+    },
+    {
+      "narration": "They spent a whole year hiding inside Bangladesh's central bank without tripping one alarm.",
+      "is_rehook": false,
+      "sfx_cues": [{ "name": "digital_tick", "at": 0.25, "gain": 0.48 }]
+    },
+    {
+      "narration": "On a quiet weekend, they jammed the receipt printer so nobody saw money leaving.",
+      "is_rehook": false,
+      "sfx_cues": [{ "name": "pop", "at": 0.30, "gain": 0.45 }]
+    },
+    {
+      "narration": "Then they sent thirty-five fake transfer orders straight to the New York Federal Reserve.",
+      "is_rehook": false,
+      "sfx_cues": [{ "name": "whoosh", "at": 0.14, "gain": 0.50 }]
+    },
+    {
+      "narration": "The first four wires cleared smoothly, draining eighty-one million dollars into offshore accounts.",
+      "is_rehook": false,
+      "sfx_cues": [{ "name": "cash_chime", "at": 0.20, "gain": 0.56 }]
+    },
+    {
+      "narration": "Then wire number five, worth twenty million dollars, hit one ridiculous speed bump.",
+      "is_rehook": true,
+      "sfx_cues": [{ "name": "sub_drop", "at": 0.04, "gain": 0.78 }, { "name": "alert_beep", "at": 0.45, "gain": 0.50 }]
+    },
+    {
+      "narration": "Instead of Foundation, the hackers accidentally misspelled it as Fandation on the transfer slip.",
+      "is_rehook": false,
+      "sfx_cues": [{ "name": "pop", "at": 0.28, "gain": 0.50 }]
+    },
+    {
+      "narration": "A sharp-eyed clerk spotted that typo, halted the wire, and slammed the freeze switch.",
+      "is_rehook": false,
+      "sfx_cues": [{ "name": "alert_beep", "at": 0.12, "gain": 0.56 }, { "name": "sub_drop", "at": 0.52, "gain": 0.65 }]
+    },
+    {
+      "narration": "The Federal Reserve instantly locked the vault, saving over nine hundred million dollars.",
+      "is_rehook": false,
+      "sfx_cues": [{ "name": "sub_drop", "at": 0.18, "gain": 0.72 }, { "name": "whoosh", "at": 0.10, "gain": 0.55 }]
+    },
+    {
+      "narration": "All because one mastermind misspelled a single word, proving how",
+      "is_rehook": false,
+      "sfx_cues": [{ "name": "whoosh", "at": 0.12, "gain": 0.44 }]
+    }
+  ]
+}

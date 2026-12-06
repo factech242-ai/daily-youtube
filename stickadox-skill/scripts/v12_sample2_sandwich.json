@@ -1,0 +1,62 @@
+{
+  "title": "Why NASA Banned Sandwiches In Space Forever #shorts",
+  "description": "In 1965, Gemini 3 astronaut John Young smuggled a corned beef sandwich into orbit—filling the spaceship with floating crumbs and forcing NASA to switch to tortillas forever. #shorts #space #nasa #story",
+  "category": "journey",
+  "template_id": "T01",
+  "template_name": "ricks_clips_3d_v12",
+  "style_season": "S2",
+  "scene_module": "scenes/v12_sample2_sandwich.js",
+  "output_filename": "v12_sample_2_nasa_sandwich.mp4",
+  "scenes": [
+    {
+      "narration": "One smuggled corned beef sandwich almost fried a multi-million-dollar NASA spaceship in orbit.",
+      "is_rehook": false,
+      "sfx_cues": [{ "name": "sub_drop", "at": 0.06, "gain": 0.66 }]
+    },
+    {
+      "narration": "In 1965, astronaut John Young hated space paste, so he hid a deli sandwich in his suit.",
+      "is_rehook": false,
+      "sfx_cues": [{ "name": "pop", "at": 0.35, "gain": 0.45 }]
+    },
+    {
+      "narration": "Two hours after liftoff, safely floating above Earth, he pulled out his secret lunch.",
+      "is_rehook": false,
+      "sfx_cues": [{ "name": "whoosh", "at": 0.12, "gain": 0.48 }]
+    },
+    {
+      "narration": "His shocked commander watched him take one huge bite of real rye bread in zero gravity.",
+      "is_rehook": false,
+      "sfx_cues": [{ "name": "pop", "at": 0.40, "gain": 0.48 }]
+    },
+    {
+      "narration": "Instantly, the dry rye bread exploded into a cloud of weightless crumbs floating everywhere.",
+      "is_rehook": false,
+      "sfx_cues": [{ "name": "whoosh", "at": 0.15, "gain": 0.56 }]
+    },
+    {
+      "narration": "In space, tiny crumbs never fall — they drift straight into live switches and cause short circuits.",
+      "is_rehook": true,
+      "sfx_cues": [{ "name": "sub_drop", "at": 0.04, "gain": 0.78 }, { "name": "alert_beep", "at": 0.42, "gain": 0.56 }]
+    },
+    {
+      "narration": "Panic hit the capsule as they scrambled to catch every crumb before a spark killed power.",
+      "is_rehook": false,
+      "sfx_cues": [{ "name": "alert_beep", "at": 0.14, "gain": 0.58 }, { "name": "whoosh", "at": 0.45, "gain": 0.50 }]
+    },
+    {
+      "narration": "Back on Earth, furious NASA bosses and Congress roasted Young for endangering the whole mission.",
+      "is_rehook": false,
+      "sfx_cues": [{ "name": "sub_drop", "at": 0.12, "gain": 0.58 }]
+    },
+    {
+      "narration": "NASA permanently banned crumbly bread, switching astronauts to sealed flour tortillas ever since.",
+      "is_rehook": false,
+      "sfx_cues": [{ "name": "cash_chime", "at": 0.25, "gain": 0.50 }]
+    },
+    {
+      "narration": "All because one hungry astronaut broke the rules, showing how",
+      "is_rehook": false,
+      "sfx_cues": [{ "name": "whoosh", "at": 0.15, "gain": 0.44 }]
+    }
+  ]
+}
