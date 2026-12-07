@@ -1376,14 +1376,16 @@
     "visual_signature": "ricks_clips_3d_v12_true_story_cinema",
     "filename": "b57_01_Why_One_Flush_Sank_A_German_Submarine.mp4",
     "publish_at": "2027-01-30T11:30:00Z",
-    "uploaded": false,
+    "uploaded": true,
     "size_mb": 4.38,
     "duration_sec": 50.26,
     "template_id": "T09",
     "template_name": "T09_v12_north_sea_sub",
     "style_season": "S2",
     "hook_structure": "shock_outcome",
-    "runtime_band": "45-55s"
+    "runtime_band": "45-55s",
+    "uploaded_at": "2026-12-07T12:31:47Z",
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/eee38778178524b3f5ec673788013d4bbcb79982/weekly-batch/videos/b57_01_Why_One_Flush_Sank_A_German_Submarine.mp4"
   },
   {
     "index": 72,
@@ -1394,14 +1396,16 @@
     "visual_signature": "ricks_clips_3d_v12_true_story_cinema",
     "filename": "b57_02_The_1_Billion_Bank_Heist_Ruined_By_One_Typo.mp4",
     "publish_at": "2027-01-31T11:30:00Z",
-    "uploaded": false,
+    "uploaded": true,
     "size_mb": 4.4,
     "duration_sec": 41.3,
     "template_id": "T10",
     "template_name": "T10_v12_cyber_vault",
     "style_season": "S2",
     "hook_structure": "shock_number",
-    "runtime_band": "31-44s"
+    "runtime_band": "31-44s",
+    "uploaded_at": "2026-12-07T12:35:48Z",
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/eee38778178524b3f5ec673788013d4bbcb79982/weekly-batch/videos/b57_02_The_1_Billion_Bank_Heist_Ruined_By_One_Typo.mp4"
   },
   {
     "index": 73,
@@ -1412,14 +1416,16 @@
     "visual_signature": "ricks_clips_3d_v12_true_story_cinema",
     "filename": "b57_03_Why_NASA_Banned_Sandwiches_In_Space_Forever.mp4",
     "publish_at": "2027-02-01T11:30:00Z",
-    "uploaded": false,
+    "uploaded": true,
     "size_mb": 4.39,
     "duration_sec": 44.36,
     "template_id": "T01",
     "template_name": "T01_v12_orbit_cockpit",
     "style_season": "S2",
     "hook_structure": "shock_outcome",
-    "runtime_band": "31-44s"
+    "runtime_band": "31-44s",
+    "uploaded_at": "2026-12-07T12:39:48Z",
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/eee38778178524b3f5ec673788013d4bbcb79982/weekly-batch/videos/b57_03_Why_NASA_Banned_Sandwiches_In_Space_Forever.mp4"
   },
   {
     "index": 74,
@@ -1430,14 +1436,16 @@
     "visual_signature": "ricks_clips_3d_v12_true_story_cinema",
     "filename": "b57_04_The_Pilot_Who_Landed_A_Dead_Jet_On_A_Racetrack.mp4",
     "publish_at": "2027-02-02T11:30:00Z",
-    "uploaded": false,
+    "uploaded": true,
     "size_mb": 4.38,
     "duration_sec": 38.64,
     "template_id": "T02",
     "template_name": "T02_v12_sunset_aviation",
     "style_season": "S2",
     "hook_structure": "shock_number",
-    "runtime_band": "31-44s"
+    "runtime_band": "31-44s",
+    "uploaded_at": "2026-12-07T12:43:49Z",
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/eee38778178524b3f5ec673788013d4bbcb79982/weekly-batch/videos/b57_04_The_Pilot_Who_Landed_A_Dead_Jet_On_A_Racetrack.mp4"
   },
   {
     "index": 75,
@@ -1448,14 +1456,16 @@
     "visual_signature": "ricks_clips_3d_v12_true_story_cinema",
     "filename": "b57_05_Why_Switzerland_Accidentally_Invaded_Its_Neighbor_3_Times.mp4",
     "publish_at": "2027-02-03T11:30:00Z",
-    "uploaded": false,
+    "uploaded": true,
     "size_mb": 4.38,
     "duration_sec": 40.97,
     "template_id": "T03",
     "template_name": "T03_v12_alpine_comedy",
     "style_season": "S2",
     "hook_structure": "shock_outcome",
-    "runtime_band": "31-44s"
+    "runtime_band": "31-44s",
+    "uploaded_at": "2026-12-07T12:47:49Z",
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/eee38778178524b3f5ec673788013d4bbcb79982/weekly-batch/videos/b57_05_Why_Switzerland_Accidentally_Invaded_Its_Neighbor_3_Times.mp4"
   },
   {
     "index": 76,
@@ -1466,14 +1476,16 @@
     "visual_signature": "ricks_clips_3d_v12_true_story_cinema",
     "filename": "b57_06_How_One_Command_Almost_Deleted_Toy_Story_2_Forever.mp4",
     "publish_at": "2027-02-04T11:30:00Z",
-    "uploaded": false,
+    "uploaded": true,
     "size_mb": 4.37,
     "duration_sec": 37.94,
     "template_id": "T04",
     "template_name": "T04_v12_studio_server",
     "style_season": "S2",
     "hook_structure": "shock_outcome",
-    "runtime_band": "31-44s"
+    "runtime_band": "31-44s",
+    "uploaded_at": "2026-12-07T12:51:50Z",
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/eee38778178524b3f5ec673788013d4bbcb79982/weekly-batch/videos/b57_06_How_One_Command_Almost_Deleted_Toy_Story_2_Forever.mp4"
   },
   {
     "index": 77,
@@ -1484,14 +1496,16 @@
     "visual_signature": "ricks_clips_3d_v12_true_story_cinema",
     "filename": "b57_07_The_Conman_Who_Sold_The_Eiffel_Tower_Twice.mp4",
     "publish_at": "2027-02-05T11:30:00Z",
-    "uploaded": false,
+    "uploaded": true,
     "size_mb": 4.4,
     "duration_sec": 39.36,
     "template_id": "T05",
     "template_name": "T05_v12_paris_1925",
     "style_season": "S2",
     "hook_structure": "shock_outcome",
-    "runtime_band": "31-44s"
+    "runtime_band": "31-44s",
+    "uploaded_at": "2026-12-07T12:55:51Z",
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/eee38778178524b3f5ec673788013d4bbcb79982/weekly-batch/videos/b57_07_The_Conman_Who_Sold_The_Eiffel_Tower_Twice.mp4"
   },
   {
     "index": 78,
@@ -1502,14 +1516,16 @@
     "visual_signature": "ricks_clips_3d_v12_true_story_cinema",
     "filename": "b57_08_How_One_Math_Mixup_Destroyed_A_125M_Mars_Probe.mp4",
     "publish_at": "2027-02-06T11:30:00Z",
-    "uploaded": false,
+    "uploaded": true,
     "size_mb": 4.41,
     "duration_sec": 34.84,
     "template_id": "T06",
     "template_name": "T06_v12_mars_orbiter",
     "style_season": "S2",
     "hook_structure": "shock_outcome",
-    "runtime_band": "31-44s"
+    "runtime_band": "31-44s",
+    "uploaded_at": "2026-12-07T12:59:51Z",
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/eee38778178524b3f5ec673788013d4bbcb79982/weekly-batch/videos/b57_08_How_One_Math_Mixup_Destroyed_A_125M_Mars_Probe.mp4"
   },
   {
     "index": 79,
