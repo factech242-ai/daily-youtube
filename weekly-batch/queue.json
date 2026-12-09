@@ -1696,14 +1696,16 @@
     "visual_signature": "ricks_clips_3d_v12_true_story_cinema",
     "filename": "b57_17_Why_Pepsi_Almost_Owned_A_Soviet_Warship_Fleet.mp4",
     "publish_at": "2027-02-15T11:30:00Z",
-    "uploaded": false,
+    "uploaded": true,
     "size_mb": 4.35,
     "duration_sec": 41.46,
     "template_id": "T05",
     "template_name": "T05_v12_pepsi_navy",
     "style_season": "S2",
     "hook_structure": "shock_outcome",
-    "runtime_band": "31-44s"
+    "runtime_band": "31-44s",
+    "uploaded_at": "2026-12-09T12:59:56Z",
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/5faacdcc915986501d35d6305be737e58920266b/weekly-batch/videos/b57_17_Why_Pepsi_Almost_Owned_A_Soviet_Warship_Fleet.mp4"
   },
   {
     "index": 88,
@@ -1714,14 +1716,16 @@
     "visual_signature": "ricks_clips_3d_v12_true_story_cinema",
     "filename": "b57_18_How_A_Failed_Glue_Accidentally_Invented_Post_It_Notes.mp4",
     "publish_at": "2027-02-16T11:30:00Z",
-    "uploaded": false,
+    "uploaded": true,
     "size_mb": 4.33,
     "duration_sec": 39.43,
     "template_id": "T06",
     "template_name": "T06_v12_postit_lab",
     "style_season": "S2",
     "hook_structure": "shock_outcome",
-    "runtime_band": "31-44s"
+    "runtime_band": "31-44s",
+    "uploaded_at": "2026-12-09T13:03:57Z",
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/5faacdcc915986501d35d6305be737e58920266b/weekly-batch/videos/b57_18_How_A_Failed_Glue_Accidentally_Invented_Post_It_Notes.mp4"
   },
   {
     "index": 89,
@@ -1732,14 +1736,16 @@
     "visual_signature": "ricks_clips_3d_v12_true_story_cinema",
     "filename": "b57_19_The_Town_That_Elected_A_Dog_As_Mayor_Four_Times.mp4",
     "publish_at": "2027-02-17T11:30:00Z",
-    "uploaded": false,
+    "uploaded": true,
     "size_mb": 4.36,
     "duration_sec": 37.51,
     "template_id": "T07",
     "template_name": "T07_v12_mayor_duke_dog",
     "style_season": "S2",
     "hook_structure": "shock_outcome",
-    "runtime_band": "31-44s"
+    "runtime_band": "31-44s",
+    "uploaded_at": "2026-12-09T13:07:58Z",
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/5faacdcc915986501d35d6305be737e58920266b/weekly-batch/videos/b57_19_The_Town_That_Elected_A_Dog_As_Mayor_Four_Times.mp4"
   },
   {
     "index": 90,
@@ -1750,14 +1756,16 @@
     "visual_signature": "ricks_clips_3d_v12_true_story_cinema",
     "filename": "b57_20_How_A_Real_Moth_Inside_A_Computer_Named_Software_Bugs.mp4",
     "publish_at": "2027-02-18T11:30:00Z",
-    "uploaded": false,
+    "uploaded": true,
     "size_mb": 4.31,
     "duration_sec": 36.67,
     "template_id": "T08",
     "template_name": "T08_v12_harvard_moth_bug",
     "style_season": "S2",
     "hook_structure": "shock_outcome",
-    "runtime_band": "31-44s"
+    "runtime_band": "31-44s",
+    "uploaded_at": "2026-12-09T13:11:58Z",
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/5faacdcc915986501d35d6305be737e58920266b/weekly-batch/videos/b57_20_How_A_Real_Moth_Inside_A_Computer_Named_Software_Bugs.mp4"
   },
   {
     "index": 91,
@@ -1768,14 +1776,16 @@
     "visual_signature": "ricks_clips_3d_v12_true_story_cinema",
     "filename": "b57_21_How_One_Unlocked_Door_Ended_A_Thousand_Year_Empire.mp4",
     "publish_at": "2027-02-19T11:30:00Z",
-    "uploaded": false,
+    "uploaded": true,
     "size_mb": 4.21,
     "duration_sec": 36.36,
     "template_id": "T09",
     "template_name": "T09_v12_constantinople_gate",
     "style_season": "S2",
     "hook_structure": "shock_outcome",
-    "runtime_band": "31-44s"
+    "runtime_band": "31-44s",
+    "uploaded_at": "2026-12-09T13:15:59Z",
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/5faacdcc915986501d35d6305be737e58920266b/weekly-batch/videos/b57_21_How_One_Unlocked_Door_Ended_A_Thousand_Year_Empire.mp4"
   },
   {
     "index": 92,
@@ -1786,14 +1796,16 @@
     "visual_signature": "ricks_clips_3d_v12_true_story_cinema",
     "filename": "b57_22_Why_The_1904_Olympic_Marathon_Was_Pure_Chaos.mp4",
     "publish_at": "2027-02-20T11:30:00Z",
-    "uploaded": false,
+    "uploaded": true,
     "size_mb": 4.3,
     "duration_sec": 41.3,
     "template_id": "T10",
     "template_name": "T10_v12_1904_marathon",
     "style_season": "S2",
     "hook_structure": "shock_outcome",
-    "runtime_band": "31-44s"
+    "runtime_band": "31-44s",
+    "uploaded_at": "2026-12-09T13:20:00Z",
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/5faacdcc915986501d35d6305be737e58920266b/weekly-batch/videos/b57_22_Why_The_1904_Olympic_Marathon_Was_Pure_Chaos.mp4"
   },
   {
     "index": 93,
@@ -1804,14 +1816,16 @@
     "visual_signature": "ricks_clips_3d_v12_true_story_cinema",
     "filename": "b57_23_How_One_Worker_Stole_The_Mona_Lisa_By_Walking_Out.mp4",
     "publish_at": "2027-02-21T11:30:00Z",
-    "uploaded": false,
+    "uploaded": true,
     "size_mb": 4.31,
     "duration_sec": 38.1,
     "template_id": "T01",
     "template_name": "T01_v12_mona_lisa_heist",
     "style_season": "S2",
     "hook_structure": "shock_outcome",
-    "runtime_band": "31-44s"
+    "runtime_band": "31-44s",
+    "uploaded_at": "2026-12-09T13:24:00Z",
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/5faacdcc915986501d35d6305be737e58920266b/weekly-batch/videos/b57_23_How_One_Worker_Stole_The_Mona_Lisa_By_Walking_Out.mp4"
   },
   {
     "index": 94,
@@ -1822,14 +1836,16 @@
     "visual_signature": "ricks_clips_3d_v12_true_story_cinema",
     "filename": "b57_24_How_A_Melted_Candy_Bar_Invented_The_Microwave_Oven.mp4",
     "publish_at": "2027-02-22T11:30:00Z",
-    "uploaded": false,
+    "uploaded": true,
     "size_mb": 4.3,
     "duration_sec": 40.58,
     "template_id": "T02",
     "template_name": "T02_v12_microwave_candy",
     "style_season": "S2",
     "hook_structure": "shock_outcome",
-    "runtime_band": "31-44s"
+    "runtime_band": "31-44s",
+    "uploaded_at": "2026-12-09T13:28:01Z",
+    "sent_video_url": "https://raw.githubusercontent.com/factech242-ai/daily-youtube/5faacdcc915986501d35d6305be737e58920266b/weekly-batch/videos/b57_24_How_A_Melted_Candy_Bar_Invented_The_Microwave_Oven.mp4"
   },
   {
     "index": 95,
